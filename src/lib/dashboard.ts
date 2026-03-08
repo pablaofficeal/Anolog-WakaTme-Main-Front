@@ -1,150 +1,94 @@
+import { useEffect, useRef, useState } from 'react'
+import { useStats } from './useStats'
+
+type LanguageStatsResponse = {
+  languages?: unknown[]
+}
+
 export const useDashboardPage = () => {
-    const error = ref('')
-    const stats = ref<any>(null)
-    const activityData = ref<any[]>([])
-    const languageData = ref<any[]>([])
-    const timeData = ref<any[]>([])
-    const selectedPeriod = ref('week')
+  const [error, setError] = useState('')
+  const [stats, setStats] = useState<unknown>(null)
+  const [activityData, setActivityData] = useState<unknown[]>([])
+  const [languageData, setLanguageData] = useState<unknown[]>([])
+  const [timeData, setTimeData] = useState<unknown[]>([])
+  const [selectedPeriod, setSelectedPeriod] = useState('week')
+  const refreshTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const { getActivityHistory, getDashboardStats, getLanguageStats, getTimeStats } = useStats()
 
-    const apiFetch = async (endpoint: string, options: RequestInit = {}) => {
-        const config = useRuntimeConfig()
-        const backendUrl = config.public.apiUrl || 'https://testingmyproject.space'
-        const authToken = useCookie('auth_token')
+  const formatTime = (seconds: number) => {
+    const hours = Math.floor(seconds / 3600)
+    const minutes = Math.floor((seconds % 3600) / 60)
+    return `${hours}H ${minutes}M`
+  }
 
-        const headers: Record<string, string> = {
-            'Content-Type': 'application/json',
-            'ngrok-skip-browser-warning': 'true',
-            ...(options.headers as Record<string, string> || {})
-        }
+  const formatNumber = (num: number) => new Intl.NumberFormat('en-US').format(num)
 
-        if (authToken.value) {
-            headers.Authorization = `Bearer ${authToken.value}`
-        }
+  const loadStats = async () => {
+    setError('')
 
-        const response = await fetch(`${backendUrl}${endpoint}`, {
-            ...options,
-            headers,
-            credentials: 'include'
-        })
+    const [dashboardResult, activityResult, languageResult, timeResult] =
+      await Promise.all([
+        getDashboardStats(),
+        getActivityHistory(selectedPeriod),
+        getLanguageStats(),
+        getTimeStats(selectedPeriod),
+      ])
 
-        if (!response.ok) {
-            const parsedError = await response.json().catch(() => ({ message: 'Server error' }))
-            throw new Error(parsedError.message || `HTTP error! status: ${response.status}`)
-        }
-
-        return response.json()
+    if (dashboardResult.success) {
+      setStats(dashboardResult.data)
     }
 
-    const getDashboardStats = async () => {
-        try {
-            const data = await apiFetch('/api/stats/dashboard')
-            return { success: true, data }
-        } catch (caughtError: any) {
-            return { success: false, error: caughtError.message }
-        }
+    if (activityResult.success && Array.isArray(activityResult.data)) {
+      setActivityData(activityResult.data)
     }
 
-    const getActivityHistory = async (period: string = 'week') => {
-        try {
-            const data = await apiFetch(`/api/stats/activity?period=${period}`)
-            return { success: true, data }
-        } catch (caughtError: any) {
-            return { success: false, error: caughtError.message }
-        }
+    if (languageResult.success) {
+      const payload = languageResult.data as LanguageStatsResponse
+      setLanguageData(Array.isArray(payload.languages) ? payload.languages : [])
     }
 
-    const getLanguageStats = async () => {
-        try {
-            const data = await apiFetch('/api/stats/languages')
-            return { success: true, data }
-        } catch (caughtError: any) {
-            return { success: false, error: caughtError.message }
-        }
+    if (timeResult.success && Array.isArray(timeResult.data)) {
+      setTimeData(timeResult.data)
     }
 
-    const getTimeStats = async (period: string = 'week') => {
-        try {
-            const data = await apiFetch(`/api/stats/time?period=${period}`)
-            return { success: true, data }
-        } catch (caughtError: any) {
-            return { success: false, error: caughtError.message }
-        }
+    if (!dashboardResult.success && !activityResult.success) {
+      setError('Failed to load data')
+    }
+  }
+
+  const scheduleRefresh = () => {
+    if (refreshTimerRef.current) {
+      clearTimeout(refreshTimerRef.current)
     }
 
-    const formatTime = (seconds: number) => {
-        const hours = Math.floor(seconds / 3600)
-        const minutes = Math.floor((seconds % 3600) / 60)
-        return `${hours}H ${minutes}M`
+    refreshTimerRef.current = setTimeout(() => {
+      void loadStats()
+    }, 250)
+  }
+
+  useEffect(() => {
+    void loadStats()
+  }, [selectedPeriod])
+
+  useEffect(() => {
+    return () => {
+      if (refreshTimerRef.current) {
+        clearTimeout(refreshTimerRef.current)
+      }
     }
+  }, [])
 
-    const formatNumber = (num: number) => new Intl.NumberFormat('en-US').format(num)
-
-    const loadStats = async () => {
-        error.value = ''
-
-        try {
-            const [dashboardResult, activityResult, languageResult, timeResult] = await Promise.all([
-                getDashboardStats(),
-                getActivityHistory(selectedPeriod.value),
-                getLanguageStats(),
-                getTimeStats(selectedPeriod.value)
-            ])
-
-            if (dashboardResult.success) {
-                stats.value = dashboardResult.data
-            }
-
-            if (activityResult.success) {
-                activityData.value = activityResult.data
-            }
-
-            if (languageResult.success) {
-                languageData.value = languageResult.data.languages || []
-            }
-
-            if (timeResult.success) {
-                timeData.value = timeResult.data
-            }
-
-            if (!dashboardResult.success && !activityResult.success) {
-                error.value = 'Failed to load data'
-            }
-        } catch (caughtError: any) {
-            error.value = caughtError.message || 'Error loading data'
-        }
-    }
-
-    const statsWsTick = useState<number>('statsWsTick', () => 0)
-    let refreshTimer: ReturnType<typeof setTimeout> | undefined
-
-    watch(statsWsTick, () => {
-        if (refreshTimer) {
-            clearTimeout(refreshTimer)
-        }
-        refreshTimer = setTimeout(() => {
-            loadStats()
-        }, 250)
-    })
-
-    onMounted(() => {
-        loadStats()
-    })
-
-    onBeforeUnmount(() => {
-        if (refreshTimer) {
-            clearTimeout(refreshTimer)
-        }
-    })
-
-    return {
-        error,
-        stats,
-        activityData,
-        languageData,
-        timeData,
-        selectedPeriod,
-        formatTime,
-        formatNumber,
-        loadStats
-    }
+  return {
+    activityData,
+    error,
+    formatNumber,
+    formatTime,
+    languageData,
+    loadStats,
+    scheduleRefresh,
+    selectedPeriod,
+    setSelectedPeriod,
+    stats,
+    timeData,
+  }
 }

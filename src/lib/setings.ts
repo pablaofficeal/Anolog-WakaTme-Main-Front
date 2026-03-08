@@ -1,141 +1,164 @@
+import { useEffect, useState } from 'react'
+import { apiFetch, getErrorMessage } from './useApi'
+
+type SettingsState = {
+  email: string
+  name: string
+  newPassword: string
+  oldPassword: string
+}
+
+type SettingsStatus = {
+  message: string
+  type: '' | 'error' | 'success'
+}
+
+type CurrentUserResponse = {
+  email?: string
+  name?: string
+}
+
+const initialSettingsState: SettingsState = {
+  email: '',
+  name: '',
+  newPassword: '',
+  oldPassword: '',
+}
+
+const initialStatus: SettingsStatus = {
+  message: '',
+  type: '',
+}
+
 export const useSettingsPage = () => {
-  const settings = ref({
-    name: '',
-    email: '',
-    oldPassword: '',
-    newPassword: ''
-  })
-
-  const status = reactive({
-    type: '',
-    message: ''
-  })
-
-  const savingName = ref(false)
-  const savingEmail = ref(false)
-  const savingPassword = ref(false)
-
-  const apiFetch = async (endpoint: string, options: RequestInit = {}): Promise<any> => {
-    const config = useRuntimeConfig()
-    const backendUrl = config.public.apiUrl || 'https://testingmyproject.space'
-    const authToken = useCookie('auth_token')
-
-    const headers: Record<string, string> = {
-      'Content-Type': 'application/json',
-      'ngrok-skip-browser-warning': 'true',
-      ...(options.headers as Record<string, string> || {})
-    }
-
-    if (authToken.value) {
-      headers.Authorization = `Bearer ${authToken.value}`
-    }
-
-    const response = await fetch(`${backendUrl}${endpoint}`, {
-      ...options,
-      headers,
-      credentials: 'include'
-    })
-
-    if (!response.ok) {
-      const parsedError = await response.json().catch(() => ({ message: 'Server error' }))
-      throw new Error(parsedError.message || parsedError.error || `Error: ${response.status}`)
-    }
-
-    return response.json()
-  }
+  const [settings, setSettings] = useState<SettingsState>(initialSettingsState)
+  const [status, setStatus] = useState<SettingsStatus>(initialStatus)
+  const [savingName, setSavingName] = useState(false)
+  const [savingEmail, setSavingEmail] = useState(false)
+  const [savingPassword, setSavingPassword] = useState(false)
 
   const getSettings = async () => {
     try {
-      const data = await apiFetch('/api/auth/me')
-      settings.value = {
-        name: data.name || '',
+      const data = await apiFetch<CurrentUserResponse>('/api/auth/me')
+
+      setSettings((current) => ({
+        ...current,
         email: data.email || '',
+        name: data.name || '',
+        newPassword: '',
         oldPassword: '',
-        newPassword: ''
-      }
+      }))
     } catch {
-      status.type = 'error'
-      status.message = 'Loading data error'
+      setStatus({
+        message: 'Loading data error',
+        type: 'error',
+      })
     }
   }
 
   const ChangeName = async () => {
-    status.message = ''
+    setStatus(initialStatus)
+
     try {
-      savingName.value = true
+      setSavingName(true)
       await apiFetch('/api/user/update-name', {
+        body: JSON.stringify({ name: settings.name }),
         method: 'PUT',
-        body: JSON.stringify({ name: settings.value.name })
       })
-      status.type = 'success'
-      status.message = 'Name changed successfully'
-    } catch (caughtError: any) {
-      status.type = 'error'
-      status.message = caughtError.message || 'Failed to update name'
+
+      setStatus({
+        message: 'Name changed successfully',
+        type: 'success',
+      })
+    } catch (error) {
+      setStatus({
+        message: getErrorMessage(error, 'Failed to update name'),
+        type: 'error',
+      })
     } finally {
-      savingName.value = false
+      setSavingName(false)
     }
   }
 
   const ChangeEmail = async () => {
-    status.message = ''
+    setStatus(initialStatus)
+
     try {
-      savingEmail.value = true
+      setSavingEmail(true)
       await apiFetch('/api/user/change-email', {
+        body: JSON.stringify({ email: settings.email }),
         method: 'PUT',
-        body: JSON.stringify({ email: settings.value.email })
       })
-      status.type = 'success'
-      status.message = 'Email changed successfully'
-    } catch (caughtError: any) {
-      status.type = 'error'
-      status.message = caughtError.message || 'Failed to change email'
+
+      setStatus({
+        message: 'Email changed successfully',
+        type: 'success',
+      })
+    } catch (error) {
+      setStatus({
+        message: getErrorMessage(error, 'Failed to change email'),
+        type: 'error',
+      })
     } finally {
-      savingEmail.value = false
+      setSavingEmail(false)
     }
   }
 
   const ChangePassword = async () => {
-    status.message = ''
-    if (!settings.value.oldPassword || !settings.value.newPassword) {
-      status.type = 'error'
-      status.message = 'Please fill in all password fields'
+    setStatus(initialStatus)
+
+    if (!settings.oldPassword || !settings.newPassword) {
+      setStatus({
+        message: 'Please fill in all password fields',
+        type: 'error',
+      })
       return
     }
 
     try {
-      savingPassword.value = true
+      setSavingPassword(true)
       await apiFetch('/api/change-password', {
-        method: 'PUT',
         body: JSON.stringify({
-          old_password: settings.value.oldPassword,
-          new_password: settings.value.newPassword
-        })
+          new_password: settings.newPassword,
+          old_password: settings.oldPassword,
+        }),
+        method: 'PUT',
       })
-      status.type = 'success'
-      status.message = 'Password changed successfully'
-      settings.value.oldPassword = ''
-      settings.value.newPassword = ''
-    } catch (caughtError: any) {
-      status.type = 'error'
-      status.message = caughtError.message || 'Failed to change password'
+
+      setSettings((current) => ({
+        ...current,
+        newPassword: '',
+        oldPassword: '',
+      }))
+
+      setStatus({
+        message: 'Password changed successfully',
+        type: 'success',
+      })
+    } catch (error) {
+      setStatus({
+        message: getErrorMessage(error, 'Failed to change password'),
+        type: 'error',
+      })
     } finally {
-      savingPassword.value = false
+      setSavingPassword(false)
     }
   }
 
-  onMounted(() => {
-    getSettings()
-  })
+  useEffect(() => {
+    void getSettings()
+  }, [])
 
   return {
+    ChangeEmail,
+    ChangeName,
+    ChangePassword,
+    getSettings,
+    savingEmail,
+    savingName,
+    savingPassword,
+    setSettings,
     settings,
     status,
-    savingName,
-    savingEmail,
-    savingPassword,
-    ChangeName,
-    ChangeEmail,
-    ChangePassword
   }
 }

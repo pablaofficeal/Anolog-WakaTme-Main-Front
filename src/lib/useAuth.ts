@@ -1,334 +1,435 @@
-export const useAuth = () => {
-  const token = useCookie('auth_token', { maxAge: 60 * 60 * 24 * 7 }) 
-  const user = useCookie('user', { maxAge: 60 * 60 * 24 * 7 })
-  
-  const apiFetch = async (endpoint: string, options: RequestInit = {}) => {
-    const config = useRuntimeConfig()
-    const backendUrl = config.public.apiUrl || 'https://testingmyproject.space'
-    const authToken = useCookie('auth_token')
-    
-    const headers: Record<string, string> = {
-      'Content-Type': 'application/json',
-      'ngrok-skip-browser-warning': 'true',
-      ...(options.headers as Record<string, string> || {})
-    }
+import { useState } from 'react'
+import {
+  apiFetch,
+  deleteCookie,
+  getBackendUrl,
+  getCookie,
+  getErrorMessage,
+  readJsonCookie,
+  setCookie,
+} from './useApi'
 
-    if (authToken.value) {
-      headers['Authorization'] = `Bearer ${authToken.value}`
-    }
+const AUTH_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
 
-    const response = await fetch(`${backendUrl}${endpoint}`, {
-      ...options,
-      headers,
-      credentials: 'include'
-    })
+export type OAuthProvider = 'github' | 'google' | 'telegram'
 
-    if (!response.ok) {
-      const error = await response.json().catch(() => ({ message: 'Error server' }))
-      throw new Error(error.message || `HTTP error! status: ${response.status}`)
-    }
+export type AuthUser = Record<string, unknown>
 
-    return response.json()
-  }
+export type AuthResponse = {
+  token?: string
+  user?: AuthUser
+}
 
-  const isAuthenticated = computed(() => !!token.value)
+export type AuthResult<T> =
+  | { data: T; success: true }
+  | { error: string; success: false }
 
-  const login = async (email: string, password: string) => {
-    try {
-      const data = await apiFetch('/api/auth/login', {
-        method: 'POST',
-        body: JSON.stringify({ email, password })
-      })
+type OAuthInitResponse = {
+  auth_url?: string
+  bot_username?: string
+  callback_url?: string
+  domain?: string
+}
 
-      token.value = data.token
-      user.value = data.user
+type TelegramAuthUser = {
+  auth_date: number | string
+  first_name?: string
+  hash?: string
+  id: number | string
+  last_name?: string
+  photo_url?: string
+  username?: string
+}
 
-      return { success: true, data }
-    } catch (error: any) {
-      return { success: false, error: error.message }
-    }
-  }
-
-  const register = async (email: string, password: string, name: string) => {
-    try {
-      const data = await apiFetch('/api/auth/register', {
-        method: 'POST',
-        body: JSON.stringify({ email, password, name })
-      })
-
-      token.value = data.token
-      user.value = data.user
-
-      return { success: true, data }
-    } catch (error: any) {
-      return { success: false, error: error.message }
-    }
-  }
-
-  const logout = () => {
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem('auth_token')
-      localStorage.removeItem('user')
-      sessionStorage.removeItem('auth_token')
-      sessionStorage.removeItem('user')
-      
-      Object.keys(localStorage).forEach(key => {
-        if (key.includes('auth') || key.includes('token') || key.includes('user')) {
-          localStorage.removeItem(key)
-        }
-      })
-      Object.keys(sessionStorage).forEach(key => {
-        if (key.includes('auth') || key.includes('token') || key.includes('user')) {
-          sessionStorage.removeItem(key)
-        }
-      })
-    }
-    
-    token.value = null
-    user.value = null
-    
-    const tokenCookie = useCookie('auth_token', { 
-      maxAge: -1,
-      sameSite: 'lax',
-      secure: false
-    })
-    const userCookie = useCookie('user', { 
-      maxAge: -1,
-      sameSite: 'lax',
-      secure: false
-    })
-    tokenCookie.value = null
-    userCookie.value = null
-    
-    if (typeof document !== 'undefined') {
-      document.cookie = 'auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;'
-      document.cookie = 'user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;'
-      const hostname = window.location.hostname
-      document.cookie = `auth_token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${hostname};`
-      document.cookie = `user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${hostname};`
-    }
-    
-    const isAuth = useState('isAuthenticated')
-    if (isAuth) {
-      isAuth.value = false
-    }
-    
-    if (typeof window !== 'undefined') {
-      window.location.href = '/login'
-    } else {
-      navigateTo('/login')
-    }
-  }
-
-  const getCurrentUser = async () => {
-    try {
-      const data = await apiFetch('/api/auth/me')
-      user.value = data
-      return { success: true, data }
-    } catch (error: any) {
-      return { success: false, error: error.message }
-    }
-  }
-
-  const initOAuth = async (provider: 'github' | 'google' | 'telegram') => {
-    try {
-      const config = useRuntimeConfig()
-      const backendUrl = config.public.apiUrl || 'https://testingmyproject.space'
-      
-      if (provider === 'telegram') {
-        const response = await fetch(`${backendUrl}/api/auth/telegram/init`, {
-          method: 'GET',
-          headers: {
-            'ngrok-skip-browser-warning': 'true'
-          },
-          credentials: 'include'
-        })
-
-        if (!response.ok) {
-          const errorData = await response.json().catch(() => ({ message: 'Error server' }))
-          throw new Error(errorData.error || errorData.message || `HTTP error! status: ${response.status}`)
-        }
-
-        const data = await response.json()
-        if (data.bot_username && data.callback_url) {
-          initTelegramWidget(data.bot_username, data.callback_url, data.domain)
-        } else {
-          throw new Error('Error get data for Telegram')
-        }
-        return { success: true, data }
-      } else {
-        const response = await fetch(`${backendUrl}/api/auth/${provider}/init`, {
-          method: 'GET',
-          headers: {
-            'ngrok-skip-browser-warning': 'true'
-          },
-          credentials: 'include'
-        })
-
-        if (!response.ok) {
-          const errorData = await response.json().catch(() => ({ message: 'Error server' }))
-          throw new Error(errorData.error || errorData.message || `HTTP error! status: ${response.status}`)
-        }
-
-        const data = await response.json()
-        if (data.auth_url) {
-          window.location.href = data.auth_url
-        }
-        return { success: true, data }
-      }
-    } catch (error: any) {
-      return { success: false, error: error.message }
-    }
-  }
-
-  const initTelegramWidget = (botUsername: string, callbackUrl: string, domain?: string) => {
-    const currentDomain = window.location.hostname
-    
-    if (!document.getElementById('telegram-login-script')) {
-      const script = document.createElement('script')
-      script.id = 'telegram-login-script'
-      script.src = 'https://telegram.org/js/telegram-widget.js?22'  
-      script.async = true
-      document.body.appendChild(script)
-    }
-
-    let widgetContainer = document.getElementById('telegram-login-widget')
-    if (!widgetContainer) {
-      widgetContainer = document.createElement('div')
-      widgetContainer.id = 'telegram-login-widget'
-      widgetContainer.style.position = 'fixed'
-      widgetContainer.style.top = '50%'
-      widgetContainer.style.left = '50%'
-      widgetContainer.style.transform = 'translate(-50%, -50%)'
-      widgetContainer.style.zIndex = '10000'
-      widgetContainer.style.background = 'white'
-      widgetContainer.style.padding = '20px'
-      widgetContainer.style.borderRadius = '8px'
-      widgetContainer.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)'
-      document.body.appendChild(widgetContainer)
-    }
-
-    widgetContainer.innerHTML = ''
-
-    const pageOrigin = window.location.origin
-    const hostname = window.location.hostname
-    
-    if (hostname === 'localhost' || hostname === '127.0.0.1') {
-      alert('Error: Telegram Login Widget not works on localhost. Use public domain (ngrok, devtunnels and etc.)')
-      return
-    }
-    
-    
-    if ((window as any).onTelegramAuth) {
-      delete (window as any).onTelegramAuth
-    }
-    
-    ;(window as any).onTelegramAuth = async (user: any) => {
-      
-      if (!user || !user.id) {
-        alert('Error: Invalid data from Telegram')
-        if (widgetContainer) {
-          widgetContainer.remove()
-        }
-        return
-      }
-      
-      
-      if (widgetContainer) {
-        widgetContainer.remove()
-      }
-      
-      const params = new URLSearchParams({
-        id: user.id.toString(),
-        first_name: user.first_name || '',
-        last_name: user.last_name || '',
-        username: user.username || '',
-        photo_url: user.photo_url || '',
-        auth_date: user.auth_date.toString(),
-        hash: user.hash || ''
-      })
-      
-      const config = useRuntimeConfig()
-      const router = useRouter()
-      const frontendUrl = window.location.origin
-      const frontendCallbackUrl = `/api/auth/telegram/callback?${params.toString()}`
-      
-      
-      try {
-        await navigateTo(frontendCallbackUrl)
-      } catch (error) {
-        console.error('❌ [Telegram Auth] Error redirect through navigateTo:', error)
-        window.location.href = `${frontendUrl}${frontendCallbackUrl}`
-      }
-      
-    }
-    
-    
-    const widgetScript = document.createElement('script')
-    widgetScript.async = true
-    widgetScript.src = 'https://telegram.org/js/telegram-widget.js?22'
-    widgetScript.setAttribute('data-telegram-login', botUsername)
-    widgetScript.setAttribute('data-size', 'large')
-    widgetScript.setAttribute('data-onauth', 'onTelegramAuth')
-    widgetScript.setAttribute('data-request-access', 'write')
-    
-    widgetScript.onload = () => {
-    }
-    
-    widgetScript.onerror = (error) => {
-    }
-    
-    widgetContainer.appendChild(widgetScript)
-    
-    setTimeout(() => {
-      const widgetIframe = widgetContainer.querySelector('iframe')
-      if (!widgetIframe) {
-      }
-    }, 3000)
-    
-    window.addEventListener('message', (event) => {
-      if (event.origin !== 'https://oauth.telegram.org') {
-        return
-      }
-      
-      let data = event.data
-      if (typeof data === 'string') {
-        try {
-          data = JSON.parse(data)
-        } catch (e) {
-          return
-        }
-      }
-      
-      if (data && data.event === 'auth_user' && data.auth_data) {
-        const userData = {
-          id: data.auth_data.id,
-          first_name: data.auth_data.first_name || '',
-          last_name: data.auth_data.last_name || '',
-          username: data.auth_data.username || '',
-          photo_url: data.auth_data.photo_url || '',
-          auth_date: data.auth_data.auth_date,
-          hash: data.auth_data.hash || ''
-        }
-        
-        if ((window as any).onTelegramAuth) {
-          ;(window as any).onTelegramAuth(userData)
-        }
-      }
-    })
-    
-  }
-
-  return {
-    isAuthenticated,
-    user: readonly(user),
-    token: readonly(token),
-    apiFetch,
-    login,
-    register,
-    logout,
-    getCurrentUser,
-    initOAuth
+declare global {
+  interface Window {
+    __telegramAuthMessageHandler__?: (event: MessageEvent) => void
+    onTelegramAuth?: (user: TelegramAuthUser) => Promise<void> | void
   }
 }
 
+const getIsSecure = () =>
+  typeof window !== 'undefined' && window.location.protocol === 'https:'
+
+const persistAuthCookies = (data: AuthResponse) => {
+  if (data.token) {
+    setCookie('auth_token', data.token, {
+      maxAge: AUTH_COOKIE_MAX_AGE,
+      sameSite: 'lax',
+      secure: getIsSecure(),
+    })
+  }
+
+  if (data.user) {
+    setCookie('user', JSON.stringify(data.user), {
+      maxAge: AUTH_COOKIE_MAX_AGE,
+      sameSite: 'lax',
+      secure: getIsSecure(),
+    })
+  }
+}
+
+const clearStorageBucket = (storage: Storage) => {
+  const keysToRemove: string[] = []
+
+  for (let index = 0; index < storage.length; index += 1) {
+    const key = storage.key(index)
+
+    if (key && (key.includes('auth') || key.includes('token') || key.includes('user'))) {
+      keysToRemove.push(key)
+    }
+  }
+
+  keysToRemove.forEach((key) => storage.removeItem(key))
+}
+
+const clearAuthPersistence = () => {
+  if (typeof window === 'undefined') {
+    return
+  }
+
+  localStorage.removeItem('auth_token')
+  localStorage.removeItem('user')
+  sessionStorage.removeItem('auth_token')
+  sessionStorage.removeItem('user')
+
+  clearStorageBucket(localStorage)
+  clearStorageBucket(sessionStorage)
+
+  deleteCookie('auth_token')
+  deleteCookie('user')
+
+  const hostname = window.location.hostname
+
+  if (hostname) {
+    deleteCookie('auth_token', { domain: hostname })
+    deleteCookie('user', { domain: hostname })
+  }
+}
+
+const redirectToProviderCallback = (
+  provider: Exclude<OAuthProvider, 'telegram'>,
+  params: URLSearchParams,
+) => {
+  const errorParam = params.get('error')
+  const code = params.get('code')
+
+  if (errorParam) {
+    return {
+      error: errorParam,
+      success: false,
+    } satisfies AuthResult<never>
+  }
+
+  if (!code) {
+    return {
+      error: 'no_code',
+      success: false,
+    } satisfies AuthResult<never>
+  }
+
+  const redirectUrl = `${getBackendUrl()}/api/auth/${provider}/callback?code=${encodeURIComponent(code)}`
+
+  if (typeof window !== 'undefined') {
+    window.location.href = redirectUrl
+  }
+
+  return {
+    data: { redirectUrl },
+    success: true,
+  } satisfies AuthResult<{ redirectUrl: string }>
+}
+
+const redirectToTelegramCallback = (params: URLSearchParams) => {
+  const errorParam = params.get('error')
+  const id = params.get('id')
+  const firstName = params.get('first_name')
+  const authDate = params.get('auth_date')
+
+  if (errorParam) {
+    return {
+      error: errorParam,
+      success: false,
+    } satisfies AuthResult<never>
+  }
+
+  if (!id || !firstName || !authDate) {
+    return {
+      error: 'missing_data',
+      success: false,
+    } satisfies AuthResult<never>
+  }
+
+  const backendParams = new URLSearchParams({
+    auth_date: authDate,
+    first_name: firstName,
+    hash: params.get('hash') || '',
+    id,
+    last_name: params.get('last_name') || '',
+    photo_url: params.get('photo_url') || '',
+    username: params.get('username') || '',
+  })
+
+  const redirectUrl = `${getBackendUrl()}/api/auth/telegram/callback?${backendParams.toString()}`
+
+  if (typeof window !== 'undefined') {
+    window.location.href = redirectUrl
+  }
+
+  return {
+    data: { redirectUrl },
+    success: true,
+  } satisfies AuthResult<{ redirectUrl: string }>
+}
+
+const ensureTelegramWidgetContainer = () => {
+  let widgetContainer = document.getElementById('telegram-login-widget')
+
+  if (!widgetContainer) {
+    widgetContainer = document.createElement('div')
+    widgetContainer.id = 'telegram-login-widget'
+    widgetContainer.style.position = 'fixed'
+    widgetContainer.style.top = '50%'
+    widgetContainer.style.left = '50%'
+    widgetContainer.style.transform = 'translate(-50%, -50%)'
+    widgetContainer.style.zIndex = '10000'
+    widgetContainer.style.background = 'white'
+    widgetContainer.style.padding = '20px'
+    widgetContainer.style.borderRadius = '8px'
+    widgetContainer.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)'
+    document.body.appendChild(widgetContainer)
+  }
+
+  widgetContainer.innerHTML = ''
+
+  return widgetContainer
+}
+
+const initTelegramWidget = (
+  botUsername: string,
+  _callbackUrl: string,
+  _domain?: string,
+) => {
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    throw new Error('Telegram auth is only available in the browser')
+  }
+
+  const hostname = window.location.hostname
+
+  if (hostname === 'localhost' || hostname === '127.0.0.1') {
+    throw new Error(
+      'Error: Telegram Login Widget not works on localhost. Use public domain (ngrok, devtunnels and etc.)',
+    )
+  }
+
+  const widgetContainer = ensureTelegramWidgetContainer()
+
+  window.onTelegramAuth = async (user: TelegramAuthUser) => {
+    if (!user || !user.id) {
+      throw new Error('Error: Invalid data from Telegram')
+    }
+
+    widgetContainer.remove()
+
+    const params = new URLSearchParams({
+      auth_date: String(user.auth_date),
+      first_name: user.first_name || '',
+      hash: user.hash || '',
+      id: String(user.id),
+      last_name: user.last_name || '',
+      photo_url: user.photo_url || '',
+      username: user.username || '',
+    })
+
+    const redirectUrl = `${getBackendUrl()}/api/auth/telegram/callback?${params.toString()}`
+    window.location.href = redirectUrl
+  }
+
+  if (window.__telegramAuthMessageHandler__) {
+    window.removeEventListener('message', window.__telegramAuthMessageHandler__)
+  }
+
+  window.__telegramAuthMessageHandler__ = (event: MessageEvent) => {
+    if (event.origin !== 'https://oauth.telegram.org') {
+      return
+    }
+
+    let payload = event.data
+
+    if (typeof payload === 'string') {
+      try {
+        payload = JSON.parse(payload)
+      } catch {
+        return
+      }
+    }
+
+    if (payload && payload.event === 'auth_user' && payload.auth_data && window.onTelegramAuth) {
+      window.onTelegramAuth({
+        auth_date: payload.auth_data.auth_date,
+        first_name: payload.auth_data.first_name || '',
+        hash: payload.auth_data.hash || '',
+        id: payload.auth_data.id,
+        last_name: payload.auth_data.last_name || '',
+        photo_url: payload.auth_data.photo_url || '',
+        username: payload.auth_data.username || '',
+      })
+    }
+  }
+
+  window.addEventListener('message', window.__telegramAuthMessageHandler__)
+
+  const widgetScript = document.createElement('script')
+  widgetScript.async = true
+  widgetScript.src = 'https://telegram.org/js/telegram-widget.js?22'
+  widgetScript.setAttribute('data-telegram-login', botUsername)
+  widgetScript.setAttribute('data-size', 'large')
+  widgetScript.setAttribute('data-onauth', 'onTelegramAuth(user)')
+  widgetScript.setAttribute('data-request-access', 'write')
+  widgetContainer.appendChild(widgetScript)
+}
+
+export const useAuth = () => {
+  const [token, setToken] = useState<string | null>(() => getCookie('auth_token'))
+  const [user, setUser] = useState<AuthUser | null>(() => readJsonCookie<AuthUser>('user'))
+
+  const syncAuthState = (data: AuthResponse) => {
+    persistAuthCookies(data)
+    setToken(data.token ?? null)
+    setUser(data.user ?? null)
+  }
+
+  const login = async (
+    email: string,
+    password: string,
+  ): Promise<AuthResult<AuthResponse>> => {
+    try {
+      const data = await apiFetch<AuthResponse>('/api/auth/login', {
+        body: JSON.stringify({ email, password }),
+        method: 'POST',
+      })
+
+      syncAuthState(data)
+
+      return { data, success: true }
+    } catch (error) {
+      return {
+        error: getErrorMessage(error, 'Login error'),
+        success: false,
+      }
+    }
+  }
+
+  const register = async (
+    email: string,
+    password: string,
+    name: string,
+  ): Promise<AuthResult<AuthResponse>> => {
+    try {
+      const data = await apiFetch<AuthResponse>('/api/auth/register', {
+        body: JSON.stringify({ email, name, password }),
+        method: 'POST',
+      })
+
+      syncAuthState(data)
+
+      return { data, success: true }
+    } catch (error) {
+      return {
+        error: getErrorMessage(error, 'Registration error'),
+        success: false,
+      }
+    }
+  }
+
+  const logout = (redirectPath = '/login') => {
+    clearAuthPersistence()
+    setToken(null)
+    setUser(null)
+
+    if (typeof window !== 'undefined') {
+      window.location.href = redirectPath
+    }
+  }
+
+  const getCurrentUser = async (): Promise<AuthResult<AuthUser>> => {
+    try {
+      const data = await apiFetch<AuthUser>('/api/auth/me')
+
+      setUser(data)
+      setCookie('user', JSON.stringify(data), {
+        maxAge: AUTH_COOKIE_MAX_AGE,
+        sameSite: 'lax',
+        secure: getIsSecure(),
+      })
+
+      return { data, success: true }
+    } catch (error) {
+      return {
+        error: getErrorMessage(error, 'Failed to load current user'),
+        success: false,
+      }
+    }
+  }
+
+  const initOAuth = async (
+    provider: OAuthProvider,
+  ): Promise<AuthResult<OAuthInitResponse>> => {
+    try {
+      if (provider === 'telegram') {
+        const data = await apiFetch<OAuthInitResponse>('/api/auth/telegram/init', {
+          method: 'GET',
+        })
+
+        if (!data.bot_username || !data.callback_url) {
+          throw new Error('Error get data for Telegram')
+        }
+
+        initTelegramWidget(data.bot_username, data.callback_url, data.domain)
+        return { data, success: true }
+      }
+
+      const data = await apiFetch<OAuthInitResponse>(`/api/auth/${provider}/init`, {
+        method: 'GET',
+      })
+
+      if (data.auth_url && typeof window !== 'undefined') {
+        window.location.href = data.auth_url
+      }
+
+      return { data, success: true }
+    } catch (error) {
+      return {
+        error: getErrorMessage(error, 'Error initializing OAuth'),
+        success: false,
+      }
+    }
+  }
+
+  const handleOAuthCallback = (
+    provider: Exclude<OAuthProvider, 'telegram'>,
+    searchParams = new URLSearchParams(
+      typeof window !== 'undefined' ? window.location.search : '',
+    ),
+  ) => redirectToProviderCallback(provider, searchParams)
+
+  const handleTelegramCallback = (
+    searchParams = new URLSearchParams(
+      typeof window !== 'undefined' ? window.location.search : '',
+    ),
+  ) => redirectToTelegramCallback(searchParams)
+
+  return {
+    apiFetch,
+    getCurrentUser,
+    handleOAuthCallback,
+    handleTelegramCallback,
+    initOAuth,
+    isAuthenticated: Boolean(token),
+    login,
+    logout,
+    register,
+    token,
+    user,
+  }
+}

@@ -1,103 +1,143 @@
-const generateUUID = () => {
-    if (typeof window !== 'undefined' && window.crypto && window.crypto.randomUUID) {
-        return window.crypto.randomUUID()
-    }
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-        const r = Math.random() * 16 | 0;
-        const v = c === 'x' ? r : (r & 0x3 | 0x8);
-        return v.toString(16);
-    });
+import { useState } from 'react'
+import {
+  apiFetch,
+  deleteCookie,
+  getCookie,
+  getErrorMessage,
+  setCookie,
+} from './useApi'
+
+const TELEMETRY_ID_COOKIE = 'Hyjtiejfbgh_id'
+const TELEMETRY_SESSION_COOKIE = 'Hyjtiejfbgh_session_id'
+const TELEMETRY_DEVICE_COOKIE = 'Hyjtiejfbgh_device_id'
+
+const TELEMETRY_ID_MAX_AGE = 60 * 60 * 24 * 365 * 2
+const TELEMETRY_DEVICE_MAX_AGE = 60 * 60 * 24 * 365 * 5
+
+const createUuid = () => {
+  if (typeof window !== 'undefined' && window.crypto?.randomUUID) {
+    return window.crypto.randomUUID()
+  }
+
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (char) => {
+    const random = Math.floor(Math.random() * 16)
+    const value = char === 'x' ? random : (random & 0x3) | 0x8
+    return value.toString(16)
+  })
 }
 
+const getIsSecure = () =>
+  typeof window !== 'undefined' && window.location.protocol === 'https:'
+
 export const useTelemetry = () => {
-    const telemetryId = useCookie('Hyjtiejfbgh_id', {
-        maxAge: 60 * 60 * 24 * 365 * 2,
-        sameSite: 'lax',
-        secure: process.env.NODE_ENV === 'production'
-    })
+  const [telemetryId, setTelemetryId] = useState<string | null>(() =>
+    getCookie(TELEMETRY_ID_COOKIE),
+  )
+  const [telemetrySessionId, setTelemetrySessionId] = useState<string | null>(() =>
+    getCookie(TELEMETRY_SESSION_COOKIE),
+  )
+  const [telemetryDeviceId, setTelemetryDeviceId] = useState<string | null>(() =>
+    getCookie(TELEMETRY_DEVICE_COOKIE),
+  )
 
-    const telemetrySessionId = useCookie('Hyjtiejfbgh_session_id', {
-        sameSite: 'lax',
-        secure: process.env.NODE_ENV === 'production'
-    })
+  const ensureTelemetryIds = () => {
+    const nextTelemetryId = telemetryId || createUuid()
+    const nextTelemetrySessionId = telemetrySessionId || createUuid()
+    const nextTelemetryDeviceId = telemetryDeviceId || createUuid()
+    const secure = getIsSecure()
 
-    const telemetryDeviceId = useCookie('Hyjtiejfbgh_device_id', {
-        maxAge: 60 * 60 * 24 * 365 * 5,
+    if (!telemetryId) {
+      setCookie(TELEMETRY_ID_COOKIE, nextTelemetryId, {
+        maxAge: TELEMETRY_ID_MAX_AGE,
         sameSite: 'lax',
-        secure: process.env.NODE_ENV === 'production'
-    })
-
-    const initTelemetry = () => {
-        if (!telemetryId.value) {
-            telemetryId.value = generateUUID()
-        }
-        if (!telemetrySessionId.value) {
-            telemetrySessionId.value = generateUUID()
-        }
-        if (!telemetryDeviceId.value) {
-            telemetryDeviceId.value = generateUUID()
-        }
+        secure,
+      })
+      setTelemetryId(nextTelemetryId)
     }
 
-    const trackEvent = async (eventType: string, metadata: any = {}) => {
-        const config = useRuntimeConfig()
-        const backendUrl = config.public.apiUrl || 'https://testingmyproject.space'
-
-        try {
-            await fetch(`${backendUrl}/api/telemetry/web`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'ngrok-skip-browser-warning': 'true'
-                },
-                body: JSON.stringify({
-                    telemetry_id: telemetryId.value,
-                    session_id: telemetrySessionId.value,
-                    event_type: eventType,
-                    metadata: JSON.stringify(metadata),
-                    url: window.location.href
-                })
-            })
-        } catch (e) {
-            console.error('Failed to send telemetry:', e)
-        }
+    if (!telemetrySessionId) {
+      setCookie(TELEMETRY_SESSION_COOKIE, nextTelemetrySessionId, {
+        sameSite: 'lax',
+        secure,
+      })
+      setTelemetrySessionId(nextTelemetrySessionId)
     }
 
-    const trackHeartbeat = async (metadata: any = {}) => {
-        const config = useRuntimeConfig()
-        const backendUrl = config.public.apiUrl || 'https://testingmyproject.space'
-
-        try {
-            await fetch(`${backendUrl}/api/telemetry/heartbeat`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'ngrok-skip-browser-warning': 'true'
-                },
-                body: JSON.stringify({
-                    telemetry_id: telemetryId.value,
-                    session_id: telemetrySessionId.value,
-                    device_id: telemetryDeviceId.value,
-                    metadata: JSON.stringify(metadata),
-                    url: window.location.href
-                })
-            })
-        } catch (e) {
-            console.error('Failed to send heartbeat:', e)
-        }
-    }
-
-    const clearSession = () => {
-        telemetrySessionId.value = null
+    if (!telemetryDeviceId) {
+      setCookie(TELEMETRY_DEVICE_COOKIE, nextTelemetryDeviceId, {
+        maxAge: TELEMETRY_DEVICE_MAX_AGE,
+        sameSite: 'lax',
+        secure,
+      })
+      setTelemetryDeviceId(nextTelemetryDeviceId)
     }
 
     return {
-        telemetryId: readonly(telemetryId),
-        telemetrySessionId: readonly(telemetrySessionId),
-        telemetryDeviceId: readonly(telemetryDeviceId),
-        initTelemetry,
-        trackEvent,
-        trackHeartbeat,
-        clearSession
+      deviceId: nextTelemetryDeviceId,
+      sessionId: nextTelemetrySessionId,
+      telemetryId: nextTelemetryId,
     }
+  }
+
+  const initTelemetry = () => {
+    ensureTelemetryIds()
+  }
+
+  const trackEvent = async (
+    eventType: string,
+    metadata: Record<string, unknown> = {},
+  ) => {
+    try {
+      const ids = ensureTelemetryIds()
+
+      await apiFetch('/api/telemetry/web', {
+        body: JSON.stringify({
+          event_type: eventType,
+          metadata: JSON.stringify(metadata),
+          session_id: ids.sessionId,
+          telemetry_id: ids.telemetryId,
+          url: typeof window !== 'undefined' ? window.location.href : '',
+        }),
+        method: 'POST',
+      })
+    } catch (error) {
+      console.error('Failed to send telemetry:', getErrorMessage(error))
+    }
+  }
+
+  const trackHeartbeat = async (
+    metadata: Record<string, unknown> = {},
+  ) => {
+    try {
+      const ids = ensureTelemetryIds()
+
+      await apiFetch('/api/telemetry/heartbeat', {
+        body: JSON.stringify({
+          device_id: ids.deviceId,
+          metadata: JSON.stringify(metadata),
+          session_id: ids.sessionId,
+          telemetry_id: ids.telemetryId,
+          url: typeof window !== 'undefined' ? window.location.href : '',
+        }),
+        method: 'POST',
+      })
+    } catch (error) {
+      console.error('Failed to send heartbeat:', getErrorMessage(error))
+    }
+  }
+
+  const clearSession = () => {
+    deleteCookie(TELEMETRY_SESSION_COOKIE)
+    setTelemetrySessionId(null)
+  }
+
+  return {
+    clearSession,
+    initTelemetry,
+    telemetryDeviceId,
+    telemetryId,
+    telemetrySessionId,
+    trackEvent,
+    trackHeartbeat,
+  }
 }
