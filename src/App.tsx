@@ -3,12 +3,14 @@ import './assets/css/main.css'
 import React from 'react'
 import Menu from './components/Menu'
 import Loader from './components/loader'
+import logo from './lib/logo'
 
 
 
 function App() {
   const [message, setMessage] = useState('Loading...')
   const [error, setError] = useState('')
+  console.log(logo)
 
   useEffect(() => {
     const loadMessage = async () => {
