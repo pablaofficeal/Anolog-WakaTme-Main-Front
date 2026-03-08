@@ -6,10 +6,8 @@ import Router from './Router'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <ThemeProvider>
       <BrowserRouter>
         <Router />
       </BrowserRouter>
-    </ThemeProvider>
   </StrictMode>,
 )

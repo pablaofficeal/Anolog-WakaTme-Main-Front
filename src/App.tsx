@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import './assets/css/main.css'
 import React from 'react'
+import Menu from './components/Menu'
 
 
 
@@ -30,6 +31,7 @@ function App() {
 
   return (
     <main className="layout">
+        <Menu />
       <section className="page">
         <section className="card">
           <p className="label">Message from API</p>
