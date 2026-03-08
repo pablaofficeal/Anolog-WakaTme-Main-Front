@@ -1,0 +1,44 @@
+import { useEffect, useState } from 'react'
+import './assets/css/main.css'
+import React from 'react'
+
+
+
+function App() {
+  const [message, setMessage] = useState('Loading...')
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    const loadMessage = async () => {
+      try {
+        const response = await fetch('/api/hello')
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`)
+        }
+
+        const data = await response.json()
+        setMessage(data.message ?? 'Message field is missing')
+      } catch (err) {
+        console.error(err)
+        setError('Could not load message from API')
+        setMessage('')
+      }
+    }
+
+    loadMessage()
+  }, [])
+
+  return (
+    <main className="layout">
+      <section className="page">
+        <section className="card">
+          <p className="label">Message from API</p>
+          <h1 className="title">{error ? 'Request failed' : message}</h1>
+          {error && <p className="error">{error}</p>}
+        </section>
+      </section>
+    </main>
+  )
+}
+
+export default App
