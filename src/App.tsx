@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import './assets/css/main.css'
 import React from 'react'
 import Menu from './components/Menu'
+import Loader from './components/loader'
 
 
 
@@ -37,6 +38,7 @@ function App() {
           <p className="label">Message from API</p>
           <h1 className="title">{error ? 'Request failed' : message}</h1>
           {error && <p className="error">{error}</p>}
+          <Loader />
         </section>
       </section>
     </main>
