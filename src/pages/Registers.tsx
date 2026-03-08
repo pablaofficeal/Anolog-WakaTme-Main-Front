@@ -4,6 +4,7 @@ import Name from '../components/forms/registers/Name'
 import Email from '../components/forms/registers/Email'
 import Password from '../components/forms/registers/Password'
 import ConfirmPassword from '../components/forms/registers/ConfirmPassword'
+import '../lib/logo'
 
 function Registers() {
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
