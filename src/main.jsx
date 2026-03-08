@@ -6,8 +6,8 @@ import Router from './Router'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-      <BrowserRouter>
-        <Router />
-      </BrowserRouter>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <Router />
+    </BrowserRouter>
   </StrictMode>,
 )
