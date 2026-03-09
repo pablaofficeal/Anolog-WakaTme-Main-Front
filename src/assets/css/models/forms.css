@@ -98,3 +98,26 @@
 .form-container form button[type="submit"]:active {
     transform: translateY(0);
 }
+
+.buttons-registers {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+
+}
+
+button {
+    padding: 12px;
+    background: var(--accent-color);
+    border: none;
+    border-radius: 10px;
+    color: #0e0e10;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 0.3px;
+}
