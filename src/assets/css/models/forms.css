@@ -99,6 +99,26 @@
     transform: translateY(0);
 }
 
+.form-message {
+    color: var(--fg-color);
+    font-family: "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.form-message a {
+    color: var(--accent-color);
+}
+
+.form-message-error {
+    color: #ff8e8e;
+}
+
+.form-message-success {
+    color: #7de7ab;
+}
+
 .buttons-registers {
     display: flex;
     justify-content: center;
