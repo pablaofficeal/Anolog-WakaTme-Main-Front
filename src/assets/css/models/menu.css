@@ -320,6 +320,7 @@
 }
 
 @media (max-width: 560px) {
+
     .navbar-brand img,
     .mobile-logo img {
         width: 40px;

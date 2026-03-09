@@ -15,4 +15,8 @@ export default defineConfig({
       },
     },
   },
+  preview: {
+    allowedHosts: ['deb3-78-82-232-52.ngrok-free.app']
+  }
+
 })
