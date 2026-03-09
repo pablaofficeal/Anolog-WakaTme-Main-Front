@@ -46,7 +46,7 @@ function Menu() {
         {/* Логотип и название — всегда видны */}
         <Link to="/" className="navbar-brand" onClick={closeMobile}>
           <img
-            src="/icon-flash.png" // положи файл в public/
+            src="../public/icon-flash.png"
             alt="logo"
             width={32}
             height={32}
@@ -71,7 +71,7 @@ function Menu() {
         <div className="mobile-header">
           <div className="mobile-logo">
             <img
-              src="/icon-flash.png"
+              src="./favicon.ico"
               alt="logo"
               width={40}
               height={40}
