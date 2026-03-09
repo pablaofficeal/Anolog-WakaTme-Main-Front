@@ -1,6 +1,27 @@
 :root {
-    --bg-color: #141414;
-    --fg-color: #fff;
+    --bg-color: #0e0e10;
+    --fg-color: #e1e1e6;
+
+    /* Accent */
+    --accent-color: #4d9ef7;
+    --accent-secondary: #357de8;
+    --accent-shadow: rgba(77, 158, 247, 0.2);
+    --accent-border: rgba(77, 158, 247, 0.5);
+    --accent-border-soft: rgba(77, 158, 247, 0.25);
+    --accent-border-focus: rgba(77, 158, 247, 0.7);
+    --accent-bg-hover: rgba(77, 158, 247, 0.06);
+
+    /* Form */
+    --form-bg: rgba(255, 255, 255, 0.03);
+    --form-border: rgba(255, 255, 255, 0.08);
+    --form-input-bg: rgba(255, 255, 255, 0.04);
+    --form-placeholder: rgba(255, 255, 255, 0.2);
+
+    /* Checkbox */
+    --checkbox-size: 25px;
+    --checkbox-color: #4d9ef7;
+    --checkbox-shadow: rgba(77, 158, 247, 0.2);
+    --checkbox-border: rgba(77, 158, 247, 0.5);
 }
 
 * {
