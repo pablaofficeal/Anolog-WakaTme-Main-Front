@@ -1,0 +1,225 @@
+/* menu.css — финальная версия с фиксом мобильного меню (slide справа + overlay + крестик сверху) */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(14, 14, 16, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--form-border);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+
+.navbar-content {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  color: var(--accent-color);
+  font-size: 1.45rem;
+  font-weight: 700;
+  text-decoration: none;
+  font-family: "Raleway", sans-serif;
+}
+
+.navbar-brand img {
+  margin-right: 12px;
+  width: 32px;
+  height: 32px;
+}
+
+/* Бургер (только мобильный) */
+.burger-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 2.4rem;
+  color: var(--accent-color);
+  cursor: pointer;
+  padding: 8px;
+}
+
+/* Десктопные ссылки */
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.nav-link {
+  color: var(--fg-color);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.08rem;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent-color);
+}
+
+/* Кнопки (Login/Register в десктопе и мобильке) */
+.btn {
+  padding: 12px 26px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.25s ease;
+  background: linear-gradient(135deg, var(--accent-color), #7b5eff);
+  color: white;
+  box-shadow: 0 4px 15px rgba(77, 158, 247, 0.4);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(77, 158, 247, 0.55);
+  background: linear-gradient(135deg, #357de8, #6a48ff);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--fg-color);
+  border: 1px solid var(--form-border);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ──────────────────────────────── МОБИЛЬНАЯ ВЕРСИЯ ──────────────────────────────── */
+
+@media (max-width: 860px) {
+
+  .burger-btn {
+    display: block;
+  }
+
+  .navbar-nav {
+    /* Скрыто по умолчанию */
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 85%;                   /* или 100% для полного экрана */
+    max-width: 380px;
+    background: rgba(14, 14, 16, 0.98);
+    backdrop-filter: blur(10px);
+    padding: 80px 24px 40px 24px;
+    overflow-y: auto;
+    z-index: 9999;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .navbar-nav.open {
+    display: block;
+    transform: translateX(0);
+  }
+
+  /* Тёмный overlay (фон) */
+  .mobile-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 9998;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  .navbar.open .mobile-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Верхняя часть мобильного меню: логотип + крестик */
+  .mobile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 48px;
+  }
+
+  .mobile-logo {
+    display: flex;
+    align-items: center;
+    color: var(--accent-color);
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+
+  .close-btn {
+    background: none;
+    border: none;
+    font-size: 2.5rem;
+    color: var(--fg-color);
+    cursor: pointer;
+    padding: 8px;
+  }
+
+  /* Пункты меню — крупные, вертикальные */
+  .nav-link {
+    display: block;
+    font-size: 1.45rem;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    width: 100%;
+  }
+
+  /* Кнопки в мобильке — на всю ширину */
+  .btn {
+    width: 100%;
+    margin: 16px 0;
+    padding: 18px;
+    font-size: 1.25rem;
+    text-align: center;
+  }
+
+  /* User блок в мобильке */
+  .user-menu {
+    margin: 48px 0 32px;
+    padding: 24px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .user-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--accent-color);
+  }
+
+  .user-name {
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+
+  .btn-logout {
+    width: 100%;
+    padding: 18px;
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+  }
+}
