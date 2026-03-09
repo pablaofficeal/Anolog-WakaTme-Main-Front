@@ -3,8 +3,8 @@ import './assets/css/main.css'
 import React from 'react'
 import Menu from './components/Menu'
 import Loader from './components/loader'
-import './lib/logo'
 import './lib/logo2'
+import './lib/logo'
 
 
 
