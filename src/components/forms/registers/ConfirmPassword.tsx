@@ -1,6 +1,6 @@
 function ConfirmPassword() {
   return (
-    <div>
+    <div className="form-item-confirm-password">
       <label htmlFor="confirm-password">Confirm Password</label>
       <input id="confirm-password" type="password" />
     </div>

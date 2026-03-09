@@ -1,0 +1,105 @@
+.form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 40px 20px;
+}
+
+.form-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(0, 255, 136, 0.2);
+    border-radius: 16px;
+    padding: 40px 36px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow:
+        0 0 30px rgba(0, 255, 136, 0.05),
+        0 0 60px rgba(0, 255, 136, 0.03);
+}
+
+.form-item-name,
+.form-item-email,
+.form-item-password,
+.form-item-confirm-password {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.form-item-name label,
+.form-item-email label,
+.form-item-password label,
+.form-item-confirm-password label {
+    color: rgba(0, 255, 136, 0.85);
+    font-family: "Segoe UI", sans-serif;
+    font-size: 14px;
+    text-shadow: 0 0 8px rgba(0, 255, 136, 0.3);
+    letter-spacing: 0.5px;
+}
+
+.form-item-name input,
+.form-item-email input,
+.form-item-password input,
+.form-item-confirm-password input {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(0, 255, 136, 0.35);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: #fff;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.05);
+}
+
+.form-item-name input:focus,
+.form-item-email input:focus,
+.form-item-password input:focus,
+.form-item-confirm-password input:focus {
+    border-color: rgba(0, 255, 136, 0.8);
+    box-shadow:
+        0 0 15px rgba(0, 255, 136, 0.2),
+        0 0 30px rgba(0, 255, 136, 0.1);
+    background: rgba(0, 255, 136, 0.05);
+}
+
+.form-item-name input::placeholder,
+.form-item-email input::placeholder,
+.form-item-password input::placeholder,
+.form-item-confirm-password input::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.form-container form button[type="submit"] {
+    margin-top: 8px;
+    padding: 13px;
+    background: linear-gradient(45deg, #00ff88, #00ffcc);
+    border: none;
+    border-radius: 10px;
+    color: #1a1a1a;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+    letter-spacing: 0.5px;
+}
+
+.form-container form button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 25px rgba(0, 255, 136, 0.5),
+        0 0 50px rgba(0, 255, 136, 0.2);
+}
+
+.form-container form button[type="submit"]:active {
+    transform: translateY(0);
+}

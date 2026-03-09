@@ -4,6 +4,7 @@ import Name from '../components/forms/registers/Name'
 import Email from '../components/forms/registers/Email'
 import Password from '../components/forms/registers/Password'
 import ConfirmPassword from '../components/forms/registers/ConfirmPassword'
+import Checkbox from '../components/forms/registers/Checs'
 import '../lib/logo'
 
 function Registers() {
@@ -16,12 +17,13 @@ function Registers() {
         <div>
             <h1>Register</h1>
         </div>
-        <div>
+        <div className="form-container">
             <form onSubmit={handleSubmit}>
                 <Name />
                 <Email />
                 <Password />
                 <ConfirmPassword />
+                <Checkbox />
             </form>
         </div>
     </>

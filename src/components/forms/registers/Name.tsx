@@ -1,6 +1,6 @@
 function Name() {
   return (
-    <div>
+    <div className="form-item-name">
       <label htmlFor="name">Name</label>
       <input id="name" type="text" />
     </div>
