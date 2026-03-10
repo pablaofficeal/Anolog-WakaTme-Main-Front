@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Menu from '../components/Menu'
 import Name from '../components/forms/registers/Name'
 import Email from '../components/forms/registers/Email'
@@ -7,12 +7,15 @@ import Password from '../components/forms/registers/Password'
 import ConfirmPassword from '../components/forms/registers/ConfirmPassword'
 import Checkbox from '../components/forms/registers/Checs'
 import Buttons from '../components/forms/registers/Buttons'
-import { useAuth } from '../lib/useAuth'
+import OAuthDrawer from '../components/forms/oauth/OAuthDrawer'
+import { getAuthErrorMessage } from '../lib/getAuthErrorMessage'
+import { type OAuthProvider, useAuth } from '../lib/useAuth'
 import '../lib/logo'
 
 function Registers() {
     const navigate = useNavigate()
-    const { isAuthenticated, register } = useAuth()
+    const location = useLocation()
+    const { initOAuth, isAuthenticated, register } = useAuth()
     const [name, setName] = useState('')
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
@@ -26,6 +29,15 @@ function Registers() {
             navigate('/dashboard', { replace: true })
         }
     }, [isAuthenticated, navigate])
+
+    useEffect(() => {
+        const params = new URLSearchParams(location.search)
+        const oauthError = getAuthErrorMessage(params.get('error'))
+
+        if (oauthError) {
+            setError(oauthError)
+        }
+    }, [location.search])
 
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault()
@@ -59,6 +71,21 @@ function Registers() {
         navigate('/dashboard', { replace: true })
     }
 
+    const handleOAuth = async (provider: OAuthProvider) => {
+        setIsLoading(true)
+        setError('')
+
+        try {
+            const result = await initOAuth(provider)
+
+            if (!result.success) {
+                setError(result.error || 'Error initializing authorization')
+            }
+        } finally {
+            setIsLoading(false)
+        }
+    }
+
     return (
         <>
             <Menu />
@@ -82,6 +109,7 @@ function Registers() {
                     />
                     {error ? <p className="form-message form-message-error">{error}</p> : null}
                     <Buttons disabled={isLoading || !agreeToPrivacy} isLoading={isLoading} />
+                    <OAuthDrawer disabled={isLoading} onSelect={handleOAuth} />
                     <p className="form-message">
                         Already registered? <Link to="/login">Login</Link>
                     </p>

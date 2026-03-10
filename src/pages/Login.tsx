@@ -5,24 +5,10 @@ import Email from '../components/forms/logins/Email'
 import Password from '../components/forms/logins/Password'
 import Checkbox from '../components/forms/logins/Checs'
 import Buttons from '../components/forms/logins/Buttons'
+import OAuthDrawer from '../components/forms/oauth/OAuthDrawer'
+import { getAuthErrorMessage } from '../lib/getAuthErrorMessage'
 import { type OAuthProvider, useAuth } from '../lib/useAuth'
 import '../lib/logo'
-
-const getAuthErrorMessage = (value: string | null) => {
-    if (!value) {
-        return ''
-    }
-
-    if (value === 'missing_data') {
-        return 'Telegram authorization data is incomplete'
-    }
-
-    if (value === 'no_code') {
-        return 'Authorization code not received'
-    }
-
-    return value
-}
 
 function Login() {
     const navigate = useNavigate()
@@ -108,43 +94,7 @@ function Login() {
                     />
                     {error ? <p className="form-message form-message-error">{error}</p> : null}
                     <Buttons disabled={isLoading || !agreeToPrivacy} isLoading={isLoading} />
-                    <div className="oauth-section">
-                        <div className="oauth-divider">
-                            <span>Or continue with</span>
-                        </div>
-                        <div className="oauth-buttons">
-                            <button
-                                className="oauth-button oauth-button-github"
-                                type="button"
-                                disabled={isLoading}
-                                onClick={() => {
-                                    void handleOAuth('github')
-                                }}
-                            >
-                                GitHub
-                            </button>
-                            <button
-                                className="oauth-button oauth-button-google"
-                                type="button"
-                                disabled={isLoading}
-                                onClick={() => {
-                                    void handleOAuth('google')
-                                }}
-                            >
-                                Google
-                            </button>
-                            <button
-                                className="oauth-button oauth-button-telegram"
-                                type="button"
-                                disabled={isLoading}
-                                onClick={() => {
-                                    void handleOAuth('telegram')
-                                }}
-                            >
-                                Telegram
-                            </button>
-                        </div>
-                    </div>
+                    <OAuthDrawer disabled={isLoading} onSelect={handleOAuth} />
                     <p className="form-message">
                         No account yet? <Link to="/register">Create one</Link>
                     </p>
