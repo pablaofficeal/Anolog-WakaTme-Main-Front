@@ -111,6 +111,7 @@ function Menu() {
                 <div className="user-avatar-placeholder" />
                 <span className="user-name">{userName}</span>
               </div>
+            </div>
               <button
                 className="btn-logout"
                 onClick={() => {
@@ -120,7 +121,6 @@ function Menu() {
               >
                 Logout
               </button>
-            </div>
           </>
         ) : (
           <>

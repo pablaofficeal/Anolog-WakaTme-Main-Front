@@ -2,12 +2,12 @@
     position: sticky;
     top: 0;
     z-index: 1000;
-    width: min(1180px, 100%);
+    width: 100%;
     min-height: 82px;
-    margin: 0 auto;
-    padding: 0 24px;
+    margin: 0;
+    padding: 0 clamp(16px, 3vw, 32px);
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     gap: 32px;
 }
@@ -30,6 +30,7 @@
 .navbar-content {
     display: flex;
     align-items: center;
+    justify-self: start;
     min-width: 0;
 }
 
@@ -70,6 +71,7 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
+    justify-self: end;
     gap: 14px;
     min-width: 0;
 }
@@ -157,7 +159,6 @@
     width: 42px;
     height: 42px;
     border-radius: 14px;
-    background: linear-gradient(135deg, rgba(77, 158, 247, 0.22), rgba(123, 94, 255, 0.22));
     border: 1px solid rgba(77, 158, 247, 0.18);
 }
 
