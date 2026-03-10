@@ -1,4 +1,4 @@
-import Title from './Title'
+import WelcomeTitle from './Title'
 
 type WelcomeCardProps = {
   name: string
@@ -7,7 +7,7 @@ type WelcomeCardProps = {
 function WelcomeCard({ name }: WelcomeCardProps) {
   return (
     <section className="dashboard-card">
-      <Title name={name} />
+      <WelcomeTitle name={name} />
     </section>
   )
 }

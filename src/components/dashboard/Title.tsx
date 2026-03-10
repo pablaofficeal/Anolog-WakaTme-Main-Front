@@ -1,10 +1,15 @@
-type TitleProps = {
+type WelcomeTitleProps = {
   name: string
 }
 
-function Title({ name }: TitleProps) {
+function WelcomeTitle({ name }: WelcomeTitleProps) {
   return (
+    <header className="dashboard-card-header">
       <h1 className="dashboard-title">Welcome back, {name}</h1>
+    </header>
   )
 }
-export default Title
+
+WelcomeTitle.displayName = 'WelcomeTitle'
+
+export default WelcomeTitle
