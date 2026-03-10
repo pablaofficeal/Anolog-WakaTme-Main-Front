@@ -1,5 +1,6 @@
 import { Navigate } from 'react-router-dom'
 import Menu from '../components/Menu'
+import LanguageDonutCard from '../components/dashboard/LanguageDonutCard'
 import WelcomeCard from '../components/dashboard/WelcomeCard'
 import { type AuthUser, useAuth } from '../lib/useAuth'
 import Loader from '../components/Test'
@@ -27,6 +28,7 @@ function Dashboard() {
       <main className="dashboard-page">
         <WelcomeCard name={getUserName(user)} />
         <Loader />
+        <LanguageDonutCard />
       </main>
     </>
   )
