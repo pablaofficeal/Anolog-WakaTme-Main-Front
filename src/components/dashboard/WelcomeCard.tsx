@@ -1,12 +1,10 @@
-type WelcomeCardProps = {
-  name: string
-}
+import Title from './Title'
 
-function WelcomeCard({ name }: WelcomeCardProps) {
+
+function WelcomeCard {
   return (
     <section className="dashboard-card">
-      <p className="dashboard-kicker">Dashboard</p>
-      <h1 className="dashboard-title">Welcome back, {name}</h1>
+      <Title />
     </section>
   )
 }
