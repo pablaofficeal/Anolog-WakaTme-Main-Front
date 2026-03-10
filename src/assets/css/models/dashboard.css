@@ -8,6 +8,20 @@
     padding: 48px 24px 80px;
 }
 
+.dashboard-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 24px;
+    align-items: start;
+}
+
+.dashboard-secondary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 420px));
+    gap: 24px;
+    margin-top: 24px;
+}
+
 .dashboard-card {
     background: var(--form-bg);
     border: 1px solid var(--form-border);
@@ -38,10 +52,10 @@
 }
 
 .dashboard-chart-card {
-    width: min(100%, 360px);
-    margin-top: 24px;
+    width: 100%;
     padding: 20px 20px 18px;
     overflow: hidden;
+    justify-self: end;
 }
 
 .dashboard-chart-header {
@@ -60,12 +74,12 @@
 }
 
 .language-pie-stage {
-    min-height: 250px;
+    min-height: 290px;
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 14px;
+    padding: 18px;
     border: 1px solid var(--form-border);
     border-radius: 20px;
     background:
@@ -82,7 +96,7 @@
 }
 
 .language-pie-svg {
-    width: min(100%, 220px);
+    width: min(100%, 248px);
     height: auto;
     overflow: visible;
 }
@@ -92,7 +106,7 @@
     stroke: rgba(14, 14, 16, 0.92);
     stroke-width: 3px;
     transition: transform 0.22s ease, opacity 0.22s ease, filter 0.22s ease;
-    transform-origin: 110px 110px;
+    transform-origin: 124px 124px;
 }
 
 .language-pie-slice:hover,
@@ -117,8 +131,8 @@
     position: absolute;
     inset: 50% auto auto 50%;
     transform: translate(-50%, -50%);
-    width: 84px;
-    height: 84px;
+    width: 96px;
+    height: 96px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -133,31 +147,84 @@
     text-align: center;
 }
 
-.language-pie-center-kicker {
-    color: rgba(225, 225, 230, 0.48);
-    font-size: 7px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-}
-
 .language-pie-center-value {
     color: var(--fg-color);
     font-family: "Archivo Black", sans-serif;
-    font-size: 18px;
+    font-size: 21px;
     line-height: 1;
 }
 
 .language-pie-center-label {
     color: var(--fg-color);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     line-height: 1.2;
 }
 
 .language-pie-center-meta {
     color: rgba(225, 225, 230, 0.54);
-    font-size: 8px;
+    font-size: 9px;
+}
+
+.dashboard-language-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 22px 22px 20px;
+}
+
+.dashboard-language-header {
+    margin-bottom: 16px;
+}
+
+.dashboard-language-title {
+    color: var(--fg-color);
+    font-family: "Archivo Black", sans-serif;
+    font-size: 20px;
+    line-height: 1.1;
+}
+
+.dashboard-language-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.dashboard-language-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dashboard-language-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.dashboard-language-name {
+    color: var(--fg-color);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.dashboard-language-value {
+    color: rgba(225, 225, 230, 0.72);
+    font-size: 14px;
+}
+
+.dashboard-language-bar {
+    width: 100%;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+.dashboard-language-bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
 }
 
 .dashboard-chart-empty,
@@ -187,6 +254,10 @@
         padding: 32px 16px 56px;
     }
 
+    .dashboard-top-grid {
+        grid-template-columns: 1fr;
+    }
+
     .dashboard-card {
         padding: 24px;
         border-radius: 20px;
@@ -194,19 +265,20 @@
 
     .dashboard-chart-card {
         width: 100%;
+        justify-self: stretch;
     }
 
     .language-pie-stage {
-        min-height: 230px;
+        min-height: 250px;
         padding: 12px;
     }
 
     .language-pie-center {
-        width: 82px;
-        height: 82px;
+        width: 90px;
+        height: 90px;
     }
 
     .language-pie-center-value {
-        font-size: 17px;
+        font-size: 19px;
     }
 }

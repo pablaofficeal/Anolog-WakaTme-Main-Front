@@ -1,16 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   formatLanguageMetric,
   type LanguageChartItem,
-  normalizeLanguageStats,
+  type NormalizedLanguageStats,
 } from '../../lib/languageStats'
-import { useStats } from '../../lib/useStats'
 
-const CHART_SIZE = 220
+const CHART_SIZE = 248
 const CENTER = CHART_SIZE / 2
-const OUTER_RADIUS = 78
-const INNER_RADIUS = 46
-const LABEL_RADIUS = 62
+const OUTER_RADIUS = 90
+const INNER_RADIUS = 52
+const LABEL_RADIUS = 72
 
 type SliceGeometry = {
   item: LanguageChartItem
@@ -47,7 +46,7 @@ const describeArc = (startAngle: number, endAngle: number, outerRadius: number) 
 }
 
 const buildSlices = (
-  data: ReturnType<typeof normalizeLanguageStats> | null,
+  data: NormalizedLanguageStats | null,
   activeIndex: number,
 ): SliceGeometry[] => {
   if (!data || data.items.length === 0 || data.totalValue <= 0) {
@@ -75,39 +74,14 @@ const buildSlices = (
   })
 }
 
-function LanguageDonutCard() {
-  const { getLanguageStats } = useStats()
+type LanguageDonutCardProps = {
+  error: string
+  isLoading: boolean
+  stats: NormalizedLanguageStats | null
+}
+
+function LanguageDonutCard({ error, isLoading, stats }: LanguageDonutCardProps) {
   const [activeIndex, setActiveIndex] = useState(0)
-  const [error, setError] = useState('')
-  const [isLoading, setIsLoading] = useState(true)
-  const [stats, setStats] = useState<ReturnType<typeof normalizeLanguageStats> | null>(null)
-  const hasLoaded = useRef(false)
-
-  useEffect(() => {
-    if (hasLoaded.current) {
-      return
-    }
-
-    hasLoaded.current = true
-
-    const loadLanguageStats = async () => {
-      setIsLoading(true)
-      setError('')
-
-      const result = await getLanguageStats()
-
-      if (!result.success) {
-        setError(result.error || 'Failed to load language stats')
-        setIsLoading(false)
-        return
-      }
-
-      setStats(normalizeLanguageStats(result.data))
-      setIsLoading(false)
-    }
-
-    void loadLanguageStats()
-  }, [getLanguageStats])
 
   useEffect(() => {
     setActiveIndex(0)
@@ -118,10 +92,6 @@ function LanguageDonutCard() {
 
   return (
     <section className="dashboard-card dashboard-chart-card">
-      <div className="dashboard-chart-header">
-        <h2 className="dashboard-chart-title">Languages</h2>
-      </div>
-
       {error ? (
         <div className="dashboard-chart-empty">
           <p>{error}</p>
@@ -165,7 +135,6 @@ function LanguageDonutCard() {
                   ))}
                 </svg>
                 <div className="language-pie-center">
-                  <span className="language-pie-center-kicker">Focused slice</span>
                   <span className="language-pie-center-value">
                     {activeItem ? `${Math.round(activeItem.percentage)}%` : '0%'}
                   </span>

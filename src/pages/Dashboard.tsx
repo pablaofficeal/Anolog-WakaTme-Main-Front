@@ -1,9 +1,10 @@
 import { Navigate } from 'react-router-dom'
+import LanguagesCard from '../components/dashboard/LanguagesCard'
 import Menu from '../components/Menu'
 import LanguageDonutCard from '../components/dashboard/LanguageDonutCard'
 import WelcomeCard from '../components/dashboard/WelcomeCard'
 import { type AuthUser, useAuth } from '../lib/useAuth'
-import Loader from '../components/Test'
+import { useLanguageStatsData } from '../lib/useLanguageStatsData'
 
 const getUserName = (user: AuthUser | null) => {
   if (!user) {
@@ -17,6 +18,7 @@ const getUserName = (user: AuthUser | null) => {
 
 function Dashboard() {
   const { isAuthenticated, user } = useAuth()
+  const { error, isLoading, stats } = useLanguageStatsData(isAuthenticated)
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />
@@ -26,9 +28,13 @@ function Dashboard() {
     <>
       <Menu />
       <main className="dashboard-page">
-        <WelcomeCard name={getUserName(user)} />
-        
-        <LanguageDonutCard />
+        <section className="dashboard-top-grid">
+          <WelcomeCard name={getUserName(user)} />
+          <LanguageDonutCard error={error} isLoading={isLoading} stats={stats} />
+        </section>
+        <section className="dashboard-secondary-grid">
+          <LanguagesCard error={error} isLoading={isLoading} stats={stats} />
+        </section>
       </main>
     </>
   )
