@@ -1,15 +1,26 @@
 // Menu.tsx
-import { useState, useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { type AuthUser, useAuth } from '../lib/useAuth';
+
+const getUserName = (user: AuthUser | null) => {
+  if (!user) {
+    return 'User';
+  }
+
+  const name = user.name;
+
+  return typeof name === 'string' && name.trim() ? name : 'User';
+};
 
 function Menu() {
   const location = useLocation();
+  const { isAuthenticated, logout, user } = useAuth();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   const toggleMobile = () => setIsMobileOpen(!isMobileOpen);
   const closeMobile = () => setIsMobileOpen(false);
 
-  // Закрытие по клику вне меню (на overlay)
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       const target = e.target as Node;
@@ -31,22 +42,19 @@ function Menu() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [isMobileOpen]);
 
-  // Пока заглушка — потом замени на реальную авторизацию (context / zustand / redux / cookies и т.д.)
-  const isAuthenticated = false; // ← здесь должна быть реальная проверка
-  const user = {
-    name: 'Pavlo Horoshko',
-    avatar: null, // или 'https://example.com/avatar.jpg'
-  };
+  useEffect(() => {
+    closeMobile();
+  }, [location.pathname]);
 
+  const userName = useMemo(() => getUserName(user), [user]);
   const isActive = (path: string) => location.pathname === path;
 
   return (
     <nav className={`navbar ${isMobileOpen ? 'open' : ''}`}>
       <div className="navbar-content">
-        {/* Логотип и название — всегда видны */}
         <Link to="/" className="navbar-brand" onClick={closeMobile}>
           <img
-            src="../public/icon-flash.png"
+            src="/icon-flash.png"
             alt="logo"
             width={32}
             height={32}
@@ -54,7 +62,6 @@ function Menu() {
           <span>Analog WakaTime</span>
         </Link>
 
-        {/* Бургер — виден только на мобильных */}
         <button
           className="burger-btn"
           onClick={toggleMobile}
@@ -65,25 +72,22 @@ function Menu() {
         </button>
       </div>
 
-      {/* Мобильное меню (slide справа) */}
       <div className={`navbar-nav ${isMobileOpen ? 'open' : ''}`}>
-        {/* Шапка мобильного меню */}
         <div className="mobile-header">
           <div className="mobile-logo">
             <img
-              src="./favicon.ico"
+              src="/icon-flash.png"
               alt="logo"
               width={40}
               height={40}
             />
-            <span>Analog-WakaTime</span>
+            <span>Analog WakaTime</span>
           </div>
           <button className="close-btn" onClick={closeMobile}>
             ✕
           </button>
         </div>
 
-        {/* Основные ссылки */}
         <Link
           to="/"
           className={`nav-link ${isActive('/') ? 'active' : ''}`}
@@ -101,47 +105,20 @@ function Menu() {
             >
               Dashboard
             </Link>
-            <Link
-              to="/leaderboard"
-              className={`nav-link ${isActive('/leaderboard') ? 'active' : ''}`}
-              onClick={closeMobile}
-            >
-              Leaderboard
-            </Link>
-            <Link
-              to="/profile"
-              className={`nav-link ${isActive('/profile') ? 'active' : ''}`}
-              onClick={closeMobile}
-            >
-              Profile
-            </Link>
-            <Link
-              to="/support"
-              className={`nav-link ${isActive('/support') ? 'active' : ''}`}
-              onClick={closeMobile}
-            >
-              Support
-            </Link>
 
-            {/* Блок пользователя */}
             <div className="user-menu">
               <div className="user-info">
-                {user.avatar ? (
-                  <img src={user.avatar} alt="avatar" className="user-avatar" />
-                ) : (
-                  <div className="user-avatar-placeholder" />
-                )}
-                <span className="user-name">{user.name || 'User'}</span>
+                <div className="user-avatar-placeholder" />
+                <span className="user-name">{userName}</span>
               </div>
               <button
                 className="btn-logout"
                 onClick={() => {
-                  // здесь логика выхода
-                  console.log('Logout');
                   closeMobile();
+                  logout('/login');
                 }}
               >
-                logout
+                Logout
               </button>
             </div>
           </>
@@ -161,7 +138,6 @@ function Menu() {
         )}
       </div>
 
-      {/* Затемнение фона при открытом меню */}
       {isMobileOpen && (
         <div className="mobile-backdrop" onClick={closeMobile} />
       )}

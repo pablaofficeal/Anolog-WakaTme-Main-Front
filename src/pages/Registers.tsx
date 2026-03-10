@@ -23,7 +23,7 @@ function Registers() {
 
     useEffect(() => {
         if (isAuthenticated) {
-            navigate('/', { replace: true })
+            navigate('/dashboard', { replace: true })
         }
     }, [isAuthenticated, navigate])
 
@@ -56,7 +56,7 @@ function Registers() {
             return
         }
 
-        navigate('/', { replace: true })
+        navigate('/dashboard', { replace: true })
     }
 
     return (
