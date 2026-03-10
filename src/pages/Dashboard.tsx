@@ -27,7 +27,7 @@ function Dashboard() {
       <Menu />
       <main className="dashboard-page">
         <WelcomeCard name={getUserName(user)} />
-        <Loader />
+        
         <LanguageDonutCard />
       </main>
     </>
