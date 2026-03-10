@@ -28,12 +28,10 @@ function Dashboard() {
     <>
       <Menu />
       <main className="dashboard-page">
-        <section className="dashboard-top-grid">
-          <WelcomeCard name={getUserName(user)} />
-          <LanguageDonutCard error={error} isLoading={isLoading} stats={stats} />
-        </section>
-        <section className="dashboard-secondary-grid">
+        <WelcomeCard name={getUserName(user)} />
+        <section className="dashboard-insights-grid">
           <LanguagesCard error={error} isLoading={isLoading} stats={stats} />
+          <LanguageDonutCard error={error} isLoading={isLoading} stats={stats} />
         </section>
       </main>
     </>
