@@ -2,6 +2,7 @@ import { Navigate } from 'react-router-dom'
 import Menu from '../components/Menu'
 import WelcomeCard from '../components/dashboard/WelcomeCard'
 import { type AuthUser, useAuth } from '../lib/useAuth'
+import Loader from '../components/Test'
 
 const getUserName = (user: AuthUser | null) => {
   if (!user) {
@@ -25,6 +26,7 @@ function Dashboard() {
       <Menu />
       <main className="dashboard-page">
         <WelcomeCard name={getUserName(user)} />
+        <Loader />
       </main>
     </>
   )

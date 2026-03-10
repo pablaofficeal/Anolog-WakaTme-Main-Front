@@ -127,9 +127,10 @@
 }
 
 .btn {
-    color: #f8fbff;
-    background: linear-gradient(135deg, #4d9ef7 0%, #7b5eff 100%);
-    box-shadow: 0 12px 28px rgba(77, 158, 247, 0.22);
+    color: var(--fg-color);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--form-border);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
 }
 
 .btn-secondary {
@@ -299,7 +300,6 @@
         align-items: stretch;
         border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: 20px;
-        background: rgba(255, 255, 255, 0.04);
     }
 
     .mobile-backdrop {

@@ -119,14 +119,7 @@
     color: #7de7ab;
 }
 
-.buttons-registers {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    gap: 20px;
 
-}
 
 button {
     padding: 12px;
