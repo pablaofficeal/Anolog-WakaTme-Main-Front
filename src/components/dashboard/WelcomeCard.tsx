@@ -1,10 +1,13 @@
 import Title from './Title'
 
+type WelcomeCardProps = {
+  name: string
+}
 
-function WelcomeCard {
+function WelcomeCard({ name }: WelcomeCardProps) {
   return (
     <section className="dashboard-card">
-      <Title />
+      <Title name={name} />
     </section>
   )
 }
