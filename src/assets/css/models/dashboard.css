@@ -38,75 +38,36 @@
 }
 
 .dashboard-chart-card {
+    width: min(100%, 360px);
     margin-top: 24px;
+    padding: 20px 20px 18px;
     overflow: hidden;
 }
 
 .dashboard-chart-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 28px;
-}
-
-.dashboard-chart-kicker {
-    color: #7de7ab;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    margin-bottom: 14px;
 }
 
 .dashboard-chart-title {
-    margin-top: 10px;
     color: var(--fg-color);
     font-family: "Archivo Black", sans-serif;
-    font-size: 30px;
+    font-size: 18px;
     line-height: 1.1;
 }
 
-.dashboard-chart-subtitle {
-    margin-top: 10px;
-    max-width: 560px;
-    color: rgba(225, 225, 230, 0.68);
-    font-size: 14px;
-    line-height: 1.65;
-}
-
-.dashboard-chart-subtitle code {
-    color: #7de7ab;
-    font-family: "Segoe UI", sans-serif;
-}
-
-.dashboard-chart-badge {
-    flex-shrink: 0;
-    padding: 12px 16px;
-    border: 1px solid var(--accent-border-soft);
-    border-radius: 999px;
-    background: rgba(77, 158, 247, 0.08);
-    color: var(--fg-color);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
 .language-pie-shell {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+    display: block;
 }
 
 .language-pie-stage {
-    min-height: 450px;
+    min-height: 250px;
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 32px;
+    padding: 14px;
     border: 1px solid var(--form-border);
-    border-radius: 26px;
+    border-radius: 20px;
     background:
         radial-gradient(circle at top, rgba(255, 255, 255, 0.04), transparent 42%),
         rgba(255, 255, 255, 0.02);
@@ -121,7 +82,7 @@
 }
 
 .language-pie-svg {
-    width: min(100%, 450px);
+    width: min(100%, 220px);
     height: auto;
     overflow: visible;
 }
@@ -129,9 +90,9 @@
 .language-pie-slice {
     cursor: pointer;
     stroke: rgba(14, 14, 16, 0.92);
-    stroke-width: 4px;
+    stroke-width: 3px;
     transition: transform 0.22s ease, opacity 0.22s ease, filter 0.22s ease;
-    transform-origin: 160px 160px;
+    transform-origin: 110px 110px;
 }
 
 .language-pie-slice:hover,
@@ -146,7 +107,7 @@
 
 .language-pie-label {
     fill: #ffffff;
-    font-size: 13px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.02em;
     pointer-events: none;
@@ -156,14 +117,14 @@
     position: absolute;
     inset: 50% auto auto 50%;
     transform: translate(-50%, -50%);
-    width: 124px;
-    height: 124px;
+    width: 84px;
+    height: 84px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-    padding: 14px;
+    gap: 2px;
+    padding: 10px;
     border-radius: 50%;
     background: radial-gradient(circle at top, rgba(255, 255, 255, 0.06), rgba(14, 14, 16, 0.98) 72%);
     box-shadow:
@@ -174,7 +135,7 @@
 
 .language-pie-center-kicker {
     color: rgba(225, 225, 230, 0.48);
-    font-size: 9px;
+    font-size: 7px;
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -183,78 +144,20 @@
 .language-pie-center-value {
     color: var(--fg-color);
     font-family: "Archivo Black", sans-serif;
-    font-size: 28px;
+    font-size: 18px;
     line-height: 1;
 }
 
 .language-pie-center-label {
     color: var(--fg-color);
-    font-size: 13px;
+    font-size: 10px;
     font-weight: 700;
     line-height: 1.2;
 }
 
 .language-pie-center-meta {
     color: rgba(225, 225, 230, 0.54);
-    font-size: 11px;
-}
-
-.language-pie-footer {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.language-pie-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.language-pie-legend button.language-pie-legend-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 14px;
-    border: 1px solid var(--form-border);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.03);
-    color: var(--fg-color);
-    box-shadow: none;
-}
-
-.language-pie-legend button.language-pie-legend-item:hover,
-.language-pie-legend button.language-pie-legend-item.is-active {
-    border-color: var(--accent-border-soft);
-    background: rgba(255, 255, 255, 0.06);
-    transform: translateY(-1px);
-}
-
-.language-pie-legend-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    flex-shrink: 0;
-}
-
-.language-pie-legend-name {
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.language-pie-diagnostics {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.language-pie-diagnostics span {
-    padding: 10px 12px;
-    border: 1px solid var(--form-border);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.04);
-    color: rgba(225, 225, 230, 0.72);
-    font-size: 12px;
+    font-size: 8px;
 }
 
 .dashboard-chart-empty,
@@ -289,25 +192,21 @@
         border-radius: 20px;
     }
 
-    .dashboard-chart-header {
-        flex-direction: column;
+    .dashboard-chart-card {
+        width: 100%;
     }
 
     .language-pie-stage {
-        min-height: 360px;
-        padding: 18px;
+        min-height: 230px;
+        padding: 12px;
     }
 
     .language-pie-center {
-        width: 108px;
-        height: 108px;
+        width: 82px;
+        height: 82px;
     }
 
     .language-pie-center-value {
-        font-size: 24px;
-    }
-
-    .language-pie-legend {
-        gap: 8px;
+        font-size: 17px;
     }
 }
