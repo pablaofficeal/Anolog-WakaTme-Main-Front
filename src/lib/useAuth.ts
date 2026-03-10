@@ -9,7 +9,7 @@ import {
   setCookie,
 } from './useApi'
 
-const AUTH_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
+export const AUTH_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
 
 export type OAuthProvider = 'github' | 'google' | 'telegram'
 
@@ -107,7 +107,7 @@ const clearAuthPersistence = () => {
   }
 }
 
-const redirectToProviderCallback = (
+export const handleOAuthProviderCallback = (
   provider: Exclude<OAuthProvider, 'telegram'>,
   params: URLSearchParams,
 ) => {
@@ -140,7 +140,7 @@ const redirectToProviderCallback = (
   } satisfies AuthResult<{ redirectUrl: string }>
 }
 
-const redirectToTelegramCallback = (params: URLSearchParams) => {
+export const handleTelegramOAuthCallback = (params: URLSearchParams) => {
   const errorParam = params.get('error')
   const id = params.get('id')
   const firstName = params.get('first_name')
@@ -411,13 +411,13 @@ export const useAuth = () => {
     searchParams = new URLSearchParams(
       typeof window !== 'undefined' ? window.location.search : '',
     ),
-  ) => redirectToProviderCallback(provider, searchParams)
+  ) => handleOAuthProviderCallback(provider, searchParams)
 
   const handleTelegramCallback = (
     searchParams = new URLSearchParams(
       typeof window !== 'undefined' ? window.location.search : '',
     ),
-  ) => redirectToTelegramCallback(searchParams)
+  ) => handleTelegramOAuthCallback(searchParams)
 
   return {
     apiFetch,
