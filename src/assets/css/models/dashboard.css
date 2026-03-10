@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
+
+
 .dashboard-page {
     width: 100%;
     max-width: 1180px;
@@ -18,7 +21,6 @@
 .dashboard-kicker {
     margin-bottom: 10px;
     color: var(--accent-color);
-    font-family: "Raleway", sans-serif;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.16em;
@@ -27,7 +29,7 @@
 
 .dashboard-title {
     color: var(--fg-color);
-    font-family: "Raleway", sans-serif;
+    font-family: "Archivo Black", sans-serif;
     font-size: clamp(28px, 4vw, 42px);
     text-align: left;
 }
