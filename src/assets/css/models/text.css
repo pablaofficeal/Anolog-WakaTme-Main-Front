@@ -7,3 +7,12 @@ h1 {
     font-size: 24px;
     font-family: "Raleway", sans-serif;
 }
+
+.card h1 {
+    margin-bottom: 20px;
+    margin-top: 20px;
+    font-weight: 700;
+    font-size: 35px;
+    color: var(--fg-color);
+    font-family: "Raleway", sans-serif;
+}

@@ -11,7 +11,7 @@ function App() {
         <Menu />
       <section className="page">
         <section className="card">
-
+          <h1>Analog-WakaTime</h1>
         </section>
       </section>
     </main>
