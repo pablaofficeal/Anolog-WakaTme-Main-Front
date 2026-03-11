@@ -47,7 +47,6 @@ const writeDashboardEntryLoaderRecord = (value: DashboardEntryLoaderRecord) => {
       JSON.stringify(value),
     )
   } catch {
-    // Ignore storage write failures.
   }
 }
 
@@ -134,6 +133,5 @@ export const resetDashboardEntryLoader = () => {
   try {
     window.sessionStorage.removeItem(DASHBOARD_ENTRY_LOADER_STORAGE_KEY)
   } catch {
-    // Ignore storage remove failures.
   }
 }

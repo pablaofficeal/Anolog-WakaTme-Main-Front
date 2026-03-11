@@ -67,8 +67,6 @@ function LanguageDonutCard({ error, isLoading, stats }: Props) {
     ],
   }
 
-  // центральный текст — активный элемент при hover через ref не нужен,
-  // делаем через graphic: показываем топ язык
   const topItem = stats?.items[0] ?? null
 
   const optionWithGraphic = {

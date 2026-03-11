@@ -111,7 +111,6 @@
     transform: translateX(5px);
 }
 
-/* Glowing dots animation */
 .checkbox-wrapper::after,
 .checkbox-wrapper::before {
     content: "";

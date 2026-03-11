@@ -47,7 +47,6 @@ function AuthCallback() {
             secure: getIsSecure(),
           })
         } catch {
-          // Preserve the old flow: token is enough to continue, user cookie can be restored later.
         }
 
         window.location.replace('/dashboard')
