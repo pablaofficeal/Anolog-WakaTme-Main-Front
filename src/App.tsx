@@ -4,6 +4,8 @@ import React from 'react'
 import Menu from './components/Menu'
 import './lib/logo2'
 import './lib/logo'
+import Loader from './components/ScreenLoader'
+
 
 function App() {
   return (
@@ -12,6 +14,7 @@ function App() {
       <section className="page">
         <section className="card">
           <h1>Analog-WakaTime</h1>
+          <Loader />
         </section>
       </section>
     </main>
