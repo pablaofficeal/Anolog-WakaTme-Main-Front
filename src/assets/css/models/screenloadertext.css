@@ -1,35 +1,41 @@
-  .loader {
-    position: relative;
-    overflow: hidden;
-    border-right: 3px solid;
-    width: 0px;
-    animation: typewriter 2s steps(10)  infinite alternate , blink 0.5s steps(10) infinite;
+.screen-loader-text {
+  position: relative;
+  width: 0;
+  max-width: 18ch;
+  overflow: hidden;
+  border-right: 3px solid rgba(255, 255, 255, 0.75);
+  animation:
+    screen-loader-typewriter 1.6s steps(16) infinite alternate,
+    screen-loader-caret 0.55s step-end infinite;
+}
+
+.screen-loader-text__label {
+  display: inline-block;
+  font-size: clamp(20px, 3vw, 30px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  background: linear-gradient(to right, #159957, #155799);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes screen-loader-typewriter {
+  0% {
+    width: 0;
   }
 
-  .loader-text {
-    font-weight: 700;
-    background: linear-gradient(to right,#159957, #155799);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+  100% {
+    width: 18ch;
+  }
+}
+
+@keyframes screen-loader-caret {
+  0% {
+    border-right-color: rgba(255, 255, 255, 0.75);
   }
 
-  @keyframes typewriter {
-    0% {
-      width: 0px;
-    }
-
-    100% {
-      width: 240px;
-    }
+  100% {
+    border-right-color: transparent;
   }
-
-  @keyframes blink {
-    0% {
-      border-right-color: rgba(255,255,255,.75);
-      ;
-    }
-
-    100% {
-      border-right-color: transparent;
-    }
-  }
+}
