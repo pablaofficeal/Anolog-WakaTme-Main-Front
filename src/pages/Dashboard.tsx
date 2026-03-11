@@ -68,7 +68,6 @@ function Dashboard() {
       <main className="dashboard-page">
         <WelcomeCard name={getUserName(user)} />
         <section className="dashboard-insights-grid">
-          <LanguagesCard error={error} isLoading={isLoading} stats={stats} />
           <LanguageDonutCard error={error} isLoading={isLoading} stats={stats} />
         </section>
       </main>
