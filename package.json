@@ -8,7 +8,7 @@
     "build": "vite build",
     "build:plain": "DISABLE_CSS_OBFUSCATION=1 vite build",
     "lint": "eslint .",
-    "preview": "vite preview --host 0.0.0.0 --port 4173"
+    "preview": "vite preview --host 0.0.0.0 --port 3000"
   },
   "dependencies": {
     "echarts": "^6.0.0",

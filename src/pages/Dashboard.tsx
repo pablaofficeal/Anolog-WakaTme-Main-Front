@@ -88,8 +88,8 @@ function Dashboard() {
             onChangePeriod={changeTimePeriod}
           />
         </section>
-        <Footer />
       </main>
+        <Footer />
     </>
   )
 }

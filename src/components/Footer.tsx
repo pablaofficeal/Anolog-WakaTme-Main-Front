@@ -1,5 +1,3 @@
-import { link } from "node:fs"
-
 const footerLinks = [
   {
     href: 'https://marketplace.visualstudio.com/items?itemName=pablaofficeals.analog-wakatime',
@@ -32,7 +30,7 @@ function Footer() {
           </div>
           <nav className="site-footer__nav">
             {footerLinks.map((link) => (
-              
+              <a
                 className="site-footer__link"
                 href={link.href}
                 key={link.href}
