@@ -37,6 +37,8 @@ const CLASS_BINDING_RE = /\b(?:\:class|v-bind:class)\s*=\s*(["'])([\s\S]*?)\1/g
 const STRING_LITERAL_RE = /(['"`])((?:\\.|(?!\1)[\s\S])*?)\1/g
 const CLASS_PROP_RE = /\bclass\s*:\s*(["'])([A-Za-z0-9_:\-\/\[\]\s]+)\1/g
 const QUOTED_CLASS_PROP_RE = /\b['"]class['"]\s*:\s*(["'])([A-Za-z0-9_:\-\/\[\]\s]+)\1/g
+const CLASSNAME_PROP_RE = /\bclassName\s*:\s*(["'`])((?:\\.|(?!\1)[\s\S])*?)\1/g
+const QUOTED_CLASSNAME_PROP_RE = /\b['"]className['"]\s*:\s*(["'`])((?:\\.|(?!\1)[\s\S])*?)\1/g
 const CLASSLIST_CALL_RE = /classList\.(?:add|remove|toggle|contains)\(([\s\S]*?)\)/g
 const CLASSNAME_ASSIGN_RE = /\bclassName\s*=\s*(['"`])((?:\\.|(?!\1)[\s\S])*?)\1/g
 const DOT_CLASS_RE = /\.([A-Za-z_-][A-Za-z0-9_-]*)/g
@@ -118,9 +120,285 @@ const rewriteClassList = (classList: string, replacements: Map<string, string>) 
     .join(' ')
 }
 
+const rewriteClassTokens = (value: string, replacements: Map<string, string>) => {
+  if (replacements.size === 0) {
+    return value
+  }
+
+  return value.replace(CLASS_TOKEN_RE, (className) => replacements.get(className) ?? className)
+}
+
+const findStringEnd = (source: string, startIndex: number, quote: string) => {
+  for (let index = startIndex + 1; index < source.length; index += 1) {
+    if (source[index] === '\\') {
+      index += 1
+      continue
+    }
+
+    if (source[index] === quote) {
+      return index
+    }
+  }
+
+  return -1
+}
+
+const findTemplateLiteralEnd = (source: string, startIndex: number): number => {
+  for (let index = startIndex + 1; index < source.length; index += 1) {
+    const current = source[index]
+
+    if (current === '\\') {
+      index += 1
+      continue
+    }
+
+    if (current === '`') {
+      return index
+    }
+
+    if (current === '$' && source[index + 1] === '{') {
+      const expressionEnd = findBraceExpressionEnd(source, index + 1)
+
+      if (expressionEnd === -1) {
+        return -1
+      }
+
+      index = expressionEnd
+    }
+  }
+
+  return -1
+}
+
+function findBraceExpressionEnd(source: string, startIndex: number): number {
+  let depth = 1
+
+  for (let index = startIndex + 1; index < source.length; index += 1) {
+    const current = source[index]
+
+    if (current === "'" || current === '"') {
+      const stringEnd = findStringEnd(source, index, current)
+
+      if (stringEnd === -1) {
+        return -1
+      }
+
+      index = stringEnd
+      continue
+    }
+
+    if (current === '`') {
+      const templateEnd = findTemplateLiteralEnd(source, index)
+
+      if (templateEnd === -1) {
+        return -1
+      }
+
+      index = templateEnd
+      continue
+    }
+
+    if (current === '{') {
+      depth += 1
+      continue
+    }
+
+    if (current === '}') {
+      depth -= 1
+
+      if (depth === 0) {
+        return index
+      }
+    }
+  }
+
+  return -1
+}
+
+const rewriteTemplateLiteral = (templateContent: string, replacements: Map<string, string>) => {
+  let result = ''
+  let segmentStart = 0
+
+  for (let index = 0; index < templateContent.length; index += 1) {
+    const current = templateContent[index]
+
+    if (current === '\\') {
+      index += 1
+      continue
+    }
+
+    if (current === '$' && templateContent[index + 1] === '{') {
+      const expressionEnd = findBraceExpressionEnd(templateContent, index + 1)
+
+      if (expressionEnd === -1) {
+        return templateContent
+      }
+
+      const literalSegment = templateContent.slice(segmentStart, index)
+      const expression = templateContent.slice(index + 2, expressionEnd)
+
+      result += rewriteClassTokens(literalSegment, replacements)
+      result += '${'
+      result += rewriteJsxClassNameExpression(expression, replacements)
+      result += '}'
+
+      index = expressionEnd
+      segmentStart = expressionEnd + 1
+    }
+  }
+
+  result += rewriteClassTokens(templateContent.slice(segmentStart), replacements)
+
+  return result
+}
+
+const rewriteJsxClassNameExpression = (
+  expression: string,
+  replacements: Map<string, string>
+) => {
+  let result = ''
+
+  for (let index = 0; index < expression.length; index += 1) {
+    const current = expression[index]
+
+    if (current === "'" || current === '"') {
+      const stringEnd = findStringEnd(expression, index, current)
+
+      if (stringEnd === -1) {
+        return expression
+      }
+
+      const content = expression.slice(index + 1, stringEnd)
+
+      result += current
+      result += rewriteClassTokens(content, replacements)
+      result += current
+
+      index = stringEnd
+      continue
+    }
+
+    if (current === '`') {
+      const templateEnd = findTemplateLiteralEnd(expression, index)
+
+      if (templateEnd === -1) {
+        return expression
+      }
+
+      const content = expression.slice(index + 1, templateEnd)
+
+      result += '`'
+      result += rewriteTemplateLiteral(content, replacements)
+      result += '`'
+
+      index = templateEnd
+      continue
+    }
+
+    result += current
+  }
+
+  return result
+}
+
+const rewriteJsxClassNameAttributes = (source: string, replacements: Map<string, string>) => {
+  let result = ''
+  let cursor = 0
+  let searchIndex = 0
+
+  while (searchIndex < source.length) {
+    const attributeIndex = source.indexOf('className', searchIndex)
+
+    if (attributeIndex === -1) {
+      break
+    }
+
+    const previousChar = attributeIndex > 0 ? source[attributeIndex - 1] : ''
+    const nextChar = source[attributeIndex + 'className'.length] ?? ''
+
+    if (
+      (previousChar && /[A-Za-z0-9_$]/.test(previousChar)) ||
+      (nextChar && /[A-Za-z0-9_$]/.test(nextChar))
+    ) {
+      searchIndex = attributeIndex + 'className'.length
+      continue
+    }
+
+    let valueStart = attributeIndex + 'className'.length
+
+    while (valueStart < source.length && /\s/.test(source[valueStart] ?? '')) {
+      valueStart += 1
+    }
+
+    if (source[valueStart] !== '=') {
+      searchIndex = attributeIndex + 'className'.length
+      continue
+    }
+
+    valueStart += 1
+
+    while (valueStart < source.length && /\s/.test(source[valueStart] ?? '')) {
+      valueStart += 1
+    }
+
+    const valueStarter = source[valueStart]
+
+    if (!valueStarter) {
+      break
+    }
+
+    result += source.slice(cursor, valueStart)
+
+    if (valueStarter === "'" || valueStarter === '"') {
+      const valueEnd = findStringEnd(source, valueStart, valueStarter)
+
+      if (valueEnd === -1) {
+        result += source.slice(valueStart)
+        return result
+      }
+
+      const content = source.slice(valueStart + 1, valueEnd)
+
+      result += valueStarter
+      result += rewriteClassTokens(content, replacements)
+      result += valueStarter
+
+      cursor = valueEnd + 1
+      searchIndex = cursor
+      continue
+    }
+
+    if (valueStarter === '{') {
+      const valueEnd = findBraceExpressionEnd(source, valueStart)
+
+      if (valueEnd === -1) {
+        result += source.slice(valueStart)
+        return result
+      }
+
+      const expression = source.slice(valueStart + 1, valueEnd)
+
+      result += '{'
+      result += rewriteJsxClassNameExpression(expression, replacements)
+      result += '}'
+
+      cursor = valueEnd + 1
+      searchIndex = cursor
+      continue
+    }
+
+    result += valueStarter
+    cursor = valueStart + 1
+    searchIndex = cursor
+  }
+
+  result += source.slice(cursor)
+
+  return result
+}
+
 const rewriteClassBindingExpression = (expression: string, replacements: Map<string, string>) =>
   expression.replace(STRING_LITERAL_RE, (fullMatch, quote: string, content: string) => {
-    // Skip runtime template literals (e.g. `status-${value}`), they are not safe to map statically.
     if (quote === '`' && content.includes('${')) {
       return fullMatch
     }
@@ -153,6 +431,24 @@ const rewriteCompiledClassProperties = (source: string, replacements: Map<string
       const rewritten = rewriteClassList(classList, replacements)
       return `'class':${quote}${rewritten}${quote}`
     })
+    .replace(CLASSNAME_PROP_RE, (_fullMatch, quote: string, classList: string) => {
+      if (quote === '`') {
+        const rewritten = rewriteTemplateLiteral(classList, replacements)
+        return `className:${quote}${rewritten}${quote}`
+      }
+
+      const rewritten = rewriteClassTokens(classList, replacements)
+      return `className:${quote}${rewritten}${quote}`
+    })
+    .replace(QUOTED_CLASSNAME_PROP_RE, (_fullMatch, quote: string, classList: string) => {
+      if (quote === '`') {
+        const rewritten = rewriteTemplateLiteral(classList, replacements)
+        return `'className':${quote}${rewritten}${quote}`
+      }
+
+      const rewritten = rewriteClassTokens(classList, replacements)
+      return `'className':${quote}${rewritten}${quote}`
+    })
 
 const rewriteSelectorLiterals = (source: string, replacements: Map<string, string>) =>
   source.replace(STRING_LITERAL_RE, (fullMatch, quote: string, content: string) => {
@@ -184,14 +480,20 @@ const rewriteClassListCalls = (source: string, replacements: Map<string, string>
       return fullMatch.replace(args, rewrittenArgs)
     })
     .replace(CLASSNAME_ASSIGN_RE, (_fullMatch, quote: string, value: string) => {
-      const rewritten = rewriteClassList(value, replacements)
+      const rewritten =
+        quote === '`'
+          ? rewriteTemplateLiteral(value, replacements)
+          : rewriteClassTokens(value, replacements)
       return `className = ${quote}${rewritten}${quote}`
     })
 
 const rewriteScriptLikeSource = (source: string, replacements: Map<string, string>) =>
   rewriteClassListCalls(
     rewriteCompiledClassProperties(
-      rewriteSelectorLiterals(rewriteMarkupClassAttributes(source, replacements), replacements),
+      rewriteSelectorLiterals(
+        rewriteJsxClassNameAttributes(rewriteMarkupClassAttributes(source, replacements), replacements),
+        replacements
+      ),
       replacements
     ),
     replacements
@@ -249,7 +551,6 @@ const collectClassesFromCss = (cssSource: string, classes: Set<string>) => {
       }
     })
   } catch {
-    // If CSS can't be parsed (e.g. invalid partial), skip this file.
   }
 }
 
@@ -480,7 +781,6 @@ export const createCssClassObfuscatorPlugin = (options: {
 
       if (extension === '.vue') {
         if (id.includes('?')) {
-          // Nuxt's macro pass still contains raw SFC source. Rewrite there too.
           if (id.includes('macro=true')) {
             const transformed = rewriteVueSfcSource(code, replacements)
             return toTransformResult(code, transformed)
