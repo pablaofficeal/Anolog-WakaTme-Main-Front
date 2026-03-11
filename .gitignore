@@ -26,3 +26,4 @@ dist-ssr
 old-front/
 ertgh
 core/
+package-lock.json
