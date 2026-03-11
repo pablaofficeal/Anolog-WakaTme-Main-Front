@@ -5,10 +5,14 @@ import Menu from '../components/Menu'
 import LanguageDonutCard from '../components/dashboard/LanguageDonutCard'
 import WelcomeCard from '../components/dashboard/WelcomeCard'
 import ScreenLoader from '../components/ScreenLoader'
+import {
+  beginDashboardEntryLoader,
+  completeDashboardEntryLoader,
+  DASHBOARD_ENTRY_LOADER_MS,
+  getDashboardEntryLoaderState,
+} from '../lib/dashboardEntryLoader'
 import { type AuthUser, useAuth } from '../lib/useAuth'
 import { useLanguageStatsData } from '../lib/useLanguageStatsData'
-
-const DASHBOARD_ENTRY_LOADER_MS = 4000
 
 const getUserName = (user: AuthUser | null) => {
   if (!user) {
@@ -23,21 +27,32 @@ const getUserName = (user: AuthUser | null) => {
 function Dashboard() {
   const { isAuthenticated, user } = useAuth()
   const { error, isLoading, stats } = useLanguageStatsData(isAuthenticated)
-  const [showEntryLoader, setShowEntryLoader] = useState(true)
+  const [showEntryLoader, setShowEntryLoader] = useState(
+    () => getDashboardEntryLoaderState(DASHBOARD_ENTRY_LOADER_MS).shouldShow,
+  )
 
   useEffect(() => {
-    if (!isAuthenticated) {
+    if (!isAuthenticated || !showEntryLoader) {
+      return
+    }
+
+    const remainingMs = beginDashboardEntryLoader(DASHBOARD_ENTRY_LOADER_MS)
+
+    if (remainingMs <= 0) {
+      completeDashboardEntryLoader()
+      setShowEntryLoader(false)
       return
     }
 
     const timerId = window.setTimeout(() => {
+      completeDashboardEntryLoader()
       setShowEntryLoader(false)
-    }, DASHBOARD_ENTRY_LOADER_MS)
+    }, remainingMs)
 
     return () => {
       window.clearTimeout(timerId)
     }
-  }, [isAuthenticated])
+  }, [isAuthenticated, showEntryLoader])
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />
