@@ -28,7 +28,7 @@ function Login() {
 
     useEffect(() => {
         const params = new URLSearchParams(location.search)
-        const oauthError = getAuthErrorMessage(params.get('error'))
+        const oauthError = getAuthErrorMessage(params)
 
         if (oauthError) {
             setError(oauthError)
