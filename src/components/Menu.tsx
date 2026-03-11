@@ -2,6 +2,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { type AuthUser, useAuth } from '../lib/useAuth';
+import { getUserAvatar } from '../lib/user-avatar';
+import UserInfoMenu from './UserInfoMenu';
+
 
 const getUserName = (user: AuthUser | null) => {
   if (!user) {
@@ -48,6 +51,7 @@ function Menu() {
 
   const userName = useMemo(() => getUserName(user), [user]);
   const isActive = (path: string) => location.pathname === path;
+  const avatarUrl = useMemo(() => getUserAvatar(user), [user]);
 
   return (
     <nav className={`navbar ${isMobileOpen ? 'open' : ''}`}>
@@ -106,12 +110,7 @@ function Menu() {
               Dashboard
             </Link>
 
-            <div className="user-menu">
-              <div className="user-info">
-                <div className="user-avatar-placeholder" />
-                <span className="user-name">{userName}</span>
-              </div>
-            </div>
+            <UserInfoMenu />
               <button
                 className="btn-logout"
                 onClick={() => {
