@@ -19,7 +19,7 @@ const Checkbox = ({ checked, disabled = false, onChange }: CheckboxProps) => {
             <path d="M20 6L9 17L4 12" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
-        <span className="label">I agree to the <a href="https://analogwakatime.com/privacy-policy">Privacy Policy</a></span>
+        <span className="label">I agree to the <a href="https://analogwakatime.com/privacy-policy">Privacy Policy</a> or <a href="https://analogwakatime.com/terms-of-service">Terms of Service</a></span>
       </label>
   );
 }
