@@ -16,6 +16,7 @@ import { type AuthUser, useAuth } from '../lib/useAuth'
 import { useLanguageStatsData } from '../lib/useLanguageStatsData'
 import { useActivityData } from '../lib/useActivityData'
 import { useTimeData } from '../lib/useTimeData'
+import Footer from '../components/Footer'
 
 const getUserName = (user: AuthUser | null) => {
   if (!user) return 'User'
@@ -87,6 +88,7 @@ function Dashboard() {
             onChangePeriod={changeTimePeriod}
           />
         </section>
+        <Footer />
       </main>
     </>
   )

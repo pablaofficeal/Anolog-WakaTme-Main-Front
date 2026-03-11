@@ -5,6 +5,8 @@ import Menu from './components/Menu'
 import './lib/logo2'
 import './lib/logo'
 import Loader from './components/ScreenLoader'
+import Footer from './components/Footer'
+
 
 
 function App() {
@@ -16,6 +18,7 @@ function App() {
           <h1>Analog-WakaTime</h1>
         </section>
       </section>
+      <Footer />
     </main>
   )
 }

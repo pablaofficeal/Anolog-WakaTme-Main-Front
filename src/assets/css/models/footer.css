@@ -1,0 +1,40 @@
+.site-footer {
+  margin-top: auto;
+  padding: 24px 16px 32px;
+  border-top: 1px solid var(--form-border);
+  background: var(--form-bg);
+}
+
+.site-footer__inner {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.site-footer__brand,
+.site-footer__line {
+  text-align: center;
+  color: rgba(225, 225, 230, 0.7);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.site-footer__brand {
+  margin-bottom: 4px;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.site-footer__link {
+  color: rgba(225, 225, 230, 0.7);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.site-footer__link:hover {
+  color: var(--fg-color);
+}
