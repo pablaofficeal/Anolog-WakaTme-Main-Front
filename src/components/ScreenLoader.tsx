@@ -3,19 +3,14 @@ import ScreenLoaderText from './ScreenLoaderText'
 
 function ScreenLoader() {
   return (
-    <div
-      aria-label="Dashboard is loading"
-      aria-live="polite"
-      className="screen-loader"
-      role="status"
-    >
-      <div className="screen-loader__content">
-        <div aria-hidden="true" className="screen-loader__animation">
-          <div className="screen-loader__piece screen-loader__piece--top-left" />
-          <div className="screen-loader__piece screen-loader__piece--top-right" />
-          <div className="screen-loader__piece screen-loader__piece--bottom-left" />
-          <div className="screen-loader__piece screen-loader__piece--bottom-right" />
-        </div>
+    <div aria-label="Dashboard is loading" aria-live="polite" className="screen" role="status">
+      <div className="container" aria-hidden="true">
+        <div className="top-left" />
+        <div className="top-right" />
+        <div className="bottom-left" />
+        <div className="bottom-right" />
+      </div>
+      <div className="loader-container">
         <ScreenLoaderText />
       </div>
     </div>
