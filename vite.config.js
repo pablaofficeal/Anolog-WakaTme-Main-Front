@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { createCssClassObfuscatorPlugin } from './build/css-class-obfuscator.ts'
 import { createCssVarObfuscatorPlugin } from './build/css-var-obfuscator.ts'
 
-const ALLOWED_HOSTS = ['deb3-78-82-232-52.ngrok-free.app']
+const ALLOWED_HOSTS = ['deb3-78-82-232-52.ngrok-free.app', 'analogwakatime.com']
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
