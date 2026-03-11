@@ -1,94 +1,116 @@
-import { useEffect, useMemo, useState } from 'react'
-import {
-  formatLanguageMetric,
-  type LanguageChartItem,
-  type NormalizedLanguageStats,
-} from '../../lib/languageStats'
+import ReactECharts from 'echarts-for-react'
+import type { NormalizedLanguageStats } from '../../lib/languageStats'
 
-const CHART_SIZE = 248
-const CENTER = CHART_SIZE / 2
-const OUTER_RADIUS = 90
-const INNER_RADIUS = 52
-const LABEL_RADIUS = 72
-
-type SliceGeometry = {
-  item: LanguageChartItem
-  labelX: number
-  labelY: number
-  path: string
-}
-
-const polarToCartesian = (radius: number, angleInDegrees: number) => {
-  const angleInRadians = (angleInDegrees * Math.PI) / 180
-
-  return {
-    x: CENTER + Math.cos(angleInRadians) * radius,
-    y: CENTER + Math.sin(angleInRadians) * radius,
-  }
-}
-
-const describeArc = (startAngle: number, endAngle: number, outerRadius: number) => {
-  const normalizedEndAngle =
-    endAngle - startAngle >= 360 ? startAngle + 359.999 : endAngle
-  const outerStart = polarToCartesian(outerRadius, startAngle)
-  const outerEnd = polarToCartesian(outerRadius, normalizedEndAngle)
-  const innerStart = polarToCartesian(INNER_RADIUS, normalizedEndAngle)
-  const innerEnd = polarToCartesian(INNER_RADIUS, startAngle)
-  const largeArcFlag = normalizedEndAngle - startAngle > 180 ? 1 : 0
-
-  return [
-    `M ${outerStart.x} ${outerStart.y}`,
-    `A ${outerRadius} ${outerRadius} 0 ${largeArcFlag} 1 ${outerEnd.x} ${outerEnd.y}`,
-    `L ${innerStart.x} ${innerStart.y}`,
-    `A ${INNER_RADIUS} ${INNER_RADIUS} 0 ${largeArcFlag} 0 ${innerEnd.x} ${innerEnd.y}`,
-    'Z',
-  ].join(' ')
-}
-
-const buildSlices = (
-  data: NormalizedLanguageStats | null,
-  activeIndex: number,
-): SliceGeometry[] => {
-  if (!data || data.items.length === 0 || data.totalValue <= 0) {
-    return []
-  }
-
-  let angleOffset = -90
-
-  return data.items.map((item, index) => {
-    const sweep = (item.value / data.totalValue) * 360
-    const startAngle = angleOffset
-    const endAngle = angleOffset + sweep
-    const midAngle = startAngle + sweep / 2
-    const outerRadius = index === activeIndex ? OUTER_RADIUS + 8 : OUTER_RADIUS
-    const labelPoint = polarToCartesian(LABEL_RADIUS, midAngle)
-
-    angleOffset = endAngle
-
-    return {
-      item,
-      labelX: labelPoint.x,
-      labelY: labelPoint.y,
-      path: describeArc(startAngle, endAngle, outerRadius),
-    }
-  })
-}
-
-type LanguageDonutCardProps = {
+type Props = {
   error: string
   isLoading: boolean
   stats: NormalizedLanguageStats | null
 }
 
-function LanguageDonutCard({ error, isLoading, stats }: LanguageDonutCardProps) {
-  const [activeIndex, setActiveIndex] = useState(0)
+function LanguageDonutCard({ error, isLoading, stats }: Props) {
+  const seriesData =
+    stats?.items.map((item) => ({
+      name: item.label,
+      value: item.value,
+      itemStyle: { color: item.color },
+    })) ?? []
 
-  useEffect(() => {
-    setActiveIndex(0)
-  }, [stats])
+  const option = {
+    backgroundColor: 'transparent',
+    tooltip: {
+      trigger: 'item',
+      backgroundColor: 'rgba(14,14,16,0.95)',
+      borderColor: 'rgba(255,255,255,0.08)',
+      borderWidth: 1,
+      textStyle: { color: '#e1e1e6', fontSize: 13 },
+      formatter: (params: any) => {
+        const val = params.value
+        const hours = Math.floor(val / 3600)
+        const mins = Math.floor((val % 3600) / 60)
+        const timeStr = hours > 0 ? `${hours}h ${mins}m` : `${mins}m`
+        return `
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${params.color}"></span>
+            <span style="font-weight:700">${params.name}</span>
+          </div>
+          <div style="margin-top:4px;padding-left:18px;color:rgba(225,225,230,0.7)">
+            ${params.percent?.toFixed(1)}% &nbsp;·&nbsp; ${timeStr}
+          </div>
+        `
+      },
+    },
+    series: [
+      {
+        name: 'Languages',
+        type: 'pie',
+        radius: ['52%', '78%'],
+        center: ['38%', '50%'],
+        avoidLabelOverlap: true,
+        padAngle: 2,
+        itemStyle: {
+          borderRadius: 6,
+          borderColor: 'rgba(14,14,16,0.9)',
+          borderWidth: 3,
+        },
+        label: { show: false },
+        labelLine: { show: false },
+        emphasis: {
+          scale: true,
+          scaleSize: 6,
+          itemStyle: {
+            shadowBlur: 20,
+            shadowColor: 'rgba(0,0,0,0.4)',
+          },
+        },
+        data: seriesData,
+      },
+    ],
+  }
 
-  const slices = useMemo(() => buildSlices(stats, activeIndex), [activeIndex, stats])
-  const activeItem = stats?.items[activeIndex] || stats?.items[0] || null
+  // центральный текст — активный элемент при hover через ref не нужен,
+  // делаем через graphic: показываем топ язык
+  const topItem = stats?.items[0] ?? null
+
+  const optionWithGraphic = {
+    ...option,
+    graphic: topItem
+      ? [
+        {
+          type: 'group',
+          left: '38%',
+          top: 'middle',
+          bounding: 'raw',
+          children: [
+            {
+              type: 'text',
+              style: {
+                text: `${topItem.percentage.toFixed(0)}%`,
+                textAlign: 'center',
+                fill: '#ffffff',
+                fontSize: 28,
+                fontWeight: '700',
+                fontFamily: 'Archivo Black, sans-serif',
+                x: 0,
+                y: -18,
+              },
+            },
+            {
+              type: 'text',
+              style: {
+                text: topItem.label,
+                textAlign: 'center',
+                fill: 'rgba(225,225,230,0.6)',
+                fontSize: 12,
+                fontWeight: '500',
+                x: 0,
+                y: 16,
+              },
+            },
+          ],
+        },
+      ]
+      : [],
+  }
 
   return (
     <section className="dashboard-card dashboard-chart-card">
@@ -96,65 +118,21 @@ function LanguageDonutCard({ error, isLoading, stats }: LanguageDonutCardProps) 
         <div className="dashboard-chart-empty">
           <p>{error}</p>
         </div>
-      ) : (
-        <div className="language-pie-shell">
-          <div className={`language-pie-stage ${isLoading ? 'is-loading' : ''}`}>
-            {isLoading ? (
-              <div className="language-chart-empty">
-                <p>Reading language distribution...</p>
-              </div>
-            ) : stats && slices.length > 0 ? (
-              <>
-                <svg
-                  aria-label="Languages pie chart"
-                  className="language-pie-svg"
-                  role="img"
-                  viewBox={`0 0 ${CHART_SIZE} ${CHART_SIZE}`}
-                >
-                  {slices.map((slice, index) => (
-                    <g key={`${slice.item.label}-${index}`}>
-                      <path
-                        className={`language-pie-slice ${index === activeIndex ? 'is-active' : ''}`}
-                        d={slice.path}
-                        fill={slice.item.color}
-                        onMouseEnter={() => {
-                          setActiveIndex(index)
-                        }}
-                      />
-                      {slice.item.percentage >= 7 ? (
-                        <text
-                          className="language-pie-label"
-                          textAnchor="middle"
-                          x={slice.labelX}
-                          y={slice.labelY}
-                        >
-                          {Math.round(slice.item.percentage)}%
-                        </text>
-                      ) : null}
-                    </g>
-                  ))}
-                </svg>
-                <div className="language-pie-center">
-                  <span className="language-pie-center-value">
-                    {activeItem ? `${Math.round(activeItem.percentage)}%` : '0%'}
-                  </span>
-                  <span className="language-pie-center-label">
-                    {activeItem ? activeItem.label : 'Languages'}
-                  </span>
-                  <span className="language-pie-center-meta">
-                    {activeItem
-                      ? formatLanguageMetric(activeItem.value)
-                      : formatLanguageMetric(stats?.totalValue || 0)}
-                  </span>
-                </div>
-              </>
-            ) : (
-              <div className="language-chart-empty">
-                <p>No valid language data returned by the API.</p>
-              </div>
-            )}
-          </div>
+      ) : isLoading ? (
+        <div className="language-chart-empty">
+          <p>Reading language distribution...</p>
         </div>
+      ) : !stats || stats.items.length === 0 ? (
+        <div className="language-chart-empty">
+          <p>No valid language data returned by the API.</p>
+        </div>
+      ) : (
+        <ReactECharts
+          option={optionWithGraphic}
+          style={{ height: 280, width: '100%' }}
+          theme="dark"
+          opts={{ renderer: 'svg' }}
+        />
       )}
     </section>
   )
