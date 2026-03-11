@@ -14,7 +14,6 @@ function App() {
       <section className="page">
         <section className="card">
           <h1>Analog-WakaTime</h1>
-          <Loader />
         </section>
       </section>
     </main>
