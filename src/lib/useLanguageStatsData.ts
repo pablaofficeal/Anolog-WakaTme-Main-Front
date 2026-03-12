@@ -25,7 +25,8 @@ export const useLanguageStatsData = (enabled = true) => {
       const silent = hasLoaded.current && wsTick > 0
       if (silent) {
         const now = Date.now()
-        if (now - lastWsRefreshAt.current < 10_000) {
+        // Реал-тайм, но без DDOS: не чаще одного запроса ~раз в 2 секунды
+        if (now - lastWsRefreshAt.current < 2_000) {
           isFetching.current = false
           return
         }
