@@ -14,9 +14,16 @@ function StatsWsManager() {
   const reconnectTimerRef = useRef<number | null>(null)
   const keepAliveTimerRef = useRef<number | null>(null)
   const isConnectingRef = useRef(false)
+  const isDisposedRef = useRef(false)
+  const lastTokenRef = useRef<string | null>(null)
+  const reconnectDelayRef = useRef(3000)
 
   useEffect(() => {
+    isDisposedRef.current = false
+
     const cleanup = () => {
+      isDisposedRef.current = true
+
       if (reconnectTimerRef.current) {
         window.clearTimeout(reconnectTimerRef.current)
         reconnectTimerRef.current = null
@@ -37,13 +44,16 @@ function StatsWsManager() {
     }
 
     const scheduleReconnect = () => {
+      if (isDisposedRef.current) {
+        return
+      }
       if (reconnectTimerRef.current) {
         window.clearTimeout(reconnectTimerRef.current)
       }
 
       reconnectTimerRef.current = window.setTimeout(() => {
         connect()
-      }, 3000)
+      }, reconnectDelayRef.current)
     }
 
     const connect = () => {
@@ -54,6 +64,7 @@ function StatsWsManager() {
       }
 
       if (isConnectingRef.current) return
+      if (isDisposedRef.current) return
 
       const wsExisting = wsRef.current
       if (wsExisting && (wsExisting.readyState === WebSocket.OPEN || wsExisting.readyState === WebSocket.CONNECTING)) {
@@ -76,9 +87,11 @@ function StatsWsManager() {
       }
 
       wsRef.current = ws
+      lastTokenRef.current = token
 
       ws.onopen = () => {
         isConnectingRef.current = false
+        reconnectDelayRef.current = 3000
       }
 
       ws.onmessage = (event) => {
@@ -119,25 +132,37 @@ function StatsWsManager() {
 
         wsRef.current = null
 
+        if (isDisposedRef.current) {
+          return
+        }
+
         if (event.code !== 1000) {
+          reconnectDelayRef.current = Math.min(reconnectDelayRef.current + 2000, 15000)
           scheduleReconnect()
         }
       }
     }
 
     const tokenPoll = window.setInterval(() => {
+      if (isDisposedRef.current) return
+
       const token = getCookie('auth_token')
       const ws = wsRef.current
+      const lastToken = lastTokenRef.current
 
       if (!token) {
         if (ws) cleanup()
+        lastTokenRef.current = null
         return
       }
 
-      if (!ws || ws.readyState === WebSocket.CLOSED) {
+      const tokenChanged = lastToken && token !== lastToken
+      const shouldConnect = !ws || ws.readyState === WebSocket.CLOSED || tokenChanged
+
+      if (shouldConnect) {
         connect()
       }
-    }, 1000)
+    }, 5000)
 
     connect()
     window.addEventListener('beforeunload', cleanup, { once: true })
@@ -153,4 +178,3 @@ function StatsWsManager() {
 }
 
 export default StatsWsManager
-

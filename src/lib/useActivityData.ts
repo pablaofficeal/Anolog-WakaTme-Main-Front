@@ -15,16 +15,25 @@ export const useActivityData = (enabled = true) => {
   const [data, setData] = useState<ActivityDataItem[]>([])
   const [selectedPeriod, setSelectedPeriod] = useState('week')
   const hasLoaded = useRef(false)
+  const isFetching = useRef(false)
 
-  const load = async (period: string) => {
-    setIsLoading(true)
+  const load = async (period: string, silent = false) => {
+    if (isFetching.current) return
+    isFetching.current = true
+
+    if (!silent) {
+      setIsLoading(true)
+    }
     setError('')
 
     const result = await getActivityHistory(period)
 
     if (!result.success) {
       setError(result.error || 'Failed to load activity data')
-      setIsLoading(false)
+      if (!silent) {
+        setIsLoading(false)
+      }
+      isFetching.current = false
       return
     }
 
@@ -39,18 +48,22 @@ export const useActivityData = (enabled = true) => {
           value: Number(item.value ?? item.total ?? item.seconds ?? 0),
         })),
     )
-    setIsLoading(false)
+    if (!silent) {
+      setIsLoading(false)
+    }
+    hasLoaded.current = true
+    isFetching.current = false
   }
 
   useEffect(() => {
     if (!enabled) return
-    void load(selectedPeriod)
-    hasLoaded.current = true
+    const silent = hasLoaded.current && wsTick > 0
+    void load(selectedPeriod, silent)
   }, [enabled, selectedPeriod, wsTick])
 
   const changePeriod = (period: string) => {
     setSelectedPeriod(period)
-    void load(period)
+    void load(period, false)
   }
 
   return { data, error, isLoading, selectedPeriod, changePeriod }

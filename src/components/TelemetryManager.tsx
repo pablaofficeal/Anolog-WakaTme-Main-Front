@@ -34,6 +34,7 @@ function TelemetryManager() {
 
     const sessionStartTime = Date.now()
 
+    // Old front: duration_update every 10s
     const durationTimer = window.setInterval(() => {
       const durationSeconds = Math.floor((Date.now() - sessionStartTime) / 1000)
       void trackEvent('duration_update', { duration_seconds: durationSeconds })
@@ -43,6 +44,7 @@ function TelemetryManager() {
       void trackHeartbeat(buildMeta())
     }
 
+    // Old front: heartbeat every 5s
     sendHeartbeat()
     const heartbeatTimer = window.setInterval(sendHeartbeat, 5000)
 
@@ -91,4 +93,3 @@ function TelemetryManager() {
 }
 
 export default TelemetryManager
-

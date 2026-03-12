@@ -10,6 +10,7 @@ export const useLanguageStatsData = (enabled = true) => {
   const [isLoading, setIsLoading] = useState(true)
   const [stats, setStats] = useState<NormalizedLanguageStats | null>(null)
   const hasLoaded = useRef(false)
+  const isFetching = useRef(false)
 
   useEffect(() => {
     if (!enabled) {
@@ -17,23 +18,35 @@ export const useLanguageStatsData = (enabled = true) => {
     }
 
     const loadLanguageStats = async () => {
-      setIsLoading(true)
+      if (isFetching.current) return
+      isFetching.current = true
+
+      const silent = hasLoaded.current && wsTick > 0
+      if (!silent) {
+        setIsLoading(true)
+      }
       setError('')
 
       const result = await getLanguageStats()
 
       if (!result.success) {
         setError(result.error || 'Failed to load language stats')
-        setIsLoading(false)
+        if (!silent) {
+          setIsLoading(false)
+        }
+        isFetching.current = false
         return
       }
 
       setStats(normalizeLanguageStats(result.data))
-      setIsLoading(false)
+      if (!silent) {
+        setIsLoading(false)
+      }
+      hasLoaded.current = true
+      isFetching.current = false
     }
 
     void loadLanguageStats()
-    hasLoaded.current = true
   }, [enabled, getLanguageStats, wsTick])
 
   return {
