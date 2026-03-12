@@ -150,6 +150,7 @@ export const apiFetch = async <T>(
 ): Promise<T> => {
   const headers = new Headers(options.headers ?? {})
   const token = getCookie('auth_token')
+  const user = readJsonCookie<Record<string, unknown>>('user')
   const requestUrl = `${getBackendUrl()}${normalizeEndpoint(endpoint)}`
 
   if (!(options.body instanceof FormData) && !headers.has('Content-Type')) {
@@ -160,6 +161,11 @@ export const apiFetch = async <T>(
 
   if (token) {
     headers.set('Authorization', `Bearer ${token}`)
+  }
+
+  const userId = user && typeof user === 'object' ? user.id : null
+  if (userId != null && !headers.has('id')) {
+    headers.set('id', String(userId))
   }
 
   const response = await fetch(requestUrl, {
