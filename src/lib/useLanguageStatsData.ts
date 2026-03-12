@@ -1,20 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
 import { normalizeLanguageStats, type NormalizedLanguageStats } from './languageStats'
 import { useStats } from './useStats'
+import { useStatsWsTick } from './useStatsWsTick'
 
 export const useLanguageStatsData = (enabled = true) => {
   const { getLanguageStats } = useStats()
+  const wsTick = useStatsWsTick()
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(true)
   const [stats, setStats] = useState<NormalizedLanguageStats | null>(null)
   const hasLoaded = useRef(false)
 
   useEffect(() => {
-    if (!enabled || hasLoaded.current) {
+    if (!enabled) {
       return
     }
-
-    hasLoaded.current = true
 
     const loadLanguageStats = async () => {
       setIsLoading(true)
@@ -33,7 +33,8 @@ export const useLanguageStatsData = (enabled = true) => {
     }
 
     void loadLanguageStats()
-  }, [enabled, getLanguageStats])
+    hasLoaded.current = true
+  }, [enabled, getLanguageStats, wsTick])
 
   return {
     error,

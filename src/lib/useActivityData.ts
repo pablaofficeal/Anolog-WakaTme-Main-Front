@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useStats } from './useStats'
+import { useStatsWsTick } from './useStatsWsTick'
 
 export type ActivityDataItem = {
   date: string
@@ -8,6 +9,7 @@ export type ActivityDataItem = {
 
 export const useActivityData = (enabled = true) => {
   const { getActivityHistory } = useStats()
+  const wsTick = useStatsWsTick()
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(true)
   const [data, setData] = useState<ActivityDataItem[]>([])
@@ -42,10 +44,9 @@ export const useActivityData = (enabled = true) => {
 
   useEffect(() => {
     if (!enabled) return
-    if (hasLoaded.current) return
-    hasLoaded.current = true
     void load(selectedPeriod)
-  }, [enabled])
+    hasLoaded.current = true
+  }, [enabled, selectedPeriod, wsTick])
 
   const changePeriod = (period: string) => {
     setSelectedPeriod(period)
