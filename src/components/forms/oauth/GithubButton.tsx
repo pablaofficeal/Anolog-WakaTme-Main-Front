@@ -7,14 +7,15 @@ type GithubButtonProps = {
 
 function GithubButton({ disabled = false, onClick }: GithubButtonProps) {
     return (
-        <BaseOAuthButton
-            badge="GH"
-            className="oauth-button-github"
-            description="Continue with your developer profile"
-            disabled={disabled}
-            label="GitHub"
-            onClick={onClick}
-        />
+        <>
+            <img src="" alt="" />
+            <BaseOAuthButton
+                className="oauth-button-github"
+                description="Continue with your developer profile"
+                disabled={disabled}
+                label="GitHub"
+                onClick={onClick} badge={''} />
+        </>
     )
 }
 
