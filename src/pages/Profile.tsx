@@ -8,17 +8,36 @@ import {
   DASHBOARD_ENTRY_LOADER_MS,
   getDashboardEntryLoaderState,
 } from '../lib/dashboardEntryLoader'
-import { type AuthUser, useAuth } from '../lib/useAuth'
+import { useAuth } from '../lib/useAuth'
 import Footer from '../components/Footer'
-
-const getUserName = (user: AuthUser | null) => {
-  if (!user) return 'User'
-  const name = user.name
-  return typeof name === 'string' && name.trim() ? name : 'User'
-}
+import { useProfileData } from '../lib/useProfileData'
+import ProfileAvatarCard from '../components/profile/ProfileAvatarCard'
+import ProfileLeftStats from '../components/profile/ProfileLeftStats'
+import ProfileInfoTable from '../components/profile/ProfileInfoTable'
+import ProfileDangerZone from '../components/profile/ProfileDangerZone'
 
 function Profile() {
-  const { isAuthenticated, user } = useAuth()
+  const { isAuthenticated } = useAuth()
+  const {
+    apiToken,
+    avatarUrl,
+    deleteStatus,
+    error,
+    formatDate,
+    formatTime,
+    generateToken,
+    isDeletingAccount,
+    isGeneratingToken,
+    isLoading,
+    isUploadingAvatar,
+    lastLogin,
+    startDeleteAccount,
+    stats,
+    stopDeleteAccount,
+    uploadAvatar,
+    userInitials,
+    userLabel,
+  } = useProfileData()
 
   const [showEntryLoader, setShowEntryLoader] = useState(
     () => getDashboardEntryLoaderState(DASHBOARD_ENTRY_LOADER_MS).shouldShow,
@@ -43,17 +62,51 @@ function Profile() {
 
   if (!isAuthenticated) return <Navigate to="/login" replace />
   if (showEntryLoader) return <ScreenLoader />
+  if (isLoading) return <ScreenLoader />
 
   return (
     <main className="layout">
       <Menu />
-      <section className="page">
-        <section className="card">
-          <h1>Profile {getUserName(user)}</h1>
-        </section>
-        <section className="card">
-          
-        </section>
+      <section className="page profile-page">
+        <div className="profile-container">
+          <div className="profile-grid">
+            <div className="profile-left">
+              <ProfileAvatarCard
+                avatarUrl={avatarUrl}
+                initials={userInitials}
+                isUploading={isUploadingAvatar}
+                onUpload={uploadAvatar}
+              />
+              <ProfileLeftStats
+                activeDays={stats?.activeDays ?? 0}
+                apiToken={apiToken}
+                generatingToken={isGeneratingToken}
+                onGenerateToken={generateToken}
+                todayWorkedText={formatTime(stats?.todayTime ?? 0)}
+              />
+            </div>
+
+            <div className="profile-right">
+              <ProfileInfoTable
+                email={userLabel.email}
+                lastLogin={lastLogin}
+                linesOfCode={stats?.totalLines ?? stats?.linesOfCode ?? 0}
+                name={userLabel.name}
+                registrationDate={formatDate(userLabel.createdAt)}
+                totalTimeText={formatTime(stats?.totalTime ?? 0)}
+              />
+
+              <ProfileDangerZone
+                deleteStatus={deleteStatus}
+                isSubmitting={isDeletingAccount}
+                onStartDelete={startDeleteAccount}
+                onStopDelete={stopDeleteAccount}
+              />
+
+              {error ? <p className="form-message form-message-error">{error}</p> : null}
+            </div>
+          </div>
+        </div>
       </section>
       <Footer />
     </main>
