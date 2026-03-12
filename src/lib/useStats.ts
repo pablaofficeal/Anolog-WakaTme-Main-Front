@@ -36,3 +36,41 @@ export const useStats = () => {
     getTimeStats,
   }
 }
+
+export type StatsSnapshot = {
+  dashboard: unknown | null
+  activity: { [period: string]: unknown }
+  languages: unknown | null
+  time: { [period: string]: unknown }
+}
+
+// Глобальный стор в памяти, которым могут пользоваться все хуки
+const statsSnapshot: StatsSnapshot = {
+  dashboard: null,
+  activity: {},
+  languages: null,
+  time: {},
+}
+
+export const getStatsSnapshot = () => statsSnapshot
+
+export const updateStatsSnapshot = (partial: Partial<StatsSnapshot>) => {
+  if (partial.dashboard !== undefined) {
+    statsSnapshot.dashboard = partial.dashboard
+  }
+  if (partial.languages !== undefined) {
+    statsSnapshot.languages = partial.languages
+  }
+  if (partial.activity) {
+    statsSnapshot.activity = {
+      ...statsSnapshot.activity,
+      ...partial.activity,
+    }
+  }
+  if (partial.time) {
+    statsSnapshot.time = {
+      ...statsSnapshot.time,
+      ...partial.time,
+    }
+  }
+}
