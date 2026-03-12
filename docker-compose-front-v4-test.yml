@@ -1,0 +1,18 @@
+
+services:
+  frontend-v4-test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "4089:3000"
+    restart: always
+    networks:
+      analog-waka-time-mikroservice:
+        aliases:
+          - frontend-v4-test
+
+networks:
+  analog-waka-time-mikroservice:
+    external: true
+    name: analog-waka-time-mikroservice
