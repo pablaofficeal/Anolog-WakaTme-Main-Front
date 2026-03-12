@@ -27,11 +27,33 @@ const getUserName = (user: AuthUser | null) => {
 
 function Profile() {
   const { isAuthenticated, user } = useAuth()
+
+  const [showEntryLoader, setShowEntryLoader] = useState(
+    () => getDashboardEntryLoaderState(DASHBOARD_ENTRY_LOADER_MS).shouldShow,
+  )
+
+  useEffect(() => {
+    if (!isAuthenticated || !showEntryLoader) return
+    const remainingMs = beginDashboardEntryLoader(DASHBOARD_ENTRY_LOADER_MS)
+    if (remainingMs <= 0) {
+      completeDashboardEntryLoader()
+      setShowEntryLoader(false)
+      return
+    }
+    const timerId = window.setTimeout(() => {
+      completeDashboardEntryLoader()
+      setShowEntryLoader(false)
+    }, remainingMs)
+    return () => {
+      window.clearTimeout(timerId)
+    }
+  }, [isAuthenticated, showEntryLoader])
+
   if (!isAuthenticated) return <Navigate to="/login" replace />
+  if (showEntryLoader) return <ScreenLoader />
 
   return (
     <main className="layout">
-
       <Menu />
       <section className="page">
         <section className="card">
@@ -43,4 +65,4 @@ function Profile() {
   )
 }
 
-export default Profile;
+export default Profile
