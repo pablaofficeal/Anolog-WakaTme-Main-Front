@@ -25,7 +25,7 @@ const getUserName = (user: AuthUser | null) => {
   return typeof name === 'string' && name.trim() ? name : 'User'
 }
 
-function Dashboard() {
+function Profile() {
   const { isAuthenticated, user } = useAuth()
   const { error: langError, isLoading: langLoading, stats } = useLanguageStatsData(isAuthenticated)
   const {
@@ -65,9 +65,9 @@ function Dashboard() {
   if (!isAuthenticated) return <Navigate to="/login" replace />
   if (showEntryLoader) return <ScreenLoader />
 
-}
-function Profile() {
-    const { user } = useAuth()
+
+    const { isAuthenticated, user } = useAuth()
+    if (!isAuthenticated) return <Navigate to="/login" replace />
     return (
         <>
             <Menu />
