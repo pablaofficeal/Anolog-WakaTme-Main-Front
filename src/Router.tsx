@@ -9,6 +9,7 @@ import OAuthProviderCallback from './pages/OAuthProviderCallback'
 import React from 'react'
 import { resetDashboardEntryLoader } from './lib/dashboardEntryLoader'
 import Profile from './pages/Profile'
+import PluginAuth from './pages/PluginAuth'
 
 const isDashboardRoute = (pathname: string) =>
     pathname === '/dashboard' || pathname.startsWith('/dashboard/')
@@ -47,6 +48,7 @@ function Router() {
                     }
                 />
                 <Route path="/profile" element={<Profile />} />
+                <Route path="/plugin-auth" element={<PluginAuth />} />
                 <Route path="*" element={<Navigate replace to="/" />} />
             </Routes>
         </>

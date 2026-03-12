@@ -21,10 +21,13 @@ function Login() {
     const [isLoading, setIsLoading] = useState(false)
 
     useEffect(() => {
+        const params = new URLSearchParams(location.search)
+        const redirectTarget = params.get('redirect') || '/dashboard'
+
         if (isAuthenticated) {
-            navigate('/dashboard', { replace: true })
+            navigate(redirectTarget, { replace: true })
         }
-    }, [isAuthenticated, navigate])
+    }, [isAuthenticated, location.search, navigate])
 
     useEffect(() => {
         const params = new URLSearchParams(location.search)
@@ -59,7 +62,8 @@ function Login() {
             return
         }
 
-        navigate('/dashboard', { replace: true })
+        const redirectTarget = new URLSearchParams(location.search).get('redirect') || '/dashboard'
+        navigate(redirectTarget, { replace: true })
     }
 
     const handleOAuth = async (provider: OAuthProvider) => {

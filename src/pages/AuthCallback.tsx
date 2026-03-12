@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { AUTH_COOKIE_MAX_AGE, type AuthUser } from '../lib/useAuth'
 import { apiFetch, getErrorMessage, setCookie } from '../lib/useApi'
+import { consumePostAuthRedirect } from '../lib/postAuthRedirect'
 
 const getIsSecure = () =>
   typeof window !== 'undefined' && window.location.protocol === 'https:'
@@ -23,6 +24,8 @@ function AuthCallback() {
     const finalizeAuthorization = async () => {
       const searchParams = new URLSearchParams(location.search)
       const token = searchParams.get('token')
+      const redirectParam = searchParams.get('redirect')
+      const redirectTarget = redirectParam || consumePostAuthRedirect() || '/dashboard'
 
       if (!token) {
         if (isActive) {
@@ -49,7 +52,7 @@ function AuthCallback() {
         } catch {
         }
 
-        window.location.replace('/dashboard')
+        window.location.replace(redirectTarget)
       } catch (authError) {
         if (isActive) {
           setError(getErrorMessage(authError, 'Error during authorization'))
@@ -84,7 +87,7 @@ function AuthCallback() {
       <section className="auth-callback-card">
         <div className="spinner-large" />
         <h1>Authorization successful</h1>
-        <p>Saving your session and redirecting to dashboard...</p>
+        <p>Saving your session and redirecting...</p>
       </section>
     </main>
   )
