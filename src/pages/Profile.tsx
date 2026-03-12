@@ -15,6 +15,7 @@ import ProfileAvatarCard from '../components/profile/ProfileAvatarCard'
 import ProfileLeftStats from '../components/profile/ProfileLeftStats'
 import ProfileInfoTable from '../components/profile/ProfileInfoTable'
 import ProfileDangerZone from '../components/profile/ProfileDangerZone'
+import ProfileTopCoderBanner from '../components/profile/ProfileTopCoderBanner'
 
 function Profile() {
   const { isAuthenticated } = useAuth()
@@ -37,6 +38,7 @@ function Profile() {
     uploadAvatar,
     userInitials,
     userLabel,
+    topCoderData,
   } = useProfileData()
 
   const [showEntryLoader, setShowEntryLoader] = useState(
@@ -95,6 +97,8 @@ function Profile() {
                 registrationDate={formatDate(userLabel.createdAt)}
                 totalTimeText={formatTime(stats?.totalTime ?? 0)}
               />
+
+              <ProfileTopCoderBanner data={topCoderData} />
 
               <ProfileDangerZone
                 deleteStatus={deleteStatus}

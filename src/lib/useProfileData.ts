@@ -60,6 +60,13 @@ export const useProfileData = () => {
 
   const [deleteStatus, setDeleteStatus] = useState<DeleteAccountStatus>('none')
   const [isDeletingAccount, setIsDeletingAccount] = useState(false)
+  const [topCoderData, setTopCoderData] = useState<{
+    duration: string
+    linesOfCode: number
+    medalLabel: string
+    medalPlace: 1 | 2 | 3
+    topLanguage: string
+  } | null>(null)
 
   const userLabel = useMemo(() => {
     const record = (user ?? {}) as Record<string, unknown>
@@ -91,6 +98,42 @@ export const useProfileData = () => {
     if (raw.startsWith('http')) return raw
     return `${getBackendUrl()}${raw.startsWith('/') ? raw : `/${raw}`}`
   }, [])
+
+  const checkTopCoderStatus = useCallback(async () => {
+    try {
+      const result = await apiFetch<unknown>('/v2/api/leaderboard/main/api/top', { method: 'GET' })
+
+      if (!Array.isArray(result) || userLabel.id == null) {
+        setTopCoderData(null)
+        return
+      }
+
+      const placeIndex = result.findIndex((entry) => {
+        if (!entry || typeof entry !== 'object') return false
+        const record = entry as Record<string, unknown>
+        const userIdRaw = record.userId ?? record.user_id
+        return Number(userIdRaw) === Number(userLabel.id)
+      })
+
+      if (placeIndex < 0 || placeIndex > 2) {
+        setTopCoderData(null)
+        return
+      }
+
+      const entry = result[placeIndex] as Record<string, unknown>
+      const medalPlace = (placeIndex + 1) as 1 | 2 | 3
+
+      setTopCoderData({
+        medalPlace,
+        medalLabel: medalPlace === 1 ? '1st Place' : medalPlace === 2 ? '2nd Place' : '3rd Place',
+        duration: getStringField(entry.duration_text),
+        linesOfCode: Number(entry.lines_of_code) || 0,
+        topLanguage: getStringField(entry.top_language),
+      })
+    } catch {
+      setTopCoderData(null)
+    }
+  }, [apiFetch, userLabel.id])
 
   const refreshDeleteStatus = useCallback(async () => {
     try {
@@ -143,6 +186,7 @@ export const useProfileData = () => {
       }
 
       await refreshDeleteStatus()
+      await checkTopCoderStatus()
     } catch (err) {
       setError(getErrorMessage(err, 'Failed to load profile'))
     } finally {
@@ -263,9 +307,9 @@ export const useProfileData = () => {
     startDeleteAccount,
     stats,
     stopDeleteAccount,
+    topCoderData,
     uploadAvatar,
     userInitials,
     userLabel,
   }
 }
-
