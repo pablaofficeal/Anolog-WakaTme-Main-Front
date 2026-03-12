@@ -11,6 +11,7 @@ export const useLanguageStatsData = (enabled = true) => {
   const [stats, setStats] = useState<NormalizedLanguageStats | null>(null)
   const hasLoaded = useRef(false)
   const isFetching = useRef(false)
+  const lastWsRefreshAt = useRef(0)
 
   useEffect(() => {
     if (!enabled) {
@@ -22,6 +23,14 @@ export const useLanguageStatsData = (enabled = true) => {
       isFetching.current = true
 
       const silent = hasLoaded.current && wsTick > 0
+      if (silent) {
+        const now = Date.now()
+        if (now - lastWsRefreshAt.current < 10_000) {
+          isFetching.current = false
+          return
+        }
+        lastWsRefreshAt.current = now
+      }
       if (!silent) {
         setIsLoading(true)
       }

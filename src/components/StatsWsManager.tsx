@@ -12,7 +12,6 @@ const getWsBase = () => {
 function StatsWsManager() {
   const wsRef = useRef<WebSocket | null>(null)
   const reconnectTimerRef = useRef<number | null>(null)
-  const keepAliveTimerRef = useRef<number | null>(null)
   const isConnectingRef = useRef(false)
   const isDisposedRef = useRef(false)
   const lastTokenRef = useRef<string | null>(null)
@@ -27,11 +26,6 @@ function StatsWsManager() {
       if (reconnectTimerRef.current) {
         window.clearTimeout(reconnectTimerRef.current)
         reconnectTimerRef.current = null
-      }
-
-      if (keepAliveTimerRef.current) {
-        window.clearInterval(keepAliveTimerRef.current)
-        keepAliveTimerRef.current = null
       }
 
       const ws = wsRef.current
@@ -106,17 +100,6 @@ function StatsWsManager() {
         }
       }
 
-      if (keepAliveTimerRef.current) {
-        window.clearInterval(keepAliveTimerRef.current)
-      }
-
-      keepAliveTimerRef.current = window.setInterval(() => {
-        const current = wsRef.current
-        if (current && current.readyState === WebSocket.OPEN) {
-          current.send(JSON.stringify({ type: 'ping' }))
-        }
-      }, 30000)
-
       ws.onerror = (error) => {
         // eslint-disable-next-line no-console
         console.error('WebSocket: Connection error:', error)
@@ -124,11 +107,6 @@ function StatsWsManager() {
 
       ws.onclose = (event) => {
         isConnectingRef.current = false
-
-        if (keepAliveTimerRef.current) {
-          window.clearInterval(keepAliveTimerRef.current)
-          keepAliveTimerRef.current = null
-        }
 
         wsRef.current = null
 
@@ -145,6 +123,8 @@ function StatsWsManager() {
 
     const tokenPoll = window.setInterval(() => {
       if (isDisposedRef.current) return
+      if (isConnectingRef.current) return
+      if (reconnectTimerRef.current) return
 
       const token = getCookie('auth_token')
       const ws = wsRef.current

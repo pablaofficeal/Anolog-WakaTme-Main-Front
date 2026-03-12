@@ -16,6 +16,7 @@ export const useActivityData = (enabled = true) => {
   const [selectedPeriod, setSelectedPeriod] = useState('week')
   const hasLoaded = useRef(false)
   const isFetching = useRef(false)
+  const lastWsRefreshAt = useRef(0)
 
   const load = async (period: string, silent = false) => {
     if (isFetching.current) return
@@ -58,6 +59,13 @@ export const useActivityData = (enabled = true) => {
   useEffect(() => {
     if (!enabled) return
     const silent = hasLoaded.current && wsTick > 0
+    if (silent) {
+      const now = Date.now()
+      if (now - lastWsRefreshAt.current < 10_000) {
+        return
+      }
+      lastWsRefreshAt.current = now
+    }
     void load(selectedPeriod, silent)
   }, [enabled, selectedPeriod, wsTick])
 
