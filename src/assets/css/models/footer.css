@@ -1,8 +1,8 @@
 .site-footer {
-  margin-top: auto;
   padding: 48px 24px 24px;
   border-top: 1px solid var(--form-border);
   background: var(--form-bg);
+  /*хуярим footer в самый ныз страници*/
 }
 
 .site-footer__inner {

@@ -27,58 +27,20 @@ const getUserName = (user: AuthUser | null) => {
 
 function Profile() {
   const { isAuthenticated, user } = useAuth()
-  const { error: langError, isLoading: langLoading, stats } = useLanguageStatsData(isAuthenticated)
-  const {
-    data: activityData,
-    error: activityError,
-    isLoading: activityLoading,
-    selectedPeriod: activityPeriod,
-    changePeriod: changeActivityPeriod,
-  } = useActivityData(isAuthenticated)
-  const {
-    data: timeData,
-    error: timeError,
-    isLoading: timeLoading,
-    selectedPeriod: timePeriod,
-    changePeriod: changeTimePeriod,
-  } = useTimeData(isAuthenticated)
-
-  const [showEntryLoader, setShowEntryLoader] = useState(
-    () => getDashboardEntryLoaderState(DASHBOARD_ENTRY_LOADER_MS).shouldShow,
-  )
-
-  useEffect(() => {
-    if (!isAuthenticated || !showEntryLoader) return
-    const remainingMs = beginDashboardEntryLoader(DASHBOARD_ENTRY_LOADER_MS)
-    if (remainingMs <= 0) {
-      completeDashboardEntryLoader()
-      setShowEntryLoader(false)
-      return
-    }
-    const timerId = window.setTimeout(() => {
-      completeDashboardEntryLoader()
-      setShowEntryLoader(false)
-    }, remainingMs)
-    return () => { window.clearTimeout(timerId) }
-  }, [isAuthenticated, showEntryLoader])
-
   if (!isAuthenticated) return <Navigate to="/login" replace />
-  if (showEntryLoader) return <ScreenLoader />
 
+  return (
+    <main className="layout">
 
-    const { isAuthenticated, user } = useAuth()
-    if (!isAuthenticated) return <Navigate to="/login" replace />
-    return (
-        <>
-            <Menu />
-            <section className="page">
-                <section className="card">
-                    <h1>Profile {getUserName(user)}</h1>
-                </section>
-            </section>
-            <Footer />
-        </>
-    );
+      <Menu />
+      <section className="page">
+        <section className="card">
+          <h1>Profile {getUserName(user)}</h1>
+        </section>
+      </section>
+      <Footer />
+    </main>
+  )
 }
 
 export default Profile;
