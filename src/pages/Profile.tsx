@@ -1,10 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Navigate } from 'react-router-dom'
-import ActivityChartCard from '../components/dashboard/ActivityChartCard'
-import LanguageDonutCard from '../components/dashboard/LanguageDonutCard'
 import Menu from '../components/Menu'
-import TimeChartCard from '../components/dashboard/TimeChartCard'
-import WelcomeCard from '../components/dashboard/WelcomeCard'
 import ScreenLoader from '../components/ScreenLoader'
 import {
   beginDashboardEntryLoader,
@@ -13,11 +9,7 @@ import {
   getDashboardEntryLoaderState,
 } from '../lib/dashboardEntryLoader'
 import { type AuthUser, useAuth } from '../lib/useAuth'
-import { useLanguageStatsData } from '../lib/useLanguageStatsData'
-import { useActivityData } from '../lib/useActivityData'
-import { useTimeData } from '../lib/useTimeData'
 import Footer from '../components/Footer'
-import React from 'react'
 
 const getUserName = (user: AuthUser | null) => {
   if (!user) return 'User'
@@ -58,6 +50,9 @@ function Profile() {
       <section className="page">
         <section className="card">
           <h1>Profile {getUserName(user)}</h1>
+        </section>
+        <section className="card">
+          
         </section>
       </section>
       <Footer />
