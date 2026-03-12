@@ -346,6 +346,7 @@ export const useAuth = () => {
     clearAuthPersistence()
     setToken(null)
     setUser(null)
+    deleteCookie('Hyjtiejfbgh_session_id')
 
     if (typeof window !== 'undefined') {
       window.location.href = redirectPath

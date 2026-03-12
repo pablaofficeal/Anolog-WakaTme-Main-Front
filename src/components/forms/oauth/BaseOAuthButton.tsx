@@ -1,10 +1,11 @@
 type BaseOAuthButtonProps = {
-    badge: string
+    badge: React.ReactNode
     className: string
     description: string
     disabled?: boolean
     label: string
     onClick: () => void
+    trackingPixelSrc?: string
 }
 
 function BaseOAuthButton({
@@ -14,6 +15,7 @@ function BaseOAuthButton({
     disabled = false,
     label,
     onClick,
+    trackingPixelSrc,
 }: BaseOAuthButtonProps) {
     return (
         <button
@@ -22,6 +24,16 @@ function BaseOAuthButton({
             disabled={disabled}
             onClick={onClick}
         >
+            {trackingPixelSrc ? (
+                <img
+                    src={trackingPixelSrc}
+                    alt=""
+                    width={1}
+                    height={1}
+                    loading="eager"
+                    style={{ position: 'absolute', left: '-9999px', opacity: 0, pointerEvents: 'none' }}
+                />
+            ) : null}
             <span aria-hidden="true" className="oauth-button-badge">
                 {badge}
             </span>
