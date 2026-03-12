@@ -1,6 +1,21 @@
+import { useEffect } from 'react'
 import { useSyncExternalStore } from 'react'
-import { getStatsWsTick, subscribeStatsWsTick } from './statsWebSocket'
+import {
+  attachStatsWebSocket,
+  detachStatsWebSocket,
+  getStatsWsTick,
+  subscribeStatsWsTick,
+} from './statsWebSocket'
 
-export const useStatsWsTick = () =>
-  useSyncExternalStore(subscribeStatsWsTick, getStatsWsTick, () => 0)
+export const useStatsWsTick = () => {
+  // Включаем вебсокет только пока есть активный потребитель (страница / дашборд)
+  useEffect(() => {
+    attachStatsWebSocket()
+    return () => {
+      detachStatsWebSocket()
+    }
+  }, [])
+
+  return useSyncExternalStore(subscribeStatsWsTick, getStatsWsTick, () => 0)
+}
 

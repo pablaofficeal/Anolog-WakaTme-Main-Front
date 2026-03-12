@@ -4,6 +4,8 @@ let ws: WebSocket | null = null
 let reconnectTimeout: number | null = null
 let isConnecting = false
 let keepAliveInterval: number | null = null
+let tokenPollInterval: number | null = null
+let activeConsumers = 0
 
 type Listener = () => void
 
@@ -55,7 +57,7 @@ const cleanupInternal = () => {
     keepAliveInterval = null
   }
 
-  if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
+  if (ws && ws.readyState === WebSocket.OPEN) {
     ws.close(1000, 'App unmounted')
   }
   ws = null
@@ -151,12 +153,9 @@ export const connectStatsWebSocket = () => {
   }
 }
 
-export const initStatsWebSocket = () => {
-  if (typeof window === 'undefined') return
-
-  connectStatsWebSocket()
-
-  const tokenPoll = window.setInterval(() => {
+const startTokenPoll = () => {
+  if (tokenPollInterval != null) return
+  tokenPollInterval = window.setInterval(() => {
     const token = getCookie('auth_token')
     if (!token) {
       cleanupInternal()
@@ -166,15 +165,32 @@ export const initStatsWebSocket = () => {
       connectStatsWebSocket()
     }
   }, 5000)
-
-  window.addEventListener(
-    'beforeunload',
-    () => {
-      window.clearInterval(tokenPoll)
-      cleanupInternal()
-    },
-    { once: true },
-  )
 }
 
+const stopTokenPoll = () => {
+  if (tokenPollInterval != null) {
+    window.clearInterval(tokenPollInterval)
+    tokenPollInterval = null
+  }
+}
+
+export const attachStatsWebSocket = () => {
+  if (typeof window === 'undefined') return
+
+  activeConsumers += 1
+  if (activeConsumers === 1) {
+    connectStatsWebSocket()
+    startTokenPoll()
+  }
+}
+
+export const detachStatsWebSocket = () => {
+  if (typeof window === 'undefined') return
+
+  activeConsumers = Math.max(0, activeConsumers - 1)
+  if (activeConsumers === 0) {
+    stopTokenPoll()
+    cleanupInternal()
+  }
+}
 

@@ -56,7 +56,7 @@ export const useLanguageStatsData = (enabled = true) => {
     }
 
     void loadLanguageStats()
-  }, [enabled, getLanguageStats, wsTick])
+  }, [enabled, wsTick])
 
   return {
     error,
