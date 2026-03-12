@@ -1,4 +1,6 @@
+import React from 'react';
 import BaseOAuthButton from './BaseOAuthButton'
+import githubIcon from '../../../assets/icon/icon-github.png'
 
 type GithubButtonProps = {
     disabled?: boolean
@@ -8,15 +10,9 @@ type GithubButtonProps = {
 function GithubButton({ disabled = false, onClick }: GithubButtonProps) {
     return (
         <>
-            <img src="" alt="" />
-            <BaseOAuthButton
-                className="oauth-button-github"
-                description="Continue with your developer profile"
-                disabled={disabled}
-                label="GitHub"
-                onClick={onClick} badge={''} />
-        </>
-    )
+    <BaseOAuthButton badge={<img className="oauth-button-badge-icon" src={githubIcon} alt="GitHub" />} className="oauth-button-github" description="Continue with your developer profile" disabled={disabled} label="GitHub" onClick={onClick} />
+    </>
+  );
 }
 
-export default GithubButton
+export default GithubButton;

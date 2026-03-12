@@ -1,4 +1,5 @@
 import BaseOAuthButton from './BaseOAuthButton'
+import telegramIcon from '../../../assets/icon/icon-telegram.png'
 
 type TelegramButtonProps = {
     disabled?: boolean
@@ -8,7 +9,7 @@ type TelegramButtonProps = {
 function TelegramButton({ disabled = false, onClick }: TelegramButtonProps) {
     return (
         <BaseOAuthButton
-            badge="TG"
+            badge={<img className="oauth-button-badge-icon" src={telegramIcon} alt="Telegram" />}
             className="oauth-button-telegram"
             description="Authorize through Telegram messenger"
             disabled={disabled}
