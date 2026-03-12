@@ -1,226 +1,248 @@
 .auth-page {
-  min-height: 100vh;
-  background-color: var(--bg-primary);
+    min-height: 100vh;
+    background: var(--bg-color);
 }
 
-.navbar {
-  border-bottom: 1px solid var(--border-color);
-  background: var(--bg-card);
+/* Keep styles scoped to plugin auth only to avoid overriding global navbar/buttons. */
+.auth-page .auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 44px 20px 56px;
 }
 
-.navbar-content {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-  height: 64px;
-  display: flex;
-  align-items: center;
+.auth-page .auth-card {
+    width: min(100%, 520px);
+    padding: 40px 36px;
+    border-radius: 22px;
+    background: var(--form-bg);
+    border: 1px solid var(--form-border);
+    box-shadow:
+        0 0 30px var(--accent-shadow),
+        0 0 60px rgba(0, 0, 0, 0.22);
 }
 
-.navbar-brand {
-  display: flex;
-  align-items: center;
-  font-weight: 700;
-  font-size: 1.2rem;
-  color: var(--text-primary);
-  text-decoration: none;
+.auth-page .auth-title {
+    color: var(--fg-color);
+    font-family: "Raleway", sans-serif;
+    font-size: 1.55rem;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.02em;
+    margin-bottom: 26px;
 }
 
-.auth-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 40px 20px;
+.auth-page .auth-description {
+    color: rgba(225, 225, 230, 0.72);
+    font-family: "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+    text-align: center;
+    margin: 0 0 22px;
 }
 
-.auth-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius-lg);
-  padding: 40px;
-  width: 100%;
-  max-width: 480px;
-  box-shadow: var(--shadow-xl);
+.auth-page .oauth-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
-.auth-title {
-  font-size: 1.8rem;
-  font-weight: 700;
-  text-align: center;
-  margin-bottom: 32px;
-  color: var(--text-primary);
+.auth-page .btn.btn-oauth {
+    width: 100%;
+    min-height: 56px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1px solid var(--form-border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--fg-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease;
 }
 
-.auth-description {
-  text-align: center;
-  color: var(--text-secondary);
-  margin-bottom: 24px;
-  line-height: 1.6;
+.auth-page .btn.btn-oauth:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: var(--accent-border);
+    background: var(--accent-bg-hover);
+    box-shadow:
+        0 0 0 3px var(--accent-shadow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 
-.code-display {
-  background: var(--bg-primary);
-  border: 2px dashed var(--border-color);
-  border-radius: var(--border-radius);
-  padding: 20px;
-  text-align: center;
-  margin-bottom: 24px;
+.auth-page .btn.btn-oauth:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none;
+    box-shadow: none;
 }
 
-.code-label {
-  display: block;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  margin-bottom: 8px;
+.auth-page .btn.btn-oauth img {
+    width: 20px;
+    height: 20px;
 }
 
-.code-value {
-  font-size: 2.2rem;
-  font-weight: 700;
-  letter-spacing: 4px;
-  color: var(--color-primary);
+.auth-page .auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0;
+    color: rgba(225, 225, 230, 0.45);
+    font-family: "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
 }
 
-.oauth-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.auth-page .auth-divider::before,
+.auth-page .auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--form-border);
 }
 
-.btn-oauth {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 12px;
-  border: 1px solid var(--border-color);
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  border-radius: var(--border-radius);
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
+.auth-page .btn.btn-primary {
+    width: 100%;
+    min-height: 52px;
+    border-radius: 14px;
+    background: var(--accent-color);
+    color: #0e0e10;
 }
 
-.btn-oauth:hover {
-  background: var(--bg-card-hover);
-  transform: translateY(-2px);
+.auth-page .btn.btn-primary:hover:not(:disabled) {
+    background: var(--accent-secondary);
+    box-shadow: 0 0 18px var(--accent-shadow);
 }
 
-.btn-github {
-  background: #24292e;
-  color: white;
-  border: none;
+.auth-page .btn.btn-secondary.btn-block {
+    width: 100%;
+    justify-content: center;
 }
 
-.btn-google {
-  background: white;
-  color: #444;
-  border: 1px solid #ddd;
+.auth-page .user-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 8px 0 18px;
+    padding: 14px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.auth-divider {
-  display: flex;
-  align-items: center;
-  margin: 24px 0;
-  color: var(--text-muted);
+.auth-page .user-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 16px;
+    border: 1px solid rgba(77, 158, 247, 0.18);
+    object-fit: cover;
 }
 
-.auth-divider::before,
-.auth-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--border-color);
+.auth-page .user-name {
+    color: var(--fg-color);
+    font-family: "Raleway", sans-serif;
+    font-size: 0.98rem;
+    font-weight: 800;
 }
 
-.auth-divider span {
-  padding: 0 12px;
-  font-size: 0.9rem;
+.auth-page .user-email {
+    color: rgba(225, 225, 230, 0.55);
+    font-family: "Segoe UI", sans-serif;
+    font-size: 12px;
 }
 
-.user-info {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
-  padding: 16px;
-  background: var(--bg-primary);
-  border-radius: var(--border-radius);
+.auth-page .code-display {
+    margin: 0 0 18px;
+    padding: 16px;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at top, rgba(77, 158, 247, 0.14), transparent 55%),
+        rgba(255, 255, 255, 0.03);
+    border: 1px dashed rgba(77, 158, 247, 0.35);
+    text-align: center;
 }
 
-.user-avatar {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  object-fit: cover;
+.auth-page .code-label {
+    display: block;
+    color: rgba(225, 225, 230, 0.6);
+    font-family: "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
 }
 
-.user-details {
-  display: flex;
-  flex-direction: column;
+.auth-page .code-value {
+    color: var(--fg-color);
+    font-family: "Raleway", sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 0.3em;
 }
 
-.user-name {
-  font-weight: 600;
-  color: var(--text-primary);
+.auth-page .success-section {
+    text-align: center;
 }
 
-.user-email {
-  font-size: 0.85rem;
-  color: var(--text-muted);
+.auth-page .success-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 22px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 18px;
+    background: rgba(125, 231, 171, 0.16);
+    border: 1px solid rgba(125, 231, 171, 0.26);
+    color: #7de7ab;
+    font-size: 34px;
+    font-weight: 900;
 }
 
-.success-section {
-  text-align: center;
+.auth-page .success-title {
+    color: var(--fg-color);
+    font-family: "Raleway", sans-serif;
+    font-size: 1.2rem;
+    font-weight: 900;
+    margin-bottom: 10px;
 }
 
-.success-icon {
-  width: 64px;
-  height: 64px;
-  background: var(--color-success-bg, #22c55e);
-  color: white;
-  font-size: 32px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 24px;
+.auth-page .alert.alert-error {
+    margin-top: 18px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: rgba(255, 142, 142, 0.08);
+    border: 1px solid rgba(255, 142, 142, 0.18);
+    color: #ff8e8e;
+    font-family: "Segoe UI", sans-serif;
+    font-size: 13px;
+    text-align: center;
 }
 
-.success-title {
-  margin-bottom: 12px;
+.auth-page .loader-inline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
 }
 
-.alert-error {
-  margin-top: 24px;
-  padding: 12px;
-  background: rgba(239, 68, 68, 0.1);
-  color: #ef4444;
-  border-radius: var(--border-radius);
-  text-align: center;
-  font-size: 0.9rem;
+.auth-page .spinner-small {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(14, 14, 16, 0.2);
+    border-top-color: rgba(14, 14, 16, 0.7);
+    border-radius: 50%;
+    animation: plugin-auth-spin 0.8s linear infinite;
 }
 
-.loader-inline {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+@keyframes plugin-auth-spin {
+    to {
+        transform: rotate(360deg);
+    }
 }
-
-.spinner-small {
-  width: 18px;
-  height: 18px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: white;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
