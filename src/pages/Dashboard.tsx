@@ -17,6 +17,7 @@ import { useLanguageStatsData } from '../lib/useLanguageStatsData'
 import { useActivityData } from '../lib/useActivityData'
 import { useTimeData } from '../lib/useTimeData'
 import Footer from '../components/Footer'
+import React from 'react'
 
 const getUserName = (user: AuthUser | null) => {
   if (!user) return 'User'

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { type AuthUser, useAuth } from '../lib/useAuth';
 import { getUserAvatar } from '../lib/user-avatar';
 import UserInfoMenu from './UserInfoMenu';
+import React from 'react';
 
 
 const getUserName = (user: AuthUser | null) => {
@@ -107,6 +108,13 @@ function Menu() {
               onClick={closeMobile}
             >
               Dashboard
+            </Link>
+            <Link
+              to="/profile"
+              className={`nav-link ${isActive('/profile') ? 'active' : ''}`}
+              onClick={closeMobile}
+            >
+              Profile
             </Link>
 
             <UserInfoMenu />
