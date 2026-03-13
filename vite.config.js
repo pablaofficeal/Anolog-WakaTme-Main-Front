@@ -44,6 +44,19 @@ export default defineConfig(({ mode }) => {
       cssCodeSplit: true,
       rollupOptions: {
         output: {
+          entryFileNames: 'analogwakatime/static/js/[name]-[hash].js',
+          chunkFileNames: 'analogwakatime/static/js/[name]-[hash].js',
+          assetFileNames: assetInfo => {
+            const ext = assetInfo.name?.split('.').pop()?.toLowerCase() ?? ''
+            if (ext === 'css') return 'analogwakatime/static/css/[name]-[hash][extname]'
+            if (['png', 'jpg', 'jpeg', 'gif', 'svg', 'webp', 'avif'].includes(ext)) {
+              return 'analogwakatime/static/main-media/[name]-[hash][extname]'
+            }
+            if (['woff', 'woff2', 'ttf', 'otf', 'eot'].includes(ext)) {
+              return 'analogwakatime/static/main-fonts/[name]-[hash][extname]'
+            }
+            return 'analogwakatime/static/main-assets/[name]-[hash][extname]'
+          },
           manualChunks(id) {
             if (id.includes('node_modules')) {
               if (id.includes('react-router')) return 'router'
