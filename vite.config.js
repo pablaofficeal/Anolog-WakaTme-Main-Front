@@ -40,5 +40,30 @@ export default defineConfig(({ mode }) => {
     preview: {
       allowedHosts: ALLOWED_HOSTS,
     },
+    build: {
+      cssCodeSplit: true,
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('node_modules')) {
+              if (id.includes('react-router')) return 'router'
+              if (id.includes('react')) return 'react'
+              if (id.includes('echarts')) return 'echarts'
+              return 'vendor'
+            }
+
+            if (id.includes('/src/pages/')) {
+              const match = id.split('/src/pages/')[1]?.split('/')[0]
+              return match ? `page-${match.toLowerCase()}` : null
+            }
+
+            if (id.includes('/src/components/')) return 'components'
+            if (id.includes('/src/lib/')) return 'lib'
+
+            return null
+          },
+        },
+      },
+    },
   }
 })
