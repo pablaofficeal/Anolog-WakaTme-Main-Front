@@ -1,3 +1,7 @@
+import FootersText from './contents/footers/FootersText'
+import FootersLogo from './contents/footers/FootersLogo'
+import FooterTesxt from './contents/footers/FootesTesxt'
+
 const footerLinks = [
   {
     href: 'https://marketplace.visualstudio.com/items?itemName=pablaofficeals.analog-wakatime',
@@ -27,10 +31,8 @@ function Footer() {
       <div className="site-footer__inner">
         <div className="site-footer__top">
           <div className="site-footer__brand-col">
-            <span className="site-footer__logo">Analog WakaTime</span>
-            <p className="site-footer__tagline">
-              Track your coding activity.<br />Stay focused. Ship more.
-            </p>
+            <FootersLogo /> 
+            <FooterTesxt />
           </div>
           <nav className="site-footer__nav">
             {footerLinks.map((link) => (
@@ -47,7 +49,7 @@ function Footer() {
           </nav>
         </div>
         <div className="site-footer__bottom">
-          <span>© {new Date().getFullYear()} Analog WakaTime. All rights reserved.</span>
+          <FootersText />
         </div>
       </div>
     </footer>
