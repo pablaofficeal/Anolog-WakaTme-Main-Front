@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import './assets/css/main.css'
 import React from 'react'
 import Menu from './components/Menu'
 import './lib/logo2'

@@ -40,43 +40,5 @@ export default defineConfig(({ mode }) => {
     preview: {
       allowedHosts: ALLOWED_HOSTS,
     },
-    build: {
-      cssCodeSplit: true,
-      rollupOptions: {
-        output: {
-          entryFileNames: 'analogwakatime/static/js/[name]-[hash].js',
-          chunkFileNames: 'analogwakatime/static/js/[name]-[hash].js',
-          assetFileNames: assetInfo => {
-            const ext = assetInfo.name?.split('.').pop()?.toLowerCase() ?? ''
-            if (ext === 'css') return 'analogwakatime/static/css/[name]-[hash][extname]'
-            if (['png', 'jpg', 'jpeg', 'gif', 'svg', 'webp', 'avif'].includes(ext)) {
-              return 'analogwakatime/static/main-media/[name]-[hash][extname]'
-            }
-            if (['woff', 'woff2', 'ttf', 'otf', 'eot'].includes(ext)) {
-              return 'analogwakatime/static/main-fonts/[name]-[hash][extname]'
-            }
-            return 'analogwakatime/static/main-assets/[name]-[hash][extname]'
-          },
-          manualChunks(id) {
-            if (id.includes('node_modules')) {
-              if (id.includes('react-router')) return 'router'
-              if (id.includes('react')) return 'react'
-              if (id.includes('echarts')) return 'echarts'
-              return 'vendor'
-            }
-
-            if (id.includes('/src/pages/')) {
-              const match = id.split('/src/pages/')[1]?.split('/')[0]
-              return match ? `page-${match.toLowerCase()}` : null
-            }
-
-            if (id.includes('/src/components/')) return 'components'
-            if (id.includes('/src/lib/')) return 'lib'
-
-            return null
-          },
-        },
-      },
-    },
   }
 })
