@@ -5,7 +5,6 @@ import flashIcon from '../assets/icon/icon-flash.png'
 import PluginAuthAuthorizeSection from '../components/pluginAuth/PluginAuthAuthorizeSection'
 import PluginAuthErrorAlert from '../components/pluginAuth/PluginAuthErrorAlert'
 import PluginAuthLoginSection from '../components/pluginAuth/PluginAuthLoginSection'
-import PluginAuthNavbar from '../components/pluginAuth/PluginAuthNavbar'
 import PluginAuthSuccessSection from '../components/pluginAuth/PluginAuthSuccessSection'
 import { usePluginAuth } from '../lib/usePluginAuth'
 import Footer from '../components/Footer' 
@@ -24,7 +23,6 @@ function PluginAuth() {
     <>
     <Menu />
     <div className="auth-page">
-      <PluginAuthNavbar brandIconSrc={flashIcon} />
 
       <div className="auth-container">
         <div className="auth-card">
