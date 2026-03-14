@@ -5,6 +5,7 @@ import './lib/logo2'
 import './lib/logo'
 import Loader from './components/ScreenLoader'
 import Footer from './components/Footer'
+import ImpAllText from './components/contents/ImpAllText'
 
 
 
@@ -14,7 +15,7 @@ function App() {
         <Menu />
       <section className="page">
         <section className="card">
-          <h1>Analog-WakaTime</h1>
+          <ImpAllText />
         </section>
         <section className="card">
           <h1>Version V4</h1>

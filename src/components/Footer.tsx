@@ -12,7 +12,7 @@ const footerLinks = [
     label: 'Telegram',
   },
   {
-    href: 'https://analogwakatime.com/privacy-policy',
+    href: '/privacy-policy',
     label: 'Privacy Policy',
   },
 ]

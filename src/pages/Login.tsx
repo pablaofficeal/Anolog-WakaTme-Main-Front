@@ -10,6 +10,8 @@ import { getAuthErrorMessage } from '../lib/getAuthErrorMessage'
 import { type OAuthProvider, useAuth } from '../lib/useAuth'
 import { useExternalTracker } from '../lib/useExternalTracker'
 import '../lib/logo'
+import Footer from '../components/Footer'
+
 
 function Login() {
     useExternalTracker()
@@ -106,6 +108,7 @@ function Login() {
                     </p>
                 </form>
             </div>
+            <Footer />
         </>
     )
 }

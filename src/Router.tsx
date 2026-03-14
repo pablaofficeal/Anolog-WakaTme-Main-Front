@@ -13,6 +13,7 @@ const AuthCallback = lazy(() => import('./pages/AuthCallback'))
 const OAuthProviderCallback = lazy(() => import('./pages/OAuthProviderCallback'))
 const Profile = lazy(() => import('./pages/Profile'))
 const PluginAuth = lazy(() => import('./pages/PluginAuth'))
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 
 const isDashboardRoute = (pathname: string) =>
     pathname === '/dashboard' || pathname.startsWith('/dashboard/')
@@ -45,6 +46,7 @@ function Router() {
                     <Route path="/api/auth/:provider/callback" element={<OAuthProviderCallback />} />
                     <Route path="/dashboard" element={<Dashboard />} />
                     <Route path="/login" element={<Login />} />
+                    <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                     <Route
                         path="/register"
                         element={
