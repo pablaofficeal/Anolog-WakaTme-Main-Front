@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Ink:wght@100..900&display=swap');
 
 
 h1 {
@@ -15,4 +16,23 @@ h1 {
     font-size: 35px;
     color: var(--fg-color);
     font-family: "Raleway", sans-serif;
+}
+.main-tesxt h2 {
+    text-align: left;
+    color: var(--fg-color);
+    font-size: 18px;
+    margin-bottom: 30px;
+    margin-left: 50px;
+    font-family: "Bitcount Ink", sans-serif;
+    font-variation-settings:
+    "slnt" 0,
+    "CRSV" 0.5,
+    "ELSH" 0,
+    "ELXP" 0,
+    "SZP1" 0,
+    "SZP2" 0,
+    "XPN1" 0,
+    "XPN2" 0,
+    "YPN1" 0,
+    "YPN2" 0;
 }

@@ -2,7 +2,10 @@ import Menu from './components/Menu'
 import './lib/logo2'
 import './lib/logo'
 import Footer from './components/Footer'
-import ImpAllText from './components/contents/ImpAllText'
+import MainText from './components/contents/MainText'
+import MainTesxt from './components/contents/MainTesxt'
+import UsersFaqMainText from './components/contents/faq/UsersFaqMainText'
+
 
 function App() {
   return (
@@ -10,10 +13,13 @@ function App() {
         <Menu />
       <section className="page">
         <section className="card">
-          <ImpAllText />
+          <MainText />
         </section>
         <section className="card">
-          <h1>Version V4</h1>
+          <MainTesxt />
+        </section>
+        <section className="card">
+          <UsersFaqMainText />
         </section>
       </section>
       <Footer />
