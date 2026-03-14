@@ -55,4 +55,3 @@ function PluginAuthLoginSection({
 }
 
 export default PluginAuthLoginSection
-

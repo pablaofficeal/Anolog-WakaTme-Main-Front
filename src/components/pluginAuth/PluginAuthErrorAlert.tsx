@@ -8,4 +8,3 @@ function PluginAuthErrorAlert({ message }: Props) {
 }
 
 export default PluginAuthErrorAlert
-

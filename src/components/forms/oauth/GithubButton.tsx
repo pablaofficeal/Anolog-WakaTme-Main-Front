@@ -1,4 +1,3 @@
-import React from 'react';
 import BaseOAuthButton from './BaseOAuthButton'
 import githubIcon from '../../../assets/icon/icon-github.png'
 

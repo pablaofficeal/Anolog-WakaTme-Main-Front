@@ -16,4 +16,3 @@ function PluginAuthSuccessSection({ onClose }: Props) {
 }
 
 export default PluginAuthSuccessSection
-

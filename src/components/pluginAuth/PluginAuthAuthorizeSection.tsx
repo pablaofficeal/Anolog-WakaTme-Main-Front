@@ -53,4 +53,3 @@ function PluginAuthAuthorizeSection({
 }
 
 export default PluginAuthAuthorizeSection
-
