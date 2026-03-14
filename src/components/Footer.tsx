@@ -7,8 +7,6 @@ import LinkTelegram from './contents/footers/LinkTelegram'
 import LinkPrivacyPolicy from './contents/footers/LinkPrivacyPolicy'
 import LinkTermsOfService from './contents/footers/LinkTermsOfService'
 
-
-
 function Footer() {
   return (
     <footer className="site-footer">
