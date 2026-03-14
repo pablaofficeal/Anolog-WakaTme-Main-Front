@@ -1,29 +1,13 @@
 import FootersText from './contents/footers/FootersText'
 import FootersLogo from './contents/footers/FootersLogo'
 import FooterTesxt from './contents/footers/FootesTesxt'
+import LinkMarketplace from './contents/footers/LinkMarketplace'
+import LinkGitHub from './contents/footers/LinkGitHub'
+import LinkTelegram from './contents/footers/LinkTelegram'
+import LinkPrivacyPolicy from './contents/footers/LinkPrivacyPolicy'
+import LinkTermsOfService from './contents/footers/LinkTermsOfService'
 
-const footerLinks = [
-  {
-    href: 'https://marketplace.visualstudio.com/items?itemName=pablaofficeals.analog-wakatime',
-    label: 'VS Code Marketplace',
-  },
-  {
-    href: 'https://github.com/analog-wakatime/Anolog-WakaTme-Plugin',
-    label: 'GitHub',
-  },
-  {
-    href: 'https://t.me/analogwakatime',
-    label: 'Telegram',
-  },
-  {
-    href: '/privacy-policy',
-    label: 'Privacy Policy',
-  },
-  {
-    href: '/terms-of-service',
-    label: 'Terms of Service',
-  },
-]
+
 
 function Footer() {
   return (
@@ -35,17 +19,11 @@ function Footer() {
             <FooterTesxt />
           </div>
           <nav className="site-footer__nav">
-            {footerLinks.map((link) => (
-              <a
-                className="site-footer__link"
-                href={link.href}
-                key={link.href}
-                rel="noreferrer"
-                target="_blank"
-              >
-                {link.label}
-              </a>
-            ))}
+            <LinkMarketplace />
+            <LinkGitHub />
+            <LinkTelegram />
+            <LinkPrivacyPolicy />
+            <LinkTermsOfService />
           </nav>
         </div>
         <div className="site-footer__bottom">
