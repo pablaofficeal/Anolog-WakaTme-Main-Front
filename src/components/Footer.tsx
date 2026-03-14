@@ -15,6 +15,10 @@ const footerLinks = [
     href: '/privacy-policy',
     label: 'Privacy Policy',
   },
+  {
+    href: '/terms-of-service',
+    label: 'Terms of Service',
+  },
 ]
 
 function Footer() {
