@@ -14,6 +14,7 @@ const Profile = lazy(() => import('./pages/Profile'))
 const PluginAuth = lazy(() => import('./pages/PluginAuth'))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const TermsOfService = lazy(() => import('./pages/TermsOfService'))
+const Faq = lazy(() => import('./pages/Faq'))
 
 const isDashboardRoute = (pathname: string) =>
     pathname === '/dashboard' || pathname.startsWith('/dashboard/')
@@ -47,6 +48,7 @@ function Router() {
                     <Route path="/dashboard" element={<Dashboard />} />
                     <Route path="/login" element={<Login />} />
                     <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                    <Route path="/faq" element={<Faq />} />
                     <Route path="/terms-of-service" element={<TermsOfService />} />
                     <Route
                         path="/register"
