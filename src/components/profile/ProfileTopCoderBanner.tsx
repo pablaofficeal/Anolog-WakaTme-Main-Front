@@ -68,4 +68,3 @@ function ProfileTopCoderBanner({ data }: Props) {
 }
 
 export default ProfileTopCoderBanner
-

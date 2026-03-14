@@ -55,4 +55,3 @@ function ProfileInfoTable({
 }
 
 export default ProfileInfoTable
-

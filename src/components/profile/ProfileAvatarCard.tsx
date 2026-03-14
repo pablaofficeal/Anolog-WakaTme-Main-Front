@@ -78,4 +78,3 @@ function ProfileAvatarCard({ avatarUrl, initials, isUploading, onUpload }: Props
 }
 
 export default ProfileAvatarCard
-
