@@ -8,6 +8,8 @@ import PluginAuthLoginSection from '../components/pluginAuth/PluginAuthLoginSect
 import PluginAuthNavbar from '../components/pluginAuth/PluginAuthNavbar'
 import PluginAuthSuccessSection from '../components/pluginAuth/PluginAuthSuccessSection'
 import { usePluginAuth } from '../lib/usePluginAuth'
+import Footer from '../components/Footer' 
+import Menu from '../components/Menu'
 
 function PluginAuth() {
   const { authorized, authorizePlugin, currentUrl, error, isAuthenticated, isLoading, startOAuth, userCode, userLabel } =
@@ -19,6 +21,8 @@ function PluginAuth() {
   )
 
   return (
+    <>
+    <Menu />
     <div className="auth-page">
       <PluginAuthNavbar brandIconSrc={flashIcon} />
 
@@ -32,8 +36,7 @@ function PluginAuth() {
               googleIconSrc={googleIcon}
               isLoading={isLoading}
               loginRedirectUrl={loginRedirectUrl}
-              onOAuth={startOAuth}
-            />
+              onOAuth={startOAuth} />
           ) : !authorized && !error ? (
             <PluginAuthAuthorizeSection
               avatarSrc={userLabel.avatar || flashIcon}
@@ -41,8 +44,7 @@ function PluginAuth() {
               isLoading={isLoading}
               name={userLabel.name}
               userCode={userCode}
-              onAuthorize={authorizePlugin}
-            />
+              onAuthorize={authorizePlugin} />
           ) : authorized ? (
             <PluginAuthSuccessSection onClose={() => window.close()} />
           ) : null}
@@ -50,7 +52,7 @@ function PluginAuth() {
           <PluginAuthErrorAlert message={error} />
         </div>
       </div>
-    </div>
+    </div><Footer /></>
   )
 }
 
