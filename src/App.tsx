@@ -1,13 +1,8 @@
-import { useEffect, useState } from 'react'
-import React from 'react'
 import Menu from './components/Menu'
 import './lib/logo2'
 import './lib/logo'
-import Loader from './components/ScreenLoader'
 import Footer from './components/Footer'
 import ImpAllText from './components/contents/ImpAllText'
-
-
 
 function App() {
   return (

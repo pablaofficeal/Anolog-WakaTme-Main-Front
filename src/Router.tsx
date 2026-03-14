@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
-import React from 'react'
 import { resetDashboardEntryLoader } from './lib/dashboardEntryLoader'
 import ScreenLoader from './components/ScreenLoader'
 
