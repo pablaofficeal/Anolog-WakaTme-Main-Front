@@ -3,7 +3,6 @@
     background: var(--bg-color);
 }
 
-/* Keep styles scoped to plugin auth only to avoid overriding global navbar/buttons. */
 .auth-page .auth-container {
     display: flex;
     justify-content: center;

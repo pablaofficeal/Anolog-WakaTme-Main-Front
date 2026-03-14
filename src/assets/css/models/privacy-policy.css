@@ -1,11 +1,9 @@
-/* src/assets/css/models/privacy-policy.css */
-
 .privacy-container {
     max-width: 900px;
     margin: 0 auto;
     padding: 60px 20px;
     font-family: var(--font-family, 'Inter', sans-serif);
-    color: var(--text-color, #e0e0e0); /* Используем твои переменные */
+    color: var(--text-color, #e0e0e0);
     line-height: 1.7;
 }
 
