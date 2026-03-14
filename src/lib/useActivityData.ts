@@ -61,7 +61,6 @@ export const useActivityData = (enabled = true) => {
     const silent = hasLoaded.current && wsTick > 0
     if (silent) {
       const now = Date.now()
-      // Обновляемся по сигналу из WebSocket, но не чаще раза в 2 секунды
       if (now - lastWsRefreshAt.current < 2_000) {
         return
       }

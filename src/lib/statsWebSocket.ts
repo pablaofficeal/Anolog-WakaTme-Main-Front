@@ -96,7 +96,6 @@ export const connectStatsWebSocket = () => {
   try {
     ws = new WebSocket(url)
   } catch (error) {
-    // eslint-disable-next-line no-console
     console.error('WebSocket: Failed to create WebSocket:', error)
     isConnecting = false
     scheduleReconnect()
@@ -122,18 +121,14 @@ export const connectStatsWebSocket = () => {
       if (message?.type === 'stats_updated') {
         bumpTick()
       } else if (message?.type === 'connected') {
-        // no-op
       } else if (message?.type === 'pong') {
-        // no-op
       }
     } catch (error) {
-      // eslint-disable-next-line no-console
       console.error('WebSocket: Error parsing message:', error)
     }
   }
 
   ws.onerror = (error) => {
-    // eslint-disable-next-line no-console
     console.error('WebSocket: Connection error:', error)
   }
 
@@ -193,4 +188,3 @@ export const detachStatsWebSocket = () => {
     cleanupInternal()
   }
 }
-

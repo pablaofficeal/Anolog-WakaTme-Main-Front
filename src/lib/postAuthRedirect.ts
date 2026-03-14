@@ -20,4 +20,3 @@ export const consumePostAuthRedirect = (): string | null => {
     return null
   }
 }
-

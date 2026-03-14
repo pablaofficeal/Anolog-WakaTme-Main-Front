@@ -20,4 +20,3 @@ export const useExternalTracker = () => {
     document.head.appendChild(script)
   }, [])
 }
-

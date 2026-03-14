@@ -44,7 +44,6 @@ export type StatsSnapshot = {
   time: { [period: string]: unknown }
 }
 
-// Глобальный стор в памяти, которым могут пользоваться все хуки
 const statsSnapshot: StatsSnapshot = {
   dashboard: null,
   activity: {},

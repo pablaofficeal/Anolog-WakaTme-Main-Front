@@ -8,7 +8,6 @@ import {
 } from './statsWebSocket'
 
 export const useStatsWsTick = () => {
-  // Включаем вебсокет только пока есть активный потребитель (страница / дашборд)
   useEffect(() => {
     attachStatsWebSocket()
     return () => {
