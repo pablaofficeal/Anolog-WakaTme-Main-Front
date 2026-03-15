@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto'
+import { createHash, randomBytes } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { extname, join } from 'node:path'
 
@@ -33,6 +33,24 @@ type BundleAssetLike = {
 type BundleEntryLike = BundleChunkLike | BundleAssetLike
 
 const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+const generateDynamicSeed = () => {
+  const timestamp = Date.now().toString(36)
+  const random = randomBytes(8).toString('hex')
+  return `${timestamp}-${random}`
+}
+
+const createVariableNameHash = (varName: string, seed: string): string => {
+  const hash = createHash('sha256')
+    .update(`${seed}:${varName}`)
+    .digest('hex')
+  
+  // Создаём обфусцированное имя для переменных с хорошей запутанностью
+  const part1 = hash.slice(0, 6).replace(/\d/g, (d) => String.fromCharCode(97 + parseInt(d)))
+  const part2 = hash.slice(6, 12).replace(/\d/g, (d) => String.fromCharCode(97 + parseInt(d)))
+  
+  return `--_${part1}${part2}`
+}
 
 const walkFiles = (directory: string, onFile: (filePath: string) => void) => {
   for (const entry of readdirSync(directory)) {

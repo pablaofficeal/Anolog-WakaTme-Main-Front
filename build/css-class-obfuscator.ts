@@ -719,14 +719,13 @@ const buildClassReplacementMap = (
   seed: string
 ) => {
   const map = new Map<string, string>()
+  
+  // Генерируем динамический seed для каждого билда
+  const dynamicSeed = `${seed}:${generateDynamicSeed()}`
 
   for (const className of styleClasses) {
-    const hash = createHash('sha256')
-      .update(`${seed}:${className}`)
-      .digest('hex')
-      .slice(0, 12)
-
-    map.set(className, `c${hash}`)
+    const obfuscated = createClassNameHash(className, dynamicSeed)
+    map.set(className, obfuscated)
   }
 
   return map
