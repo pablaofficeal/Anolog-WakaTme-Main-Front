@@ -2,8 +2,11 @@ import Menu from './components/Menu'
 import './lib/logo2'
 import './lib/logo'
 import Footer from './components/Footer'
-import MainText from './components/contents/MainText'
-import MainTesxt from './components/contents/MainTesxt'
+import HeroSection from './components/contents/HeroSection'
+import FeaturesSection from './components/contents/FeaturesSection'
+import StatisticsSection from './components/contents/StatisticsSection'
+import UseCasesSection from './components/contents/UseCasesSection'
+import CtaSection from './components/contents/CtaSection'
 
 
 function App() {
@@ -11,12 +14,11 @@ function App() {
     <main className="layout">
         <Menu />
       <section className="page">
-        <section className="card">
-          <MainText />
-        </section>
-        <section className="card">
-          <MainTesxt />
-        </section>
+        <HeroSection />
+        <FeaturesSection />
+        <StatisticsSection />
+        <UseCasesSection />
+        <CtaSection />
       </section>
       <Footer />
     </main>
