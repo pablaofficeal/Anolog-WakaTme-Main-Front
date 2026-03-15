@@ -1,18 +1,15 @@
 /* Premium Home Page Styling */
 
-@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
-
 /* ===== HERO SECTION ===== */
 .hero-section {
     width: 100%;
     min-height: 720px;
     padding: 80px clamp(16px, 5vw, 80px) 80px;
     background: linear-gradient(
-        135deg,
-        rgba(13, 13, 15, 1) 0%,
-        rgba(20, 20, 25, 0.8) 50%,
-        rgba(13, 13, 15, 1) 100%
+        180deg,
+        var(--hero-bg-1) 0%,
+        var(--hero-bg-2) 30%,
+        var(--hero-bg-3) 100%
     );
     position: relative;
     overflow: hidden;
@@ -26,7 +23,7 @@
     width: 600px;
     height: 600px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(77, 158, 247, 0.08) 0%, transparent 70%);
+    background: radial-gradient(circle, var(--accent-shadow) 0%, transparent 70%);
     filter: blur(60px);
     pointer-events: none;
 }
@@ -66,23 +63,23 @@
     font-weight: 800;
     line-height: 1.2;
     color: var(--fg-color);
-    font-family: "Raleway", sans-serif;
+    font-family: var(--font-heading);
     letter-spacing: -0.02em;
 }
 
 .hero-subtitle {
     font-size: clamp(16px, 2vw, 20px);
     line-height: 1.6;
-    color: rgba(225, 225, 230, 0.7);
-    font-family: "Raleway", sans-serif;
+    color: var(--fg-secondary);
+    font-family: var(--font-body);
     font-weight: 400;
 }
 
 .hero-description {
     font-size: clamp(14px, 1.5vw, 16px);
     line-height: 1.6;
-    color: rgba(225, 225, 230, 0.6);
-    font-family: "Raleway", sans-serif;
+    color: var(--fg-tertiary);
+    font-family: var(--font-body);
     font-weight: 400;
 }
 
@@ -100,7 +97,7 @@
     font-weight: 700;
     text-decoration: none;
     text-align: center;
-    font-family: "Raleway", sans-serif;
+    font-family: var(--font-body);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
     border: none;
@@ -109,9 +106,9 @@
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #4d9ef7 0%, #357de8 100%);
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-secondary) 100%);
     color: white;
-    box-shadow: 0 8px 24px rgba(77, 158, 247, 0.3);
+    box-shadow: 0 8px 24px var(--accent-shadow);
     border: 1px solid rgba(77, 158, 247, 0.4);
 }
 
@@ -124,7 +121,7 @@
 .btn-secondary {
     background: transparent;
     color: var(--fg-color);
-    border: 2px solid rgba(77, 158, 247, 0.5);
+    border: 2px solid var(--accent-border);
 }
 
 .btn-secondary:hover {
@@ -153,7 +150,7 @@
     backdrop-filter: blur(20px);
     box-shadow: 
         0 8px 32px rgba(0, 0, 0, 0.1),
-        inset 0 1px 0 rgba(77, 158, 247, 0.2);
+        inset 0 1px 0 var(--accent-shadow);
     width: 100%;
     max-width: 380px;
     animation: float 3s ease-in-out infinite;
@@ -175,7 +172,7 @@
     margin-bottom: 28px;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    font-family: "Space Mono", monospace;
+    font-family: var(--font-mono);
 }
 
 .hero-card-stats {
@@ -193,19 +190,19 @@
 
 .stat-label {
     font-size: 12px;
-    color: rgba(225, 225, 230, 0.6);
+    color: var(--fg-tertiary);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-bottom: 8px;
     font-weight: 600;
-    font-family: "Space Mono", monospace;
+    font-family: var(--font-mono);
 }
 
 .stat-value {
     font-size: 24px;
     font-weight: 800;
     color: var(--accent-color);
-    font-family: "Raleway", sans-serif;
+    font-family: var(--font-heading);
     letter-spacing: -0.01em;
 }
 
@@ -215,10 +212,24 @@
     padding: 80px clamp(16px, 5vw, 80px);
     background: linear-gradient(
         180deg,
-        rgba(13, 13, 15, 1) 0%,
-        rgba(18, 18, 22, 0.5) 100%
+        var(--features-bg-1) 0%,
+        var(--features-bg-2) 50%,
+        var(--features-bg-3) 100%
     );
-    border-top: 1px solid rgba(77, 158, 247, 0.1);
+    border-top: 1px solid var(--accent-border-soft);
+    position: relative;
+}
+
+.features-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(77, 158, 247, 0.2), transparent);
+    transform: translateX(-50%);
+    pointer-events: none;
 }
 
 .features-container {
@@ -236,17 +247,17 @@
     font-weight: 800;
     color: var(--fg-color);
     margin-bottom: 20px;
-    font-family: "Raleway", sans-serif;
+    font-family: var(--font-heading);
     letter-spacing: -0.02em;
 }
 
 .section-subtitle {
     font-size: clamp(16px, 2vw, 18px);
-    color: rgba(225, 225, 230, 0.65);
+    color: var(--fg-secondary);
     max-width: 600px;
     margin: 0 auto;
     line-height: 1.6;
-    font-family: "Raleway", sans-serif;
+    font-family: var(--font-body);
 }
 
 .features-grid {
@@ -279,7 +290,7 @@
     background: linear-gradient(135deg, rgba(77, 158, 247, 0.08) 0%, rgba(77, 158, 247, 0.04) 100%);
     border-color: rgba(77, 158, 247, 0.5);
     transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(77, 158, 247, 0.15);
+    box-shadow: 0 12px 32px var(--accent-shadow);
 }
 
 .feature-icon {
@@ -295,7 +306,7 @@
     font-weight: 800;
     color: var(--accent-color);
     font-size: 18px;
-    font-family: "Raleway", sans-serif;
+    font-family: var(--font-heading);
 }
 
 .feature-title {
@@ -303,14 +314,14 @@
     font-weight: 700;
     color: var(--fg-color);
     margin-bottom: 12px;
-    font-family: "Raleway", sans-serif;
+    font-family: var(--font-heading);
 }
 
 .feature-description {
     font-size: 14px;
-    color: rgba(225, 225, 230, 0.65);
+    color: var(--fg-secondary);
     line-height: 1.6;
-    font-family: "Raleway", sans-serif;
+    font-family: var(--font-body);
 }
 
 /* ===== STATISTICS SECTION ===== */
@@ -318,12 +329,12 @@
     width: 100%;
     padding: 80px clamp(16px, 5vw, 80px);
     background: linear-gradient(
-        135deg,
-        rgba(13, 13, 15, 1) 0%,
-        rgba(20, 20, 25, 0.6) 50%,
-        rgba(13, 13, 15, 1) 100%
+        180deg,
+        var(--stats-bg-1) 0%,
+        var(--stats-bg-2) 50%,
+        var(--stats-bg-3) 100%
     );
-    border-top: 1px solid rgba(77, 158, 247, 0.1);
+    border-top: 1px solid var(--accent-border-soft);
     position: relative;
 }
 
@@ -337,6 +348,18 @@
     border-radius: 50%;
     background: radial-gradient(circle, rgba(77, 158, 247, 0.06) 0%, transparent 70%);
     filter: blur(60px);
+    pointer-events: none;
+}
+
+.statistics-section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(77, 158, 247, 0.2), transparent);
+    transform: translateX(-50%);
     pointer-events: none;
 }
 
@@ -376,18 +399,18 @@
     border-color: rgba(77, 158, 247, 0.6);
     background: linear-gradient(135deg, rgba(77, 158, 247, 0.12) 0%, rgba(77, 158, 247, 0.06) 100%);
     transform: translateY(-6px);
-    box-shadow: 0 16px 40px rgba(77, 158, 247, 0.2);
+    box-shadow: 0 16px 40px var(--accent-shadow);
 }
 
 .stat-value-large {
     font-size: clamp(32px, 5vw, 48px);
     font-weight: 900;
-    background: linear-gradient(135deg, #4d9ef7 0%, #357de8 100%);
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-secondary) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     margin-bottom: 12px;
-    font-family: "Raleway", sans-serif;
+    font-family: var(--font-heading);
     letter-spacing: -0.02em;
 }
 
@@ -396,13 +419,13 @@
     font-weight: 700;
     color: var(--fg-color);
     margin-bottom: 8px;
-    font-family: "Raleway", sans-serif;
+    font-family: var(--font-heading);
 }
 
 .stat-sublabel {
     font-size: 13px;
-    color: rgba(225, 225, 230, 0.55);
-    font-family: "Raleway", sans-serif;
+    color: var(--fg-secondary);
+    font-family: var(--font-body);
 }
 
 /* ===== USE CASES SECTION ===== */
@@ -411,10 +434,24 @@
     padding: 80px clamp(16px, 5vw, 80px);
     background: linear-gradient(
         180deg,
-        rgba(13, 13, 15, 1) 0%,
-        rgba(18, 18, 22, 0.5) 100%
+        var(--usecases-bg-1) 0%,
+        var(--usecases-bg-2) 50%,
+        var(--usecases-bg-3) 100%
     );
-    border-top: 1px solid rgba(77, 158, 247, 0.1);
+    border-top: 1px solid var(--accent-border-soft);
+    position: relative;
+}
+
+.usecases-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(77, 158, 247, 0.2), transparent);
+    transform: translateX(-50%);
+    pointer-events: none;
 }
 
 .usecases-container {
@@ -456,7 +493,7 @@
     background: linear-gradient(135deg, rgba(77, 158, 247, 0.1) 0%, rgba(77, 158, 247, 0.04) 100%);
     border-color: rgba(77, 158, 247, 0.5);
     transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(77, 158, 247, 0.15);
+    box-shadow: 0 12px 32px var(--accent-shadow);
 }
 
 .usecase-card:hover::before {
@@ -474,14 +511,14 @@
     font-weight: 700;
     color: var(--fg-color);
     margin: 0;
-    font-family: "Raleway", sans-serif;
+    font-family: var(--font-heading);
 }
 
 .usecase-description {
     font-size: 14px;
-    color: rgba(225, 225, 230, 0.65);
+    color: var(--fg-secondary);
     line-height: 1.6;
-    font-family: "Raleway", sans-serif;
+    font-family: var(--font-body);
     margin: 0;
     flex-grow: 1;
 }
@@ -502,7 +539,7 @@
     border-radius: 8px;
     font-size: 12px;
     font-weight: 600;
-    font-family: "Space Mono", monospace;
+    font-family: var(--font-tag);
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
@@ -512,12 +549,11 @@
     width: 100%;
     padding: 80px clamp(16px, 5vw, 80px);
     background: linear-gradient(
-        135deg,
-        rgba(13, 13, 15, 1) 0%,
-        rgba(20, 20, 25, 0.8) 50%,
-        rgba(13, 13, 15, 1) 100%
+        180deg,
+        var(--cta-bg-1) 0%,
+        var(--cta-bg-2) 100%
     );
-    border-top: 1px solid rgba(77, 158, 247, 0.1);
+    border-top: 1px solid var(--accent-border-soft);
     position: relative;
     overflow: hidden;
 }
@@ -573,15 +609,15 @@
     font-size: clamp(28px, 4vw, 44px);
     font-weight: 800;
     color: var(--fg-color);
-    font-family: "Raleway", sans-serif;
+    font-family: var(--font-heading);
     letter-spacing: -0.02em;
     line-height: 1.2;
 }
 
 .cta-subtitle {
     font-size: 18px;
-    color: rgba(225, 225, 230, 0.7);
-    font-family: "Raleway", sans-serif;
+    color: var(--fg-secondary);
+    font-family: var(--font-body);
     max-width: 600px;
     margin: 0 auto;
 }
@@ -606,9 +642,9 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    color: rgba(225, 225, 230, 0.75);
+    color: var(--fg-secondary);
     font-size: 14px;
-    font-family: "Raleway", sans-serif;
+    font-family: var(--font-body);
 }
 
 .cta-feature-icon {
