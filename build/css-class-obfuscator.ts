@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto'
+import { createHash, randomBytes } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { extname, join } from 'node:path'
 import postcss from 'postcss'
@@ -59,6 +59,25 @@ type BundleAssetLike = {
 type BundleEntryLike = BundleChunkLike | BundleAssetLike
 
 const splitClassList = (value: string) => value.trim().split(/\s+/).filter(Boolean)
+
+const generateDynamicSeed = () => {
+  const timestamp = Date.now().toString(36)
+  const random = randomBytes(8).toString('hex')
+  return `${timestamp}-${random}`
+}
+
+const createClassNameHash = (className: string, seed: string): string => {
+  const hash = createHash('sha256')
+    .update(`${seed}:${className}`)
+    .digest('hex')
+  
+  // Создаём обфусцированное имя из букв и цифр для лучшей запутанности
+  const prefix = hash.slice(0, 1).replace(/\d/g, (d) => String.fromCharCode(97 + parseInt(d)))
+  const middle = hash.slice(1, 6).replace(/\d/g, (d) => String.fromCharCode(97 + parseInt(d)))
+  const suffix = hash.slice(6, 11)
+  
+  return `_${prefix}${middle}${suffix}`
+}
 
 const toTransformResult = (originalCode: string, transformedCode: string) => {
   if (originalCode === transformedCode) {
