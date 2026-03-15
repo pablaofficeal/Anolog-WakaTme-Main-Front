@@ -96,14 +96,13 @@ const collectCssVariables = (sourceDir: string): string[] => {
 
 const createCssVariableMap = (names: string[], seed: string): Map<string, string> => {
   const map = new Map<string, string>()
+  
+  // Генерируем динамический seed для каждого билда
+  const dynamicSeed = `${seed}:${generateDynamicSeed()}`
 
   for (const name of names) {
-    const hash = createHash('sha256')
-      .update(`${seed}:${name}`)
-      .digest('hex')
-      .slice(0, 16)
-
-    map.set(name, `--v${hash}`)
+    const obfuscated = createVariableNameHash(name, dynamicSeed)
+    map.set(name, obfuscated)
   }
 
   return map

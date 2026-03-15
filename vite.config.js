@@ -5,11 +5,19 @@ import { createCssVarObfuscatorPlugin } from './build/css-var-obfuscator.ts'
 
 const ALLOWED_HOSTS = ['deb3-78-82-232-52.ngrok-free.app', 'analogwakatime.com']
 
+// Генерируем базовый seed который будет расширен динамическим при каждом билде
+const getBaseSeed = () => {
+  const buildTime = new Date().toISOString().split('T')[0]
+  return `analog-v4-waka-time-front:${buildTime}:${Math.random().toString(36).slice(2, 8)}`
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const apiUrl = env.VITE_API_URL || 'https://testingmyproject.space'
-  const obfuscationSeed = env.CSS_OBFUSCATION_SEED || 'analog-v4-waka-time-front'
+  const obfuscationSeed = env.CSS_OBFUSCATION_SEED || getBaseSeed()
   const obfuscationEnabled = env.DISABLE_CSS_OBFUSCATION !== '1'
+
+  console.log('[Build] CSS Obfuscation Seed:', obfuscationSeed)
 
   return {
     plugins: [

@@ -9,14 +9,7 @@ h1 {
     font-family: "Raleway", sans-serif;
 }
 
-p {
-    text-align: center;
-    color: var(--fg-secondary);
-    font-size: 16px;
-    font-family: var(--font-mono);
-    max-width: 600px;
-    margin: 0 auto;
-}
+
 
 h2 {
     text-align: center;
