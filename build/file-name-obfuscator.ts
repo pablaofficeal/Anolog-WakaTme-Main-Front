@@ -66,6 +66,11 @@ const getFileDirectory = (extension: string): string => {
 }
 
 const createObfuscatedFileName = (fileName: string, seed: string): string => {
+  // HTML файлы не трогаем - оставляем как есть в корне
+  if (fileName.endsWith('.html') || fileName.includes('index.')) {
+    return fileName
+  }
+  
   const ext = getFileExtension(fileName)
   const dir = getFileDirectory(ext)
   
@@ -91,7 +96,7 @@ const createObfuscatedFileName = (fileName: string, seed: string): string => {
   const fullFileName = ext ? `${obfuscatedName}.${ext}` : obfuscatedName
   
   // Возвращаем путь с типом файла
-  return `${dir}/${fullFileName}`
+  return `analogwakatime/static/${dir}/${fullFileName}`
 }
 
 export const createFileNameObfuscatorPlugin = (options: { seed: string }) => {
@@ -110,6 +115,13 @@ export const createFileNameObfuscatorPlugin = (options: { seed: string }) => {
       const newBundle: Record<string, BundleEntryLike> = {}
 
       for (const [originalFileName, entry] of Object.entries(bundle)) {
+        // HTML файлы не трогаем
+        if (originalFileName.endsWith('.html')) {
+          newBundle[originalFileName] = entry
+          fileNameMap.set(originalFileName, originalFileName)
+          continue
+        }
+
         const obfuscatedFileName = createObfuscatedFileName(originalFileName, dynamicSeed)
         
         // Сохраняем маппинг для отладки
@@ -131,9 +143,6 @@ export const createFileNameObfuscatorPlugin = (options: { seed: string }) => {
             source: asset.source,
           }
         }
-
-        // Удаляем старый entry
-        delete bundle[originalFileName]
       }
 
       // Копируем новые entries в bundle
