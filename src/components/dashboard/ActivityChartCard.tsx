@@ -1,5 +1,4 @@
 import ReactECharts from 'echarts-for-react'
-import * as echarts from 'echarts'
 import type { ActivityDataItem } from '../../lib/useActivityData'
 
 type Props = {
@@ -22,74 +21,108 @@ function ActivityChartCard({ data, error, isLoading, selectedPeriod, onChangePer
     return `${d.getDate()}.${d.getMonth() + 1}`
   })
 
-  const lineValues = data.map((item) => item.value)
-  const barValues = data.map((item) => Math.max(0, item.value * 0.75))
+  const values = data.map((item) => item.value)
 
   const option = {
     tooltip: {
       trigger: 'axis',
-      axisPointer: { type: 'shadow' },
-      backgroundColor: 'rgba(14,14,16,0.92)',
+      backgroundColor: 'rgba(14,14,16,0.95)',
       borderColor: 'rgba(255,255,255,0.08)',
-      textStyle: { color: '#e1e1e6' },
-    },
-    legend: {
-      data: ['line', 'bar'],
-      textStyle: { color: '#9ca3af' },
-      bottom: 0,
+      borderWidth: 1,
+      textStyle: { color: '#e1e1e6', fontSize: 13 },
+      axisPointer: {
+        type: 'line',
+        lineStyle: {
+          color: 'rgba(255,255,255,0.15)',
+          width: 1,
+          type: 'dashed',
+        },
+      },
+      formatter: (params: any) => {
+        const p = Array.isArray(params) ? params[0] : params
+        const val = p.value
+        const hours = Math.floor(val / 3600)
+        const mins = Math.floor((val % 3600) / 60)
+        const timeStr = hours > 0 ? `${hours}h ${mins}m` : `${mins}m`
+        return `
+          <div style="font-weight:600;margin-bottom:4px">${p.name}</div>
+          <div style="color:rgba(225,225,230,0.7)">Activity: <span style="color:#fff;font-weight:700">${timeStr}</span></div>
+        `
+      },
     },
     grid: {
-      left: '3%',
-      right: '4%',
-      bottom: '15%',
-      top: '10%',
+      left: '2%',
+      right: '2%',
+      bottom: '3%',
+      top: '8%',
       containLabel: true,
     },
     xAxis: {
       type: 'category',
-      boundaryGap: true,
+      boundaryGap: false,
       data: category,
-      axisLine: { lineStyle: { color: '#6b7280' } },
+      axisLine: { show: false },
+      axisTick: { show: false },
       axisLabel: {
-        color: '#9ca3af',
+        color: '#6b7280',
         fontSize: 11,
-        rotate: category.length > 10 ? 45 : 0,
+        rotate: category.length > 14 ? 45 : 0,
       },
+      splitLine: { show: false },
     },
     yAxis: {
       type: 'value',
-      splitLine: { show: false },
-      axisLine: { lineStyle: { color: '#6b7280' } },
-      axisLabel: { color: '#9ca3af', fontSize: 11 },
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: {
+        color: '#6b7280',
+        fontSize: 11,
+        formatter: (v: number) => {
+          if (v >= 3600) return `${Math.floor(v / 3600)}h`
+          if (v >= 60) return `${Math.floor(v / 60)}m`
+          return `${v}`
+        },
+      },
+      splitLine: {
+        lineStyle: {
+          color: 'rgba(255,255,255,0.04)',
+          type: 'dashed',
+        },
+      },
     },
     series: [
       {
-        name: 'line',
+        name: 'Activity',
         type: 'line',
-        smooth: true,
-        showAllSymbol: true,
+        smooth: 0.5,
         symbol: 'circle',
-        symbolSize: 12,
-        lineStyle: { color: '#8b5cf6', width: 3 },
-        itemStyle: {
-          color: '#ffffff',
-          borderColor: '#8b5cf6',
-          borderWidth: 3,
+        symbolSize: 6,
+        showSymbol: false,
+        lineStyle: {
+          color: '#4c00ff',
+          width: 2.5,
         },
-        data: lineValues,
-      },
-      {
-        name: 'bar',
-        type: 'bar',
-        barWidth: 12,
         itemStyle: {
-          borderRadius: 4,
-          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: '#14c8d4' },
-            { offset: 1, color: '#43eec6' },
-          ]),
+          color: '#8b5cf6',
+          borderColor: '#ffffff',
+          borderWidth: 2,
         },
-        data: barValues,
+        emphasis: {
+          showSymbol: true,
+          scale: true,
+        },
+        areaStyle: {
+          color: {
+            type: 'linear',
+            x: 0, y: 0, x2: 0, y2: 1,
+            colorStops: [
+              { offset: 0, color: 'rgba(34, 7, 99, 0.97)' },
+              { offset: 0.6, color: 'rgba(28, 116, 73, 0.5)' },
+              { offset: 1, color: 'rgba(139,92,246,0.0)' },
+            ],
+          },
+        },
+        data: values,
       },
     ],
   }
