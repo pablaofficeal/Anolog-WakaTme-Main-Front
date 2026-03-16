@@ -15,6 +15,7 @@ let tick = 0
 const listeners = new Set<Listener>()
 let lastBumpAt = 0
 const MIN_BUMP_INTERVAL_MS = 1500
+const WS_LOG_PREFIX = '[StatsWS]'
 
 const bumpTick = () => {
   const now = Date.now()
@@ -49,6 +50,11 @@ const getWsBase = () => {
 }
 
 const cleanupInternal = () => {
+  console.log(WS_LOG_PREFIX, 'cleanupInternal start', {
+    reconnectTimeout,
+    keepAliveInterval,
+    wsState: ws?.readyState,
+  })
   if (reconnectTimeout) {
     window.clearTimeout(reconnectTimeout)
     reconnectTimeout = null
@@ -65,6 +71,7 @@ const cleanupInternal = () => {
   ws = null
   isConnecting = false
   reconnectAttempts = 0
+  console.log(WS_LOG_PREFIX, 'cleanupInternal done')
 }
 
 const attachPageHideHandlers = () => {
@@ -110,6 +117,13 @@ const scheduleReconnect = () => {
   const jitter = Math.floor(Math.random() * 500)
   const delay = Math.max(1000, baseDelay + jitter)
 
+  console.warn(WS_LOG_PREFIX, 'scheduleReconnect', {
+    attempt: reconnectAttempts + 1,
+    delay,
+    baseDelay,
+    jitter,
+  })
+
   reconnectTimeout = window.setTimeout(() => {
     connectStatsWebSocket()
   }, delay)
@@ -118,15 +132,20 @@ const scheduleReconnect = () => {
 export const connectStatsWebSocket = () => {
   const token = getCookie('auth_token')
   if (!token) {
+    console.warn(WS_LOG_PREFIX, 'missing auth_token, cleaning up')
     cleanupInternal()
     return
   }
 
   if (isConnecting) {
+    console.log(WS_LOG_PREFIX, 'already connecting, skipping')
     return
   }
 
   if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
+    console.log(WS_LOG_PREFIX, 'closing existing socket before reconnect', {
+      readyState: ws.readyState,
+    })
     ws.close(1000, 'Reconnect requested')
   }
 
@@ -134,16 +153,23 @@ export const connectStatsWebSocket = () => {
 
   const url = `${getWsBase()}/api/ws/stats?token=${encodeURIComponent(token)}`
 
+  console.log(WS_LOG_PREFIX, 'connecting', { url })
+
   try {
     ws = new WebSocket(url)
   } catch (error) {
-    console.error('WebSocket: Failed to create WebSocket:', error)
+    console.error(WS_LOG_PREFIX, 'Failed to create WebSocket:', error)
     isConnecting = false
     scheduleReconnect()
     return
   }
 
   ws.onopen = () => {
+    console.log(WS_LOG_PREFIX, 'open', {
+      protocol: ws?.protocol,
+      extensions: ws?.extensions,
+      readyState: ws?.readyState,
+    })
     isConnecting = false
     reconnectAttempts = 0
 
@@ -152,12 +178,15 @@ export const connectStatsWebSocket = () => {
     }
     keepAliveInterval = window.setInterval(() => {
       if (ws && ws.readyState === WebSocket.OPEN) {
-        ws.send(JSON.stringify({ type: 'ping' }))
+        const payload = JSON.stringify({ type: 'ping' })
+        console.debug(WS_LOG_PREFIX, 'send', payload)
+        ws.send(payload)
       }
     }, 30_000)
   }
 
   ws.onmessage = (event) => {
+    console.debug(WS_LOG_PREFIX, 'message raw', event.data)
     try {
       const message = JSON.parse((event.data as string) || '{}') as { type?: string }
       if (message?.type === 'stats_updated') {
@@ -166,14 +195,14 @@ export const connectStatsWebSocket = () => {
       } else if (message?.type === 'pong') {
       }
     } catch (error) {
-      console.error('WebSocket: Error parsing message:', error)
+      console.error(WS_LOG_PREFIX, 'Error parsing message:', error, 'raw:', event.data)
     }
   }
 
   ws.onerror = (error) => {
     // Don't spam errors during navigation / bfcache transitions.
     if (!isPageHiding) {
-      console.error('WebSocket: Connection error:', error)
+      console.error(WS_LOG_PREFIX, 'Connection error:', error)
     }
   }
 
@@ -187,23 +216,21 @@ export const connectStatsWebSocket = () => {
 
     ws = null
 
-    // Browsers/dev servers often close WS with 1001 during reloads; treat as expected noise.
-    if (event.code === 1001 && event.wasClean) {
-      return
-    }
-
     // Avoid reconnect loops on expected clean closes (e.g. navigation, dev HMR).
     const shouldReconnect =
       !isPageHiding && event.code !== 1000 && !(event.code === 1001 && event.wasClean)
 
+    // Always log close details for debugging, even on clean shuts.
+    console.warn(WS_LOG_PREFIX, 'Closed:', {
+      code: event.code,
+      reason: event.reason,
+      wasClean: event.wasClean,
+      willReconnect: shouldReconnect,
+      reconnectAttempts,
+    })
+
     if (shouldReconnect) {
       reconnectAttempts += 1
-      // High-signal log: helps diagnose Origin / auth / server closes.
-      console.warn('WebSocket: Closed:', {
-        code: event.code,
-        reason: event.reason,
-        wasClean: event.wasClean,
-      })
       scheduleReconnect()
     }
   }
@@ -211,13 +238,16 @@ export const connectStatsWebSocket = () => {
 
 const startTokenPoll = () => {
   if (tokenPollInterval != null) return
+  console.log(WS_LOG_PREFIX, 'startTokenPoll')
   tokenPollInterval = window.setInterval(() => {
     const token = getCookie('auth_token')
     if (!token) {
+      console.warn(WS_LOG_PREFIX, 'token missing during poll; cleaning up')
       cleanupInternal()
       return
     }
     if (!ws || ws.readyState === WebSocket.CLOSED) {
+      console.warn(WS_LOG_PREFIX, 'ws missing/closed during poll; reconnecting')
       connectStatsWebSocket()
     }
   }, 5000)
@@ -227,6 +257,7 @@ const stopTokenPoll = () => {
   if (tokenPollInterval != null) {
     window.clearInterval(tokenPollInterval)
     tokenPollInterval = null
+    console.log(WS_LOG_PREFIX, 'stopTokenPoll')
   }
 }
 
@@ -234,6 +265,7 @@ export const attachStatsWebSocket = () => {
   if (typeof window === 'undefined') return
 
   activeConsumers += 1
+  console.log(WS_LOG_PREFIX, 'attachStatsWebSocket', { activeConsumers })
   if (activeConsumers === 1) {
     if (!detachPageHideHandlers) {
       detachPageHideHandlers = attachPageHideHandlers() ?? null
@@ -247,6 +279,7 @@ export const detachStatsWebSocket = () => {
   if (typeof window === 'undefined') return
 
   activeConsumers = Math.max(0, activeConsumers - 1)
+  console.log(WS_LOG_PREFIX, 'detachStatsWebSocket', { activeConsumers })
   if (activeConsumers === 0) {
     stopTokenPoll()
     cleanupInternal()
