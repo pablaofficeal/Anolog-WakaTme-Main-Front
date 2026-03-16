@@ -187,7 +187,11 @@ export const connectStatsWebSocket = () => {
 
     ws = null
 
-    if (!isPageHiding && event.code !== 1000) {
+    // Avoid reconnect loops on expected clean closes (e.g. navigation, dev HMR).
+    const shouldReconnect =
+      !isPageHiding && event.code !== 1000 && !(event.code === 1001 && event.wasClean)
+
+    if (shouldReconnect) {
       reconnectAttempts += 1
       // High-signal log: helps diagnose Origin / auth / server closes.
       console.warn('WebSocket: Closed:', {
