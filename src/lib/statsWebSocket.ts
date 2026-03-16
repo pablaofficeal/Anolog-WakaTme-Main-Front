@@ -6,6 +6,7 @@ let isConnecting = false
 let keepAliveInterval: number | null = null
 let tokenPollInterval: number | null = null
 let activeConsumers = 0
+let isPageHiding = false
 
 type Listener = () => void
 
@@ -63,6 +64,29 @@ const cleanupInternal = () => {
   ws = null
   isConnecting = false
 }
+
+const attachPageHideHandlers = () => {
+  if (typeof window === 'undefined') return
+  // Some browsers report "interrupted while the page was loading" when the page is
+  // navigating away / being put into bfcache while a WS is connecting.
+  const onPageHide = () => {
+    isPageHiding = true
+    cleanupInternal()
+  }
+  const onPageShow = () => {
+    isPageHiding = false
+  }
+
+  window.addEventListener('pagehide', onPageHide)
+  window.addEventListener('pageshow', onPageShow)
+
+  return () => {
+    window.removeEventListener('pagehide', onPageHide)
+    window.removeEventListener('pageshow', onPageShow)
+  }
+}
+
+let detachPageHideHandlers: (() => void) | null = null
 
 const scheduleReconnect = () => {
   if (reconnectTimeout) {
@@ -129,7 +153,10 @@ export const connectStatsWebSocket = () => {
   }
 
   ws.onerror = (error) => {
-    console.error('WebSocket: Connection error:', error)
+    // Don't spam errors during navigation / bfcache transitions.
+    if (!isPageHiding) {
+      console.error('WebSocket: Connection error:', error)
+    }
   }
 
   ws.onclose = (event) => {
@@ -142,7 +169,7 @@ export const connectStatsWebSocket = () => {
 
     ws = null
 
-    if (event.code !== 1000) {
+    if (!isPageHiding && event.code !== 1000) {
       scheduleReconnect()
     }
   }
@@ -174,6 +201,9 @@ export const attachStatsWebSocket = () => {
 
   activeConsumers += 1
   if (activeConsumers === 1) {
+    if (!detachPageHideHandlers) {
+      detachPageHideHandlers = attachPageHideHandlers() ?? null
+    }
     connectStatsWebSocket()
     startTokenPoll()
   }
@@ -186,5 +216,9 @@ export const detachStatsWebSocket = () => {
   if (activeConsumers === 0) {
     stopTokenPoll()
     cleanupInternal()
+    if (detachPageHideHandlers) {
+      detachPageHideHandlers()
+      detachPageHideHandlers = null
+    }
   }
 }
