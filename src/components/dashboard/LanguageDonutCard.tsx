@@ -1,6 +1,6 @@
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts'
 import type { NormalizedLanguageStats, LanguagePeriod } from '../../lib/languageStats'
-import PeriodTabs from '../PeriodTabs'
+import PeriodTabs from './PeriodTabs'
 
 type Props = {
   error: string
