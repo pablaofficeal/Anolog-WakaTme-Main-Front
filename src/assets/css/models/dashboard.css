@@ -71,7 +71,7 @@
   text-align: center;
   font-size: 12px;
   font-weight: 700;
-  color: rgba(225, 225, 230, 0.78);
+  color: var(--fg-secondary);
   letter-spacing: 0.01em;
 }
 
@@ -80,8 +80,8 @@
   height: 28px;
   border-radius: 999px;
   border: 1px solid var(--form-border);
-  background: rgba(255, 255, 255, 0.03);
-  color: rgba(225, 225, 230, 0.88);
+  background: var(--form-bg);
+  color: var(--fg-color);
   cursor: pointer;
   transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
   font-size: 18px;
@@ -93,9 +93,9 @@
 }
 
 .dashboard-mini-period-btn:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.18);
-  color: #ffffff;
+  background: var(--accent-bg-hover);
+  border-color: var(--accent-border-soft);
+  color: var(--fg-color);
   transform: translateY(-1px);
 }
 
