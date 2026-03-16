@@ -7,6 +7,7 @@ let keepAliveInterval: number | null = null
 let tokenPollInterval: number | null = null
 let activeConsumers = 0
 let isPageHiding = false
+let reconnectAttempts = 0
 
 type Listener = () => void
 
@@ -63,6 +64,7 @@ const cleanupInternal = () => {
   }
   ws = null
   isConnecting = false
+  reconnectAttempts = 0
 }
 
 const attachPageHideHandlers = () => {
@@ -93,9 +95,24 @@ const scheduleReconnect = () => {
     window.clearTimeout(reconnectTimeout)
   }
 
+  // If we're offline, wait until the browser reports we're online again.
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    const onOnline = () => {
+      window.removeEventListener('online', onOnline)
+      connectStatsWebSocket()
+    }
+    window.addEventListener('online', onOnline)
+    return
+  }
+
+  // Exponential backoff with cap + small jitter to avoid thundering herd.
+  const baseDelay = Math.min(30_000, 1000 * Math.pow(2, reconnectAttempts))
+  const jitter = Math.floor(Math.random() * 500)
+  const delay = Math.max(1000, baseDelay + jitter)
+
   reconnectTimeout = window.setTimeout(() => {
     connectStatsWebSocket()
-  }, 3000)
+  }, delay)
 }
 
 export const connectStatsWebSocket = () => {
@@ -128,6 +145,7 @@ export const connectStatsWebSocket = () => {
 
   ws.onopen = () => {
     isConnecting = false
+    reconnectAttempts = 0
 
     if (keepAliveInterval) {
       window.clearInterval(keepAliveInterval)
@@ -170,6 +188,13 @@ export const connectStatsWebSocket = () => {
     ws = null
 
     if (!isPageHiding && event.code !== 1000) {
+      reconnectAttempts += 1
+      // High-signal log: helps diagnose Origin / auth / server closes.
+      console.warn('WebSocket: Closed:', {
+        code: event.code,
+        reason: event.reason,
+        wasClean: event.wasClean,
+      })
       scheduleReconnect()
     }
   }
