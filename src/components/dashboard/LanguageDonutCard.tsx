@@ -12,7 +12,7 @@ type Props = {
 
 const RADIAN = Math.PI / 180
 
-const renderCustomLabel = ({ cx, cy, midAngle, outerRadius, name, percentage }: any) => {
+const renderCustomLabel = ({ cx, cy, midAngle, outerRadius, label, percentage }: any) => {
   if (percentage < 4) return null
 
   const lineStartR = outerRadius + 4
@@ -31,7 +31,7 @@ const renderCustomLabel = ({ cx, cy, midAngle, outerRadius, name, percentage }: 
     <g>
       <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="rgba(225,225,230,0.25)" strokeWidth={1.5} />
       <text x={lx} y={ly - 6} textAnchor={anchor} fill="rgba(225,225,230,0.85)" fontSize={11}>
-        {name}
+        {label}
       </text>
       <text x={lx} y={ly + 7} textAnchor={anchor} fill="rgba(225,225,230,0.45)" fontSize={10}>
         {percentage.toFixed(1)}%
