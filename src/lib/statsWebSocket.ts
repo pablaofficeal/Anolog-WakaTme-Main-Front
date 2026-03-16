@@ -187,6 +187,11 @@ export const connectStatsWebSocket = () => {
 
     ws = null
 
+    // Browsers/dev servers often close WS with 1001 during reloads; treat as expected noise.
+    if (event.code === 1001 && event.wasClean) {
+      return
+    }
+
     // Avoid reconnect loops on expected clean closes (e.g. navigation, dev HMR).
     const shouldReconnect =
       !isPageHiding && event.code !== 1000 && !(event.code === 1001 && event.wasClean)
