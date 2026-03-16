@@ -28,3 +28,4 @@ ertgh
 core/
 package-lock.json
 .VSCodeCounter/
+test.conf
