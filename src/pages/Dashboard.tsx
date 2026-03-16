@@ -27,7 +27,6 @@ const getUserName = (user: AuthUser | null) => {
 
 function Dashboard() {
   const { isAuthenticated, user } = useAuth()
-  const { error: langError, isLoading: langLoading, stats } = useLanguageStatsData(isAuthenticated)
   const {
     data: activityData,
     error: activityError,
@@ -42,6 +41,14 @@ function Dashboard() {
     selectedPeriod: timePeriod,
     changePeriod: changeTimePeriod,
   } = useTimeData(isAuthenticated)
+
+  const {
+  error: langError,
+  isLoading: langLoading,
+  stats,
+  period: langPeriod,
+  changePeriod: changeLangPeriod,
+} = useLanguageStatsData(isAuthenticated)
 
   const [showEntryLoader, setShowEntryLoader] = useState(
     () => getDashboardEntryLoaderState(DASHBOARD_ENTRY_LOADER_MS).shouldShow,
@@ -71,8 +78,13 @@ function Dashboard() {
       <main className="dashboard-page">
         <WelcomeCard name={getUserName(user)} />
         <section className="dashboard-insights-grid">
-          <LanguageDonutCard error={langError} isLoading={langLoading} stats={stats} />
-        </section>
+<LanguageDonutCard
+  error={langError}
+  isLoading={langLoading}
+  stats={stats}
+  period={langPeriod}
+  onChangePeriod={changeLangPeriod}
+/>        </section>
         <section className="dashboard-charts-section">
           <ActivityChartCard
             data={activityData}

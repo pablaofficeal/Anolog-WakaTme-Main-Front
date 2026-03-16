@@ -1,22 +1,23 @@
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts'
-import type { NormalizedLanguageStats } from '../../lib/languageStats'
+import type { NormalizedLanguageStats, LanguagePeriod } from '../../lib/languageStats'
+import PeriodTabs from '../PeriodTabs'
 
 type Props = {
   error: string
   isLoading: boolean
   stats: NormalizedLanguageStats | null
+  period: LanguagePeriod
+  onChangePeriod: (period: LanguagePeriod) => void
 }
 
 const RADIAN = Math.PI / 180
 
-const renderCustomLabel = ({
-  cx, cy, midAngle, outerRadius, name, percentage,
-}: any) => {
+const renderCustomLabel = ({ cx, cy, midAngle, outerRadius, name, percentage }: any) => {
   if (percentage < 4) return null
 
-  const labelR = outerRadius + 30
   const lineStartR = outerRadius + 4
-  const lineEndR = outerRadius + 20
+  const lineEndR = outerRadius + 18
+  const labelR = outerRadius + 30
 
   const x1 = cx + lineStartR * Math.cos(-midAngle * RADIAN)
   const y1 = cy + lineStartR * Math.sin(-midAngle * RADIAN)
@@ -28,30 +29,11 @@ const renderCustomLabel = ({
 
   return (
     <g>
-      <line
-        x1={x1} y1={y1}
-        x2={x2} y2={y2}
-        stroke="rgba(225,225,230,0.25)"
-        strokeWidth={1.5}
-      />
-      <text
-        x={lx}
-        y={ly - 5}
-        textAnchor={anchor}
-        dominantBaseline="central"
-        fill="rgba(225,225,230,0.85)"
-        fontSize={11}
-      >
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="rgba(225,225,230,0.25)" strokeWidth={1.5} />
+      <text x={lx} y={ly - 6} textAnchor={anchor} fill="rgba(225,225,230,0.85)" fontSize={11}>
         {name}
       </text>
-      <text
-        x={lx}
-        y={ly + 8}
-        textAnchor={anchor}
-        dominantBaseline="central"
-        fill="rgba(225,225,230,0.45)"
-        fontSize={10}
-      >
+      <text x={lx} y={ly + 7} textAnchor={anchor} fill="rgba(225,225,230,0.45)" fontSize={10}>
         {percentage.toFixed(1)}%
       </text>
     </g>
@@ -76,10 +58,7 @@ const CustomTooltip = ({ active, payload }: any) => {
       color: '#e1e1e6',
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-        <span style={{
-          width: 10, height: 10, borderRadius: '50%',
-          background: d.color, display: 'inline-block',
-        }} />
+        <span style={{ width: 10, height: 10, borderRadius: '50%', background: d.color, display: 'inline-block' }} />
         <span style={{ fontWeight: 700 }}>{d.label}</span>
       </div>
       <div style={{ color: 'rgba(225,225,230,0.6)', paddingLeft: 18 }}>
@@ -89,62 +68,55 @@ const CustomTooltip = ({ active, payload }: any) => {
   )
 }
 
-function LanguageDonutCard({ error, isLoading, stats }: Props) {
-  if (error) return (
-    <section className="dashboard-card dashboard-chart-card">
-      <div className="dashboard-chart-empty"><p>{error}</p></div>
-    </section>
-  )
-
-  if (isLoading) return (
-    <section className="dashboard-card dashboard-chart-card">
-      <div className="language-chart-empty"><p>Reading language distribution...</p></div>
-    </section>
-  )
-
-  if (!stats || stats.items.length === 0) return (
-    <section className="dashboard-card dashboard-chart-card">
-      <div className="language-chart-empty"><p>No valid language data returned by the API.</p></div>
-    </section>
-  )
-
-  const data = stats.items.map((item) => ({
-    id: item.label,
-    label: item.label,
-    value: item.value,
-    percentage: item.percentage,
-    color: item.color,
-  }))
-
+function LanguageDonutCard({ error, isLoading, stats, period, onChangePeriod }: Props) {
   return (
     <section className="dashboard-card dashboard-chart-card">
-      <ResponsiveContainer width="100%" height={320}>
-        <PieChart>
-          <Pie
-            data={data}
-            cx="50%"
-            cy="50%"
-            outerRadius="62%"
-            dataKey="value"
-            paddingAngle={0.5}
-            startAngle={90}
-            endAngle={-270}
-            isAnimationActive={true}
-            animationBegin={0}
-            animationDuration={900}
-            animationEasing="ease-out"
-            labelLine={false}
-            label={renderCustomLabel}
-            stroke="rgba(14,14,16,0.8)"
-            strokeWidth={2}
-          >
-            {data.map((item, index) => (
-              <Cell key={index} fill={item.color} />
-            ))}
-          </Pie>
-          <Tooltip content={<CustomTooltip />} />
-        </PieChart>
-      </ResponsiveContainer>
+      <div className="dashboard-echarts-header" style={{ marginBottom: 8 }}>
+        <h2 className="dashboard-echarts-title">Languages</h2>
+        <PeriodTabs selected={period} onChange={onChangePeriod} />
+      </div>
+
+      {error ? (
+        <div className="dashboard-chart-empty"><p>{error}</p></div>
+      ) : isLoading ? (
+        <div className="language-chart-empty"><p>Reading language distribution...</p></div>
+      ) : !stats || stats.items.length === 0 ? (
+        <div className="language-chart-empty"><p>No data for this period.</p></div>
+      ) : (
+        <ResponsiveContainer width="100%" height={300}>
+          <PieChart>
+            <Pie
+              data={stats.items.map((item) => ({
+                id: item.label,
+                label: item.label,
+                value: item.value,
+                percentage: item.percentage,
+                color: item.color,
+              }))}
+              cx="50%"
+              cy="50%"
+              outerRadius="62%"
+              dataKey="value"
+              paddingAngle={0.5}
+              startAngle={90}
+              endAngle={-270}
+              isAnimationActive={true}
+              animationBegin={0}
+              animationDuration={900}
+              animationEasing="ease-out"
+              labelLine={false}
+              label={renderCustomLabel}
+              stroke="rgba(14,14,16,0.8)"
+              strokeWidth={2}
+            >
+              {stats.items.map((item, index) => (
+                <Cell key={index} fill={item.color} />
+              ))}
+            </Pie>
+            <Tooltip content={<CustomTooltip />} />
+          </PieChart>
+        </ResponsiveContainer>
+      )}
     </section>
   )
 }

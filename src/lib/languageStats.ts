@@ -1,3 +1,5 @@
+export type LanguagePeriod = 'day' | 'week' | 'month' | 'year'
+
 export type LanguageChartItem = {
   color: string
   label: string
@@ -30,54 +32,27 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 const readString = (record: Record<string, unknown>, keys: string[]) => {
   for (const key of keys) {
     const value = record[key]
-
-    if (typeof value === 'string' && value.trim()) {
-      return value.trim()
-    }
+    if (typeof value === 'string' && value.trim()) return value.trim()
   }
-
   return null
 }
 
 const readNumber = (record: Record<string, unknown>, keys: string[]) => {
   for (const key of keys) {
     const value = record[key]
-
-    if (typeof value === 'number' && Number.isFinite(value)) {
-      return value
-    }
-
+    if (typeof value === 'number' && Number.isFinite(value)) return value
     if (typeof value === 'string') {
       const parsed = Number(value)
-
-      if (Number.isFinite(parsed)) {
-        return parsed
-      }
+      if (Number.isFinite(parsed)) return parsed
     }
   }
-
   return null
 }
 
 const getItemsSource = (payload: unknown) => {
-  if (Array.isArray(payload)) {
-    return {
-      items: payload,
-      source: 'array' as const,
-    }
-  }
-
-  if (isRecord(payload) && Array.isArray(payload.languages)) {
-    return {
-      items: payload.languages,
-      source: 'languages' as const,
-    }
-  }
-
-  return {
-    items: [],
-    source: 'unknown' as const,
-  }
+  if (Array.isArray(payload)) return { items: payload, source: 'array' as const }
+  if (isRecord(payload) && Array.isArray(payload.languages)) return { items: payload.languages, source: 'languages' as const }
+  return { items: [], source: 'unknown' as const }
 }
 
 export const normalizeLanguageStats = (payload: unknown): NormalizedLanguageStats => {
@@ -86,26 +61,14 @@ export const normalizeLanguageStats = (payload: unknown): NormalizedLanguageStat
 
   const parsed = items
     .map((item, index) => {
-      if (!isRecord(item)) {
-        skippedCount += 1
-        return null
-      }
-
+      if (!isRecord(item)) { skippedCount += 1; return null }
       const label = readString(item, ['language', 'name', 'label', 'title']) || `Unknown ${index + 1}`
       const value = readNumber(item, ['value', 'hours', 'time', 'total', 'seconds', 'total_seconds'])
-
-      if (value === null || value <= 0) {
-        skippedCount += 1
-        return null
-      }
-
-      return {
-        label,
-        value,
-      }
+      if (value === null || value <= 0) { skippedCount += 1; return null }
+      return { label, value }
     })
     .filter((item): item is { label: string; value: number } => item !== null)
-    .sort((left, right) => right.value - left.value)
+    .sort((a, b) => b.value - a.value)
 
   const totalValue = parsed.reduce((sum, item) => sum + item.value, 0)
 

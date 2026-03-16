@@ -1,66 +1,39 @@
-import { useEffect, useRef, useState } from 'react'
-import { normalizeLanguageStats, type NormalizedLanguageStats } from './languageStats'
-import { useStats } from './useStats'
-import { useStatsWsTick } from './useStatsWsTick'
+import { useEffect, useRef, useState, useCallback } from 'react'
+import { normalizeLanguageStats, type NormalizedLanguageStats, type LanguagePeriod } from './languageStats'
+import { apiFetch } from './useApi'
 
 export const useLanguageStatsData = (enabled = true) => {
-  const { getLanguageStats } = useStats()
-  const wsTick = useStatsWsTick()
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(true)
   const [stats, setStats] = useState<NormalizedLanguageStats | null>(null)
+  const [period, setPeriod] = useState<LanguagePeriod>('week')
   const hasLoaded = useRef(false)
-  const isFetching = useRef(false)
-  const lastWsRefreshAt = useRef(0)
+
+  const load = useCallback(async (p: LanguagePeriod) => {
+    setIsLoading(true)
+    setError('')
+
+    try {
+      const data = await apiFetch<unknown>(`/api/stats/languages?period=${p}`)
+      setStats(normalizeLanguageStats(data))
+    } catch (err: any) {
+      setError(err?.message || 'Failed to load language stats')
+    } finally {
+      setIsLoading(false)
+    }
+  }, [])
 
   useEffect(() => {
-    if (!enabled) {
-      return
-    }
+    if (!enabled) return
+    if (hasLoaded.current) return
+    hasLoaded.current = true
+    void load(period)
+  }, [enabled])
 
-    const loadLanguageStats = async () => {
-      if (isFetching.current) return
-      isFetching.current = true
-
-      const silent = hasLoaded.current && wsTick > 0
-      if (silent) {
-        const now = Date.now()
-        if (now - lastWsRefreshAt.current < 2_000) {
-          isFetching.current = false
-          return
-        }
-        lastWsRefreshAt.current = now
-      }
-      if (!silent) {
-        setIsLoading(true)
-      }
-      setError('')
-
-      const result = await getLanguageStats()
-
-      if (!result.success) {
-        setError(result.error || 'Failed to load language stats')
-        if (!silent) {
-          setIsLoading(false)
-        }
-        isFetching.current = false
-        return
-      }
-
-      setStats(normalizeLanguageStats(result.data))
-      if (!silent) {
-        setIsLoading(false)
-      }
-      hasLoaded.current = true
-      isFetching.current = false
-    }
-
-    void loadLanguageStats()
-  }, [enabled, wsTick])
-
-  return {
-    error,
-    isLoading,
-    stats,
+  const changePeriod = (p: LanguagePeriod) => {
+    setPeriod(p)
+    void load(p)
   }
+
+  return { error, isLoading, stats, period, changePeriod }
 }
