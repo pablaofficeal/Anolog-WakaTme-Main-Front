@@ -4,24 +4,20 @@ import { createCssClassObfuscatorPlugin } from './build/css-class-obfuscator.ts'
 import { createCssVarObfuscatorPlugin } from './build/css-var-obfuscator.ts'
 import { createHash, randomBytes } from 'crypto'
 
-const ALLOWED_HOSTS = ['deb3-78-82-232-52.ngrok-free.app', 'analogwakatime.com']
+const ALLOWED_HOSTS = ['analogwakatime.com']
 
-// Генерируем базовый seed который будет расширен динамическим при каждом билде
 const getBaseSeed = () => {
   const buildTime = new Date().toISOString().split('T')[0]
   return `analog-v4-waka-time-front:${buildTime}:${Math.random().toString(36).slice(2, 8)}`
 }
 
-// Генерируем динамический seed
 const generateDynamicSeed = () => {
   const timestamp = Date.now().toString(36)
   const random = randomBytes(8).toString('hex')
   return `${timestamp}-${random}`
 }
 
-// Создаём хеш для имён файлов
 const createHashedFileName = (originalName, seed) => {
-  // HTML файлы не трогаем
   if (originalName.endsWith('.html')) {
     return originalName
   }
@@ -31,7 +27,6 @@ const createHashedFileName = (originalName, seed) => {
     .digest('hex')
     .slice(0, 16)
 
-  // Конвертируем хеш в буквенное имя
   const hashedName = hash
     .split('')
     .map((char, i) => {
@@ -53,7 +48,6 @@ export default defineConfig(({ mode }) => {
   const obfuscationSeed = env.CSS_OBFUSCATION_SEED || getBaseSeed()
   const obfuscationEnabled = env.DISABLE_CSS_OBFUSCATION !== '1'
   
-  // Динамический seed для обфускации имён файлов
   const dynamicFileSeed = obfuscationEnabled ? `${obfuscationSeed}:${generateDynamicSeed()}` : ''
 
   console.log('[Build] CSS Obfuscation Seed:', obfuscationSeed)
@@ -77,6 +71,7 @@ export default defineConfig(({ mode }) => {
         : []),
     ],
     build: {
+      sourcemap: false,
       outDir: 'dist',
       assetsDir: 'analogwakatime/static/assets',
       rollupOptions: {
@@ -106,7 +101,6 @@ export default defineConfig(({ mode }) => {
             } else if (['json', 'xml'].includes(ext)) {
               return `analogwakatime/static/data/${hashedName}.${ext}`
             } else if (['html'].includes(ext)) {
-              // HTML в корень dist без изменений
               return `${assetInfo.name}`
             }
             return `analogwakatime/static/${hashedName}.${ext}`
