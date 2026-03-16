@@ -68,13 +68,25 @@ const CustomTooltip = ({ active, payload }: any) => {
   )
 }
 
+const PERIODS: { label: string; value: LanguagePeriod }[] = [
+  { label: 'Day', value: 'day' },
+  { label: 'Week', value: 'week' },
+  { label: 'Month', value: 'month' },
+  { label: 'Year', value: 'year' },
+]
 function LanguageDonutCard({ error, isLoading, stats, period, onChangePeriod }: Props) {
   return (
     <section className="dashboard-card dashboard-chart-card">
       <div className="dashboard-echarts-header" style={{ marginBottom: 8 }}>
         <h2 className="dashboard-echarts-title">Languages</h2>
-        <PeriodTabs selected={period} onChange={onChangePeriod} />
       </div>
+
+      <PeriodTabs<LanguagePeriod>
+        selected={period}
+        onChange={onChangePeriod}
+        periods={PERIODS}
+        variant="arrows"
+      />
 
       {error ? (
         <div className="dashboard-chart-empty"><p>{error}</p></div>
