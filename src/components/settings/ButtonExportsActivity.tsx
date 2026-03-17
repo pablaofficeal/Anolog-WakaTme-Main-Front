@@ -52,12 +52,20 @@ function ButtonExportsActivity() {
   }
 
   return (
-    <div className="button-exports-profile">
-      <button onClick={handleExportClick} disabled={isLoading}>
-        {isLoading ? 'Preparing...' : 'Export My Activity Data'}
+    <>
+      <button
+        className="settings-export-btn"
+        onClick={handleExportClick}
+        disabled={isLoading}
+      >
+        {isLoading ? (
+          <span className="settings-export-btn-loading">Preparing...</span>
+        ) : (
+          'Export'
+        )}
       </button>
-      {error ? <p className="export-error">{error}</p> : null}
-    </div>
+      {error ? <p className="settings-export-error">{error}</p> : null}
+    </>
   )
 }
 
