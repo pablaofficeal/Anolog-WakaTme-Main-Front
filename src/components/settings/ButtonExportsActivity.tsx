@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { getBackendUrl, getCookie, readJsonCookie } from '../../lib/useApi'
+import ExportConfirmModal from './ExportConfirmModal'
 
 function ButtonExportsActivity() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
+  const [showModal, setShowModal] = useState(false)
 
-  const handleExportClick = async () => {
+  const doExport = async () => {
     setIsLoading(true)
     setError('')
 
@@ -15,14 +17,8 @@ function ButtonExportsActivity() {
       const headers = new Headers()
 
       headers.set('ngrok-skip-browser-warning', 'true')
-
-      if (token) {
-        headers.set('Authorization', `Bearer ${token}`)
-      }
-
-      if (user && typeof user === 'object' && user.id != null) {
-        headers.set('id', String(user.id))
-      }
+      if (token) headers.set('Authorization', `Bearer ${token}`)
+      if (user?.id != null) headers.set('id', String(user.id))
 
       const response = await fetch(`${getBackendUrl()}/api/export/my-activity-data`, {
         method: 'GET',
@@ -30,20 +26,18 @@ function ButtonExportsActivity() {
         credentials: 'include',
       })
 
-      if (!response.ok) {
-        throw new Error(`Export failed (${response.status})`)
-      }
+      if (!response.ok) throw new Error(`Export failed (${response.status})`)
 
       const blob = await response.blob()
       const blobUrl = URL.createObjectURL(blob)
       const link = document.createElement('a')
-
       link.href = blobUrl
       link.download = 'my-activity-data-export.json'
       document.body.appendChild(link)
       link.click()
       link.remove()
       URL.revokeObjectURL(blobUrl)
+      setShowModal(false)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Export failed')
     } finally {
@@ -55,16 +49,20 @@ function ButtonExportsActivity() {
     <>
       <button
         className="settings-export-btn"
-        onClick={handleExportClick}
+        onClick={() => setShowModal(true)}
         disabled={isLoading}
       >
-        {isLoading ? (
-          <span className="settings-export-btn-loading">Preparing...</span>
-        ) : (
-          'Export'
-        )}
+        Export
       </button>
       {error ? <p className="settings-export-error">{error}</p> : null}
+      <ExportConfirmModal
+        isOpen={showModal}
+        title="Export Activity Data?"
+        description="Are you sure you want to export your activity data? This includes your full coding history."
+        onConfirm={doExport}
+        onCancel={() => setShowModal(false)}
+        isLoading={isLoading}
+      />
     </>
   )
 }
