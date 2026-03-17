@@ -28,7 +28,6 @@ const bumpTick = () => {
     try {
       listener()
     } catch {
-      // ignore
     }
   })
 }
@@ -76,8 +75,6 @@ const cleanupInternal = () => {
 
 const attachPageHideHandlers = () => {
   if (typeof window === 'undefined') return
-  // Some browsers report "interrupted while the page was loading" when the page is
-  // navigating away / being put into bfcache while a WS is connecting.
   const onPageHide = () => {
     isPageHiding = true
     cleanupInternal()
@@ -101,8 +98,6 @@ const scheduleReconnect = () => {
   if (reconnectTimeout) {
     window.clearTimeout(reconnectTimeout)
   }
-
-  // If we're offline, wait until the browser reports we're online again.
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
     const onOnline = () => {
       window.removeEventListener('online', onOnline)
@@ -112,7 +107,6 @@ const scheduleReconnect = () => {
     return
   }
 
-  // Exponential backoff with cap + small jitter to avoid thundering herd.
   const baseDelay = Math.min(30_000, 1000 * Math.pow(2, reconnectAttempts))
   const jitter = Math.floor(Math.random() * 500)
   const delay = Math.max(1000, baseDelay + jitter)
@@ -200,7 +194,6 @@ export const connectStatsWebSocket = () => {
   }
 
   ws.onerror = (error) => {
-    // Don't spam errors during navigation / bfcache transitions.
     if (!isPageHiding) {
       console.error(WS_LOG_PREFIX, 'Connection error:', error)
     }
@@ -216,11 +209,9 @@ export const connectStatsWebSocket = () => {
 
     ws = null
 
-    // Avoid reconnect loops on expected clean closes (e.g. navigation, dev HMR).
     const shouldReconnect =
       !isPageHiding && event.code !== 1000 && !(event.code === 1001 && event.wasClean)
 
-    // Always log close details for debugging, even on clean shuts.
     console.warn(WS_LOG_PREFIX, 'Closed:', {
       code: event.code,
       reason: event.reason,
