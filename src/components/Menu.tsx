@@ -1,23 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { type AuthUser, useAuth } from '../lib/useAuth';
+import { useAuth } from '../lib/useAuth';
 import UserInfoMenu from './UserInfoMenu';
-import React from 'react';
-
-
-const getUserName = (user: AuthUser | null) => {
-  if (!user) {
-    return 'User';
-  }
-
-  const name = user.name;
-
-  return typeof name === 'string' && name.trim() ? name : 'User';
-};
 
 function Menu() {
   const location = useLocation();
-  const { isAuthenticated, logout, user } = useAuth();
+  const { isAuthenticated, logout } = useAuth();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   const toggleMobile = () => setIsMobileOpen(!isMobileOpen);
@@ -48,9 +36,7 @@ function Menu() {
     closeMobile();
   }, [location.pathname]);
 
-  const userName = useMemo(() => getUserName(user), [user]);
   const isActive = (path: string) => location.pathname === path;
-  const avatarUrl = useMemo(() => getUserAvatar(user), [user]);
 
   return (
     <nav className={`navbar ${isMobileOpen ? 'open' : ''}`}>
@@ -117,15 +103,15 @@ function Menu() {
             </Link>
 
             <UserInfoMenu />
-              <button
-                className="btn-logout"
-                onClick={() => {
-                  closeMobile();
-                  logout('/login');
-                }}
-              >
-                Logout
-              </button>
+            <button
+              className="btn-logout"
+              onClick={() => {
+                closeMobile();
+                logout('/login');
+              }}
+            >
+              Logout
+            </button>
           </>
         ) : (
           <>
