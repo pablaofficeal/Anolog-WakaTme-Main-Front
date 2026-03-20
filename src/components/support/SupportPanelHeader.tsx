@@ -28,7 +28,6 @@ function SupportPanelHeader({
           <p className="support-panel-header__eyebrow">Support inbox</p>
           <div className="support-panel-header__title-row">
             <h2 id="support-panel-title">Need help?</h2>
-
           </div>
           <p className="support-panel-header__subtitle">{subtitle}</p>
         </div>
