@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import SupportSendButton from './SupportSendButton'
 
 type SupportComposerProps = {
@@ -15,10 +16,23 @@ function SupportComposer({
   onDraftChange,
   onSubmit,
 }: SupportComposerProps) {
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null)
   const canSubmit = draft.trim().length > 0 && !isSending
-  const hint = isAuthenticated
-    ? 'Enter to send. Shift + Enter for a new line.'
-    : 'Add your email to the message if you want a reply.'
+
+  useEffect(() => {
+    const textarea = textareaRef.current
+
+    if (!textarea) {
+      return
+    }
+
+    textarea.style.height = '0px'
+
+    const nextHeight = Math.min(Math.max(textarea.scrollHeight, 44), 96)
+
+    textarea.style.height = `${nextHeight}px`
+    textarea.style.overflowY = textarea.scrollHeight > 96 ? 'auto' : 'hidden'
+  }, [draft])
 
   return (
     <form
@@ -28,34 +42,35 @@ function SupportComposer({
         onSubmit()
       }}
     >
-      <textarea
-        className="support-composer__textarea"
-        id="support-composer-input"
-        name="message"
-        placeholder={
-          isAuthenticated
-            ? 'Write the issue, page, and what should have happened.'
-            : 'Write the issue and leave your email in the text so support can reply.'
-        }
-        rows={5}
-        value={draft}
-        onChange={(event) => {
-          onDraftChange(event.target.value)
-        }}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter' && !event.shiftKey) {
-            event.preventDefault()
-
-            if (canSubmit) {
-              onSubmit()
-            }
+      <div className="support-composer__row">
+        <textarea
+          ref={textareaRef}
+          className="support-composer__textarea"
+          id="support-composer-input"
+          name="message"
+          placeholder={
+            isAuthenticated
+              ? 'Describe the issue'
+              : 'Describe the issue and add your email'
           }
-        }}
-      />
-      <div className="support-composer__footer">
-        <p className="support-composer__hint">{hint}</p>
+          rows={1}
+          value={draft}
+          onChange={(event) => {
+            onDraftChange(event.target.value)
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' && !event.shiftKey) {
+              event.preventDefault()
+
+              if (canSubmit) {
+                onSubmit()
+              }
+            }
+          }}
+        />
         <SupportSendButton disabled={!canSubmit} isSending={isSending} />
       </div>
+      <p className="support-composer__meta">Enter to send. Shift + Enter for a new line.</p>
     </form>
   )
 }
