@@ -50,12 +50,14 @@ function SupportPanel({
           userEmail={userEmail}
           userName={userName}
         />
-        {error ? <div className="support-error-banner">{error}</div> : null}
-        <SupportMessageList
-          isAuthenticated={isAuthenticated}
-          isLoading={isLoadingHistory}
-          messages={messages}
-        />
+        <div className="support-panel-body">
+          {error ? <div className="support-error-banner">{error}</div> : null}
+          <SupportMessageList
+            isAuthenticated={isAuthenticated}
+            isLoading={isLoadingHistory}
+            messages={messages}
+          />
+        </div>
         <SupportComposer
           draft={draft}
           isAuthenticated={isAuthenticated}

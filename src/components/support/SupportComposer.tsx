@@ -16,6 +16,9 @@ function SupportComposer({
   onSubmit,
 }: SupportComposerProps) {
   const canSubmit = draft.trim().length > 0 && !isSending
+  const hint = isAuthenticated
+    ? 'Enter to send. Shift + Enter for a new line.'
+    : 'Add your email to the message if you want a reply.'
 
   return (
     <form
@@ -25,7 +28,6 @@ function SupportComposer({
         onSubmit()
       }}
     >
-
       <textarea
         className="support-composer__textarea"
         id="support-composer-input"
@@ -51,11 +53,7 @@ function SupportComposer({
         }}
       />
       <div className="support-composer__footer">
-        <p className="support-composer__hint">
-          {isAuthenticated
-            ? 'The request is linked to your current account automatically.'
-            : 'Guest mode keeps the form open, but support only sees the text you send.'}
-        </p>
+        <p className="support-composer__hint">{hint}</p>
         <SupportSendButton disabled={!canSubmit} isSending={isSending} />
       </div>
     </form>

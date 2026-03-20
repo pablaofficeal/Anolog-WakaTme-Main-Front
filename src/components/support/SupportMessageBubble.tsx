@@ -33,13 +33,13 @@ function SupportMessageBubble({ message }: SupportMessageBubbleProps) {
 
   return (
     <article className={`support-message support-message--${message.role}`}>
+      <div className="support-message__bubble">
+        <p>{message.body}</p>
+      </div>
       <div className="support-message__meta">
         <span className="support-message__author">{authorLabel}</span>
         <span className="support-message__dot" />
         <span>{metaParts.join(' · ')}</span>
-      </div>
-      <div className="support-message__bubble">
-        <p>{message.body}</p>
       </div>
     </article>
   )

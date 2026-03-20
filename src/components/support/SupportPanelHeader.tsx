@@ -14,8 +14,8 @@ function SupportPanelHeader({
   userName,
 }: SupportPanelHeaderProps) {
   const subtitle = isAuthenticated
-    ? `Signed in as ${userName}${userEmail ? ` · ${userEmail}` : ''}`
-    : 'Guest mode. Leave your email inside the message if you want a reply.'
+    ? `${userName}${userEmail ? ` · ${userEmail}` : ''}`
+    : 'Guest mode · add your email inside the message'
 
   return (
     <header className="support-panel-header">
@@ -27,7 +27,7 @@ function SupportPanelHeader({
         <div className="support-panel-header__copy">
           <p className="support-panel-header__eyebrow">Support inbox</p>
           <div className="support-panel-header__title-row">
-            <h2 id="support-panel-title">Need help?</h2>
+            <h2 id="support-panel-title">Support</h2>
           </div>
           <p className="support-panel-header__subtitle">{subtitle}</p>
         </div>
