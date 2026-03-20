@@ -2,7 +2,7 @@
     position: fixed;
     right: calc(clamp(16px, 3vw, 32px) + env(safe-area-inset-right));
     bottom: calc(clamp(16px, 3vw, 28px) + env(safe-area-inset-bottom));
-    z-index: 90;
+    z-index: 980;
     display: inline-flex;
     align-items: center;
     gap: 12px;
@@ -70,7 +70,7 @@
 .support-widget-shell {
     position: fixed;
     inset: 0;
-    z-index: 120;
+    z-index: 2000;
     display: flex;
     justify-content: flex-end;
     align-items: flex-end;
