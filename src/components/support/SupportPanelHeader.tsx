@@ -1,5 +1,4 @@
 import SupportCloseButton from './SupportCloseButton'
-import SupportStatusBadge from './SupportStatusBadge'
 
 type SupportPanelHeaderProps = {
   isAuthenticated: boolean
@@ -29,13 +28,7 @@ function SupportPanelHeader({
           <p className="support-panel-header__eyebrow">Support inbox</p>
           <div className="support-panel-header__title-row">
             <h2 id="support-panel-title">Need help?</h2>
-            <div className="support-panel-header__badges">
-              <SupportStatusBadge
-                label={isAuthenticated ? 'Account linked' : 'Guest mode'}
-                tone="accent"
-              />
-              <SupportStatusBadge label="Ticket intake" />
-            </div>
+
           </div>
           <p className="support-panel-header__subtitle">{subtitle}</p>
         </div>
