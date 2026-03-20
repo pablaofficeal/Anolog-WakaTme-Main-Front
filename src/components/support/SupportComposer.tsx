@@ -25,9 +25,7 @@ function SupportComposer({
         onSubmit()
       }}
     >
-      <label className="support-composer__label" htmlFor="support-composer-input">
-        Message
-      </label>
+
       <textarea
         className="support-composer__textarea"
         id="support-composer-input"
