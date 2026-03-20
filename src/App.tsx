@@ -7,6 +7,7 @@ import FeaturesSection from './components/contents/FeaturesSection'
 import StatisticsSection from './components/contents/StatisticsSection'
 import UseCasesSection from './components/contents/UseCasesSection'
 import CtaSection from './components/contents/CtaSection'
+import SupportWidget from './components/support/SupportWidget'
 
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
         <UseCasesSection />
         <CtaSection />
       </section>
+      <SupportWidget />
       <Footer />
     </main>
   )
