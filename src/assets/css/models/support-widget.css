@@ -338,8 +338,14 @@
     box-shadow: var(--support-message-shadow);
 }
 
-.support-message--user .support-message__bubble {
+.support-message--user {
     background: var(--support-user-bubble-bg);
+    color: var(--support-text-contrast);
+    border-bottom-right-radius: 6px;
+}
+
+.support-message__bubble {
+        background: var(--support-user-bubble-bg);
     color: var(--support-text-contrast);
     border-bottom-right-radius: 6px;
 }
