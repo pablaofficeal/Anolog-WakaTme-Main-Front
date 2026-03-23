@@ -73,7 +73,9 @@ function Dashboard() {
       completeDashboardEntryLoader()
       setShowEntryLoader(false)
     }, remainingMs)
-    return () => { window.clearTimeout(timerId) }
+    return () => {
+      window.clearTimeout(timerId)
+    }
   }, [isAuthenticated, showEntryLoader])
 
   if (!isAuthenticated) return <Navigate to="/login" replace />
@@ -124,7 +126,7 @@ function Dashboard() {
           />
         </section>
       </main>
-        <Footer />
+      <Footer />
     </>
   )
 }
