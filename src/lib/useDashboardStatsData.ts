@@ -33,23 +33,61 @@ const readNumber = (record: Record<string, unknown>, keys: string[]) => {
   return 0
 }
 
+const readNestedRecord = (record: Record<string, unknown>, keys: string[]) => {
+  for (const key of keys) {
+    const value = record[key]
+    if (isRecord(value)) return value
+  }
+  return null
+}
+
 const normalizeDashboardStats = (payload: unknown): DashboardStats => {
   if (!isRecord(payload)) {
     return EMPTY_DASHBOARD_STATS
   }
 
+  const todayRecord = readNestedRecord(payload, [
+    'today',
+    'todayStats',
+    'today_stats',
+    'currentDay',
+    'current_day',
+  ]) ?? {}
+
   return {
     activeDays: readNumber(payload, ['activeDays', 'active_days']),
-    todayLines: readNumber(payload, [
-      'todayLines',
-      'today_lines',
-      'linesToday',
-      'todayLinesOfCode',
-      'today_lines_of_code',
-      'todayCodeLines',
-      'today_code_lines',
-    ]),
-    todayTime: readNumber(payload, ['todayTime', 'today_time']),
+    todayLines:
+      readNumber(payload, [
+        'todayLines',
+        'today_lines',
+        'linesToday',
+        'todayLinesOfCode',
+        'today_lines_of_code',
+        'todayCodeLines',
+        'today_code_lines',
+        'todayLOC',
+        'today_loc',
+      ]) ||
+      readNumber(todayRecord, [
+        'lines',
+        'linesOfCode',
+        'lines_of_code',
+        'codeLines',
+        'code_lines',
+        'loc',
+        'totalLines',
+        'total_lines',
+      ]),
+    todayTime:
+      readNumber(payload, ['todayTime', 'today_time']) ||
+      readNumber(todayRecord, [
+        'time',
+        'seconds',
+        'todayTime',
+        'today_time',
+        'totalTime',
+        'total_time',
+      ]),
     totalLines: readNumber(payload, ['totalLines', 'linesOfCode', 'lines_of_code']),
     totalTime: readNumber(payload, ['totalTime', 'total_time']),
   }

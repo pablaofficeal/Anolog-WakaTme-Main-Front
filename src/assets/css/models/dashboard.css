@@ -38,9 +38,9 @@
 
 .dashboard-summary-card {
     min-height: 180px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    align-items: stretch;
     padding: 24px;
     border-radius: 24px;
     border: 1px solid var(--form-border);
@@ -498,6 +498,18 @@
         0 0 60px rgba(0, 0, 0, 0.18);
 }
 
+.dashboard-summary-label {
+    margin: 0;
+    justify-self: center;
+    text-align: center;
+    color: rgba(225, 225, 230, 0.86);
+    font-family: "Segoe UI", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
 .dashboard-summary-value {
     color: var(--fg-color);
     font-family: "Segoe UI", sans-serif;
@@ -505,6 +517,8 @@
     font-weight: 600;
     line-height: 1;
     letter-spacing: -0.03em;
+    align-self: center;
+    justify-self: center;
     text-align: center;
     white-space: nowrap;
 }
@@ -595,6 +609,10 @@
         min-height: 140px;
         padding: 20px;
         border-radius: 20px;
+    }
+
+    .dashboard-summary-label {
+        font-size: 15px;
     }
 
     .dashboard-summary-value {
