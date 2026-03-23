@@ -18,6 +18,8 @@ import { useActivityData } from '../lib/useActivityData'
 import { useTimeData } from '../lib/useTimeData'
 import Footer from '../components/Footer'
 import React from 'react'
+import LineCode from '../components/dashboard/LineCode'
+import TimeCode from '../components/dashboard/TimeCode'
 
 const getUserName = (user: AuthUser | null) => {
   if (!user) return 'User'
@@ -85,6 +87,8 @@ function Dashboard() {
   period={langPeriod}
   onChangePeriod={changeLangPeriod}
 />        </section>
+    <section className='dashboard-insights-grid'><LineCode /></section>
+    <section className='dashboard-insights-grid'><TimeCode /></section>
         <section className="dashboard-charts-section">
           <ActivityChartCard
             data={activityData}
