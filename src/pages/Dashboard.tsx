@@ -16,10 +16,9 @@ import { type AuthUser, useAuth } from '../lib/useAuth'
 import { useLanguageStatsData } from '../lib/useLanguageStatsData'
 import { useActivityData } from '../lib/useActivityData'
 import { useTimeData } from '../lib/useTimeData'
-import { useDashboardStatsData } from '../lib/useDashboardStatsData'
 import Footer from '../components/Footer'
+import React from 'react'
 import LineCode from '../components/dashboard/LineCode'
-import TimeCode from '../components/dashboard/TimeCode'
 
 const getUserName = (user: AuthUser | null) => {
   if (!user) return 'User'
@@ -43,25 +42,14 @@ function Dashboard() {
     selectedPeriod: timePeriod,
     changePeriod: changeTimePeriod,
   } = useTimeData(isAuthenticated)
-  const {
-    error: summaryError,
-    isLoading: summaryLoading,
-    stats: summaryStats,
-  } = useDashboardStatsData(isAuthenticated)
-  const showTimeCard = summaryStats.todayTime > 0
-  const showLinesCard = summaryStats.totalLines > 0
-  const showSummaryGrid =
-    !summaryLoading &&
-    !summaryError &&
-    (showTimeCard || showLinesCard)
 
   const {
-    error: langError,
-    isLoading: langLoading,
-    stats,
-    period: langPeriod,
-    changePeriod: changeLangPeriod,
-  } = useLanguageStatsData(isAuthenticated)
+  error: langError,
+  isLoading: langLoading,
+  stats,
+  period: langPeriod,
+  changePeriod: changeLangPeriod,
+} = useLanguageStatsData(isAuthenticated)
 
   const [showEntryLoader, setShowEntryLoader] = useState(
     () => getDashboardEntryLoaderState(DASHBOARD_ENTRY_LOADER_MS).shouldShow,
@@ -79,9 +67,7 @@ function Dashboard() {
       completeDashboardEntryLoader()
       setShowEntryLoader(false)
     }, remainingMs)
-    return () => {
-      window.clearTimeout(timerId)
-    }
+    return () => { window.clearTimeout(timerId) }
   }, [isAuthenticated, showEntryLoader])
 
   if (!isAuthenticated) return <Navigate to="/login" replace />
@@ -92,23 +78,15 @@ function Dashboard() {
       <Menu />
       <main className="dashboard-page">
         <WelcomeCard name={getUserName(user)} />
-        <section className={`dashboard-top-layout${showSummaryGrid ? '' : ' is-summary-hidden'}`}>
-          <div className="dashboard-top-aside">
-            <LanguageDonutCard
-              error={langError}
-              isLoading={langLoading}
-              stats={stats}
-              period={langPeriod}
-              onChangePeriod={changeLangPeriod}
-            />
-          </div>
-          {showSummaryGrid ? (
-            <div className={`dashboard-summary-grid${showTimeCard && showLinesCard ? '' : ' is-single'}`}>
-              {showTimeCard ? <TimeCode value={summaryStats.todayTime} /> : null}
-              {showLinesCard ? <LineCode totalLines={summaryStats.totalLines} /> : null}
-            </div>
-          ) : null}
-        </section>
+        <section className="dashboard-insights-grid">
+<LanguageDonutCard
+  error={langError}
+  isLoading={langLoading}
+  stats={stats}
+  period={langPeriod}
+  onChangePeriod={changeLangPeriod}
+/>        </section>
+
         <section className="dashboard-charts-section">
           <ActivityChartCard
             data={activityData}
@@ -126,7 +104,7 @@ function Dashboard() {
           />
         </section>
       </main>
-      <Footer />
+        <Footer />
     </>
   )
 }
