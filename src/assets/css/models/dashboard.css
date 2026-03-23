@@ -574,15 +574,24 @@
 
 @media (max-width: 640px) {
     .dashboard-summary-section {
+        width: 100%;
+    }
+
+    .dashboard-summary-section {
         margin-top: 20px;
     }
 
-    .dashboard-summary-grid {
+    .dashboard-summary-grid,
+    .dashboard-summary-grid.is-single {
+        width: 100%;
+        max-width: none;
         grid-template-columns: minmax(0, 1fr);
         gap: 16px;
+        justify-content: stretch;
     }
 
     .dashboard-summary-card {
+        width: 100%;
         min-height: 140px;
         padding: 20px;
         border-radius: 20px;
