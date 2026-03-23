@@ -1,13 +1,13 @@
 import { formatStatsNumber } from '../../lib/useDashboardStatsData'
 
 type LineCodeProps = {
-  totalLines: number
+  todayLines: number
 }
 
-function LineCode({ totalLines }: LineCodeProps) {
+function LineCode({ todayLines }: LineCodeProps) {
   return (
     <div className="dashboard-summary-card">
-      <span className="dashboard-summary-value">{formatStatsNumber(totalLines)}</span>
+      <span className="dashboard-summary-value">{formatStatsNumber(todayLines)}</span>
     </div>
   )
 }

@@ -58,7 +58,7 @@ function Dashboard() {
   } = useLanguageStatsData(isAuthenticated)
 
   const showTimeCard = summaryStats.todayTime > 0
-  const showLinesCard = summaryStats.totalLines > 0
+  const showLinesCard = summaryStats.todayLines > 0
   const showSummaryGrid =
     !summaryLoading &&
     !summaryError &&
@@ -98,13 +98,6 @@ function Dashboard() {
         <WelcomeCard name={getUserName(user)} />
 
         <section className={`dashboard-top-layout${showSummaryGrid ? '' : ' is-summary-hidden'}`}>
-          {showSummaryGrid ? (
-            <div className="dashboard-summary-grid">
-              <TimeCode value={summaryStats.todayTime} />
-              <LineCode totalLines={summaryStats.totalLines} />
-            </div>
-          ) : null}
-
           <div className="dashboard-top-aside">
             <LanguageDonutCard
               error={langError}
@@ -114,6 +107,13 @@ function Dashboard() {
               onChangePeriod={changeLangPeriod}
             />
           </div>
+
+          {showSummaryGrid ? (
+            <div className="dashboard-summary-grid">
+              <TimeCode value={summaryStats.todayTime} />
+              <LineCode todayLines={summaryStats.todayLines} />
+            </div>
+          ) : null}
         </section>
 
         <section className="dashboard-charts-section">

@@ -525,3 +525,26 @@
         justify-content: center;
     }
 }
+
+.dashboard-top-layout {
+    grid-template-columns: minmax(320px, 400px) minmax(460px, 544px);
+}
+
+.dashboard-top-layout.is-summary-hidden {
+    justify-content: start;
+}
+
+.dashboard-top-aside {
+    justify-content: flex-start;
+}
+
+.dashboard-summary-grid {
+    justify-content: end;
+}
+
+@media (max-width: 720px) {
+    .dashboard-top-aside,
+    .dashboard-summary-grid {
+        justify-content: center;
+    }
+}

@@ -4,6 +4,7 @@ import { useStatsWsTick } from './useStatsWsTick'
 
 export type DashboardStats = {
   activeDays: number
+  todayLines: number
   todayTime: number
   totalLines: number
   totalTime: number
@@ -11,6 +12,7 @@ export type DashboardStats = {
 
 const EMPTY_DASHBOARD_STATS: DashboardStats = {
   activeDays: 0,
+  todayLines: 0,
   todayTime: 0,
   totalLines: 0,
   totalTime: 0,
@@ -38,6 +40,15 @@ const normalizeDashboardStats = (payload: unknown): DashboardStats => {
 
   return {
     activeDays: readNumber(payload, ['activeDays', 'active_days']),
+    todayLines: readNumber(payload, [
+      'todayLines',
+      'today_lines',
+      'linesToday',
+      'todayLinesOfCode',
+      'today_lines_of_code',
+      'todayCodeLines',
+      'today_code_lines',
+    ]),
     todayTime: readNumber(payload, ['todayTime', 'today_time']),
     totalLines: readNumber(payload, ['totalLines', 'linesOfCode', 'lines_of_code']),
     totalTime: readNumber(payload, ['totalTime', 'total_time']),
