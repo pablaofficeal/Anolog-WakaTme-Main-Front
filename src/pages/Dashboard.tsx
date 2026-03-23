@@ -106,7 +106,7 @@ function Dashboard() {
           {showSummaryGrid ? (
             <div className="dashboard-summary-grid">
               <TimeCode value={summaryStats.todayTime} />
-              <LineCode todayLines={summaryStats.todayLines} />
+              <LineCode totalLines={summaryStats.totalLines} />
             </div>
           ) : null}
         </section>
