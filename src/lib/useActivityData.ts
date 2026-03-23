@@ -71,7 +71,6 @@ export const useActivityData = (enabled = true) => {
 
   const changePeriod = (period: string) => {
     setSelectedPeriod(period)
-    void load(period, false)
   }
 
   return { data, error, isLoading, selectedPeriod, changePeriod }

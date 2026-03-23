@@ -16,8 +16,8 @@ import { type AuthUser, useAuth } from '../lib/useAuth'
 import { useLanguageStatsData } from '../lib/useLanguageStatsData'
 import { useActivityData } from '../lib/useActivityData'
 import { useTimeData } from '../lib/useTimeData'
+import { useDashboardStatsData } from '../lib/useDashboardStatsData'
 import Footer from '../components/Footer'
-import React from 'react'
 import LineCode from '../components/dashboard/LineCode'
 import TimeCode from '../components/dashboard/TimeCode'
 
@@ -43,14 +43,19 @@ function Dashboard() {
     selectedPeriod: timePeriod,
     changePeriod: changeTimePeriod,
   } = useTimeData(isAuthenticated)
+  const {
+    error: summaryError,
+    isLoading: summaryLoading,
+    stats: summaryStats,
+  } = useDashboardStatsData(isAuthenticated)
 
   const {
-  error: langError,
-  isLoading: langLoading,
-  stats,
-  period: langPeriod,
-  changePeriod: changeLangPeriod,
-} = useLanguageStatsData(isAuthenticated)
+    error: langError,
+    isLoading: langLoading,
+    stats,
+    period: langPeriod,
+    changePeriod: changeLangPeriod,
+  } = useLanguageStatsData(isAuthenticated)
 
   const [showEntryLoader, setShowEntryLoader] = useState(
     () => getDashboardEntryLoaderState(DASHBOARD_ENTRY_LOADER_MS).shouldShow,
@@ -80,15 +85,28 @@ function Dashboard() {
       <main className="dashboard-page">
         <WelcomeCard name={getUserName(user)} />
         <section className="dashboard-insights-grid">
-<LanguageDonutCard
-  error={langError}
-  isLoading={langLoading}
-  stats={stats}
-  period={langPeriod}
-  onChangePeriod={changeLangPeriod}
-/>        </section>
-    <section className='dashboard-insights-grid'><LineCode /></section>
-    <section className='dashboard-insights-grid'><TimeCode /></section>
+          <TimeCode
+            error={summaryError}
+            isLoading={summaryLoading}
+            todayTime={summaryStats.todayTime}
+            totalTime={summaryStats.totalTime}
+          />
+          <LineCode
+            activeDays={summaryStats.activeDays}
+            error={summaryError}
+            isLoading={summaryLoading}
+            totalLines={summaryStats.totalLines}
+          />
+        </section>
+        <section className="dashboard-single-card-row">
+          <LanguageDonutCard
+            error={langError}
+            isLoading={langLoading}
+            stats={stats}
+            period={langPeriod}
+            onChangePeriod={changeLangPeriod}
+          />
+        </section>
         <section className="dashboard-charts-section">
           <ActivityChartCard
             data={activityData}

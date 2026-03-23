@@ -1,16 +1,25 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { normalizeLanguageStats, type NormalizedLanguageStats, type LanguagePeriod } from './languageStats'
 import { apiFetch } from './useApi'
+import { useStatsWsTick } from './useStatsWsTick'
 
 export const useLanguageStatsData = (enabled = true) => {
+  const wsTick = useStatsWsTick()
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(true)
   const [stats, setStats] = useState<NormalizedLanguageStats | null>(null)
   const [period, setPeriod] = useState<LanguagePeriod>('week')
   const hasLoaded = useRef(false)
+  const isFetching = useRef(false)
+  const lastWsRefreshAt = useRef(0)
 
-  const load = useCallback(async (p: LanguagePeriod) => {
-    setIsLoading(true)
+  const load = useCallback(async (p: LanguagePeriod, silent = false) => {
+    if (isFetching.current) return
+    isFetching.current = true
+
+    if (!silent) {
+      setIsLoading(true)
+    }
     setError('')
 
     try {
@@ -19,20 +28,31 @@ export const useLanguageStatsData = (enabled = true) => {
     } catch (err: any) {
       setError(err?.message || 'Failed to load language stats')
     } finally {
-      setIsLoading(false)
+      if (!silent) {
+        setIsLoading(false)
+      }
+      isFetching.current = false
     }
   }, [])
 
   useEffect(() => {
     if (!enabled) return
-    if (hasLoaded.current) return
+    const silent = hasLoaded.current && wsTick > 0
+
+    if (silent) {
+      const now = Date.now()
+      if (now - lastWsRefreshAt.current < 2_000) {
+        return
+      }
+      lastWsRefreshAt.current = now
+    }
+
     hasLoaded.current = true
-    void load(period)
-  }, [enabled])
+    void load(period, silent)
+  }, [enabled, load, period, wsTick])
 
   const changePeriod = (p: LanguagePeriod) => {
     setPeriod(p)
-    void load(p)
   }
 
   return { error, isLoading, stats, period, changePeriod }
