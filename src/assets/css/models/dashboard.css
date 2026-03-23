@@ -619,3 +619,26 @@
         font-size: clamp(28px, 9vw, 38px);
     }
 }
+
+.dashboard-summary-card {
+    display: grid !important;
+    grid-template-rows: auto 1fr;
+    align-items: stretch !important;
+    justify-items: stretch !important;
+    padding-top: 18px;
+}
+
+.dashboard-summary-label {
+    margin: 0;
+    width: 100%;
+    text-align: center;
+    justify-self: center;
+    align-self: start;
+}
+
+.dashboard-summary-value {
+    width: 100%;
+    align-self: center;
+    justify-self: center;
+    text-align: center;
+}
