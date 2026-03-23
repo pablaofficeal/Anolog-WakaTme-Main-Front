@@ -48,6 +48,11 @@ function Dashboard() {
     isLoading: summaryLoading,
     stats: summaryStats,
   } = useDashboardStatsData(isAuthenticated)
+  const summaryTime = summaryStats.todayTime > 0 ? summaryStats.todayTime : summaryStats.totalTime
+  const showSummaryGrid =
+    !summaryLoading &&
+    !summaryError &&
+    (summaryTime > 0 || summaryStats.totalLines > 0)
 
   const {
     error: langError,
@@ -86,20 +91,12 @@ function Dashboard() {
       <Menu />
       <main className="dashboard-page">
         <WelcomeCard name={getUserName(user)} />
-        <section className="dashboard-insights-grid">
-          <TimeCode
-            error={summaryError}
-            isLoading={summaryLoading}
-            todayTime={summaryStats.todayTime}
-            totalTime={summaryStats.totalTime}
-          />
-          <LineCode
-            activeDays={summaryStats.activeDays}
-            error={summaryError}
-            isLoading={summaryLoading}
-            totalLines={summaryStats.totalLines}
-          />
-        </section>
+        {showSummaryGrid ? (
+          <section className="dashboard-summary-grid">
+            <TimeCode value={summaryTime} />
+            <LineCode totalLines={summaryStats.totalLines} />
+          </section>
+        ) : null}
         <section className="dashboard-single-card-row">
           <LanguageDonutCard
             error={langError}
