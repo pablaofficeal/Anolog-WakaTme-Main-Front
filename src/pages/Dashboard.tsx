@@ -86,7 +86,7 @@ function Dashboard() {
   period={langPeriod}
   onChangePeriod={changeLangPeriod}
 />        </section>
-
+    <section className='dashboard-insights-grid'><LineCode /></section>
         <section className="dashboard-charts-section">
           <ActivityChartCard
             data={activityData}

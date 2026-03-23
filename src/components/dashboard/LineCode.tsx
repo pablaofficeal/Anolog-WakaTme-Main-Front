@@ -8,7 +8,7 @@ function LineCode({ totalLines }: LineCodeProps) {
   if (totalLines <= 0) return null
 
   return (
-    <div className="dashboard-summary-column dashboard-summary-column-lines">
+    <div className="dashboard-summary-card">
       <span className="dashboard-summary-value">{formatStatsNumber(totalLines)}</span>
     </div>
   )
