@@ -5,8 +5,6 @@ type TimeCodeProps = {
 }
 
 function TimeCode({ value }: TimeCodeProps) {
-  if (value <= 0) return null
-
   return (
     <div className="dashboard-summary-card">
       <span className="dashboard-summary-value">{formatStatsTime(value)}</span>

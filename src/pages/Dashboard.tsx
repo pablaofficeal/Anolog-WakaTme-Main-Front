@@ -97,24 +97,24 @@ function Dashboard() {
       <main className="dashboard-page">
         <WelcomeCard name={getUserName(user)} />
 
-        <section className="dashboard-single-card-row">
-          <LanguageDonutCard
-            error={langError}
-            isLoading={langLoading}
-            stats={stats}
-            period={langPeriod}
-            onChangePeriod={changeLangPeriod}
-          />
-        </section>
-
-        {showSummaryGrid ? (
-          <section className="dashboard-summary-section">
-            <div className={`dashboard-summary-grid${showTimeCard && showLinesCard ? '' : ' is-single'}`}>
-              {showTimeCard ? <TimeCode value={summaryStats.todayTime} /> : null}
-              {showLinesCard ? <LineCode totalLines={summaryStats.totalLines} /> : null}
+        <section className={`dashboard-top-layout${showSummaryGrid ? '' : ' is-summary-hidden'}`}>
+          {showSummaryGrid ? (
+            <div className="dashboard-summary-grid">
+              <TimeCode value={summaryStats.todayTime} />
+              <LineCode totalLines={summaryStats.totalLines} />
             </div>
-          </section>
-        ) : null}
+          ) : null}
+
+          <div className="dashboard-top-aside">
+            <LanguageDonutCard
+              error={langError}
+              isLoading={langLoading}
+              stats={stats}
+              period={langPeriod}
+              onChangePeriod={changeLangPeriod}
+            />
+          </div>
+        </section>
 
         <section className="dashboard-charts-section">
           <ActivityChartCard
