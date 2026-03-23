@@ -7,6 +7,7 @@ type LineCodeProps = {
 function LineCode({ todayLines }: LineCodeProps) {
   return (
     <div className="dashboard-summary-card">
+        <h2>Lines Today</h2>
       <span className="dashboard-summary-value">{formatStatsNumber(todayLines)}</span>
     </div>
   )
