@@ -57,12 +57,7 @@ function Dashboard() {
     changePeriod: changeLangPeriod,
   } = useLanguageStatsData(isAuthenticated)
 
-  const showTimeCard = summaryStats.todayTime > 0
-  const showLinesCard = summaryStats.todayLines > 0
-  const showSummaryGrid =
-    !summaryLoading &&
-    !summaryError &&
-    (showTimeCard || showLinesCard)
+  const showSummaryGrid = !summaryLoading && !summaryError
 
   const [showEntryLoader, setShowEntryLoader] = useState(
     () => getDashboardEntryLoaderState(DASHBOARD_ENTRY_LOADER_MS).shouldShow,
