@@ -48,11 +48,12 @@ function Dashboard() {
     isLoading: summaryLoading,
     stats: summaryStats,
   } = useDashboardStatsData(isAuthenticated)
-  const summaryTime = summaryStats.todayTime > 0 ? summaryStats.todayTime : summaryStats.totalTime
+  const showTimeCard = summaryStats.todayTime > 0
+  const showLinesCard = summaryStats.totalLines > 0
   const showSummaryGrid =
     !summaryLoading &&
     !summaryError &&
-    (summaryTime > 0 || summaryStats.totalLines > 0)
+    (showTimeCard || showLinesCard)
 
   const {
     error: langError,
@@ -102,9 +103,9 @@ function Dashboard() {
             />
           </div>
           {showSummaryGrid ? (
-            <div className="dashboard-summary-grid">
-              <TimeCode value={summaryTime} />
-              <LineCode totalLines={summaryStats.totalLines} />
+            <div className={`dashboard-summary-grid${showTimeCard && showLinesCard ? '' : ' is-single'}`}>
+              {showTimeCard ? <TimeCode value={summaryStats.todayTime} /> : null}
+              {showLinesCard ? <LineCode totalLines={summaryStats.totalLines} /> : null}
             </div>
           ) : null}
         </section>

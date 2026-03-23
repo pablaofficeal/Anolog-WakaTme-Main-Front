@@ -51,7 +51,16 @@ export const formatStatsTime = (seconds: number) => {
   const safeSeconds = Number.isFinite(seconds) ? seconds : 0
   const hours = Math.floor(safeSeconds / 3600)
   const minutes = Math.floor((safeSeconds % 3600) / 60)
-  return `${hours}H ${minutes}M`
+
+  if (hours <= 0) {
+    return `${minutes}m`
+  }
+
+  if (minutes <= 0) {
+    return `${hours}h`
+  }
+
+  return `${hours}h ${minutes}m`
 }
 
 export const useDashboardStatsData = (enabled = true) => {
