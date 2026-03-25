@@ -7,6 +7,8 @@ import LinkTelegram from './contents/footers/LinkTelegram'
 import LinkPrivacyPolicy from './contents/footers/LinkPrivacyPolicy'
 import LinkTermsOfService from './contents/footers/LinkTermsOfService'
 import LinkFaq from './contents/footers/LinkFaq'
+import BlogLinks from './contents/footers/BlogLinks'
+
 
 function Footer() {
   return (
@@ -24,6 +26,7 @@ function Footer() {
             <LinkPrivacyPolicy />
             <LinkTermsOfService />
             <LinkFaq />
+            <BlogLinks />
           </nav>
         </div>
         <div className="site-footer__bottom">
