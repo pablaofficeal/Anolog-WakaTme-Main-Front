@@ -1,4 +1,12 @@
+/// <reference types="vite/client" />
+
 const DEFAULT_API_URL = 'https://testingmyproject.space'
+
+declare global {
+  interface ImportMetaEnv {
+    readonly VITE_API_URL?: string
+  }
+}
 
 type CookieSameSite = 'lax' | 'strict' | 'none'
 
