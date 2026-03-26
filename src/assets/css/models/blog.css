@@ -201,13 +201,22 @@
   margin: 0 0 1.6em 0;
 }
 
+.blog-post-content p + img {
+  margin-top: 2.4em;
+}
+
+.blog-post-content img + p {
+  margin-top: 2.4em;
+}
+
 .blog-content-image {
   max-width: 100%;
   height: auto;
   display: block;
-  margin: 40px 0;
-  border-radius: 12px;
+  margin: 0;
+  border-radius: 8px;
   border: 1px solid var(--form-border);
+  max-height: 350px;
 }
 
 .blog-post-footer {

@@ -5,6 +5,7 @@ interface BlogPostData {
   id: number
   title: string
   content: string
+  display_html?: string
   created_at: string
   updated_at: string
   likes: number
@@ -46,9 +47,11 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
         const postData = data.post || data
         setPost(postData)
         
-        // Parse content to handle image tags
-        const parsed = parseContent(postData.content)
-        setContentHtml(parsed)
+        // Use display_html from backend and fix image URLs
+        let html = postData.display_html || ''
+        // Replace /uploads/ with /v8/api/v1/api/uploads/
+        html = html.replace(/src="\/uploads\//g, `src="${getBackendUrl()}/v8/api/v1/api/uploads/`)
+        setContentHtml(html)
         setError(null)
       } catch (err) {
         const errorMessage = err instanceof Error ? err.message : 'Failed to load post'
@@ -64,59 +67,6 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
       fetchPost()
     }
   }, [slug, onError])
-
-  const parseContent = (content: string): string => {
-    // Split content by image tags first to preserve them
-    const imageRegex = /\[img:([^\]]+)\]/g
-    const parts: (string | { type: 'img'; filename: string })[] = []
-    let lastIndex = 0
-    let match
-
-    // Find all image positions
-    while ((match = imageRegex.exec(content)) !== null) {
-      // Add text before image
-      if (match.index > lastIndex) {
-        parts.push(content.substring(lastIndex, match.index))
-      }
-      // Add image
-      parts.push({ type: 'img', filename: match[1] })
-      lastIndex = match.index + match[0].length
-    }
-
-    // Add remaining text after last image
-    if (lastIndex < content.length) {
-      parts.push(content.substring(lastIndex))
-    }
-
-    // If no images found, just process the whole content
-    if (parts.length === 0) {
-      parts.push(content)
-    }
-
-    // Process each part
-    return parts.map(part => {
-      if (typeof part === 'object' && part.type === 'img') {
-        return `<img src="${getBackendUrl()}/v8/api/v1/api/uploads/${part.filename}" alt="blog image" class="blog-content-image" />`
-      }
-
-      // Process text parts
-      const text = part as string
-      const paragraphs = text.split('\n\n').map(para => {
-        if (!para.trim()) {
-          return ''
-        }
-        // Escape HTML in paragraph
-        const escaped = para.trim()
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-        
-        return `<p>${escaped}</p>`
-      })
-
-      return paragraphs.filter(p => p).join('')
-    }).join('')
-  }
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString)
