@@ -1,15 +1,27 @@
+import React from 'react'
+import { useNavigate } from 'react-router-dom'
 import Menu from '../components/Menu'
 import Footer from '../components/Footer'
+import BlogHeader from '../components/blog/BlogHeader'
+import BlogPostsGrid from '../components/blog/BlogPostsGrid'
 
-function Blog() {
-    return (
-        <>
-            <Menu />
-            <div>
-                <h1>Blog</h1>
-            </div>
-            <Footer />
-        </>
-    );
+const Blog: React.FC = () => {
+  const navigate = useNavigate()
+
+  const handlePostClick = (slug: string) => {
+    navigate(`/blog/${slug}`)
+  }
+
+  return (
+    <>
+      <Menu />
+      <div className="blog-container">
+        <BlogHeader />
+        <BlogPostsGrid onPostClick={handlePostClick} />
+      </div>
+      <Footer />
+    </>
+  )
 }
+
 export default Blog
