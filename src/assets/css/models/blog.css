@@ -200,7 +200,14 @@
 .blog-post-content p {
   margin: 0 0 1.6em 0;
 }
-
+.img-blogss img {
+  max-width: 350px;
+  height: 250px;
+  display: block;
+  margin: 20px 0;
+  border-radius: 8px;
+  border: 1px solid var(--form-border);
+}
 .blog-post-content p + img {
   margin-top: 2.4em;
 }
@@ -216,7 +223,7 @@
   margin: 0;
   border-radius: 8px;
   border: 1px solid var(--form-border);
-  max-height: 350px;
+  max-height: 250px;
 }
 
 .blog-post-footer {

@@ -106,7 +106,7 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
     <>
       {post.images_url && (
         <div className="blog-hero-image">
-          <img 
+          <img className='img-blogss'
             src={post.images_url.startsWith('http') ? post.images_url : `${getBackendUrl()}/v8/api/v1/api/uploads/${post.images_url}`} 
             alt={post.title}
             onError={(e) => {
