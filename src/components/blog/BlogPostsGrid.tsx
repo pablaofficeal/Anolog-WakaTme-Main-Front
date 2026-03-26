@@ -25,7 +25,7 @@ const BlogPostsGrid: React.FC<BlogPostsGridProps> = ({ onPostClick }) => {
       try {
         setLoading(true)
         const response = await fetch(
-          `${getBackendUrl()}/v8/api/v1/get/all/blogs/posts`,
+          `${getBackendUrl()}/v8/api/v1/api/get/all/blogs/posts`,
           {
             credentials: 'include',
           }

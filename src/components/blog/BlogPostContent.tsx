@@ -5,12 +5,12 @@ interface BlogPostData {
   id: number
   title: string
   content: string
-  display_html: string
   created_at: string
   updated_at: string
   likes: number
   dislikes: number
   comments: number
+  images_url?: string
 }
 
 interface BlogPostContentProps {
@@ -22,13 +22,14 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
   const [post, setPost] = useState<BlogPostData | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [contentHtml, setContentHtml] = useState<string>('')
 
   useEffect(() => {
     const fetchPost = async () => {
       try {
         setLoading(true)
         const response = await fetch(
-          `${getBackendUrl()}/v8/api/v1/get/blogs/post/${slug}`,
+          `${getBackendUrl()}/v8/api/v1/api/get/blogs/post/slug/${slug}`,
           {
             credentials: 'include',
           }
@@ -42,7 +43,12 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
         }
 
         const data = await response.json()
-        setPost(data.post || data)
+        const postData = data.post || data
+        setPost(postData)
+        
+        // Parse content to handle image tags
+        const parsed = parseContent(postData.content)
+        setContentHtml(parsed)
         setError(null)
       } catch (err) {
         const errorMessage = err instanceof Error ? err.message : 'Failed to load post'
@@ -59,6 +65,37 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
     }
   }, [slug, onError])
 
+  const parseContent = (content: string): string => {
+    // Replace [img:filename] with proper img tags
+    const imageRegex = /\[img:([^\]]+)\]/g
+    let parsed = content.replace(imageRegex, (match, filename) => {
+      return `<img src="${getBackendUrl()}/v8/api/v1/api/uploads/${filename}" alt="blog image" class="blog-content-image" />`
+    })
+
+    // Split by double newlines to create paragraphs
+    const paragraphs = parsed.split('\n\n').map(para => {
+      if (para.trim().startsWith('<img')) {
+        return para.trim()
+      }
+      if (!para.trim()) {
+        return ''
+      }
+      // Escape HTML special chars but preserve our img tags
+      let escaped = para
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/&lt;img/g, '<img')
+        .replace(/class=&quot;/g, 'class="')
+        .replace(/&quot;/g, '"')
+        .replace(/\/ &gt;/g, ' />')
+      
+      return `<p>${escaped.trim()}</p>`
+    })
+
+    return paragraphs.filter(p => p).join('')
+  }
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString)
     return date.toLocaleDateString('en-US', {
@@ -68,13 +105,19 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
     })
   }
 
+  const getReadTime = (content: string): number => {
+    const wordsPerMinute = 200
+    const words = content.trim().split(/\s+/).length
+    return Math.ceil(words / wordsPerMinute)
+  }
+
   if (loading) {
-    return <div className="blog-post-loading">Loading post...</div>
+    return <div className="blog-loading">Loading post...</div>
   }
 
   if (error) {
     return (
-      <div className="blog-post-error">
+      <div className="blog-post-error-box">
         <h2>Error</h2>
         <p>{error}</p>
       </div>
@@ -85,47 +128,49 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
     return null
   }
 
-  return (
-    <article className="blog-post-full">
-      <header className="blog-post-header">
-        <h1 className="blog-post-full-title">{post.title}</h1>
-        <div className="blog-post-full-meta">
-          <span className="blog-post-full-date">
-            Published {formatDate(post.created_at)}
-          </span>
-          {post.updated_at !== post.created_at && (
-            <span className="blog-post-full-updated">
-              Updated {formatDate(post.updated_at)}
-            </span>
-          )}
-        </div>
-      </header>
+  const readTime = getReadTime(post.content)
 
-      <div className="blog-post-full-content">
-        {post.display_html ? (
-          <div
-            dangerouslySetInnerHTML={{ __html: post.display_html }}
-            className="blog-content-html"
+  return (
+    <>
+      {post.images_url && (
+        <div className="blog-hero-image">
+          <img 
+            src={post.images_url.startsWith('http') ? post.images_url : `${getBackendUrl()}/v8/api/v1/api/uploads/${post.images_url}`} 
+            alt={post.title}
+            onError={(e) => {
+              (e.target as HTMLImageElement).style.display = 'none'
+            }}
           />
-        ) : (
-          <div className="blog-content-text">{post.content}</div>
+        </div>
+      )}
+
+      <h1 className="blog-post-title">{post.title}</h1>
+
+      <div className="blog-post-meta-info">
+        <span className="blog-post-date">{formatDate(post.created_at)}</span>
+        <span className="blog-post-separator">•</span>
+        <span className="blog-read-time">{readTime} min read</span>
+        {post.updated_at !== post.created_at && (
+          <>
+            <span className="blog-post-separator">•</span>
+            <span className="blog-post-updated">Updated {formatDate(post.updated_at)}</span>
+          </>
         )}
       </div>
 
-      <footer className="blog-post-full-footer">
-        <div className="blog-post-reactions">
-          <button className="blog-reaction-btn">
-            <span>👍</span> Like ({post.likes})
-          </button>
-          <button className="blog-reaction-btn">
-            <span>👎</span> Dislike ({post.dislikes})
-          </button>
-          <button className="blog-reaction-btn">
-            <span>💬</span> Comments ({post.comments})
-          </button>
+      <div 
+        className="blog-post-content"
+        dangerouslySetInnerHTML={{ __html: contentHtml }}
+      />
+
+      <div className="blog-post-footer">
+        <div className="blog-post-engagement">
+          <span className="blog-engagement-item">👍 {post.likes} likes</span>
+          <span className="blog-engagement-item">👎 {post.dislikes} dislikes</span>
+          <span className="blog-engagement-item">💬 {post.comments} comments</span>
         </div>
-      </footer>
-    </article>
+      </div>
+    </>
   )
 }
 

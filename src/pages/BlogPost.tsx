@@ -17,19 +17,16 @@ const BlogPost: React.FC = () => {
   return (
     <>
       <Menu />
-      <div className="blog-container">
+      <div className="blog-post-container">
         {slug ? (
           <BlogPostContent slug={slug} onError={handleError} />
         ) : (
-          <div className="blog-post-error">
+          <div className="blog-post-error-box">
             <h2>Error</h2>
             <p>Post not found</p>
-            <button onClick={() => navigate('/blog')} className="blog-back-button">
-              ← Back to Blog
-            </button>
           </div>
         )}
-        <button onClick={() => navigate('/blog')} className="blog-back-button">
+        <button onClick={() => navigate('/blog')} className="blog-back-link">
           ← Back to Blog
         </button>
       </div>
