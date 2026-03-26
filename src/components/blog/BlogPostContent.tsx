@@ -66,34 +66,56 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
   }, [slug, onError])
 
   const parseContent = (content: string): string => {
-    // Replace [img:filename] with proper img tags
+    // Split content by image tags first to preserve them
     const imageRegex = /\[img:([^\]]+)\]/g
-    let parsed = content.replace(imageRegex, (match, filename) => {
-      return `<img src="${getBackendUrl()}/v8/api/v1/api/uploads/${filename}" alt="blog image" class="blog-content-image" />`
-    })
+    const parts: (string | { type: 'img'; filename: string })[] = []
+    let lastIndex = 0
+    let match
 
-    // Split by double newlines to create paragraphs
-    const paragraphs = parsed.split('\n\n').map(para => {
-      if (para.trim().startsWith('<img')) {
-        return para.trim()
+    // Find all image positions
+    while ((match = imageRegex.exec(content)) !== null) {
+      // Add text before image
+      if (match.index > lastIndex) {
+        parts.push(content.substring(lastIndex, match.index))
       }
-      if (!para.trim()) {
-        return ''
-      }
-      // Escape HTML special chars but preserve our img tags
-      let escaped = para
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/&lt;img/g, '<img')
-        .replace(/class=&quot;/g, 'class="')
-        .replace(/&quot;/g, '"')
-        .replace(/\/ &gt;/g, ' />')
-      
-      return `<p>${escaped.trim()}</p>`
-    })
+      // Add image
+      parts.push({ type: 'img', filename: match[1] })
+      lastIndex = match.index + match[0].length
+    }
 
-    return paragraphs.filter(p => p).join('')
+    // Add remaining text after last image
+    if (lastIndex < content.length) {
+      parts.push(content.substring(lastIndex))
+    }
+
+    // If no images found, just process the whole content
+    if (parts.length === 0) {
+      parts.push(content)
+    }
+
+    // Process each part
+    return parts.map(part => {
+      if (typeof part === 'object' && part.type === 'img') {
+        return `<img src="${getBackendUrl()}/v8/api/v1/api/uploads/${part.filename}" alt="blog image" class="blog-content-image" />`
+      }
+
+      // Process text parts
+      const text = part as string
+      const paragraphs = text.split('\n\n').map(para => {
+        if (!para.trim()) {
+          return ''
+        }
+        // Escape HTML in paragraph
+        const escaped = para.trim()
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+        
+        return `<p>${escaped}</p>`
+      })
+
+      return paragraphs.filter(p => p).join('')
+    }).join('')
   }
 
   const formatDate = (dateString: string) => {
