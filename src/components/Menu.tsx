@@ -87,6 +87,7 @@ function Menu() {
 
         {isAuthenticated ? (
           <>
+            <a href="/blog" className="nav-link">Blog</a>
             <Link
               to="/dashboard"
               className={`nav-link ${isActive('/dashboard') ? 'active' : ''}`}
@@ -94,6 +95,7 @@ function Menu() {
             >
               Dashboard
             </Link>
+
             <Link
               to="/profile"
               className={`nav-link ${isActive('/profile') ? 'active' : ''}`}
@@ -115,6 +117,8 @@ function Menu() {
           </>
         ) : (
           <>
+            <a href="/blog" className="nav-link">Blog</a>
+
             <Link
               to="/login"
               className="btn btn-secondary"
