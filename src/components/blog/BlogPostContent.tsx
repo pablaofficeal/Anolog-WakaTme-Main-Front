@@ -47,9 +47,7 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
         const postData = data.post || data
         setPost(postData)
         
-        // Use display_html from backend and fix image URLs
         let html = postData.display_html || ''
-        // Replace /uploads/ with /v8/api/v1/api/uploads/
         html = html.replace(/src="\/uploads\//g, `src="${getBackendUrl()}/v8/api/v1/api/uploads/`)
         setContentHtml(html)
         setError(null)
