@@ -124,7 +124,7 @@
 
 /* Single Post Page - Medium Style */
 .blog-post-container {
-    max-width: 100%;
+    max-width: 800px;
     margin: 0 auto;
     padding: 60px 20px;
     display: flex;
