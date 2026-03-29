@@ -1,3 +1,6 @@
+import { getBackendUrl } from "../../lib/useApi"
+import type { BlogPost } from "../../types" // Adjust the import path based on where BlogPost is defined
+
 function BlogImages({ post }: { post: BlogPost }) {
   if (!post.images_url) {
     return null
@@ -15,3 +18,4 @@ function BlogImages({ post }: { post: BlogPost }) {
     </div>
   )
 }
+export default BlogImages

@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { getBackendUrl } from '../../lib/useApi'
+import BlogImages from './BlogImages'
+
 
 interface BlogPostData {
   id: number
@@ -102,6 +104,7 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
 
   return (
     <>
+      <BlogImages post={post} />
 
 
       <h1 className="blog-post-title">{post.title}</h1>
