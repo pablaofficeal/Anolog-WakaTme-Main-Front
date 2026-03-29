@@ -391,3 +391,17 @@
     border-radius: 8px;
     border: 1px solid var(--form-border);
 }
+.blog-like-button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    color: var(--fg-secondary);
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+.icon-dislike-images {
+    width: 35px;
+    height: 35px;
+}

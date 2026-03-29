@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { getBackendUrl } from '../../lib/useApi'
 import type { BlogPostData } from '../../types'
+import iconthumbdown from '../../assets/icon/icon-thumb-down.png'
 
 function BlogDislikes({ post }: { post: BlogPostData }) {
     const [dislikes, setDislikes] = useState(post.dislikes)
@@ -25,7 +26,8 @@ function BlogDislikes({ post }: { post: BlogPostData }) {
 
     return (
         <button className="blog-like-button" onClick={handleLike}>
-            Dislike ({dislikes})
+            <img className='icon-dislike-images' src={iconthumbdown} alt="Dislike" />
+            ({dislikes})
         </button>
     )
 }
