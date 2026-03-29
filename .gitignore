@@ -30,3 +30,4 @@ package-lock.json
 .VSCodeCounter/
 test.conf
 test.html
+.codex
