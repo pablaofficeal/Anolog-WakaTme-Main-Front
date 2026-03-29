@@ -35,10 +35,8 @@ const BlogPostsGrid: React.FC<BlogPostsGridProps> = ({ onPostClick }) => {
           }
         )
 
-        const images_url = response.headers.get('X-Images-Url')
-        if (images_url) {
-${getBackendUrl()}/v8/api/v1/api/uploads/${post.images_url}          localStorage.setItem('blog_images_url', images_url)
-        }
+        // тащим картинки для превью по url ${getBackendUrl()}/v8/api/v1/api/uploads/${post.images_url}
+        
 
         if (!response.ok) {
           throw new Error('Failed to load posts')
