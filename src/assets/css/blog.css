@@ -64,6 +64,13 @@
   gap: 15px;
 }
 
+.blog-post-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--form-border);
+}
+
 .blog-post-title {
   font-size: 1.5rem;
   font-weight: 600;

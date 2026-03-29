@@ -143,10 +143,12 @@
 }
 
 .blog-hero-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    max-width: 100%;
+    height: auto;
     display: block;
+    margin: 20px auto;
+    border-radius: 8px;
+    border: 1px solid var(--form-border);
 }
 
 .blog-post-title {
@@ -214,12 +216,22 @@
     
 }
 
-.blog-post-content p+img {
-    margin-top: 2.4em;
+.blog-post-content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+    border-radius: 8px;
+    border: 1px solid var(--form-border);
 }
 
-.blog-post-content img+p {
-    margin-top: 2.4em;
+.blog-post-content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+    border-radius: 8px;
+    border: 1px solid var(--form-border);
 }
 
 .blog-content-image {
