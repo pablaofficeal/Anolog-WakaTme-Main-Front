@@ -383,3 +383,11 @@
         margin: 0 -15px 25px -15px;
     }
 }
+.blog-blog-post-image {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+    border-radius: 8px;
+    border: 1px solid var(--form-border);
+}
