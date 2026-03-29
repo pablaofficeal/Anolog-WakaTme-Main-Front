@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import Menu from '../components/Menu'
 import Footer from '../components/Footer'
 import BlogPostContent from '../components/blog/BlogPostContent'
+import backIcon from '../assets/icon/icon-left-arrow.png'
 
 const BlogPost: React.FC = () => {
   const { slug } = useParams<{ slug: string }>()
@@ -18,6 +19,9 @@ const BlogPost: React.FC = () => {
     <>
       <Menu />
       <div className="blog-post-container">
+        <button onClick={() => navigate('/blog')} className="blog-back-link">
+          <img src={backIcon} alt="Back" /> Back to Blog
+        </button>
         {slug ? (
           <BlogPostContent slug={slug} onError={handleError} />
         ) : (
@@ -26,9 +30,6 @@ const BlogPost: React.FC = () => {
             <p>Post not found</p>
           </div>
         )}
-        <button onClick={() => navigate('/blog')} className="blog-back-link">
-          ← Back to Blog
-        </button>
       </div>
       <Footer />
     </>
