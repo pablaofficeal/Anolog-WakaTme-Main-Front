@@ -7,9 +7,12 @@ interface BlogPost {
   title: string
   preview: string
   created_at: string
+  updated_at: string
   slug: string
   likes: number
   comments: number
+  dislikes: number
+  content: string
 }
 
 interface BlogPostsGridProps {
@@ -31,6 +34,11 @@ const BlogPostsGrid: React.FC<BlogPostsGridProps> = ({ onPostClick }) => {
             credentials: 'include',
           }
         )
+
+        const images_url = response.headers.get('X-Images-Url')
+        if (images_url) {
+${getBackendUrl()}/v8/api/v1/api/uploads/${post.images_url}          localStorage.setItem('blog_images_url', images_url)
+        }
 
         if (!response.ok) {
           throw new Error('Failed to load posts')
