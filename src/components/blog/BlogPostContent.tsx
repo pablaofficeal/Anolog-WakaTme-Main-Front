@@ -3,6 +3,9 @@ import { getBackendUrl } from '../../lib/useApi'
 import BlogImages from './BlogImages'
 import type { BlogPostData } from '../../types'
 import BlogLike from './BlogLike'
+import BlogDislikes from './BlogDislikes'
+import BlogWiver from './BlogWiver'
+
 
 
 interface BlogPostContentProps {
@@ -96,6 +99,7 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
       <BlogImages post={post} />
       <h1 className="blog-post-title">{post.title}</h1>
       <div className="blog-post-meta-info">
+        
         <span className="blog-post-date">{formatDate(post.created_at)}</span>
         <span className="blog-post-separator">•</span>
         <span className="blog-read-time">{readTime} min read</span>
@@ -105,6 +109,9 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
             <span className="blog-post-updated">Updated {formatDate(post.updated_at)}</span>
           </>
         )}
+              <div className="blog-post-footer">
+        <BlogWiver post={post} />
+      </div>
       </div>
 
       <div 
@@ -112,14 +119,9 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
         dangerouslySetInnerHTML={{ __html: contentHtml }}
       />
 
-      <div className="blog-post-footer">
-        <div className="blog-post-engagement">
-          <span className="blog-engagement-item">👍 {post.likes} likes</span>
-          <span className="blog-engagement-item">👎 {post.dislikes} dislikes</span>
-          <span className="blog-engagement-item">💬 {post.comments} comments</span>
-        </div>
-      </div>
+
       <BlogLike post={post} />
+      <BlogDislikes post={post} />
     </>
   )
 }
