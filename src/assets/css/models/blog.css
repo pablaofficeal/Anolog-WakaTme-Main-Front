@@ -297,6 +297,38 @@
     border: 1px solid var(--form-border);
 }
 
+.blog-post-content pre {
+    margin: 24px 0;
+    padding: 18px 20px;
+    overflow-x: auto;
+    border: 1px solid var(--form-border);
+    border-radius: 12px;
+    background: rgba(8, 15, 28, 0.92);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.blog-post-content pre[data-language]::before {
+    content: attr(data-language);
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(167, 139, 250, 0.14);
+    color: var(--accent-color);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.blog-post-content pre code {
+    display: block;
+    color: #e6eef8;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    white-space: pre;
+}
+
 .blog-content-image {
     max-width: 100%;
     height: auto;
