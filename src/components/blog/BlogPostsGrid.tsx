@@ -13,10 +13,27 @@ interface BlogPost {
   comments: number
   dislikes: number
   content: string
+  images_url?: string
 }
 
 interface BlogPostsGridProps {
   onPostClick: (slug: string) => void
+}
+
+const getPreviewImageUrl = (imageUrl?: string) => {
+  if (!imageUrl) {
+    return undefined
+  }
+
+  if (imageUrl.startsWith('http')) {
+    return imageUrl
+  }
+
+  const normalizedPath = imageUrl
+    .replace(/^\/+/, '')
+    .replace(/^uploads\//, '')
+
+  return `${getBackendUrl()}/v8/api/v1/api/uploads/${normalizedPath}`
 }
 
 const BlogPostsGrid: React.FC<BlogPostsGridProps> = ({ onPostClick }) => {
@@ -43,7 +60,12 @@ const BlogPostsGrid: React.FC<BlogPostsGridProps> = ({ onPostClick }) => {
         }
 
         const data = await response.json()
-        setPosts(data.posts || [])
+        const normalizedPosts = (data.posts || []).map((post: BlogPost) => ({
+          ...post,
+          images_url: getPreviewImageUrl(post.images_url),
+        }))
+
+        setPosts(normalizedPosts)
         setError(null)
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Failed to load posts')
