@@ -36,6 +36,26 @@ const getPreviewImageUrl = (imageUrl?: string) => {
   return `${getBackendUrl()}/v8/api/v1/api/uploads/${normalizedPath}`
 }
 
+const extractImagePathFromContent = (content?: string) => {
+  if (!content) {
+    return undefined
+  }
+
+  const match = content.match(/\[img:([^\]\n]+)\]/i)
+  return match?.[1]?.trim()
+}
+
+const sanitizePreviewText = (preview?: string) => {
+  if (!preview) {
+    return ''
+  }
+
+  return preview
+    .replace(/^\[imgs\]\s*/i, '')
+    .replace(/\[img:[^\]\n]+\]\s*/gi, '')
+    .trim()
+}
+
 const BlogPostsGrid: React.FC<BlogPostsGridProps> = ({ onPostClick }) => {
   const [posts, setPosts] = useState<BlogPost[]>([])
   const [loading, setLoading] = useState(true)
@@ -52,9 +72,6 @@ const BlogPostsGrid: React.FC<BlogPostsGridProps> = ({ onPostClick }) => {
           }
         )
 
-        // тащим картинки для превью по url ${getBackendUrl()}/v8/api/v1/api/uploads/${post.images_url}
-        
-
         if (!response.ok) {
           throw new Error('Failed to load posts')
         }
@@ -62,7 +79,10 @@ const BlogPostsGrid: React.FC<BlogPostsGridProps> = ({ onPostClick }) => {
         const data = await response.json()
         const normalizedPosts = (data.posts || []).map((post: BlogPost) => ({
           ...post,
-          images_url: getPreviewImageUrl(post.images_url),
+          images_url: getPreviewImageUrl(
+            post.images_url || extractImagePathFromContent(post.content),
+          ),
+          preview: sanitizePreviewText(post.preview),
         }))
 
         setPosts(normalizedPosts)
