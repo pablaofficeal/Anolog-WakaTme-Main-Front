@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react'
 import { getBackendUrl } from '../../lib/useApi'
 import BlogImages from './BlogImages'
 import type { BlogPostData } from '../../types'
+import BlogLike from './BlogLike'
+
 
 interface BlogPostContentProps {
   slug: string
@@ -117,6 +119,7 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
           <span className="blog-engagement-item">💬 {post.comments} comments</span>
         </div>
       </div>
+      <BlogLike post={post} />
     </>
   )
 }
