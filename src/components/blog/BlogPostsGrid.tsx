@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { getBackendUrl } from '../../lib/useApi'
+import BlogImages from './BlogImages'
 
 interface BlogPost {
   id: number
@@ -87,6 +88,7 @@ const BlogPostsGrid: React.FC<BlogPostsGridProps> = ({ onPostClick }) => {
           onClick={() => onPostClick(post.slug)}
         >
           <div className="blog-post-content">
+            <BlogImages post={post} />
             <h2 className="blog-post-title">{post.title}</h2>
             <p className="blog-post-preview">{post.preview}</p>
 
