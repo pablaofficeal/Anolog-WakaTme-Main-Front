@@ -1,20 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { getBackendUrl } from '../../lib/useApi'
 import BlogImages from './BlogImages'
-
-
-interface BlogPostData {
-  id: number
-  title: string
-  content: string
-  display_html?: string
-  created_at: string
-  updated_at: string
-  likes: number
-  dislikes: number
-  comments: number
-  images_url?: string
-}
+import type { BlogPostData } from '../../types'
 
 interface BlogPostContentProps {
   slug: string
@@ -105,10 +92,7 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
   return (
     <>
       <BlogImages post={post} />
-
-
       <h1 className="blog-post-title">{post.title}</h1>
-
       <div className="blog-post-meta-info">
         <span className="blog-post-date">{formatDate(post.created_at)}</span>
         <span className="blog-post-separator">•</span>

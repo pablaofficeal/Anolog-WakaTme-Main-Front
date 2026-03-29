@@ -1,14 +1,14 @@
 import { getBackendUrl } from "../../lib/useApi"
-import type { BlogPost } from "../../types" // Adjust the import path based on where BlogPost is defined
+import type { BlogPostData } from "../../types"
 
-function BlogImages({ post }: { post: BlogPost }) {
+function BlogImages({ post }: { post: BlogPostData }) {
   if (!post.images_url) {
     return null
   }
 
   return (
     <div className="blog-hero-image">
-      <img
+       <img className='img-blogss'
         src={post.images_url.startsWith('http') ? post.images_url : `${getBackendUrl()}/v8/api/v1/api/uploads/${post.images_url}`}
         alt={post.title}
         onError={(e) => {
