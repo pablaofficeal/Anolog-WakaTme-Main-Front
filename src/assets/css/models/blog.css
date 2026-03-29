@@ -208,6 +208,9 @@
     margin: 20px 0;
     border-radius: 8px;
     border: 1px solid var(--form-border);
+    justify-self: center;
+    display: block;
+    
 }
 
 .blog-post-content p+img {
