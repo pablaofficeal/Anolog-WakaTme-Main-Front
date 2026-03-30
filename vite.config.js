@@ -42,42 +42,6 @@ const createHashedFileName = (originalName, seed) => {
   return hashedName
 }
 
-const getAssetFileName = (assetInfo) => {
-  const candidates = [
-    assetInfo?.name,
-    ...(Array.isArray(assetInfo?.names) ? assetInfo.names : []),
-    ...(Array.isArray(assetInfo?.originalFileNames) ? assetInfo.originalFileNames : []),
-  ]
-
-  const resolvedName = candidates.find((value) => typeof value === 'string' && value.trim().length > 0)
-
-  if (!resolvedName) {
-    return 'asset'
-  }
-
-  const [sanitizedName] = resolvedName.split(/[?#]/)
-  return sanitizedName.split('/').filter(Boolean).pop() || 'asset'
-}
-
-const getAssetNameParts = (assetInfo) => {
-  const fileName = getAssetFileName(assetInfo)
-  const lastDotIndex = fileName.lastIndexOf('.')
-
-  if (lastDotIndex <= 0) {
-    return {
-      fileName,
-      baseName: fileName,
-      ext: '',
-    }
-  }
-
-  return {
-    fileName,
-    baseName: fileName.slice(0, lastDotIndex),
-    ext: fileName.slice(lastDotIndex + 1).toLowerCase(),
-  }
-}
-
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const apiUrl = env.VITE_API_URL || 'https://testingmyproject.space'
@@ -123,10 +87,12 @@ export default defineConfig(({ mode }) => {
             return `analogwakatime/static/js/${hashedName}.js`
           },
           assetFileNames: (assetInfo) => {
-            const { fileName, baseName, ext } = getAssetNameParts(assetInfo)
+            const info = assetInfo.name.split('.')
+            const ext = info[info.length - 1]
+            const baseName = info.slice(0, -1).join('.')
             const hashedName = obfuscationEnabled ? createHashedFileName(baseName, dynamicFileSeed) : baseName
             
-            if (ext === 'css') {
+            if (['css'].includes(ext)) {
               return `analogwakatime/static/css/${hashedName}.${ext}`
             } else if (['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'ico'].includes(ext)) {
               return `analogwakatime/static/media/${hashedName}.${ext}`
@@ -134,10 +100,8 @@ export default defineConfig(({ mode }) => {
               return `analogwakatime/static/fonts/${hashedName}.${ext}`
             } else if (['json', 'xml'].includes(ext)) {
               return `analogwakatime/static/data/${hashedName}.${ext}`
-            } else if (ext === 'html') {
-              return fileName
-            } else if (!ext) {
-              return `analogwakatime/static/${hashedName}`
+            } else if (['html'].includes(ext)) {
+              return `${assetInfo.name}`
             }
             return `analogwakatime/static/${hashedName}.${ext}`
           },
