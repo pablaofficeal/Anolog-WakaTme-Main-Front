@@ -222,36 +222,49 @@
     line-height: 1.2;
     color: var(--fg-color);
     font-family: var(--font-heading);
+    text-align: center;
 }
 
 .blog-post-meta-info {
     display: flex;
     align-items: center;
-    gap: 12px;
-    row-gap: 14px;
+    justify-content: center;
+    gap: 12px 14px;
     font-size: 0.95rem;
     color: var(--fg-secondary);
     margin-bottom: 40px;
     padding-bottom: 20px;
     border-bottom: 1px solid var(--form-border);
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     font-family: var(--font-body);
+}
+
+.blog-post-meta-primary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    row-gap: 14px;
+    flex-wrap: nowrap;
 }
 
 .blog-post-date {
     color: var(--fg-secondary);
+    white-space: nowrap;
 }
 
 .blog-post-separator {
     color: var(--fg-tertiary);
+    white-space: nowrap;
 }
 
 .blog-read-time {
     color: var(--fg-secondary);
+    white-space: nowrap;
 }
 
 .blog-post-updated {
     color: var(--accent-color);
+    white-space: nowrap;
 }
 
 .blog-post-content {
@@ -444,19 +457,19 @@
 }
 
 .blog-post-footer {
-    margin-left: auto;
     padding-top: 0;
     border-top: none;
     display: flex;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .blog-post-engagement {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 24px;
-    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 16px;
+    flex-wrap: nowrap;
 }
 
 .blog-engagement-item {
@@ -471,6 +484,7 @@
 
 .blog-back-link {
     margin-top: 40px;
+    align-self: center;
     padding: 12px 24px;
     background: none;
     color: var(--fg-secondary);
@@ -550,6 +564,14 @@
 
     .blog-post-meta-info {
         font-size: 0.85rem;
+        align-items: flex-start;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .blog-post-meta-primary {
+        width: 100%;
+        flex-wrap: wrap;
     }
 
     .blog-post-footer {
@@ -569,6 +591,7 @@
     .blog-post-engagement {
         justify-content: flex-start;
         gap: 16px;
+        flex-wrap: wrap;
     }
 
     .blog-engagement-item {
@@ -608,6 +631,10 @@
 
     .blog-post-meta-info {
         font-size: 0.8rem;
+        gap: 8px;
+    }
+
+    .blog-post-meta-primary {
         gap: 8px;
     }
 

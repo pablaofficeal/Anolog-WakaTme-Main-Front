@@ -40,7 +40,7 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
         const data = await response.json()
         const postData = data.post || data
         setPost(postData)
-        
+
         let html = postData.display_html || ''
         html = html.replace(/src="\/uploads\//g, `src="${getBackendUrl()}/v8/api/v1/api/uploads/`)
         setContentHtml(html)
@@ -99,22 +99,22 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
       <BlogImages post={post} />
       <h1 className="blog-post-title">{post.title}</h1>
       <div className="blog-post-meta-info">
-        
-        <span className="blog-post-date">{formatDate(post.created_at)}</span>
-        <span className="blog-post-separator">•</span>
-        <span className="blog-read-time">{readTime} min read</span>
-        {post.updated_at !== post.created_at && (
-          <>
-            <span className="blog-post-separator">•</span>
-            <span className="blog-post-updated">Updated {formatDate(post.updated_at)}</span>
-          </>
-        )}
-              <div className="blog-post-footer">
-        <BlogWiver post={post} />
-      </div>
+        <div className="blog-post-meta-primary">
+          <span className="blog-post-date">{formatDate(post.created_at)}</span>
+          <span className="blog-read-time">{readTime} min read</span>
+          {post.updated_at !== post.created_at && (
+            <>
+              <span className="blog-post-separator">•</span>
+              <span className="blog-post-updated">Updated {formatDate(post.updated_at)}</span>
+            </>
+          )}
+        </div>
+        <div className="blog-post-footer">
+          <BlogWiver post={post} />
+        </div>
       </div>
 
-      <div 
+      <div
         className="blog-post-content"
         dangerouslySetInnerHTML={{ __html: contentHtml }}
       />
