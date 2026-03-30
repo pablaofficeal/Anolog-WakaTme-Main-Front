@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { extname, join } from 'node:path'
+import { extname, isAbsolute, join } from 'node:path'
 
 const DECLARATION_RE = /(^|[{\s;])(--[A-Za-z0-9_-]+)\s*:/gm
 const AT_PROPERTY_RE = /@property\s+(--[A-Za-z0-9_-]+)/gm
@@ -113,7 +113,9 @@ const shouldRewriteAsset = (fileName: string) =>
 
 const resolveSourceDirectory = (rootDir: string, configuredSourceDir?: string) => {
   if (configuredSourceDir) {
-    return configuredSourceDir
+    return isAbsolute(configuredSourceDir)
+      ? configuredSourceDir
+      : join(rootDir, configuredSourceDir)
   }
 
   const nestedAppDir = join(rootDir, 'app')

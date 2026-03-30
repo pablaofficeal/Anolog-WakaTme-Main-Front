@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { extname, join } from 'node:path'
+import { extname, isAbsolute, join } from 'node:path'
 import postcss from 'postcss'
 import selectorParser from 'postcss-selector-parser'
 
@@ -733,7 +733,9 @@ const buildClassReplacementMap = (
 
 const resolveSourceDirectory = (rootDir: string, configuredSourceDir?: string) => {
   if (configuredSourceDir) {
-    return configuredSourceDir
+    return isAbsolute(configuredSourceDir)
+      ? configuredSourceDir
+      : join(rootDir, configuredSourceDir)
   }
 
   const nestedAppDir = join(rootDir, 'app')

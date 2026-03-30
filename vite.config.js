@@ -87,7 +87,15 @@ export default defineConfig(({ mode }) => {
             return `analogwakatime/static/js/${hashedName}.js`
           },
           assetFileNames: (assetInfo) => {
-            const info = assetInfo.name.split('.')
+            const assetName =
+              assetInfo.name ||
+              (Array.isArray(assetInfo.names) ? assetInfo.names.find((name) => typeof name === 'string' && name.length > 0) : '') ||
+              (Array.isArray(assetInfo.originalFileNames)
+                ? assetInfo.originalFileNames.find((name) => typeof name === 'string' && name.length > 0)
+                : '') ||
+              'asset'
+
+            const info = assetName.split('.')
             const ext = info[info.length - 1]
             const baseName = info.slice(0, -1).join('.')
             const hashedName = obfuscationEnabled ? createHashedFileName(baseName, dynamicFileSeed) : baseName
@@ -101,7 +109,7 @@ export default defineConfig(({ mode }) => {
             } else if (['json', 'xml'].includes(ext)) {
               return `analogwakatime/static/data/${hashedName}.${ext}`
             } else if (['html'].includes(ext)) {
-              return `${assetInfo.name}`
+              return `${assetName}`
             }
             return `analogwakatime/static/${hashedName}.${ext}`
           },
