@@ -104,6 +104,7 @@ function PersonalsSettings() {
               onSave={savePassword}
               statusMessage={statuses.password.message}
               statusType={statuses.password.type}
+              username={account.email}
             />
           </div>
         </div>

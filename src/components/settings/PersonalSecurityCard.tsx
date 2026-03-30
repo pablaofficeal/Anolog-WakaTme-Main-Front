@@ -11,6 +11,7 @@ type Props = {
   onSave: () => void
   statusMessage: string
   statusType: '' | 'error' | 'success'
+  username: string
 }
 
 function PersonalSecurityCard({
@@ -22,6 +23,7 @@ function PersonalSecurityCard({
   onSave,
   statusMessage,
   statusType,
+  username,
 }: Props) {
   return (
     <SettingsSectionCard
@@ -35,6 +37,16 @@ function PersonalSecurityCard({
           onSave()
         }}
       >
+        <input
+          className="settings-visually-hidden-input"
+          type="email"
+          name="username"
+          autoComplete="username"
+          value={username}
+          readOnly
+          tabIndex={-1}
+          aria-hidden="true"
+        />
         <div className="settings-form-grid">
           <SettingsTextField
             label="Current password"

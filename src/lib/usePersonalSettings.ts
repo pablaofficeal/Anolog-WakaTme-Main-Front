@@ -19,10 +19,12 @@ type PersonalProfileResponse = {
   country?: string
   country_code?: string
   countryCode?: string
+  id?: number
   is_hireable?: boolean
   isHireable?: boolean
   location?: string
   state?: string
+  userId?: number
   website?: string
 }
 
@@ -67,23 +69,11 @@ type ProfileState = {
   website: string
 }
 
-const PROFILE_GET_ENDPOINTS = [
-  '/api/profile/get/my/bio',
-  '/get/my/bio',
-  '/api/bio/get',
-]
+const PROFILE_GET_ENDPOINTS = ['/api/get/my/bio']
 
-const PROFILE_CREATE_ENDPOINTS = [
-  '/api/profile/create/my/bio',
-  '/create/my/bio',
-  '/api/bio/create',
-]
+const PROFILE_CREATE_ENDPOINTS = ['/api/create/my/bio']
 
-const PROFILE_UPDATE_ENDPOINTS = [
-  '/api/profile/update/my/bio',
-  '/update/my/bio',
-  '/api/bio/update',
-]
+const PROFILE_UPDATE_ENDPOINTS = ['/api/update/my/bio']
 
 const initialStatus = (): StatusState => ({
   message: '',
@@ -150,6 +140,35 @@ const toProfileForm = (value: PersonalProfileResponse | null) => ({
   state: value?.state || '',
   website: value?.website || '',
 })
+
+const hasExistingProfileResponse = (value: PersonalProfileResponse | null) => {
+  if (!value) {
+    return false
+  }
+
+  if (typeof value.id === 'number' && value.id > 0) {
+    return true
+  }
+
+  if (typeof value.userId === 'number' && value.userId > 0) {
+    return true
+  }
+
+  return [
+    value.bio,
+    value.city,
+    value.city_short_title,
+    value.cityShortTitle,
+    value.city_timezone,
+    value.cityTimezone,
+    value.country,
+    value.country_code,
+    value.countryCode,
+    value.location,
+    value.state,
+    value.website,
+  ].some((field) => String(field || '').trim().length > 0) || Boolean(value.isHireable ?? value.is_hireable)
+}
 
 export const usePersonalSettings = (enabled = true) => {
   const [account, setAccount] = useState<AccountState>(initialAccount)
@@ -237,7 +256,7 @@ export const usePersonalSettings = (enabled = true) => {
     setError('')
 
     try {
-      const [currentUserResult, profileResult] = await Promise.all([
+      const [currentUserResult, rawProfileResult] = await Promise.all([
         apiFetch<CurrentUserResponse>('/api/auth/me')
           .then((data) => ({ data, success: true as const }))
           .catch((error) => ({
@@ -250,6 +269,8 @@ export const usePersonalSettings = (enabled = true) => {
       if (!currentUserResult.success) {
         throw new Error(currentUserResult.error)
       }
+
+      const profileResult = hasExistingProfileResponse(rawProfileResult) ? rawProfileResult : null
 
       const currentUser = currentUserResult.data as CurrentUserResponse
       const name = currentUser.name || ''
