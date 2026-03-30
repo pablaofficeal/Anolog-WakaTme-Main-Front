@@ -1,0 +1,73 @@
+import SettingsSectionCard from './SettingsSectionCard'
+import SettingsStatusMessage from './SettingsStatusMessage'
+import SettingsTextField from './SettingsTextField'
+
+type Props = {
+  isSaving: boolean
+  newPassword: string
+  oldPassword: string
+  onNewPasswordChange: (value: string) => void
+  onOldPasswordChange: (value: string) => void
+  onSave: () => void
+  statusMessage: string
+  statusType: '' | 'error' | 'success'
+}
+
+function PersonalSecurityCard({
+  isSaving,
+  newPassword,
+  oldPassword,
+  onNewPasswordChange,
+  onOldPasswordChange,
+  onSave,
+  statusMessage,
+  statusType,
+}: Props) {
+  return (
+    <SettingsSectionCard
+      title="Security"
+      description="Change your password using your current credentials."
+    >
+      <form
+        className="settings-section-form"
+        onSubmit={(event) => {
+          event.preventDefault()
+          onSave()
+        }}
+      >
+        <div className="settings-form-grid">
+          <SettingsTextField
+            label="Current password"
+            hint="Needed to confirm the change."
+            placeholder="Current password"
+            type="password"
+            value={oldPassword}
+            onChange={onOldPasswordChange}
+            autoComplete="current-password"
+          />
+          <SettingsTextField
+            label="New password"
+            hint="Choose a strong new password for your account."
+            placeholder="New password"
+            type="password"
+            value={newPassword}
+            onChange={onNewPasswordChange}
+            autoComplete="new-password"
+          />
+        </div>
+        <div className="settings-card-actions">
+          <button
+            className="settings-primary-btn"
+            type="submit"
+            disabled={isSaving}
+          >
+            {isSaving ? 'Saving...' : 'Update password'}
+          </button>
+        </div>
+        <SettingsStatusMessage message={statusMessage} type={statusType} />
+      </form>
+    </SettingsSectionCard>
+  )
+}
+
+export default PersonalSecurityCard

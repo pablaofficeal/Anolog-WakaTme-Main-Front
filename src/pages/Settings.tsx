@@ -2,6 +2,7 @@ import Menu from "../components/Menu"
 import Footer from "../components/Footer"
 import ProfileCard from "../components/settings/ProfileCard"
 import ExportCard from "../components/settings/ExportCard"
+import SettingsPageHeader from "../components/settings/SettingsPageHeader"
 
 function Settings() {
   return (
@@ -9,10 +10,10 @@ function Settings() {
       <Menu />
       <main className="settings-page">
         <div className="settings-container">
-          <div className="settings-header">
-            <h1 className="settings-title">Settings</h1>
-            <p className="settings-subtitle">Manage your account and data</p>
-          </div>
+          <SettingsPageHeader
+            title="Settings"
+            subtitle="Manage your personal data, account details and exports"
+          />
           <div className="settings-grid">
             <ProfileCard />
             <ExportCard />

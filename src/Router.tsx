@@ -16,6 +16,7 @@ const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const TermsOfService = lazy(() => import('./pages/TermsOfService'))
 const Faq = lazy(() => import('./pages/Faq'))
 const Settings = lazy(() => import('./pages/Settings'))
+const PersonalsSettings = lazy(() => import('./pages/PersonalsSettings'))
 const Blog = lazy(() => import('./pages/Blog'))
 const BlogPost = lazy(() => import('./pages/BlogPost'))
 
@@ -51,6 +52,7 @@ function Router() {
                     <Route path="/api/auth/:provider/callback" element={<OAuthProviderCallback />} />
                     <Route path="/dashboard" element={<Dashboard />} />
                     <Route path="/settings" element={<Settings />} />
+                    <Route path="/settings/personal" element={<PersonalsSettings />} />
                     <Route path="/blog" element={<Blog />} />
                     <Route path="/blog/:slug" element={<BlogPost />} />
                     <Route path="/login" element={<Login />} />

@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react'
-import { apiFetch, getErrorMessage } from '../../lib/useApi'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { apiFetch } from '../../lib/useApi'
 
 type ProfileData = {
   name?: string
@@ -9,9 +10,6 @@ type ProfileData = {
 function ProfileCard() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
-  const [savingName, setSavingName] = useState(false)
-  const [savingEmail, setSavingEmail] = useState(false)
-  const [status, setStatus] = useState<{ message: string; type: 'success' | 'error' | '' }>({ message: '', type: '' })
 
   useEffect(() => {
     apiFetch<ProfileData>('/api/auth/me')
@@ -22,101 +20,39 @@ function ProfileCard() {
       .catch(() => {})
   }, [])
 
-  const showStatus = (message: string, type: 'success' | 'error') => {
-    setStatus({ message, type })
-    setTimeout(() => setStatus({ message: '', type: '' }), 3000)
-  }
-
-  const handleSaveName = async () => {
-    setSavingName(true)
-    try {
-      await apiFetch('/api/user/update-name', {
-        method: 'PUT',
-        body: JSON.stringify({ name }),
-      })
-      showStatus('Name updated successfully', 'success')
-    } catch (err) {
-      showStatus(getErrorMessage(err, 'Failed to update name'), 'error')
-    } finally {
-      setSavingName(false)
-    }
-  }
-
-  const handleSaveEmail = async () => {
-    setSavingEmail(true)
-    try {
-      await apiFetch('/api/user/change-email', {
-        method: 'PUT',
-        body: JSON.stringify({ email }),
-      })
-      showStatus('Email updated successfully', 'success')
-    } catch (err) {
-      showStatus(getErrorMessage(err, 'Failed to update email'), 'error')
-    } finally {
-      setSavingEmail(false)
-    }
-  }
-
   return (
     <section className="dashboard-card settings-card">
       <div className="settings-card-header">
-        <h2 className="settings-card-title">Profile</h2>
-        <p className="settings-card-desc">Update your name and email address</p>
+        <h2 className="settings-card-title">Personal Data</h2>
+        <p className="settings-card-desc">Open the dedicated page for your account details, bio, location and password</p>
       </div>
 
-      <div className="settings-field-list">
-        <div className="settings-field-row">
-          <div className="settings-field-info">
-            <label className="settings-field-label">Name</label>
-            <span className="settings-field-hint">Your display name</span>
+      <div className="settings-overview-list">
+        <div className="settings-overview-row">
+          <div className="settings-export-info">
+            <span className="settings-export-name">Name</span>
+            <span className="settings-export-hint">Current account display name</span>
           </div>
-          <div className="settings-field-control">
-            <input
-              className="settings-input"
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Your name"
-            />
-            <button
-              className="settings-save-btn"
-              onClick={handleSaveName}
-              disabled={savingName}
-            >
-              {savingName ? 'Saving...' : 'Save'}
-            </button>
-          </div>
+          <span className="settings-overview-value">{name || 'Not set'}</span>
         </div>
-
-        <div className="settings-field-row">
-          <div className="settings-field-info">
-            <label className="settings-field-label">Email</label>
-            <span className="settings-field-hint">Your account email</span>
+        <div className="settings-overview-row">
+          <div className="settings-export-info">
+            <span className="settings-export-name">Email</span>
+            <span className="settings-export-hint">Primary email attached to your account</span>
           </div>
-          <div className="settings-field-control">
-            <input
-              className="settings-input"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="your@email.com"
-            />
-            <button
-              className="settings-save-btn"
-              onClick={handleSaveEmail}
-              disabled={savingEmail}
-            >
-              {savingEmail ? 'Saving...' : 'Save'}
-            </button>
-          </div>
+          <span className="settings-overview-value">{email || 'Not set'}</span>
         </div>
       </div>
 
-      {status.message ? (
-        <p className={`settings-status settings-status-${status.type}`}>
-          {status.message}
-        </p>
-      ) : null}
+      <p className="settings-card-note">
+        Name, email, password, bio, website, location and hireable status are all managed on one dedicated page.
+      </p>
+
+      <div className="settings-card-actions">
+        <Link className="settings-primary-btn settings-link-btn" to="/settings/personal">
+          Open personal data
+        </Link>
+      </div>
     </section>
   )
 }
