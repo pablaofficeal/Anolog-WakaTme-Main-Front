@@ -246,6 +246,14 @@
   line-height: 1.7;
 }
 
+.settings-inline-link {
+  color: #82d4ff;
+}
+
+.settings-inline-link:hover {
+  color: #b7e7ff;
+}
+
 @media (max-width: 560px) {
   .settings-container {
     padding: 32px 16px 56px;

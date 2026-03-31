@@ -8,6 +8,7 @@ const App = lazy(() => import('./App'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const Login = lazy(() => import('./pages/Login'))
 const Register = lazy(() => import('./pages/Registers'))
+const ResetPassword = lazy(() => import('./pages/ResetPassword'))
 const AuthCallback = lazy(() => import('./pages/AuthCallback'))
 const OAuthProviderCallback = lazy(() => import('./pages/OAuthProviderCallback'))
 const Profile = lazy(() => import('./pages/Profile'))
@@ -56,6 +57,7 @@ function Router() {
                     <Route path="/blog" element={<Blog />} />
                     <Route path="/blog/:slug" element={<BlogPost />} />
                     <Route path="/login" element={<Login />} />
+                    <Route path="/reset-password" element={<ResetPassword />} />
                     <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                     <Route path="/faq" element={<Faq />} />
                     <Route path="/terms-of-service" element={<TermsOfService />} />

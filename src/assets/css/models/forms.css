@@ -127,12 +127,47 @@
     color: var(--accent-color);
 }
 
+.form-message-inline {
+    margin-top: -6px;
+}
+
 .form-message-error {
     color: #ff8e8e;
 }
 
 .form-message-success {
     color: #7de7ab;
+}
+
+.form-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-kicker {
+    margin: 0;
+    color: var(--accent-color);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.form-title {
+    margin: 0;
+    color: var(--fg-color);
+    font-family: "Segoe UI", sans-serif;
+    font-size: 28px;
+    line-height: 1.1;
+}
+
+.form-subtitle {
+    margin: 0;
+    color: var(--form-placeholder);
+    font-family: "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
 }
 
 

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import SettingsSectionCard from './SettingsSectionCard'
 import SettingsStatusMessage from './SettingsStatusMessage'
 import SettingsTextField from './SettingsTextField'
@@ -77,6 +78,13 @@ function PersonalSecurityCard({
           </button>
         </div>
         <SettingsStatusMessage message={statusMessage} type={statusType} />
+        <p className="settings-card-note">
+          Forgot your current password?{' '}
+          <Link className="settings-inline-link" to="/reset-password">
+            Request a reset link
+          </Link>
+          .
+        </p>
       </form>
     </SettingsSectionCard>
   )
