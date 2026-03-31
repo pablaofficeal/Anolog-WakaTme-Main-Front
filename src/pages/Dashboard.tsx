@@ -21,6 +21,7 @@ import React from 'react'
 import LineCode from '../components/dashboard/LineCode'
 import TimeCode from '../components/dashboard/TimeCode'
 import { useDashboardStatsData } from '../lib/useDashboardStatsData'
+import TopLanguages from '../components/dashboard/TopLanguages'
 
 const getUserName = (user: AuthUser | null) => {
   if (!user) return 'User'
@@ -107,6 +108,7 @@ function Dashboard() {
             <div className="dashboard-summary-grid">
               <TimeCode value={summaryStats.todayTime} />
               <LineCode totalLines={summaryStats.totalLines} />
+              <TopLanguages />
             </div>
           ) : null}
         </section>

@@ -479,9 +479,9 @@
 .dashboard-summary-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(220px, 260px));
-    gap: 24px;
+    gap: 30px;
     align-items: start;
-    justify-content: start;
+    
 }
 
 .dashboard-summary-card {
