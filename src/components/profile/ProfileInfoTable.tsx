@@ -25,7 +25,7 @@ function ProfileInfoTable({
       <div className="profile-info-cell profile-label-cell">Lines of code:</div>
       <div className="profile-info-cell profile-value-cell">
         <samp>{email || '—'}</samp>
-        <Link to="/settings/personal" className="profile-edit-link">
+        <Link to="/settings" className="profile-edit-link">
           <img src={editIcon} alt="edit" loading="lazy" className="profile-edit-icon" />
         </Link>
       </div>
@@ -41,7 +41,7 @@ function ProfileInfoTable({
       <div className="profile-info-cell profile-label-cell">Time in the editor:</div>
       <div className="profile-info-cell profile-value-cell">
         <samp>{name || '—'}</samp>
-        <Link to="/settings/personal" className="profile-edit-link">
+        <Link to="/settings" className="profile-edit-link">
           <img src={editIcon} alt="edit" loading="lazy" className="profile-edit-icon" />
         </Link>
       </div>
