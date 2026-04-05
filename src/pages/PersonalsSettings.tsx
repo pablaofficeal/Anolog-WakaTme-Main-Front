@@ -14,7 +14,10 @@ function PersonalsSettings() {
   const { isAuthenticated } = useAuth()
   const {
     account,
+    deleteProfileBio,
     error,
+    hasProfileRecord,
+    isDeletingProfile,
     isLoading,
     profile,
     saveIdentity,
@@ -63,10 +66,13 @@ function PersonalsSettings() {
 
             <CreateBio
               bio={profile.bio}
+              canDelete={hasProfileRecord}
+              isDeleting={isDeletingProfile}
               isHireable={profile.isHireable}
               isSaving={saving.profile}
               location={profile.location}
               onBioChange={(value) => setProfileField('bio', value)}
+              onDelete={deleteProfileBio}
               onHireableChange={(value) => setProfileField('isHireable', value)}
               onLocationChange={(value) => setProfileField('location', value)}
               onSave={saveProfile}

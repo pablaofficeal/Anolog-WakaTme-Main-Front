@@ -174,6 +174,7 @@ export const usePersonalSettings = (enabled = true) => {
   const [account, setAccount] = useState<AccountState>(initialAccount)
   const [error, setError] = useState('')
   const [hasProfileRecord, setHasProfileRecord] = useState(false)
+  const [isDeletingProfile, setIsDeletingProfile] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const [profile, setProfile] = useState<ProfileState>(initialProfile)
   const [saving, setSaving] = useState(initialSavingState)
@@ -495,9 +496,35 @@ export const usePersonalSettings = (enabled = true) => {
     }, 'Location details saved')
   }, [persistProfilePayload, profile.city, profile.cityShortTitle, profile.cityTimezone, profile.country, profile.countryCode, profile.state])
 
+  const deleteProfileBio = useCallback(async () => {
+    setIsDeletingProfile(true)
+    setSectionStatus('profile', initialStatus())
+    setError('')
+
+    try {
+      await apiFetch('/api/delete/my/bio', { method: 'DELETE' })
+      setProfile(initialProfile)
+      setHasProfileRecord(false)
+      setSectionStatus('profile', {
+        message: 'Profile details deleted successfully',
+        type: 'success',
+      })
+    } catch (error) {
+      setSectionStatus('profile', {
+        message: getErrorMessage(error, 'Failed to delete bio'),
+        type: 'error',
+      })
+    } finally {
+      setIsDeletingProfile(false)
+    }
+  }, [setSectionStatus])
+
   return {
     account,
+    deleteProfileBio,
     error,
+    hasProfileRecord,
+    isDeletingProfile,
     isLoading,
     profile,
     saveIdentity,

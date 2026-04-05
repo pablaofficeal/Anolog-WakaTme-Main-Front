@@ -86,7 +86,6 @@ export const useProfileData = () => {
   const [error, setError] = useState('')
 
   const [avatarUrl, setAvatarUrl] = useState('')
-  const [isDeletingBio, setIsDeletingBio] = useState(false)
   const [publicProfile, setPublicProfile] = useState<PublicProfile>(initialPublicProfile)
 
   const [stats, setStats] = useState<DashboardStats | null>(null)
@@ -220,27 +219,11 @@ export const useProfileData = () => {
     void load()
   }, [load])
 
-  const deleteBio = useCallback(async () => {
-    setIsDeletingBio(true)
-    setError('')
-
-    try {
-      await apiFetch('/api/delete/my/bio', { method: 'DELETE' })
-      await refreshPublicProfile()
-    } catch (err) {
-      setError(getErrorMessage(err, 'Failed to delete bio'))
-    } finally {
-      setIsDeletingBio(false)
-    }
-  }, [apiFetch, refreshPublicProfile])
-
   return {
     avatarUrl,
-    deleteBio,
     error,
     formatDate,
     formatTime,
-    isDeletingBio,
     isLoading,
     load,
     stats,

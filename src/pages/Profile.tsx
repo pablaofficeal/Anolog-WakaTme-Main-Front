@@ -54,11 +54,9 @@ function Profile() {
   const { isAuthenticated } = useAuth()
   const {
     avatarUrl,
-    deleteBio,
     error,
     formatDate,
     formatTime,
-    isDeletingBio,
     isLoading,
     publicProfile,
     stats,
@@ -156,11 +154,7 @@ function Profile() {
 
               <ProfileStatsPanel items={profileStats} />
 
-              <ProfileBioPanel
-                bio={publicProfile.bio}
-                isDeleting={isDeletingBio}
-                onDelete={deleteBio}
-              />
+              <ProfileBioPanel bio={publicProfile.bio} />
             </aside>
 
             <div className="profile-content">

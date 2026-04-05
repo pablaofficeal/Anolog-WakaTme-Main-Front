@@ -6,10 +6,13 @@ import SettingsTextareaField from './SettingsTextareaField'
 
 type Props = {
   bio: string
+  canDelete: boolean
+  isDeleting: boolean
   isHireable: boolean
   isSaving: boolean
   location: string
   onBioChange: (value: string) => void
+  onDelete: () => void
   onHireableChange: (value: boolean) => void
   onLocationChange: (value: string) => void
   onSave: () => void
@@ -21,10 +24,13 @@ type Props = {
 
 function CreateBio({
   bio,
+  canDelete,
+  isDeleting,
   isHireable,
   isSaving,
   location,
   onBioChange,
+  onDelete,
   onHireableChange,
   onLocationChange,
   onSave,
@@ -38,14 +44,24 @@ function CreateBio({
       title="Personal details"
       description="Manage the information that describes you across your public profile."
       footer={(
-        <button
-          className="settings-primary-btn"
-          type="button"
-          onClick={onSave}
-          disabled={isSaving}
-        >
-          {isSaving ? 'Saving...' : 'Save personal details'}
-        </button>
+        <>
+          <button
+            className="settings-secondary-btn settings-danger-btn"
+            type="button"
+            onClick={onDelete}
+            disabled={!canDelete || isDeleting || isSaving}
+          >
+            {isDeleting ? 'Deleting...' : 'Delete bio'}
+          </button>
+          <button
+            className="settings-primary-btn"
+            type="button"
+            onClick={onSave}
+            disabled={isSaving || isDeleting}
+          >
+            {isSaving ? 'Saving...' : 'Save personal details'}
+          </button>
+        </>
       )}
     >
       <div className="settings-form-grid">
