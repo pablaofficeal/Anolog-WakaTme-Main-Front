@@ -7,13 +7,13 @@ export type ActivityDataItem = {
   value: number
 }
 
-export const useActivityData = (enabled = true) => {
+export const useActivityData = (enabled = true, initialPeriod = 'week') => {
   const { getActivityHistory } = useStats()
   const wsTick = useStatsWsTick()
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(true)
   const [data, setData] = useState<ActivityDataItem[]>([])
-  const [selectedPeriod, setSelectedPeriod] = useState('week')
+  const [selectedPeriod, setSelectedPeriod] = useState(initialPeriod)
   const hasLoaded = useRef(false)
   const isFetching = useRef(false)
   const lastWsRefreshAt = useRef(0)

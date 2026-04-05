@@ -7,13 +7,13 @@ export type TimeDataItem = {
   value: number
 }
 
-export const useTimeData = (enabled = true) => {
+export const useTimeData = (enabled = true, initialPeriod = 'week') => {
   const { getTimeStats } = useStats()
   const wsTick = useStatsWsTick()
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(true)
   const [data, setData] = useState<TimeDataItem[]>([])
-  const [selectedPeriod, setSelectedPeriod] = useState('week')
+  const [selectedPeriod, setSelectedPeriod] = useState(initialPeriod)
   const hasLoaded = useRef(false)
   const isFetching = useRef(false)
   const lastWsRefreshAt = useRef(0)

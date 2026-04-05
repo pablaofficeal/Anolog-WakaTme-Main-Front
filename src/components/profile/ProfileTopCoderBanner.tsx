@@ -44,18 +44,15 @@ function ProfileTopCoderBanner({ data }: Props) {
           <span className="profile-trophy-sparkle profile-bl">✦</span>
         </div>
         <div className="profile-congrats-text">
-          <h2 className="profile-congrats-title">CONGRATULATIONS</h2>
+          <h2 className="profile-congrats-title">Top Coder</h2>
+          <p>
+            Place <strong>#{data.medalPlace}</strong> this cycle
+          </p>
           <p>
             Lines Of Code: <strong>{data.linesOfCode}</strong>
           </p>
           <p>
-            Duration: <strong>{data.duration}</strong>
-          </p>
-          <p>
-            Top Language: <strong>{data.topLanguage}</strong>
-          </p>
-          <p>
-            You have become a <strong>TOP CODER</strong> — Place <strong>#{data.medalPlace}</strong>
+            {data.duration} · <strong>{data.topLanguage}</strong>
           </p>
         </div>
         <div className="profile-congrats-medal">

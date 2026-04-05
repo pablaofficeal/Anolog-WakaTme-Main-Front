@@ -11,6 +11,18 @@ type DashboardStats = {
   totalTime?: number
 }
 
+type PublicProfile = {
+  bio: string
+  city: string
+  cityShortTitle: string
+  country: string
+  countryCode: string
+  isHireable: boolean
+  location: string
+  state: string
+  website: string
+}
+
 type DeleteAccountStatus =
   | 'none'
   | 'requested'
@@ -42,6 +54,39 @@ const getNumberField = (value: unknown) => {
   return Number.isFinite(parsed) ? parsed : null
 }
 
+const initialPublicProfile: PublicProfile = {
+  bio: '',
+  city: '',
+  cityShortTitle: '',
+  country: '',
+  countryCode: '',
+  isHireable: false,
+  location: '',
+  state: '',
+  website: '',
+}
+
+const isNotFoundError = (error: unknown) => {
+  const message = getErrorMessage(error, '').toLowerCase()
+  return message.includes('404') || message.includes('not found')
+}
+
+const toPublicProfile = (value: unknown): PublicProfile => {
+  const record = (value ?? {}) as Record<string, unknown>
+
+  return {
+    bio: getStringField(record.bio),
+    city: getStringField(record.city),
+    cityShortTitle: getStringField(record.cityShortTitle ?? record.city_short_title),
+    country: getStringField(record.country),
+    countryCode: getStringField(record.countryCode ?? record.country_code),
+    isHireable: Boolean(record.isHireable ?? record.is_hireable),
+    location: getStringField(record.location),
+    state: getStringField(record.state),
+    website: getStringField(record.website),
+  }
+}
+
 export const useProfileData = () => {
   const { apiFetch, getCurrentUser, user } = useAuth()
   const { getDashboardStats } = useStats()
@@ -51,6 +96,7 @@ export const useProfileData = () => {
 
   const [avatarUrl, setAvatarUrl] = useState('')
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false)
+  const [publicProfile, setPublicProfile] = useState<PublicProfile>(initialPublicProfile)
 
   const [stats, setStats] = useState<DashboardStats | null>(null)
   const [lastLogin, setLastLogin] = useState('')
@@ -148,6 +194,20 @@ export const useProfileData = () => {
     }
   }, [apiFetch])
 
+  const refreshPublicProfile = useCallback(async () => {
+    try {
+      const result = await apiFetch<unknown>('/api/get/my/bio', { method: 'GET' })
+      setPublicProfile(toPublicProfile(result))
+    } catch (error) {
+      if (!isNotFoundError(error)) {
+        setPublicProfile(initialPublicProfile)
+        return
+      }
+
+      setPublicProfile(initialPublicProfile)
+    }
+  }, [apiFetch])
+
   const load = useCallback(async () => {
     setIsLoading(true)
     setError('')
@@ -185,6 +245,7 @@ export const useProfileData = () => {
         setLastLogin('')
       }
 
+      await refreshPublicProfile()
       await refreshDeleteStatus()
       await checkTopCoderStatus()
     } catch (err) {
@@ -192,7 +253,16 @@ export const useProfileData = () => {
     } finally {
       setIsLoading(false)
     }
-  }, [apiFetch, getCurrentUser, getDashboardStats, refreshDeleteStatus, resolveAvatarUrl, userLabel.id])
+  }, [
+    apiFetch,
+    checkTopCoderStatus,
+    getCurrentUser,
+    getDashboardStats,
+    refreshDeleteStatus,
+    refreshPublicProfile,
+    resolveAvatarUrl,
+    userLabel.id,
+  ])
 
   const hasLoadedOnce = useRef(false)
   useEffect(() => {
@@ -309,6 +379,7 @@ export const useProfileData = () => {
     stopDeleteAccount,
     topCoderData,
     uploadAvatar,
+    publicProfile,
     userInitials,
     userLabel,
   }
