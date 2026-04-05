@@ -1,6 +1,7 @@
 import Menu from "../components/Menu"
 import Footer from "../components/Footer"
 import ProfileCard from "../components/settings/ProfileCard"
+import ApiTokenCard from "../components/settings/ApiTokenCard"
 import ExportCard from "../components/settings/ExportCard"
 import SettingsPageHeader from "../components/settings/SettingsPageHeader"
 
@@ -12,10 +13,11 @@ function Settings() {
         <div className="settings-container">
           <SettingsPageHeader
             title="Settings"
-            subtitle="Manage your personal data, account details and exports"
+            subtitle="Manage your personal data, developer access and exports"
           />
           <div className="settings-grid">
             <ProfileCard />
+            <ApiTokenCard />
             <ExportCard />
           </div>
         </div>

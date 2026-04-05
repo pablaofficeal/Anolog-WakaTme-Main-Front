@@ -2,10 +2,7 @@
     --profile-heatmap-cell: 14px;
     padding: 96px 0 72px;
     min-height: 100%;
-    background:
-        radial-gradient(circle at top left, rgba(84, 210, 255, 0.12), transparent 24%),
-        radial-gradient(circle at top right, rgba(54, 107, 255, 0.16), transparent 28%),
-        #050608;
+    background: #0d1117;
 }
 
 .profile-container {
@@ -33,7 +30,7 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 28px;
 }
 
 .profile-identity-section {
@@ -190,8 +187,6 @@
     display: none;
 }
 
-.profile-avatar-button,
-.profile-token-button,
 .profile-edit-link-btn {
     width: 100%;
     justify-content: center;
@@ -204,7 +199,7 @@
 .profile-sidebar-copy {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 }
 
 .profile-display-name {
@@ -361,6 +356,57 @@
     white-space: pre-wrap;
 }
 
+.profile-activity-section {
+    padding: 8px 0 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.profile-activity-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.profile-activity-eyebrow {
+    margin: 0 0 6px;
+    color: rgba(245, 245, 245, 0.48);
+    font-family: "Segoe UI", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.profile-activity-summary {
+    margin: 0;
+    color: var(--fg-color);
+    font-family: "Archivo Black", sans-serif;
+    font-size: 32px;
+    line-height: 1;
+}
+
+.profile-activity-meta {
+    margin: 0;
+    color: rgba(245, 245, 245, 0.58);
+    font-family: "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.profile-activity-state {
+    padding: 24px 0;
+}
+
+.profile-activity-state p {
+    margin: 0;
+    color: rgba(245, 245, 245, 0.62);
+    font-family: "Segoe UI", sans-serif;
+    font-size: 14px;
+}
+
 .profile-chart-state {
     min-height: 280px;
     border-radius: 24px;
@@ -388,11 +434,11 @@
 
 .profile-heatmap-scroll {
     overflow-x: auto;
-    padding-bottom: 4px;
+    padding-bottom: 6px;
 }
 
 .profile-heatmap-library-shell {
-    padding: 8px 0 2px;
+    padding: 2px 0;
 }
 
 .profile-heatmap-library-shell .react-calendar-heatmap {
@@ -400,9 +446,13 @@
 }
 
 .profile-heatmap-library-shell .react-calendar-heatmap text {
-    fill: rgba(245, 245, 245, 0.4);
+    fill: rgba(245, 245, 245, 0.46);
     font-family: "Segoe UI", sans-serif;
     font-size: 11px;
+}
+
+.profile-heatmap-library-shell .react-calendar-heatmap rect {
+    shape-rendering: geometricPrecision;
 }
 
 .profile-heatmap-library-shell .react-calendar-heatmap rect:hover {
@@ -411,23 +461,23 @@
 }
 
 .profile-heatmap-library-shell .react-calendar-heatmap .color-github-0 {
-    fill: rgba(255, 255, 255, 0.08);
+    fill: #171d26;
 }
 
 .profile-heatmap-library-shell .react-calendar-heatmap .color-github-1 {
-    fill: #d9f99d;
+    fill: #27405c;
 }
 
 .profile-heatmap-library-shell .react-calendar-heatmap .color-github-2 {
-    fill: #86efac;
+    fill: #3d628a;
 }
 
 .profile-heatmap-library-shell .react-calendar-heatmap .color-github-3 {
-    fill: #22c55e;
+    fill: #5f87b2;
 }
 
 .profile-heatmap-library-shell .react-calendar-heatmap .color-github-4 {
-    fill: #166534;
+    fill: #c4d8eb;
 }
 
 .profile-heatmap-swatch {
@@ -437,23 +487,23 @@
 }
 
 .profile-heatmap-swatch.is-level-0 {
-    background: rgba(255, 255, 255, 0.08);
+    background: #171d26;
 }
 
 .profile-heatmap-swatch.is-level-1 {
-    background: #d9f99d;
+    background: #27405c;
 }
 
 .profile-heatmap-swatch.is-level-2 {
-    background: #86efac;
+    background: #3d628a;
 }
 
 .profile-heatmap-swatch.is-level-3 {
-    background: #22c55e;
+    background: #5f87b2;
 }
 
 .profile-heatmap-swatch.is-level-4 {
-    background: #166534;
+    background: #c4d8eb;
 }
 
 .profile-heatmap-legend {

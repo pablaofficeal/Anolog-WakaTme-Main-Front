@@ -3,11 +3,6 @@ import CalendarHeatmap from 'react-calendar-heatmap'
 import 'react-calendar-heatmap/dist/styles.css'
 import type { ActivityDataItem } from '../../lib/useActivityData'
 
-const HEATMAP_PERIODS = [
-  { label: 'Month', value: 'month' },
-  { label: 'Year', value: 'year' },
-] as const
-
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const WEEKDAY_LABELS = ['', 'Mon', '', 'Wed', '', 'Fri', '']
 
@@ -20,8 +15,6 @@ type Props = {
   data: ActivityDataItem[]
   error: string
   isLoading: boolean
-  onChangePeriod: (period: string) => void
-  selectedPeriod: string
 }
 
 const toStartOfDay = (value: Date) =>
@@ -47,8 +40,8 @@ const normalizeApiDate = (value: string) => {
   return `${parsedYear}-${parsedMonth}-${parsedDay}`
 }
 
-const getDateRange = (period: string) => {
-  const visibleDays = period === 'month' ? 42 : 364
+const getDateRange = () => {
+  const visibleDays = 364
   const end = toStartOfDay(new Date())
   const start = new Date(end)
   start.setDate(end.getDate() - (visibleDays - 1))
@@ -82,15 +75,8 @@ const formatHeatmapValue = (value: number) => {
   return `${safeValue}s`
 }
 
-function ProfileActivityHeatmap({
-  data,
-  error,
-  isLoading,
-  onChangePeriod,
-  selectedPeriod,
-}: Props) {
-  const { end, start } = useMemo(() => getDateRange(selectedPeriod), [selectedPeriod])
-  const title = selectedPeriod === 'month' ? 'Activity last month' : 'Activity last year'
+function ProfileActivityHeatmap({ data, error, isLoading }: Props) {
+  const { end, start } = useMemo(() => getDateRange(), [])
 
   const values = useMemo<HeatmapValue[]>(
     () => {
@@ -114,49 +100,32 @@ function ProfileActivityHeatmap({
     [data],
   )
 
-  const activeDays = useMemo(() => data.filter((item) => Number(item.value) > 0).length, [data])
+  const activeDays = useMemo(() => values.filter((item) => item.count > 0).length, [values])
   const maxCount = useMemo(
     () => values.reduce((currentMax, item) => Math.max(currentMax, item.count), 0),
     [values],
   )
 
   return (
-    <section className="profile-panel profile-activity-panel">
-      <div className="profile-panel-header">
+    <section className="profile-activity-section">
+      <div className="profile-activity-heading">
         <div>
-          <p className="profile-panel-eyebrow">Activity</p>
-          <h2 className="profile-panel-title">{title}</h2>
-          <p className="profile-panel-subtitle">
-            Calendar overview of your tracked coding sessions across the selected period.
-          </p>
+          <p className="profile-activity-eyebrow">Activity last year</p>
+          <h2 className="profile-activity-summary">{activeDays} active days</h2>
         </div>
-        <div className="profile-panel-tools">
-          <span className="profile-summary-pill">{activeDays} active days</span>
-          <div className="dashboard-period-tabs">
-            {HEATMAP_PERIODS.map((period) => (
-              <button
-                type="button"
-                key={period.value}
-                className={`dashboard-period-tab ${selectedPeriod === period.value ? 'is-active' : ''}`}
-                onClick={() => onChangePeriod(period.value)}
-              >
-                {period.label}
-              </button>
-            ))}
-          </div>
-        </div>
+        <p className="profile-activity-meta">Daily coding overview for the last 12 months</p>
       </div>
 
       {error ? (
-        <div className="profile-chart-state">
+        <div className="profile-activity-state">
           <p>{error}</p>
         </div>
       ) : isLoading ? (
-        <div className="profile-chart-state">
+        <div className="profile-activity-state">
           <p>Loading coding heatmap...</p>
         </div>
       ) : data.length === 0 ? (
-        <div className="profile-chart-state">
+        <div className="profile-activity-state">
           <p>No activity data yet.</p>
         </div>
       ) : (
@@ -165,7 +134,7 @@ function ProfileActivityHeatmap({
             <CalendarHeatmap
               classForValue={(value) => `color-github-${getHeatmapLevel(value?.count ?? 0, maxCount)}`}
               endDate={end}
-              gutterSize={4}
+              gutterSize={5}
               monthLabels={MONTH_NAMES}
               showMonthLabels
               showOutOfRangeDays

@@ -5,12 +5,9 @@ type Props = {
   avatarUrl: string
   handle: string
   initials: string
-  isHireable: boolean
-  isUploadingAvatar: boolean
   joinedDate: string
   location: string
   name: string
-  onUploadAvatar: (file: File) => void
   totalTrackedText: string
 }
 
@@ -18,33 +15,22 @@ function ProfileIdentitySection({
   avatarUrl,
   handle,
   initials,
-  isHireable,
-  isUploadingAvatar,
   joinedDate,
   location,
   name,
-  onUploadAvatar,
   totalTrackedText,
 }: Props) {
   return (
     <section className="profile-identity-section">
-      <ProfileAvatarCard
-        avatarUrl={avatarUrl}
-        initials={initials}
-        isUploading={isUploadingAvatar}
-        onUpload={onUploadAvatar}
-      />
+      <ProfileAvatarCard avatarUrl={avatarUrl} initials={initials} />
 
       <div className="profile-identity-actions">
-        <Link className="settings-primary-btn settings-link-btn profile-edit-link-btn" to="/settings/personal">
+        <Link className="settings-primary-btn settings-link-btn profile-edit-link-btn" to="/settings">
           Edit profile
         </Link>
       </div>
 
       <div className="profile-sidebar-copy">
-        <span className={`profile-status-pill ${isHireable ? 'is-available' : 'is-busy'}`}>
-          {isHireable ? 'Open to work' : 'On current sprint'}
-        </span>
         <h1 className="profile-display-name">{name || 'Anonymous developer'}</h1>
         <p className="profile-handle">{handle}</p>
 

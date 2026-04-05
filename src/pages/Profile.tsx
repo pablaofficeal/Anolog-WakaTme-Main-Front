@@ -8,7 +8,6 @@ import ProfileBioPanel from '../components/profile/ProfileBioPanel'
 import ProfileDangerZone from '../components/profile/ProfileDangerZone'
 import ProfileIdentitySection from '../components/profile/ProfileIdentitySection'
 import ProfileStatsPanel from '../components/profile/ProfileStatsPanel'
-import ProfileToolsPanel from '../components/profile/ProfileToolsPanel'
 import ProfileTopCoderBanner from '../components/profile/ProfileTopCoderBanner'
 import {
   beginDashboardEntryLoader,
@@ -55,32 +54,25 @@ const toJoinedDateLabel = (value: string, formatDate: (dateStr: string) => strin
 function Profile() {
   const { isAuthenticated } = useAuth()
   const {
-    apiToken,
     avatarUrl,
     deleteStatus,
     error,
     formatDate,
     formatTime,
-    generateToken,
     isDeletingAccount,
-    isGeneratingToken,
     isLoading,
-    isUploadingAvatar,
     publicProfile,
     startDeleteAccount,
     stats,
     stopDeleteAccount,
     topCoderData,
-    uploadAvatar,
     userInitials,
     userLabel,
   } = useProfileData()
   const {
-    changePeriod: changeActivityPeriod,
     data: activityData,
     error: activityError,
     isLoading: isActivityLoading,
-    selectedPeriod: activityPeriod,
   } = useActivityData(isAuthenticated, 'year')
 
   const [showEntryLoader, setShowEntryLoader] = useState(
@@ -159,22 +151,13 @@ function Profile() {
                 avatarUrl={avatarUrl}
                 handle={profileHandle}
                 initials={userInitials}
-                isHireable={publicProfile.isHireable}
-                isUploadingAvatar={isUploadingAvatar}
                 joinedDate={joinedDateLabel}
                 location={profileLocation}
                 name={userLabel.name}
-                onUploadAvatar={uploadAvatar}
                 totalTrackedText={formatTime(stats?.totalTime ?? 0)}
               />
 
               <ProfileStatsPanel items={profileStats} />
-
-              <ProfileToolsPanel
-                apiToken={apiToken}
-                isGeneratingToken={isGeneratingToken}
-                onGenerateToken={generateToken}
-              />
 
               <ProfileBioPanel bio={publicProfile.bio} />
             </aside>
@@ -184,8 +167,6 @@ function Profile() {
                 data={activityData}
                 error={activityError}
                 isLoading={isActivityLoading}
-                onChangePeriod={changeActivityPeriod}
-                selectedPeriod={activityPeriod}
               />
 
               <ProfileTopCoderBanner data={topCoderData} />
