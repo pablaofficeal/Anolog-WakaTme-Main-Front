@@ -1,8 +1,10 @@
 type Props = {
   bio: string
+  isDeleting: boolean
+  onDelete: () => void
 }
 
-function ProfileBioPanel({ bio }: Props) {
+function ProfileBioPanel({ bio, isDeleting, onDelete }: Props) {
   if (!bio.trim()) return null
 
   return (
@@ -14,6 +16,16 @@ function ProfileBioPanel({ bio }: Props) {
         </div>
       </div>
       <p className="profile-bio-copy">{bio}</p>
+      <div className="profile-bio-actions">
+        <button
+          type="button"
+          className="profile-bio-delete-btn"
+          onClick={onDelete}
+          disabled={isDeleting}
+        >
+          {isDeleting ? 'Deleting...' : 'Delete bio'}
+        </button>
+      </div>
     </section>
   )
 }

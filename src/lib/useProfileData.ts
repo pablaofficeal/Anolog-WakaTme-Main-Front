@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { getBackendUrl, getCookie, getErrorMessage } from './useApi'
+import { getBackendUrl, getErrorMessage } from './useApi'
 import { useAuth } from './useAuth'
 import { useStats } from './useStats'
 
@@ -22,15 +22,6 @@ type PublicProfile = {
   state: string
   website: string
 }
-
-type DeleteAccountStatus =
-  | 'none'
-  | 'requested'
-  | 'in_review'
-  | 'approved'
-  | 'rejected'
-  | 'cancelled'
-  | 'deleted'
 
 const formatTime = (seconds: number) => {
   const safeSeconds = Number.isFinite(seconds) ? seconds : 0
@@ -95,17 +86,10 @@ export const useProfileData = () => {
   const [error, setError] = useState('')
 
   const [avatarUrl, setAvatarUrl] = useState('')
-  const [isUploadingAvatar, setIsUploadingAvatar] = useState(false)
+  const [isDeletingBio, setIsDeletingBio] = useState(false)
   const [publicProfile, setPublicProfile] = useState<PublicProfile>(initialPublicProfile)
 
   const [stats, setStats] = useState<DashboardStats | null>(null)
-  const [lastLogin, setLastLogin] = useState('')
-
-  const [apiToken, setApiToken] = useState('')
-  const [isGeneratingToken, setIsGeneratingToken] = useState(false)
-
-  const [deleteStatus, setDeleteStatus] = useState<DeleteAccountStatus>('none')
-  const [isDeletingAccount, setIsDeletingAccount] = useState(false)
   const [topCoderData, setTopCoderData] = useState<{
     duration: string
     linesOfCode: number
@@ -181,19 +165,6 @@ export const useProfileData = () => {
     }
   }, [apiFetch, userLabel.id])
 
-  const refreshDeleteStatus = useCallback(async () => {
-    try {
-      const result = await apiFetch<{ status?: string }>(
-        '/v4/api/v1/api/what/is/my/status/delete/my/account/',
-        { method: 'GET' },
-      )
-      const status = (result?.status || 'none') as DeleteAccountStatus
-      setDeleteStatus(status)
-    } catch {
-      setDeleteStatus('none')
-    }
-  }, [apiFetch])
-
   const refreshPublicProfile = useCallback(async () => {
     try {
       const result = await apiFetch<unknown>('/api/get/my/bio', { method: 'GET' })
@@ -219,7 +190,6 @@ export const useProfileData = () => {
 
       if (userResult.success) {
         const record = (userResult.data ?? {}) as Record<string, unknown>
-        setApiToken(getStringField(record.apiToken))
         setAvatarUrl(resolveAvatarUrl(getStringField(record.avatar)))
       }
 
@@ -227,26 +197,7 @@ export const useProfileData = () => {
         setStats(statsResult.data as DashboardStats)
       }
 
-      try {
-        const headers: Record<string, string> = {}
-        if (userLabel.id != null) {
-          headers.id = String(userLabel.id)
-        }
-        const result = await apiFetch<{ lastLogin?: string } | string>('/api/mys-api/last-login', {
-          method: 'GET',
-          headers,
-        })
-        if (typeof result === 'string') {
-          setLastLogin(result)
-        } else {
-          setLastLogin(result?.lastLogin || '')
-        }
-      } catch {
-        setLastLogin('')
-      }
-
       await refreshPublicProfile()
-      await refreshDeleteStatus()
       await checkTopCoderStatus()
     } catch (err) {
       setError(getErrorMessage(err, 'Failed to load profile'))
@@ -258,10 +209,8 @@ export const useProfileData = () => {
     checkTopCoderStatus,
     getCurrentUser,
     getDashboardStats,
-    refreshDeleteStatus,
     refreshPublicProfile,
     resolveAvatarUrl,
-    userLabel.id,
   ])
 
   const hasLoadedOnce = useRef(false)
@@ -271,114 +220,31 @@ export const useProfileData = () => {
     void load()
   }, [load])
 
-  const uploadAvatar = useCallback(async (file: File) => {
-    setIsUploadingAvatar(true)
+  const deleteBio = useCallback(async () => {
+    setIsDeletingBio(true)
     setError('')
 
     try {
-      const token = getCookie('auth_token')
-      const formData = new FormData()
-      formData.append('avatar', file)
-
-      const headers = new Headers()
-      headers.set('ngrok-skip-browser-warning', 'true')
-      if (token) headers.set('Authorization', `Bearer ${token}`)
-
-      const response = await fetch(`${getBackendUrl()}/api/user/upload-avatar`, {
-        method: 'POST',
-        headers,
-        body: formData,
-        credentials: 'include',
-      })
-
-      if (!response.ok) {
-        const payload = (await response.json().catch(() => ({}))) as { error?: string }
-        throw new Error(payload.error || `HTTP error! status: ${response.status}`)
-      }
-
-      const payload = (await response.json().catch(() => ({}))) as { avatar?: string }
-      const resolved = resolveAvatarUrl(payload.avatar || '')
-      setAvatarUrl(resolved)
-      await getCurrentUser()
+      await apiFetch('/api/delete/my/bio', { method: 'DELETE' })
+      await refreshPublicProfile()
     } catch (err) {
-      setError(getErrorMessage(err, 'Error uploading avatar'))
+      setError(getErrorMessage(err, 'Failed to delete bio'))
     } finally {
-      setIsUploadingAvatar(false)
+      setIsDeletingBio(false)
     }
-  }, [getCurrentUser, resolveAvatarUrl])
-
-  const generateToken = useCallback(async () => {
-    setIsGeneratingToken(true)
-    setError('')
-    try {
-      const result = await apiFetch<{ token?: string }>('/api/user/token', { method: 'POST' })
-      if (result?.token) setApiToken(result.token)
-    } catch (err) {
-      setError(getErrorMessage(err, 'Failed to generate token'))
-    } finally {
-      setIsGeneratingToken(false)
-    }
-  }, [apiFetch])
-
-  const startDeleteAccount = useCallback(async () => {
-    if (userLabel.id == null) {
-      setError('User id missing')
-      return
-    }
-    setIsDeletingAccount(true)
-    setError('')
-    try {
-      await apiFetch('/v4/api/v1/api/start/users/delete/', {
-        method: 'POST',
-        body: JSON.stringify({ user_id: userLabel.id }),
-      })
-      await refreshDeleteStatus()
-    } catch (err) {
-      setError(getErrorMessage(err, 'Failed to send delete request'))
-    } finally {
-      setIsDeletingAccount(false)
-    }
-  }, [apiFetch, refreshDeleteStatus, userLabel.id])
-
-  const stopDeleteAccount = useCallback(async () => {
-    if (userLabel.id == null) {
-      setError('User id missing')
-      return
-    }
-    setIsDeletingAccount(true)
-    setError('')
-    try {
-      await apiFetch('/v4/api/v1/api/stop/delete/my/account/', {
-        method: 'POST',
-        body: JSON.stringify({ user_id: userLabel.id }),
-      })
-      await refreshDeleteStatus()
-    } catch (err) {
-      setError(getErrorMessage(err, 'Failed to stop delete request'))
-    } finally {
-      setIsDeletingAccount(false)
-    }
-  }, [apiFetch, refreshDeleteStatus, userLabel.id])
+  }, [apiFetch, refreshPublicProfile])
 
   return {
-    apiToken,
     avatarUrl,
-    deleteStatus,
+    deleteBio,
     error,
     formatDate,
     formatTime,
-    generateToken,
-    isDeletingAccount,
-    isGeneratingToken,
+    isDeletingBio,
     isLoading,
-    isUploadingAvatar,
-    lastLogin,
     load,
-    startDeleteAccount,
     stats,
-    stopDeleteAccount,
     topCoderData,
-    uploadAvatar,
     publicProfile,
     userInitials,
     userLabel,
