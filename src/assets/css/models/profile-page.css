@@ -170,8 +170,9 @@
     display: grid;
     place-items: center;
     color: var(--fg-color);
-    font-family: "Archivo Black", sans-serif;
+    font-family: "Raleway", sans-serif;
     font-size: 56px;
+    font-weight: 800;
     letter-spacing: 0.08em;
 }
 
@@ -205,9 +206,11 @@
 .profile-display-name {
     margin: 0;
     color: var(--fg-color);
-    font-family: "Archivo Black", sans-serif;
+    font-family: "Raleway", sans-serif;
     font-size: 32px;
-    line-height: 0.95;
+    font-weight: 800;
+    line-height: 1.02;
+    text-align: left;
 }
 
 .profile-handle {
@@ -274,16 +277,29 @@
 
 .profile-sidebar-stat {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     justify-content: flex-start;
+    gap: 4px;
     min-height: 0;
+}
+
+.profile-sidebar-stat span {
+    color: rgba(245, 245, 245, 0.48);
+    font-family: "Segoe UI", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.2;
 }
 
 .profile-sidebar-stat strong {
     color: var(--fg-color);
-    font-family: "Archivo Black", sans-serif;
-    font-size: 28px;
-    line-height: 1;
+    font-family: "Raleway", sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.05;
 }
 
 .profile-stats-panel {
@@ -373,9 +389,10 @@
 .profile-activity-summary {
     margin: 0;
     color: var(--fg-color);
-    font-family: "Archivo Black", sans-serif;
+    font-family: "Raleway", sans-serif;
     font-size: 32px;
-    line-height: 1;
+    font-weight: 800;
+    line-height: 1.04;
 }
 
 .profile-activity-meta {
@@ -535,9 +552,6 @@
     align-items: center;
     gap: 14px;
     padding: 18px 20px;
-    background:
-        radial-gradient(circle at top left, rgba(84, 210, 255, 0.12), transparent 30%),
-        linear-gradient(180deg, rgba(30, 37, 54, 0.98) 0%, rgba(16, 20, 31, 0.98) 100%);
 }
 
 .profile-congrats-trophy {
@@ -584,9 +598,10 @@
 
 .profile-congrats-title {
     margin: 0 0 6px;
-    font-family: "Archivo Black", sans-serif;
+    font-family: "Raleway", sans-serif;
     font-size: 18px;
-    line-height: 1;
+    font-weight: 800;
+    line-height: 1.05;
     color: #ffffff;
 }
 

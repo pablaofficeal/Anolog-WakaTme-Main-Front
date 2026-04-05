@@ -6,6 +6,7 @@ type Props = {
 function ProfileSidebarStat({ label, value }: Props) {
   return (
     <div className="profile-sidebar-stat" aria-label={label} title={label}>
+      <span>{label}</span>
       <strong>{value}</strong>
     </div>
   )
