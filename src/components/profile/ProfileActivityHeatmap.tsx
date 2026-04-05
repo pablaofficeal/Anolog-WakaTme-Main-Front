@@ -5,6 +5,7 @@ import type { ActivityDataItem } from '../../lib/useActivityData'
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const WEEKDAY_LABELS = ['', 'Mon', '', 'Wed', '', 'Fri', '']
+const HEATMAP_COLORS = ['#171d26', '#27405c', '#3d628a', '#5f87b2', '#c4d8eb'] as const
 
 type HeatmapValue = {
   count: number
@@ -132,7 +133,7 @@ function ProfileActivityHeatmap({ data, error, isLoading }: Props) {
         <div className="profile-heatmap-shell">
           <div className="profile-heatmap-scroll profile-heatmap-library-shell">
             <CalendarHeatmap
-              classForValue={(value) => `color-github-${getHeatmapLevel(value?.count ?? 0, maxCount)}`}
+              classForValue={() => ''}
               endDate={end}
               gutterSize={5}
               monthLabels={MONTH_NAMES}
@@ -144,7 +145,19 @@ function ProfileActivityHeatmap({ data, error, isLoading }: Props) {
                 if (!value) return 'No activity'
                 return `${value.date}: ${formatHeatmapValue(value.count)}`
               }}
-              transformDayElement={(element) => cloneElement(element, { rx: 3, ry: 3 })}
+              transformDayElement={(element, value) => {
+                const level = getHeatmapLevel(value?.count ?? 0, maxCount)
+                const nextStyle =
+                  typeof element.props.style === 'object' && element.props.style !== null
+                    ? { ...element.props.style, fill: HEATMAP_COLORS[level] }
+                    : { fill: HEATMAP_COLORS[level] }
+
+                return cloneElement(element, {
+                  rx: 3,
+                  ry: 3,
+                  style: nextStyle,
+                })
+              }}
               values={values}
               weekdayLabels={WEEKDAY_LABELS}
             />

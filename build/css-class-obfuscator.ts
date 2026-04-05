@@ -43,6 +43,7 @@ const CLASSLIST_CALL_RE = /classList\.(?:add|remove|toggle|contains)\(([\s\S]*?)
 const CLASSNAME_ASSIGN_RE = /\bclassName\s*=\s*(['"`])((?:\\.|(?!\1)[\s\S])*?)\1/g
 const DOT_CLASS_RE = /\.([A-Za-z_-][A-Za-z0-9_-]*)/g
 const CLASS_TOKEN_RE = /[A-Za-z_-][A-Za-z0-9_-]*/g
+const PRESERVED_CLASS_PATTERNS = [/^color-github-/]
 
 type BundleChunkLike = {
   type: 'chunk'
@@ -59,6 +60,8 @@ type BundleAssetLike = {
 type BundleEntryLike = BundleChunkLike | BundleAssetLike
 
 const splitClassList = (value: string) => value.trim().split(/\s+/).filter(Boolean)
+const shouldPreserveClassName = (className: string) =>
+  PRESERVED_CLASS_PATTERNS.some((pattern) => pattern.test(className))
 
 const generateDynamicSeed = () => {
   const timestamp = Date.now().toString(36)
@@ -724,6 +727,10 @@ const buildClassReplacementMap = (
   const dynamicSeed = `${seed}:${generateDynamicSeed()}`
 
   for (const className of styleClasses) {
+    if (shouldPreserveClassName(className)) {
+      continue
+    }
+
     const obfuscated = createClassNameHash(className, dynamicSeed)
     map.set(className, obfuscated)
   }
