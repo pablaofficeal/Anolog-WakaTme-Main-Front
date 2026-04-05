@@ -3,6 +3,7 @@ import Footer from "../components/Footer"
 import ProfileCard from "../components/settings/ProfileCard"
 import ApiTokenCard from "../components/settings/ApiTokenCard"
 import ExportCard from "../components/settings/ExportCard"
+import SettingsDangerZoneCard from "../components/settings/SettingsDangerZoneCard"
 import SettingsPageHeader from "../components/settings/SettingsPageHeader"
 
 function Settings() {
@@ -19,6 +20,7 @@ function Settings() {
             <ProfileCard />
             <ApiTokenCard />
             <ExportCard />
+            <SettingsDangerZoneCard />
           </div>
         </div>
       </main>

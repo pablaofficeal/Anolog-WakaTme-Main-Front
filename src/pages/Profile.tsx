@@ -5,7 +5,6 @@ import Menu from '../components/Menu'
 import ScreenLoader from '../components/ScreenLoader'
 import ProfileActivityHeatmap from '../components/profile/ProfileActivityHeatmap'
 import ProfileBioPanel from '../components/profile/ProfileBioPanel'
-import ProfileDangerZone from '../components/profile/ProfileDangerZone'
 import ProfileIdentitySection from '../components/profile/ProfileIdentitySection'
 import ProfileStatsPanel from '../components/profile/ProfileStatsPanel'
 import ProfileTopCoderBanner from '../components/profile/ProfileTopCoderBanner'
@@ -55,16 +54,12 @@ function Profile() {
   const { isAuthenticated } = useAuth()
   const {
     avatarUrl,
-    deleteStatus,
     error,
     formatDate,
     formatTime,
-    isDeletingAccount,
     isLoading,
     publicProfile,
-    startDeleteAccount,
     stats,
-    stopDeleteAccount,
     topCoderData,
     userInitials,
     userLabel,
@@ -170,13 +165,6 @@ function Profile() {
               />
 
               <ProfileTopCoderBanner data={topCoderData} />
-
-              <ProfileDangerZone
-                deleteStatus={deleteStatus}
-                isSubmitting={isDeletingAccount}
-                onStartDelete={startDeleteAccount}
-                onStopDelete={stopDeleteAccount}
-              />
 
               {error ? <p className="form-message form-message-error profile-page-error">{error}</p> : null}
             </div>

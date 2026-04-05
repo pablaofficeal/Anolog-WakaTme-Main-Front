@@ -6,7 +6,7 @@ function ProfileBioPanel({ bio }: Props) {
   if (!bio.trim()) return null
 
   return (
-    <section className="profile-panel profile-bio-panel">
+    <section className="profile-bio-panel">
       <div className="profile-panel-header">
         <div>
           <p className="profile-panel-eyebrow">About</p>
