@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { getBackendUrl } from '../../lib/useApi'
+import { getPostApiId } from '../../lib/blogCommentsApi'
 import type { BlogPostData } from '../../types'
 import iconlike from '../../assets/icon/icon-like.png'
-import { getPostApiId } from './blogCommentsApi'
 
 function BlogLike({ post }: { post: BlogPostData }) {
     const [likes, setLikes] = useState(post.likes)

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 
 type BlogCommentFormProps = {
   canUseProfileIdentity: boolean
@@ -21,7 +21,7 @@ const BlogCommentForm = ({
   const [authorName, setAuthorName] = useState(initialName)
   const [error, setError] = useState('')
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
     const trimmedContent = content.trim()

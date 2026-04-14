@@ -7,7 +7,7 @@ import {
   createPostComment,
   fetchPostComments,
   getPostApiId,
-} '../../lib/blogCommentsApi'
+} from '../../lib/blogCommentsApi'
 
 
 type BlogCommentsProps = {
@@ -85,7 +85,7 @@ const BlogComments = ({ onCountChange, post }: BlogCommentsProps) => {
     return () => {
       isMounted = false
     }
-  }, [onCountChange, post.id, post.post_id, post.comments])
+  }, [post.id, post.post_id, post.comments])
 
   const reloadComments = async () => {
     const result = await fetchPostComments(post)
@@ -175,7 +175,6 @@ const BlogComments = ({ onCountChange, post }: BlogCommentsProps) => {
             <BlogCommentItem
               canUseProfileIdentity={canUseProfileIdentity}
               comment={comment}
-              currentAuthorAvatar={currentUser?.avatar}
               currentAuthorName={currentUser?.name}
               key={comment.id}
               isSubmittingReply={isSubmittingReply}

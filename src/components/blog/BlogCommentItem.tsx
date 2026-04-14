@@ -5,14 +5,13 @@ import BlogCommentForm from './BlogCommentForm'
 
 type BlogCommentItemProps = {
   canUseProfileIdentity: boolean
+  comment: BlogComment
   currentAuthorName?: string
-  currentAuthorAvatar?: string
   depth?: number
   isSubmittingReply: boolean
   onReply: (comment: BlogComment, payload: { authorName?: string; content: string }) => Promise<void>
   replyingToId: number | null
   setReplyingToId: (value: number | null) => void
-  comment: BlogComment
 }
 
 const MAX_INDENT_DEPTH = 6
@@ -58,7 +57,6 @@ const formatDate = (value: string) => {
 const BlogCommentItem = ({
   canUseProfileIdentity,
   comment,
-  currentAuthorAvatar,
   currentAuthorName,
   depth = 0,
   isSubmittingReply,
@@ -146,7 +144,6 @@ const BlogCommentItem = ({
               <BlogCommentItem
                 canUseProfileIdentity={canUseProfileIdentity}
                 comment={reply}
-                currentAuthorAvatar={currentAuthorAvatar}
                 currentAuthorName={currentAuthorName}
                 depth={depth + 1}
                 isSubmittingReply={isSubmittingReply}
