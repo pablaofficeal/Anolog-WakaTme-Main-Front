@@ -84,16 +84,14 @@ const BlogPostsGrid: React.FC<BlogPostsGridProps> = ({ onPostClick }) => {
           ),
           preview: sanitizePreviewText(post.preview),
         }))
-        const sortedPosts = normalizedPosts.sort((left, right) => {
-          const leftTimestamp = new Date(
-            left.updated_at || left.created_at || 0,
-          ).getTime()
-          const rightTimestamp = new Date(
-            right.updated_at || right.created_at || 0,
-          ).getTime()
+        const sortedPosts = normalizedPosts.sort(
+          (left: BlogPost, right: BlogPost) => {
+            const leftTimestamp = new Date(left.created_at || 0).getTime()
+            const rightTimestamp = new Date(right.created_at || 0).getTime()
 
-          return rightTimestamp - leftTimestamp
-        })
+            return rightTimestamp - leftTimestamp
+          },
+        )
 
         setPosts(sortedPosts)
         setError(null)
