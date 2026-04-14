@@ -87,6 +87,14 @@ const BlogComments = ({ onCountChange, post }: BlogCommentsProps) => {
     }
   }, [post.id, post.post_id, post.comments])
 
+  const reloadComments = async () => {
+    const result = await fetchPostComments(post)
+    setComments(result.comments)
+    setCount(result.count)
+    onCountChange?.(result.count)
+    setError('')
+  }
+
   const submitComment = async (
     payload: { authorName?: string; content: string },
     parentId?: number | null,
@@ -94,17 +102,14 @@ const BlogComments = ({ onCountChange, post }: BlogCommentsProps) => {
     const authorName = payload.authorName || currentUser?.name
     const authorAvatar = currentUser?.avatar
 
-    const result = await createPostComment({
+    await createPostComment({
       authorAvatar,
       authorName,
       content: payload.content,
       parentId,
       postId: postApiId,
     })
-    setComments(result.comments)
-    setCount(result.count)
-    onCountChange?.(result.count)
-    setError('')
+    await reloadComments()
   }
 
   const handleRootSubmit = async (payload: { authorName?: string; content: string }) => {
