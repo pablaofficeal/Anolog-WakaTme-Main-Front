@@ -710,6 +710,18 @@
     flex-shrink: 0;
 }
 
+.blog-comment-avatar {
+    object-fit: cover;
+    border: 1px solid var(--form-border);
+}
+
+.blog-comment-avatar-placeholder {
+    display: grid;
+    place-items: center;
+    background: rgba(77, 158, 247, 0.12);
+    color: var(--fg-color);
+}
+
 .blog-comment-collapse-line {
     width: 2px;
     flex: 1;
@@ -730,6 +742,7 @@
     padding: 0 0 14px 12px;
     border: none;
     border-radius: 0;
+    color: var(--fg-color);
 }
 
 .blog-comment-header {
@@ -764,6 +777,9 @@
 .blog-comment-content {
     font-size: 0.98rem;
     line-height: 1.65;
+    color: var(--fg-secondary);
+    white-space: pre-wrap;
+    word-break: break-word;
 }
 
 .blog-vote-group {
@@ -830,6 +846,19 @@
 .blog-comment-action-button:hover {
     background: rgba(255, 255, 255, 0.05);
     color: var(--fg-color);
+}
+
+.blog-comment-reply-form {
+    margin-top: 8px;
+    width: 100%;
+}
+
+.blog-comment-children {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 8px;
 }
 
 .blog-comment-children {
@@ -1173,7 +1202,60 @@
     }
 
     .blog-comment-card {
-        margin-left: calc(var(--comment-depth, 0) * 12px);
+        margin-left: calc(var(--comment-depth, 0) * 20px);
+        padding-top: 12px;
+    }
+
+    .blog-comment-gutter {
+        width: 36px;
+    }
+
+    .blog-comment-avatar,
+    .blog-comment-avatar-placeholder {
+        width: 28px;
+        height: 28px;
+        font-size: 11px;
+    }
+
+    .blog-comment-body {
+        padding: 0 0 12px 10px;
+    }
+
+    .blog-comment-header {
+        gap: 6px;
+    }
+
+    .blog-comment-author-name {
+        font-size: 12px;
+    }
+
+    .blog-comment-timestamp {
+        font-size: 11px;
+    }
+
+    .blog-comment-content {
+        font-size: 0.93rem;
+        line-height: 1.55;
+    }
+
+    .blog-vote-group {
+        height: 24px;
+    }
+
+    .blog-vote-btn {
+        width: 26px;
+    }
+
+    .blog-vote-count {
+        min-width: 24px;
+        padding: 0 6px;
+        font-size: 11px;
+    }
+
+    .blog-comment-action-button {
+        height: 24px;
+        padding: 0 8px;
+        font-size: 11px;
     }
 }
 
@@ -1196,6 +1278,75 @@
     }
 
     .blog-comment-card {
-        margin-left: calc(var(--comment-depth, 0) * 8px);
+        margin-left: calc(var(--comment-depth, 0) * 14px);
+        padding-top: 10px;
+    }
+
+    .blog-comment-gutter {
+        width: 30px;
+    }
+
+    .blog-comment-avatar,
+    .blog-comment-avatar-placeholder {
+        width: 24px;
+        height: 24px;
+        font-size: 10px;
+    }
+
+    .blog-comment-collapse-line {
+        margin-top: 6px;
+        min-height: 18px;
+    }
+
+    .blog-comment-body {
+        padding: 0 0 10px 8px;
+    }
+
+    .blog-comment-header {
+        gap: 5px;
+        margin-bottom: 4px;
+    }
+
+    .blog-comment-author-name {
+        font-size: 11px;
+    }
+
+    .blog-comment-timestamp {
+        font-size: 10px;
+    }
+
+    .blog-comment-op-badge {
+        font-size: 9px;
+        padding: 1px 5px;
+    }
+
+    .blog-comment-content {
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .blog-comment-actions {
+        gap: 2px;
+        flex-wrap: wrap;
+    }
+
+    .blog-vote-group {
+        height: 22px;
+    }
+
+    .blog-vote-btn {
+        width: 24px;
+    }
+
+    .blog-vote-count {
+        min-width: 22px;
+        padding: 0 5px;
+        font-size: 10px;
+    }
+
+    .blog-comment-action-button {
+        height: 22px;
+        padding: 0 7px;
+        font-size: 10px;
     }
 }
