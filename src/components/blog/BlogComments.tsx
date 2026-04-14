@@ -135,12 +135,6 @@ const BlogComments = ({ onCountChange, post }: BlogCommentsProps) => {
 
   return (
     <section className="blog-comments-section">
-      <div className="blog-comments-heading">
-        <div>
-          <p className="blog-comments-eyebrow">Discussion</p>
-          <h2 className="blog-comments-title">{count} comments</h2>
-        </div>
-      </div>
 
       {canUseProfileIdentity && currentUser?.name ? (
         <p className="blog-comment-identity">Commenting as {currentUser.name}</p>
