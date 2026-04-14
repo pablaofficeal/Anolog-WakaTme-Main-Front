@@ -687,44 +687,47 @@
 .blog-comment-card {
     display: flex;
     gap: 0;
-    position: relative;
+    padding-top: 14px;
+    margin-left: calc(var(--comment-depth, 0) * 44px);
 }
 
 .blog-comment-gutter {
-    width: 36px;
+    width: 44px;
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
+    padding-top: 2px;
 }
 
 .blog-comment-avatar,
 .blog-comment-avatar-placeholder {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
-    flex-shrink: 0;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
+    flex-shrink: 0;
 }
 
 .blog-comment-collapse-line {
     width: 2px;
     flex: 1;
-    margin-top: 6px;
-    background: var(--color-border-tertiary, rgba(255, 255, 255, 0.08));
+    margin-top: 8px;
+    min-height: 24px;
+    background: var(--form-border);
     border-radius: 1px;
     cursor: pointer;
-    transition: background .15s;
 }
 
 .blog-comment-collapse-line:hover {
-    background: var(--color-border-secondary, rgba(255, 255, 255, 0.18));
+    background: var(--fg-tertiary);
 }
 
 .blog-comment-body {
     flex: 1;
-    padding: 0 0 16px 10px;
+    min-width: 0;
+    padding: 0 0 14px 12px;
     border: none;
     border-radius: 0;
 }
@@ -732,85 +735,62 @@
 .blog-comment-header {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 5px;
     justify-content: flex-start;
+    gap: 7px;
+    margin-bottom: 5px;
+    flex-wrap: wrap;
 }
 
-.blog-comment-meta strong {
+.blog-comment-author-name {
     font-size: 13px;
     font-weight: 500;
+    color: var(--fg-color);
 }
 
-.blog-comment-meta span {
+.blog-comment-timestamp {
     font-size: 12px;
     color: var(--fg-tertiary);
 }
 
 .blog-comment-op-badge {
-    font-size: 11px;
-    background: var(--color-background-info);
-    color: var(--color-text-info);
+    font-size: 10px;
+    font-weight: 500;
+    background: rgba(55, 138, 221, 0.15);
+    color: #378ADD;
     padding: 1px 6px;
     border-radius: 3px;
 }
 
 .blog-comment-content {
-    font-size: 14px;
+    font-size: 0.98rem;
     line-height: 1.65;
-    margin-bottom: 8px;
-    white-space: pre-wrap;
-    word-break: break-word;
-}
-
-/* Vote + actions row */
-.blog-comment-actions {
-    display: flex;
-    align-items: center;
-    gap: 4px;
 }
 
 .blog-vote-group {
-    display: flex;
+    display: inline-flex;
     align-items: center;
+    height: 26px;
     border: .5px solid var(--form-border);
     border-radius: 999px;
     overflow: hidden;
-    height: 26px;
 }
 
 .blog-vote-btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 8px;
+    width: 28px;
     height: 100%;
     background: none;
     border: none;
     cursor: pointer;
     color: var(--fg-secondary);
-    transition: background .15s;
+    transition: background .12s;
 }
 
-.blog-vote-btn:hover {
-    background: rgba(255, 255, 255, 0.05);
-}
-
-.blog-vote-btn.up:hover {
-    color: #e05a2b;
-}
-
-.blog-vote-btn.down:hover {
-    color: #6b8ed6;
-}
-
-.blog-vote-btn.up.active {
-    color: #e05a2b;
-}
-
-.blog-vote-btn.down.active {
-    color: #6b8ed6;
-}
+.blog-vote-btn:hover { background: rgba(255,255,255,0.05); }
+.blog-vote-btn.up:hover, .blog-vote-btn.up.active { color: #e05a2b; }
+.blog-vote-btn.down:hover, .blog-vote-btn.down.active { color: #6b8ed6; }
 
 .blog-vote-divider {
     width: .5px;
@@ -821,23 +801,30 @@
 .blog-vote-count {
     font-size: 12px;
     font-weight: 500;
-    padding: 0 6px;
+    padding: 0 7px;
+    min-width: 28px;
+    text-align: center;
+    color: var(--fg-color);
     user-select: none;
 }
 
 .blog-comment-action-button {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 0 8px;
     height: 26px;
+    padding: 0 9px;
     background: none;
     border: none;
-    cursor: pointer;
+    border-radius: 999px;
     font-size: 12px;
     color: var(--fg-secondary);
-    border-radius: 999px;
-    transition: background .15s;
+    cursor: pointer;
+    transition: background .12s;
+    white-space: nowrap;
+}
+
+.blog-comment-actions {
+    display: flex;
+    align-items: center;
+    gap: 3px;
 }
 
 .blog-comment-action-button:hover {
