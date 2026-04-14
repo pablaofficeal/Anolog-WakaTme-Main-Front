@@ -101,13 +101,15 @@ const BlogCommentItem = ({
             </div>
           </div>
           <div className="blog-comment-actions">
-            <button
-              className="blog-comment-action-button"
-              onClick={() => setReplyingToId(isReplying ? null : comment.id)}
-              type="button"
-            >
-              Reply
-            </button>
+            {canUseProfileIdentity ? (
+              <button
+                className="blog-comment-action-button"
+                onClick={() => setReplyingToId(isReplying ? null : comment.id)}
+                type="button"
+              >
+                Reply
+              </button>
+            ) : null}
             {comment.replies.length > 0 && (
               <button
                 className="blog-comment-action-button"
@@ -122,18 +124,15 @@ const BlogCommentItem = ({
 
         <p className="blog-comment-content">{comment.content}</p>
 
-        {isReplying && (
+        {canUseProfileIdentity && isReplying && (
           <div className="blog-comment-reply-form">
             {canUseProfileIdentity && currentAuthorName ? (
               <p className="blog-comment-identity">Replying as {currentAuthorName}</p>
             ) : null}
             <BlogCommentForm
-              canUseProfileIdentity={canUseProfileIdentity}
-              initialName={currentAuthorName}
               isSubmitting={isSubmittingReply}
               onSubmit={handleReplySubmit}
               placeholder={`Reply to ${comment.author_name}`}
-              submitLabel="Send reply"
             />
           </div>
         )}

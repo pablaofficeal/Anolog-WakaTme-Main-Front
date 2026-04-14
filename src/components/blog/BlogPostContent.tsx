@@ -5,16 +5,14 @@ import type { BlogPostData } from '../../types'
 import BlogLike from './BlogLike'
 import BlogDislikes from './BlogDislikes'
 import BlogWiver from './BlogWiver'
-import BlogComments from './BlogComments'
-
-
 
 interface BlogPostContentProps {
   slug: string
   onError?: (error: string) => void
+  onPostLoaded?: (post: BlogPostData | null) => void
 }
 
-const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
+const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError, onPostLoaded }) => {
   const [post, setPost] = useState<BlogPostData | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -41,6 +39,7 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
         const data = await response.json()
         const postData = data.post || data
         setPost(postData)
+        onPostLoaded?.(postData)
 
         let html = postData.display_html || ''
         html = html.replace(/src="\/uploads\//g, `src="${getBackendUrl()}/v8/api/v1/api/uploads/`)
@@ -51,6 +50,7 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
         setError(errorMessage)
         onError?.(errorMessage)
         setPost(null)
+        onPostLoaded?.(null)
       } finally {
         setLoading(false)
       }
@@ -59,7 +59,7 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
     if (slug) {
       fetchPost()
     }
-  }, [slug, onError])
+  }, [slug, onError, onPostLoaded])
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString)
@@ -74,19 +74,6 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
     const wordsPerMinute = 200
     const words = content.trim().split(/\s+/).length
     return Math.ceil(words / wordsPerMinute)
-  }
-
-  const handleCommentsCountChange = (comments: number) => {
-    setPost((currentPost) => {
-      if (!currentPost || currentPost.comments === comments) {
-        return currentPost
-      }
-
-      return {
-        ...currentPost,
-        comments,
-      }
-    })
   }
 
   if (loading) {
@@ -110,33 +97,35 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
 
   return (
     <>
-      <BlogImages post={post} />
-      <h1 className="blog-post-title">{post.title}</h1>
-      <div className="blog-post-meta-info">
-        <div className="blog-post-meta-primary">
-          <span className="blog-post-date">{formatDate(post.created_at)}</span>
-          <span className="blog-read-time">{readTime} min read</span>
-          {post.updated_at !== post.created_at && (
-            <>
-              <span className="blog-post-separator">•</span>
-              <span className="blog-post-updated">Updated {formatDate(post.updated_at)}</span>
-            </>
-          )}
+      <article className="blog-post-article-shell">
+        <BlogImages post={post} />
+        <h1 className="blog-post-title">{post.title}</h1>
+        <div className="blog-post-meta-info">
+          <div className="blog-post-meta-primary">
+            <span className="blog-post-date">{formatDate(post.created_at)}</span>
+            <span className="blog-read-time">{readTime} min read</span>
+            {post.updated_at !== post.created_at && (
+              <>
+                <span className="blog-post-separator">•</span>
+                <span className="blog-post-updated">Updated {formatDate(post.updated_at)}</span>
+              </>
+            )}
+          </div>
+          <div className="blog-post-footer">
+            <BlogWiver post={post} />
+          </div>
         </div>
-        <div className="blog-post-footer">
-          <BlogWiver post={post} />
+
+        <div
+          className="blog-post-content"
+          dangerouslySetInnerHTML={{ __html: contentHtml }}
+        />
+
+        <div className="blog-post-reactions">
+          <BlogLike post={post} />
+          <BlogDislikes post={post} />
         </div>
-      </div>
-
-      <div
-        className="blog-post-content"
-        dangerouslySetInnerHTML={{ __html: contentHtml }}
-      />
-
-
-      <BlogLike post={post} />
-      <BlogDislikes post={post} />
-      <BlogComments onCountChange={handleCommentsCountChange} post={post} />
+      </article>
     </>
   )
 }

@@ -1,39 +1,26 @@
 import { useState, type FormEvent } from 'react'
 
 type BlogCommentFormProps = {
-  canUseProfileIdentity: boolean
-  initialName?: string
   isSubmitting: boolean
   onSubmit: (payload: { authorName?: string; content: string }) => Promise<void>
   placeholder: string
-  submitLabel: string
 }
 
 const BlogCommentForm = ({
-  canUseProfileIdentity,
-  initialName = '',
   isSubmitting,
   onSubmit,
   placeholder,
-  submitLabel,
 }: BlogCommentFormProps) => {
   const [content, setContent] = useState('')
-  const [authorName, setAuthorName] = useState(initialName)
   const [error, setError] = useState('')
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
     const trimmedContent = content.trim()
-    const trimmedName = authorName.trim()
 
     if (!trimmedContent) {
       setError('Comment cannot be empty')
-      return
-    }
-
-    if (!canUseProfileIdentity && !trimmedName) {
-      setError('Enter your name before sending the comment')
       return
     }
 
@@ -41,7 +28,6 @@ const BlogCommentForm = ({
 
     try {
       await onSubmit({
-        authorName: canUseProfileIdentity ? undefined : trimmedName,
         content: trimmedContent,
       })
       setContent('')
@@ -51,29 +37,30 @@ const BlogCommentForm = ({
   }
 
   return (
-    <form className="blog-comment-form" onSubmit={handleSubmit}>
-      {!canUseProfileIdentity && (
-        <input
-          className="blog-comment-name-input"
-          onChange={(event) => setAuthorName(event.target.value)}
-          placeholder="Your name"
-          type="text"
-          value={authorName}
+    <form className="blog-comment-composer" onSubmit={handleSubmit}>
+      <div className="blog-comment-composer-shell">
+        <textarea
+          className="blog-comment-composer-input"
+          onChange={(event) => setContent(event.target.value)}
+          placeholder={placeholder}
+          rows={1}
+          value={content}
         />
-      )}
-      <textarea
-        className="blog-comment-textarea"
-        onChange={(event) => setContent(event.target.value)}
-        placeholder={placeholder}
-        rows={4}
-        value={content}
-      />
-      <div className="blog-comment-form-footer">
-        {error ? <p className="blog-comment-form-error">{error}</p> : <span />}
-        <button className="blog-comment-submit-button" disabled={isSubmitting} type="submit">
-          {isSubmitting ? 'Sending...' : submitLabel}
+        <button
+          aria-label="Send comment"
+          className="blog-comment-send-button"
+          disabled={isSubmitting}
+          type="submit"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              d="M3.4 20.4 21 12 3.4 3.6l2.4 6.8 8 1.6-8 1.6-2.4 6.8Z"
+              fill="currentColor"
+            />
+          </svg>
         </button>
       </div>
+      {error ? <p className="blog-comment-form-error">{error}</p> : null}
     </form>
   )
 }

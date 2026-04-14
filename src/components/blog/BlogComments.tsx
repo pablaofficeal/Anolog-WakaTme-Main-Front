@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { readJsonCookie } from '../../lib/useApi'
+import { getCookie, readJsonCookie } from '../../lib/useApi'
 import type { BlogComment, BlogPostData } from '../../types'
 import BlogCommentForm from './BlogCommentForm'
 import BlogCommentItem from './BlogCommentItem'
@@ -47,7 +47,7 @@ const BlogComments = ({ onCountChange, post }: BlogCommentsProps) => {
   const [replyingToId, setReplyingToId] = useState<number | null>(null)
   const [isSubmittingReply, setIsSubmittingReply] = useState(false)
   const currentUser = getCurrentUser()
-  const canUseProfileIdentity = Boolean(currentUser?.name)
+  const canUseProfileIdentity = Boolean(currentUser?.name && getCookie('auth_token'))
 
   useEffect(() => {
     let isMounted = true
@@ -140,23 +140,21 @@ const BlogComments = ({ onCountChange, post }: BlogCommentsProps) => {
           <p className="blog-comments-eyebrow">Discussion</p>
           <h2 className="blog-comments-title">{count} comments</h2>
         </div>
-        <span className="blog-comments-post-id">Post #{postApiId}</span>
       </div>
 
       {canUseProfileIdentity && currentUser?.name ? (
         <p className="blog-comment-identity">Commenting as {currentUser.name}</p>
       ) : (
-        <p className="blog-comment-identity">You can comment without login, just enter your name.</p>
+        <p className="blog-comment-identity">Sign in to join the discussion.</p>
       )}
 
-      <BlogCommentForm
-        canUseProfileIdentity={canUseProfileIdentity}
-        initialName={currentUser?.name}
-        isSubmitting={isSubmittingRoot}
-        onSubmit={handleRootSubmit}
-        placeholder="Share your thoughts about this post"
-        submitLabel="Post comment"
-      />
+      {canUseProfileIdentity ? (
+        <BlogCommentForm
+          isSubmitting={isSubmittingRoot}
+          onSubmit={handleRootSubmit}
+          placeholder="Write a comment"
+        />
+      ) : null}
 
       {loading ? <div className="blog-loading">Loading comments...</div> : null}
 
@@ -169,7 +167,7 @@ const BlogComments = ({ onCountChange, post }: BlogCommentsProps) => {
       ) : null}
 
       {!loading && !error && comments.length > 0 ? (
-        <div className="blog-comments-tree">
+        <div className="blog-comments-list">
           {comments.map((comment) => (
             <BlogCommentItem
               canUseProfileIdentity={canUseProfileIdentity}
