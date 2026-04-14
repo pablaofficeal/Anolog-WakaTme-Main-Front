@@ -84,8 +84,18 @@ const BlogPostsGrid: React.FC<BlogPostsGridProps> = ({ onPostClick }) => {
           ),
           preview: sanitizePreviewText(post.preview),
         }))
+        const sortedPosts = normalizedPosts.sort((left, right) => {
+          const leftTimestamp = new Date(
+            left.updated_at || left.created_at || 0,
+          ).getTime()
+          const rightTimestamp = new Date(
+            right.updated_at || right.created_at || 0,
+          ).getTime()
 
-        setPosts(normalizedPosts)
+          return rightTimestamp - leftTimestamp
+        })
+
+        setPosts(sortedPosts)
         setError(null)
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Failed to load posts')
