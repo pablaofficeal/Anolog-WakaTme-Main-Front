@@ -2,13 +2,14 @@ import { useState } from 'react'
 import { getBackendUrl } from '../../lib/useApi'
 import type { BlogPostData } from '../../types'
 import iconthumbdown from '../../assets/icon/icon-thumb-down.png'
+import { getPostApiId } from '../../lib/blogCommentsApi'
 
 function BlogDislikes({ post }: { post: BlogPostData }) {
     const [dislikes, setDislikes] = useState(post.dislikes)
 //    /v8/api/v1/api/start/dislike/  маршут для диз-лайков
     const handleLike = async () => {
         try {
-            const response = await fetch(`${getBackendUrl()}/v8/api/v1/api/start/dislike/${post.id}`, {
+            const response = await fetch(`${getBackendUrl()}/v8/api/v1/api/start/dislike/${getPostApiId(post)}`, {
                 method: 'POST',
                 credentials: 'include',
             })
@@ -17,7 +18,10 @@ function BlogDislikes({ post }: { post: BlogPostData }) {
                 throw new Error('Failed to like the post')
             }
 
-            setDislikes(dislikes + 1)
+            const data = await response.json().catch(() => null)
+            setDislikes((currentDislikes) => (
+                typeof data?.dislikes === 'number' ? data.dislikes : currentDislikes + 1
+            ))
         }
         catch (err) {
             console.error(err)

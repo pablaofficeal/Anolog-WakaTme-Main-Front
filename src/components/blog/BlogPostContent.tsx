@@ -5,6 +5,7 @@ import type { BlogPostData } from '../../types'
 import BlogLike from './BlogLike'
 import BlogDislikes from './BlogDislikes'
 import BlogWiver from './BlogWiver'
+import BlogComments from './BlogComments'
 
 
 
@@ -75,6 +76,19 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
     return Math.ceil(words / wordsPerMinute)
   }
 
+  const handleCommentsCountChange = (comments: number) => {
+    setPost((currentPost) => {
+      if (!currentPost || currentPost.comments === comments) {
+        return currentPost
+      }
+
+      return {
+        ...currentPost,
+        comments,
+      }
+    })
+  }
+
   if (loading) {
     return <div className="blog-loading">Loading post...</div>
   }
@@ -122,6 +136,7 @@ const BlogPostContent: React.FC<BlogPostContentProps> = ({ slug, onError }) => {
 
       <BlogLike post={post} />
       <BlogDislikes post={post} />
+      <BlogComments onCountChange={handleCommentsCountChange} post={post} />
     </>
   )
 }
