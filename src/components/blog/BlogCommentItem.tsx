@@ -14,7 +14,7 @@ type BlogCommentItemProps = {
   setReplyingToId: (value: number | null) => void
 }
 
-const MAX_INDENT_DEPTH = 6
+const MAX_INDENT_DEPTH = 4
 
 const getAvatarUrl = (rawAvatar?: string | null) => {
   if (!rawAvatar) {

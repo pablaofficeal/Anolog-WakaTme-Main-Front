@@ -1126,7 +1126,7 @@
     position: relative;
     display: flex;
     gap: 14px;
-    margin-left: calc(var(--comment-depth, 0) * 28px);
+    margin-left: calc(var(--comment-depth, 0) * 16px);
     padding: 18px 0 0;
 }
 
@@ -1246,7 +1246,7 @@
     }
 
     .blog-comment-card {
-        margin-left: calc(var(--comment-depth, 0) * 18px);
+        margin-left: calc(var(--comment-depth, 0) * 12px);
     }
 }
 
@@ -1269,6 +1269,6 @@
     }
 
     .blog-comment-card {
-        margin-left: calc(var(--comment-depth, 0) * 12px);
+        margin-left: calc(var(--comment-depth, 0) * 8px);
     }
 }
