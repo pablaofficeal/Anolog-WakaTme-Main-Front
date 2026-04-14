@@ -187,12 +187,26 @@
 }
 
 /* Single Post Page - Medium Style */
+.blog-post-page {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
 .blog-post-container {
     max-width: 800px;
     margin: 0 auto;
     padding: 60px 20px;
     display: flex;
     flex-direction: column;
+}
+
+.blog-comments-container {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+    box-sizing: border-box;
 }
 
 .blog-hero-image {
@@ -559,6 +573,10 @@
         padding: 40px 15px;
     }
 
+    .blog-comments-container {
+        padding: 0 15px 40px;
+    }
+
     .blog-post-content {
         font-size: 1rem;
     }
@@ -628,6 +646,10 @@
 
     .blog-post-container {
         padding: 30px 15px;
+    }
+
+    .blog-comments-container {
+        padding: 0 12px 28px;
     }
 
     .blog-post-meta-info {
@@ -1311,4 +1333,76 @@
         padding: 0 5px;
         font-size: 9px;
     }
+}
+/* Blog post page mobile layout override */
+.blog-post-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.blog-post-container,
+.blog-comments-container {
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .blog-post-page,
+  .blog-post-container,
+  .blog-comments-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .blog-post-container,
+  .blog-comments-container {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .blog-post-container {
+    padding: 32px 14px;
+  }
+
+  .blog-comments-container {
+    padding: 0 14px 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .blog-post-page,
+  .blog-post-container,
+  .blog-comments-container {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .blog-post-container,
+  .blog-comments-container {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .blog-post-container {
+    padding: 24px 12px;
+  }
+
+  .blog-comments-container {
+    padding: 0 12px 24px;
+  }
+
+  .blog-post-title,
+  .blog-post-content h1 {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .blog-post-content img,
+  .blog-post-featured-image {
+    max-width: 100%;
+    height: auto;
+  }
 }
