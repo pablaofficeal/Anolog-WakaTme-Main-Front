@@ -74,6 +74,7 @@
     --font-body: "Raleway", sans-serif;
     --font-mono: "IBM Plex Mono", monospace;
     --font-tag: "Space Mono", monospace;
+    --blog-post-content-border-color: rgb(255, 255, 255);
 }
 
 html {

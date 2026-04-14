@@ -153,12 +153,17 @@
 
 .blog-post-card .blog-hero-image img,
 .blog-post-card .img-blogss {
+    display: flex;
     width: 100%;
     height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
     margin: 0;
     border: none;
     border-radius: 0;
     object-fit: cover;
+    justify-content: center;
 }
 
 .blog-empty {
@@ -313,16 +318,8 @@
     display: block;
     margin: 20px auto;
     border-radius: 8px;
-    border: 1px solid var(--form-border);
-}
-
-.blog-post-content img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-    margin: 20px auto;
-    border-radius: 8px;
-    border: 1px solid var(--form-border);
+    border: 2px solid var(--blog-post-content-border-color);
+    border-radius: 4%;
 }
 
 .blog-post-content pre {
@@ -367,7 +364,6 @@
 }
 
 .blog-post-content h1,
-.blog-post-content h2,
 .blog-post-content h3,
 .blog-post-content h4,
 .blog-post-content h5,
@@ -377,6 +373,15 @@
     line-height: 1.25;
     letter-spacing: -0.02em;
     font-family: var(--font-heading);
+}
+
+.blog-post-content h2 {
+    margin: 48px 0 16px;
+    color: var(--fg-color);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-family: var(--font-heading);
+    text-align: left;
 }
 
 .blog-post-content h1 {
