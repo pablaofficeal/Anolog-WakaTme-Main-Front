@@ -1,7 +1,6 @@
 import {
   getBackendUrl,
   getCookie,
-  parseResponseBody,
   readJsonCookie,
 } from './useApi'
 import type { BlogComment, BlogPostData } from '../types'
@@ -15,31 +14,23 @@ type CommentPayload = {
 }
 
 type JsonRecord = Record<string, unknown>
+type CommentApiConfig = {
+  createEndpoint: string
+  getEndpoint: string
+}
 
-const GET_COMMENT_ENDPOINTS = (postId: number) => [
-  `/v8/api/v1/api/get/blogs/post/${postId}/comments`,
-  `/v1/api/get/blogs/post/${postId}/comments`,
-  `/v8/api/v1/api/get/blogs/comments/${postId}`,
-  `/v1/api/get/blogs/comments/${postId}`,
-  `/v8/api/v1/api/get/comments/post/${postId}`,
-  `/v1/api/get/comments/post/${postId}`,
-  `/v8/api/v1/api/blogs/post/${postId}/comments`,
-  `/v1/api/blogs/post/${postId}/comments`,
-]
-
-const CREATE_COMMENT_ENDPOINTS = (postId: number) => [
-  `/v8/api/v1/api/create/comment/${postId}`,
-  `/v1/api/create/comment/${postId}`,
-  `/v8/api/v1/api/start/comment/${postId}`,
-  `/v1/api/start/comment/${postId}`,
-  `/v8/api/v1/api/blogs/post/${postId}/comments`,
-  `/v1/api/blogs/post/${postId}/comments`,
-]
+type ImportMetaEnvWithComments = ImportMeta['env'] & {
+  readonly VITE_BLOG_COMMENTS_CREATE_ENDPOINT?: string
+  readonly VITE_BLOG_COMMENTS_GET_ENDPOINT?: string
+}
 
 const asRecord = (value: unknown): JsonRecord | null =>
   value && typeof value === 'object' && !Array.isArray(value)
     ? (value as JsonRecord)
     : null
+
+const DEFAULT_GET_COMMENTS_ENDPOINT = '/v8/api/v1/api/get/blogs/post/{postId}/comments'
+const DEFAULT_CREATE_COMMENT_ENDPOINT = '/v8/api/v1/api/create/comment/{postId}'
 
 const getString = (...values: unknown[]) => {
   for (const value of values) {
@@ -89,60 +80,65 @@ const extractErrorMessage = (payload: unknown, fallback: string) => {
   return getString(record?.message, record?.error) || fallback
 }
 
-const getRequestHeaders = (includeJsonContentType = false) => {
-  const headers = new Headers()
-  const token = getCookie('auth_token')
-  const user = readJsonCookie<Record<string, unknown>>('user')
-  const userId = user?.id
+const normalizeEndpointTemplate = (value: string, postId: number) =>
+  value
+    .trim()
+    .replace('{postId}', String(postId))
+    .replace(':postId', String(postId))
 
-  headers.set('ngrok-skip-browser-warning', 'true')
+const getCommentsConfig = (postId: number): CommentApiConfig | null => {
+  const env = import.meta.env as ImportMetaEnvWithComments
+  const getEndpoint =
+    getString(env.VITE_BLOG_COMMENTS_GET_ENDPOINT) || DEFAULT_GET_COMMENTS_ENDPOINT
+  const createEndpoint =
+    getString(env.VITE_BLOG_COMMENTS_CREATE_ENDPOINT) || DEFAULT_CREATE_COMMENT_ENDPOINT
+
+  return {
+    createEndpoint: normalizeEndpointTemplate(createEndpoint, postId),
+    getEndpoint: normalizeEndpointTemplate(getEndpoint, postId),
+  }
+}
+
+const getRequestHeaders = (includeJsonContentType = false, includeAuthHeaders = false) => {
+  const headers = new Headers()
 
   if (includeJsonContentType) {
     headers.set('Content-Type', 'application/json')
   }
 
-  if (token) {
-    headers.set('Authorization', `Bearer ${token}`)
-  }
+  if (includeAuthHeaders) {
+    const token = getCookie('auth_token')
+    const user = readJsonCookie<Record<string, unknown>>('user')
+    const userId = user?.id
 
-  if (userId != null) {
-    headers.set('id', String(userId))
+    if (token) {
+      headers.set('Authorization', `Bearer ${token}`)
+    }
+
+    if (userId != null) {
+      headers.set('id', String(userId))
+    }
   }
 
   return headers
 }
 
-const requestWithFallback = async <T>(
-  endpoints: string[],
+const requestJson = async <T>(
+  endpoint: string,
   options: RequestInit,
   fallbackMessage: string,
 ) => {
-  let lastError = new Error(fallbackMessage)
+  const response = await fetch(`${getBackendUrl()}${endpoint}`, {
+    ...options,
+    credentials: 'include',
+  })
+  const payload = await response.json().catch(() => null)
 
-  for (const endpoint of endpoints) {
-    try {
-      const response = await fetch(`${getBackendUrl()}${endpoint}`, {
-        ...options,
-        credentials: 'include',
-      })
-      const payload = await parseResponseBody<unknown>(response)
-
-      if (response.ok) {
-        return payload as T
-      }
-
-      if (response.status === 404 || response.status === 405) {
-        lastError = new Error(extractErrorMessage(payload, fallbackMessage))
-        continue
-      }
-
-      throw new Error(extractErrorMessage(payload, fallbackMessage))
-    } catch (error) {
-      lastError = error instanceof Error ? error : new Error(fallbackMessage)
-    }
+  if (!response.ok) {
+    throw new Error(extractErrorMessage(payload, fallbackMessage))
   }
 
-  throw lastError
+  return payload as T
 }
 
 const collectRawComments = (payload: unknown): unknown[] => {
@@ -263,11 +259,13 @@ const extractCommentCount = (payload: unknown, comments: BlogComment[]) => {
 export const getPostApiId = (post: BlogPostData) => post.post_id ?? post.id
 
 export const fetchPostComments = async (post: BlogPostData) => {
-  const payload = await requestWithFallback<unknown>(
-    GET_COMMENT_ENDPOINTS(getPostApiId(post)),
+  const config = getCommentsConfig(getPostApiId(post))
+
+  const payload = await requestJson<unknown>(
+    config!.getEndpoint,
     {
       method: 'GET',
-      headers: getRequestHeaders(),
+      headers: getRequestHeaders(false, false),
     },
     'Failed to load comments',
   )
@@ -287,11 +285,13 @@ export const createPostComment = async ({
   parentId,
   postId,
 }: CommentPayload) => {
-  await requestWithFallback(
-    CREATE_COMMENT_ENDPOINTS(postId),
+  const config = getCommentsConfig(postId)
+
+  await requestJson(
+    config!.createEndpoint,
     {
       method: 'POST',
-      headers: getRequestHeaders(true),
+      headers: getRequestHeaders(true, true),
       body: JSON.stringify({
         authorAvatar,
         authorName,
