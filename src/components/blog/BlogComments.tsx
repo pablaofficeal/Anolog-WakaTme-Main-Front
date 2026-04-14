@@ -85,7 +85,7 @@ const BlogComments = ({ onCountChange, post }: BlogCommentsProps) => {
     return () => {
       isMounted = false
     }
-  }, [post.id, post.post_id, post.comments])
+  }, [post.id, post.post_id])
 
   const reloadComments = async () => {
     const result = await fetchPostComments(post)

@@ -12,13 +12,13 @@ const BlogPost: React.FC = () => {
   const navigate = useNavigate()
   const [post, setPost] = React.useState<BlogPostData | null>(null)
 
-  const handleError = (error: string) => {
+  const handleError = React.useCallback((error: string) => {
     if (error === 'Post not found') {
       navigate('/blog')
     }
-  }
+  }, [navigate])
 
-  const handleCommentsCountChange = (comments: number) => {
+  const handleCommentsCountChange = React.useCallback((comments: number) => {
     setPost((currentPost) => {
       if (!currentPost || currentPost.comments === comments) {
         return currentPost
@@ -29,7 +29,7 @@ const BlogPost: React.FC = () => {
         comments,
       }
     })
-  }
+  }, [])
 
   return (
     <>
