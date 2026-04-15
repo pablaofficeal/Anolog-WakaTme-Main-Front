@@ -769,7 +769,6 @@
     padding: 0 0 14px 12px;
     border: none;
     border-radius: 0;
-    color: var(--fg-color);
 }
 
 .blog-comment-header {
@@ -802,11 +801,11 @@
 }
 
 .blog-comment-content {
-    font-size: 0.98rem;
+    font-size: 18px;
     line-height: 1.65;
-    color: var(--fg-secondary);
     white-space: pre-wrap;
     word-break: break-word;
+    color: var(--blog-comment-content-color);
 }
 
 .blog-vote-group {
@@ -1154,10 +1153,7 @@
     color: var(--accent-color);
 }
 
-.blog-comment-content {
-    font-size: 0.98rem;
-    line-height: 1.65;
-}
+
 
 .blog-comment-reply-form {
     margin-top: 6px;
