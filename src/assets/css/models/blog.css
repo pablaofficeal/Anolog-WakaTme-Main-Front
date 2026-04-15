@@ -297,6 +297,7 @@
 
 .blog-post-content p {
     margin: 0 0 10px 0;
+    color: var(--blog-comment-content-color);
 
 }
 
