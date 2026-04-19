@@ -1,49 +1,66 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { apiFetch } from '../../../lib/useApi';
+
+type PublicTimePayload = {
+    data?: PublicTimePayload;
+    publicTime?: number | string;
+    public_time?: number | string;
+    seconds?: number | string;
+    totalTime?: number | string;
+    total_time?: number | string;
+}
+
+const readSeconds = (payload: PublicTimePayload): number | null => {
+    const value =
+        payload.publicTime ??
+        payload.public_time ??
+        payload.totalTime ??
+        payload.total_time ??
+        payload.seconds ??
+        payload.data?.publicTime ??
+        payload.data?.public_time ??
+        payload.data?.totalTime ??
+        payload.data?.total_time ??
+        payload.data?.seconds;
+
+    const seconds = Number(value);
+
+    return Number.isFinite(seconds) ? seconds : null;
+}
+
+const formatSeconds = (seconds: number | null) =>
+    seconds === null ? 'Loading...' : `${Math.floor(seconds)}s`;
 
 function PublicTimeApi() {
-    const [publicTime, setPublicTime] = useState(null);
+    const [publicTime, setPublicTime] = useState<number | null>(null);
 
-    // Функция для запроса к API
     const fetchPublicTime = async () => {
         try {
-            const response = await fetch('https://testingmyproject.space');
-            const data = await response.json();
-            // Предполагаем, что API возвращает { "publicTime": 863684 }
-            setPublicTime(data.publicTime);
-        } catch (error) {
-            console.error("Failed to fetch public time:", error);
+            const data = await apiFetch<PublicTimePayload>('/api/public-time');
+            const seconds = readSeconds(data);
+
+            if (seconds !== null) {
+                setPublicTime(seconds);
+            }
+        } catch {
+            return;
         }
     };
 
     useEffect(() => {
-        // 1. Сразу запрашиваем данные при загрузке
         fetchPublicTime();
 
-        // 2. Обновляем данные из API каждые 5 секунд
         const apiInterval = setInterval(fetchPublicTime, 5000);
 
-        // 3. Локально прибавляем по 1 секунде, чтобы счетчик "тикал" каждую секунду
         const tickInterval = setInterval(() => {
             setPublicTime((prevTime) => (prevTime !== null ? prevTime + 1 : null));
         }, 1000);
 
-        // Очистка интервалов
         return () => {
             clearInterval(apiInterval);
             clearInterval(tickInterval);
         };
     }, []);
-
-    // Форматирование секунд в формат 00h 00m 00s
-    const formatTime = (totalSeconds) => {
-        if (totalSeconds === null) return "Loading...";
-        
-        const hrs = Math.floor(totalSeconds / 3600);
-        const mins = Math.floor((totalSeconds % 3600) / 60);
-        const secs = totalSeconds % 60;
-
-        return `${hrs}h ${mins}m ${secs}s`;
-    };
 
     return (
         <div style={{ color: 'white', fontFamily: 'Arial, sans-serif' }}>
@@ -51,7 +68,7 @@ function PublicTimeApi() {
                 Total coding time:
             </span>
             <span style={{ fontSize: '18px', fontWeight: 'bold', color: '#ad001d' }}>
-                {formatTime(publicTime)}
+                {formatSeconds(publicTime)}
             </span>
         </div>
     );
