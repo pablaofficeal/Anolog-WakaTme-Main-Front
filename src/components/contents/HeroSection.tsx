@@ -1,9 +1,11 @@
-import FakeChart from './fake/FakeChart'
+import FakeHeatMap from './fake/FakeHeatMap'
+import PublicTimeApi from './public/Time'
 
 function HeroSection() {
     return (
         <section className="hero-section">
-            <FakeChart />
+            <FakeHeatMap />
+            <PublicTimeApi />
         </section>
     )
 }

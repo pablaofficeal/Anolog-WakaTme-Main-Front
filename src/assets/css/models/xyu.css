@@ -2,3 +2,16 @@
     width: 24px;
     height: 24px;
 }
+
+.fake-heat-map {
+    width: 100%;
+}
+
+@media screen and (max-width: 768px) {
+    .fake-heat-map {
+        width: 100%;
+        height: 100%;
+        padding: 20px;
+        margin: 0;
+    }
+}
