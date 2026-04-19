@@ -1,4 +1,5 @@
 import Box from '@mui/material/Box';
+import { ThemeProvider } from '@mui/material/styles';
 import { LineChart } from '@mui/x-charts/LineChart';
 import theme from './theme'
 
@@ -17,17 +18,19 @@ const xLabels = [
 
 function FakeChart() {
   return (
-    <Box sx={{ width: '100%', height: 300, theme: theme }}>
-      <LineChart
-        series={[
-          { data: pData, label: 'pv' },
-          { data: uData, label: 'uv' },
-        ]}
-        xAxis={[{ scaleType: 'point', data: xLabels, height: 30 }]}
-        yAxis={[{ width: 50 }]}
-        margin={margin}
-      />
-    </Box>
+    <ThemeProvider theme={theme}>
+      <Box sx={{ width: '100%', height: 300 }}>
+        <LineChart
+          series={[
+            { data: pData, label: 'pv' },
+            { data: uData, label: 'uv' },
+          ]}
+          xAxis={[{ scaleType: 'point', data: xLabels, height: 30 }]}
+          yAxis={[{ width: 50 }]}
+          margin={margin}
+        />
+      </Box>
+    </ThemeProvider>
   );
 }
 export default FakeChart
