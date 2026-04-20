@@ -18,7 +18,7 @@ const [typed, setTyped] = useState("");
         clearInterval(interval);
         setTimeout(() => setShowRest(true), 700);
       }
-    }, 140); // медленнее печать
+    }, 140);
 
     return () => clearInterval(interval);
   }, []);
@@ -29,7 +29,6 @@ const [typed, setTyped] = useState("");
 
       {showRest && (
         <>
-          {/* "to" — мягко появляется */}
           <motion.span
             initial={{ opacity: 0, y: -20, filter: "blur(8px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -42,7 +41,6 @@ const [typed, setTyped] = useState("");
             to
           </motion.span>
 
-          {/* Analog WakaTime */}
           <span style={{ marginLeft: 8, display: "inline-flex" }}>
             {text.split("").map((char, i) => (
               <motion.span
@@ -62,7 +60,7 @@ const [typed, setTyped] = useState("");
                   filter: "blur(0px)",
                 }}
                 transition={{
-                  delay: 0.4 + i * 0.08, // медленнее сборка
+                  delay: 0.4 + i * 0.08,
                   duration: 0.9,
                   ease: "easeOut",
                 }}
