@@ -17,10 +17,10 @@ import { useLanguageStatsData } from '../lib/useLanguageStatsData'
 import { useActivityData } from '../lib/useActivityData'
 import { useTimeData } from '../lib/useTimeData'
 import Footer from '../components/Footer'
-import React from 'react'
 import LineCode from '../components/dashboard/LineCode'
 import TimeCode from '../components/dashboard/TimeCode'
 import { useDashboardStatsData } from '../lib/useDashboardStatsData'
+import ProfileActivityHeatmap from '../components/profile/ProfileActivityHeatmap'
 
 const getUserName = (user: AuthUser | null) => {
   if (!user) return 'User'
@@ -57,6 +57,12 @@ function Dashboard() {
     changePeriod: changeLangPeriod,
   } = useLanguageStatsData(isAuthenticated)
 
+  const {
+    data: activityDatas,
+    error: activityErrors,
+    isLoading: isActivityLoading,
+  } = useActivityData(isAuthenticated, 'year')
+
   const showSummaryGrid = !summaryLoading && !summaryError
 
   const [showEntryLoader, setShowEntryLoader] = useState(
@@ -91,7 +97,6 @@ function Dashboard() {
       <Menu />
       <main className="dashboard-page">
         <WelcomeCard name={getUserName(user)} />
-
         <section className={`dashboard-top-layout${showSummaryGrid ? '' : ' is-summary-hidden'}`}>
           <div className="dashboard-top-aside">
             <LanguageDonutCard
@@ -110,6 +115,15 @@ function Dashboard() {
             </div>
           ) : null}
         </section>
+        <div className="profile-content">
+          <ProfileActivityHeatmap
+            data={activityDatas}
+            error={activityErrors}
+            isLoading={isActivityLoading}
+          />
+
+          {activityErrors ? <p className="form-message form-message-error profile-page-error">{activityErrors}</p> : null}
+        </div>
 
         <section className="dashboard-charts-section">
           <ActivityChartCard
