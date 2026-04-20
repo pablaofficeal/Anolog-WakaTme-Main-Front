@@ -29,7 +29,9 @@ const readSeconds = (payload: PublicTimePayload): number | null => {
 }
 
 const formatSeconds = (seconds: number | null) =>
-    seconds === null ? 'Loading...' : `${Math.floor(seconds)}s`;
+    seconds === null
+        ? 'Loading...'
+        : new Intl.NumberFormat('en-US').format(Math.floor(seconds));
 
 function PublicTimeApi() {
     const [publicTime, setPublicTime] = useState<number | null>(null);
@@ -63,13 +65,21 @@ function PublicTimeApi() {
     }, []);
 
     return (
-        <div style={{ color: 'white', fontFamily: 'Arial, sans-serif' }}>
-            <span style={{ fontSize: '14px', opacity: 0.7, marginRight: '10px' }}>
-                Total coding time:
-            </span>
-            <span style={{ fontSize: '18px', fontWeight: 'bold', color: '#ad001d' }}>
-                {formatSeconds(publicTime)}
-            </span>
+        <div className="public-time-card" aria-live="polite">
+            <div className="public-time-card__ambient" aria-hidden="true" />
+            <div className="public-time-card__content">
+                <span className="public-time-card__subtitle">
+                    Coding time already tracked (seconds)
+                </span>
+                <div className="public-time-card__number-wrap">
+                    <span className="public-time-card__number">
+                        {formatSeconds(publicTime)}
+                    </span>
+                </div>
+                <div className="public-time-card__progress" aria-hidden="true">
+                    <div className="public-time-card__progress-bar" />
+                </div>
+            </div>
         </div>
     );
 }

@@ -82,6 +82,143 @@
     font-weight: 400;
 }
 
+.public-time-card {
+    width: min(100%, 860px);
+    min-height: 202px;
+    margin: 48px auto 0;
+    padding: 40px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-left: 3px solid rgba(56, 189, 248, 0.9);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.018) 100%),
+        repeating-linear-gradient(90deg, transparent 0 72px, rgba(255, 255, 255, 0.025) 72px 73px);
+    box-shadow:
+        0 22px 60px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(14px);
+}
+
+.public-time-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(56, 189, 248, 0.08) 0%, transparent 30%, transparent 70%, rgba(173, 0, 29, 0.08) 100%);
+    pointer-events: none;
+}
+
+.public-time-card__ambient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 0%, rgba(56, 189, 248, 0.1) 45%, transparent 58%);
+    opacity: 0.5;
+    transform: translateX(-45%);
+    animation: public-time-sweep 7s ease-in-out infinite;
+}
+
+.public-time-card__content {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+    z-index: 1;
+}
+
+.public-time-card__subtitle {
+    max-width: 100%;
+    padding: 0 8px;
+    color: var(--fg-tertiary);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-align: center;
+}
+
+.public-time-card__number-wrap {
+    width: 100%;
+    min-width: 0;
+    min-height: 68px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.public-time-card__number {
+    max-width: 100%;
+    color: #34c9ff;
+    font-family: var(--font-mono);
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+    text-shadow:
+        0 0 16px rgba(56, 189, 248, 0.46),
+        0 0 34px rgba(56, 189, 248, 0.24);
+    animation: public-time-pulse 2.8s ease-in-out infinite;
+}
+
+.public-time-card__progress {
+    width: min(100%, 320px);
+    height: 4px;
+    margin-top: 2px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.public-time-card__progress-bar {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.2), rgba(56, 189, 248, 0.95), rgba(173, 0, 29, 0.78));
+    transform-origin: left center;
+    animation: public-time-progress 4s ease-in-out infinite;
+}
+
+@keyframes public-time-pulse {
+    0%, 100% {
+        text-shadow:
+            0 0 14px rgba(56, 189, 248, 0.38),
+            0 0 28px rgba(56, 189, 248, 0.2);
+    }
+    50% {
+        text-shadow:
+            0 0 20px rgba(56, 189, 248, 0.58),
+            0 0 44px rgba(56, 189, 248, 0.32);
+    }
+}
+
+@keyframes public-time-progress {
+    0%, 100% {
+        transform: scaleX(0.46);
+    }
+    50% {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes public-time-sweep {
+    0%, 100% {
+        transform: translateX(-45%);
+    }
+    50% {
+        transform: translateX(45%);
+    }
+}
+
 .hero-buttons {
     display: flex;
     gap: 16px;
@@ -670,6 +807,16 @@
         padding: 60px clamp(16px, 3vw, 32px);
     }
 
+    .public-time-card {
+        min-height: 188px;
+        margin-top: 36px;
+        padding: 34px 24px;
+    }
+
+    .public-time-card__number {
+        font-size: 44px;
+    }
+
     .features-grid,
     .statistics-grid,
     .usecases-grid {
@@ -707,6 +854,28 @@
 
     .hero-container {
         gap: 32px;
+    }
+
+    .public-time-card {
+        min-height: 172px;
+        margin-top: 28px;
+        padding: 30px 18px;
+    }
+
+    .public-time-card__content {
+        gap: 14px;
+    }
+
+    .public-time-card__subtitle {
+        font-size: 12px;
+    }
+
+    .public-time-card__number-wrap {
+        min-height: 46px;
+    }
+
+    .public-time-card__number {
+        font-size: 34px;
     }
 
     .cta-container {
