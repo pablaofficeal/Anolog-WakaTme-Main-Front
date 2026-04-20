@@ -8,6 +8,7 @@ import StatisticsSection from './components/contents/StatisticsSection'
 import UseCasesSection from './components/contents/UseCasesSection'
 import CtaSection from './components/contents/CtaSection'
 import SupportWidget from './components/support/SupportWidget'
+import PublicTimeApi from './components/contents/public/Time'
 
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
         <Menu />
       <section className="page">
         <HeroSection />
+        <PublicTimeApi />
         <FeaturesSection />
         <StatisticsSection />
         <UseCasesSection />

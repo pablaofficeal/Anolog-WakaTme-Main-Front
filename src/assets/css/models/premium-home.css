@@ -1,7 +1,7 @@
 .hero-section {
     --hero-section-inline-padding: clamp(16px, 5vw, 80px);
     width: 100%;
-    min-height: 720px;
+    min-height: 300px;
     padding: 80px var(--hero-section-inline-padding) 80px;
     background: linear-gradient(
         180deg,
