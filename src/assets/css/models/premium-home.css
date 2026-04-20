@@ -185,7 +185,7 @@
     border-radius: inherit;
     background: linear-gradient(90deg, rgba(56, 189, 248, 0.2), rgba(56, 189, 248, 0.95), rgba(173, 0, 29, 0.78));
     transform-origin: left center;
-    animation: public-time-progress 4s ease-in-out infinite;
+    animation: public-time-progress 5s linear infinite;
 }
 
 @keyframes public-time-pulse {
@@ -202,10 +202,10 @@
 }
 
 @keyframes public-time-progress {
-    0%, 100% {
-        transform: scaleX(0.46);
+    0% {
+        transform: scaleX(0);
     }
-    50% {
+    100% {
         transform: scaleX(1);
     }
 }

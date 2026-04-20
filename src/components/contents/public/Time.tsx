@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiFetch } from '../../../lib/useApi';
 
 type PublicTimePayload = {
@@ -35,8 +35,15 @@ const formatSeconds = (seconds: number | null) =>
 
 function PublicTimeApi() {
     const [publicTime, setPublicTime] = useState<number | null>(null);
+    const isFetchingRef = useRef(false);
 
-    const fetchPublicTime = async () => {
+    const fetchPublicTime = useCallback(async () => {
+        if (isFetchingRef.current) {
+            return;
+        }
+
+        isFetchingRef.current = true;
+
         try {
             const data = await apiFetch<PublicTimePayload>('/api/public-time');
             const seconds = readSeconds(data);
@@ -46,23 +53,14 @@ function PublicTimeApi() {
             }
         } catch {
             return;
+        } finally {
+            isFetchingRef.current = false;
         }
-    };
+    }, []);
 
     useEffect(() => {
         fetchPublicTime();
-
-        const apiInterval = setInterval(fetchPublicTime, 5000);
-
-        const tickInterval = setInterval(() => {
-            setPublicTime((prevTime) => (prevTime !== null ? prevTime + 1 : null));
-        }, 1000);
-
-        return () => {
-            clearInterval(apiInterval);
-            clearInterval(tickInterval);
-        };
-    }, []);
+    }, [fetchPublicTime]);
 
     return (
         <div className="public-time-card" aria-live="polite">
@@ -77,7 +75,10 @@ function PublicTimeApi() {
                     </span>
                 </div>
                 <div className="public-time-card__progress" aria-hidden="true">
-                    <div className="public-time-card__progress-bar" />
+                    <div
+                        className="public-time-card__progress-bar"
+                        onAnimationIteration={fetchPublicTime}
+                    />
                 </div>
             </div>
         </div>
