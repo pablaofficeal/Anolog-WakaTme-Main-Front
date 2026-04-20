@@ -42,7 +42,7 @@ const normalizeApiDate = (value: string) => {
 }
 
 const getDateRange = () => {
-  const visibleDays = 364
+  const visibleDays = 374
   const end = toStartOfDay(new Date())
   const start = new Date(end)
   start.setDate(end.getDate() - (visibleDays - 1))

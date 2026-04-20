@@ -1,20 +1,15 @@
 import React from 'react';
 import HeatMap from '@uiw/react-heat-map';
 
-// Функция для генерации плотных данных на весь 2016 год
 const generateFullYearData = () => {
   const data = [];
-  // Начинаем с 1 января 2026
   const start = new Date('2026-01-01');
-  // Заполняем на 365 дней вперед
   for (let i = 0; i < 365; i++) {
     const currentDate = new Date(start);
     currentDate.setDate(start.getDate() + i);
     
     data.push({
       date: currentDate.toISOString().split('T')[0].replace(/-/g, '/'),
-      // count: 0 даст самый светлый цвет, больше 0 — оттенки красного
-// До 365-го дня будет активность, после — пустые клетки
         count: i < 365 ? Math.floor(Math.random() * 40) : 0
     });
   }
