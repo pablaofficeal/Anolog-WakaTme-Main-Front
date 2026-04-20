@@ -4,6 +4,7 @@ import jetbrains from '../../assets/icon/jetbrains.png'
 import vsCode from '../../assets/icon/vs-code.png'
 import pycharm from '../../assets/icon/pycharm.png'
 import phpstorm from '../../assets/icon/php-storm.png'
+import clion from '../../assets/icon/Clion.png'
 
 
 
@@ -21,6 +22,7 @@ function StatisticsSection() {
                 <img className='ide-images' src={jetbrains} alt="jetbrains" />
                 <img className='ide-images' src={pycharm} alt="pycharm" />
                 <img className='ide-images' src={phpstorm} alt="phpstorm" />
+                <img className='ide-images' src={clion} alt="clion" />
                 <img className='ide-images' src={vsCode} alt="vs code" />
             </div>
         </section>
