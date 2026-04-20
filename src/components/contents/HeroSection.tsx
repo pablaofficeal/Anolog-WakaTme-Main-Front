@@ -1,5 +1,3 @@
-import FakeHeatMap from './fake/FakeHeatMap'
-import PublicTimeApi from './public/Time'
 import WellcomeText from './public/WellcomeText'
 
 function HeroSection() {
