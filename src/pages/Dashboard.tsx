@@ -21,7 +21,7 @@ import LineCode from '../components/dashboard/LineCode'
 import TimeCode from '../components/dashboard/TimeCode'
 import { useDashboardStatsData } from '../lib/useDashboardStatsData'
 import ProfileActivityHeatmap from '../components/profile/ProfileActivityHeatmap'
-import StartProjectText from '../components/projects/StartProjectText'
+import ProjectMainContainers from '../components/projects/ProjectMainContainers'
 
 const getUserName = (user: AuthUser | null) => {
   if (!user) return 'User'
@@ -141,8 +141,8 @@ function Dashboard() {
             onChangePeriod={changeTimePeriod}
           />
         </section>
-        <StartProjectText />
       </main>
+        <ProjectMainContainers />
       <Footer />
     </>
   )
