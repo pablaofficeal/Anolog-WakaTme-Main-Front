@@ -41,3 +41,13 @@
         height: 60px;
     }
 }
+
+.hero-image {
+    display: inline-flex;
+    align-items: end;
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 5px 5px;
+    justify-content: end;
+}

@@ -21,6 +21,7 @@ import LineCode from '../components/dashboard/LineCode'
 import TimeCode from '../components/dashboard/TimeCode'
 import { useDashboardStatsData } from '../lib/useDashboardStatsData'
 import ProfileActivityHeatmap from '../components/profile/ProfileActivityHeatmap'
+import StartProjectText from '../components/projects/StartProjectText'
 
 const getUserName = (user: AuthUser | null) => {
   if (!user) return 'User'
@@ -96,7 +97,6 @@ function Dashboard() {
     <>
       <Menu />
       <main className="dashboard-page">
-        <WelcomeCard name={getUserName(user)} />
         <section className={`dashboard-top-layout${showSummaryGrid ? '' : ' is-summary-hidden'}`}>
           <div className="dashboard-top-aside">
             <LanguageDonutCard
@@ -141,6 +141,7 @@ function Dashboard() {
             onChangePeriod={changeTimePeriod}
           />
         </section>
+        <StartProjectText />
       </main>
       <Footer />
     </>
