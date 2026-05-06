@@ -4,7 +4,6 @@ import ActivityChartCard from '../components/dashboard/ActivityChartCard'
 import LanguageDonutCard from '../components/dashboard/LanguageDonutCard'
 import Menu from '../components/Menu'
 import TimeChartCard from '../components/dashboard/TimeChartCard'
-import WelcomeCard from '../components/dashboard/WelcomeCard'
 import ScreenLoader from '../components/ScreenLoader'
 import {
   beginDashboardEntryLoader,
@@ -12,7 +11,7 @@ import {
   DASHBOARD_ENTRY_LOADER_MS,
   getDashboardEntryLoaderState,
 } from '../lib/dashboardEntryLoader'
-import { type AuthUser, useAuth } from '../lib/useAuth'
+import { useAuth } from '../lib/useAuth'
 import { useLanguageStatsData } from '../lib/useLanguageStatsData'
 import { useActivityData } from '../lib/useActivityData'
 import { useTimeData } from '../lib/useTimeData'
@@ -23,14 +22,8 @@ import { useDashboardStatsData } from '../lib/useDashboardStatsData'
 import ProfileActivityHeatmap from '../components/profile/ProfileActivityHeatmap'
 import ProjectMainContainers from '../components/projects/ProjectMainContainers'
 
-const getUserName = (user: AuthUser | null) => {
-  if (!user) return 'User'
-  const name = user.name
-  return typeof name === 'string' && name.trim() ? name : 'User'
-}
-
 function Dashboard() {
-  const { isAuthenticated, user } = useAuth()
+  const { isAuthenticated } = useAuth()
   const {
     data: activityData,
     error: activityError,

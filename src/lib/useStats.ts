@@ -26,6 +26,9 @@ export const useStats = () => {
   const getLanguageStats = async () =>
     withStatsResult(apiFetch<unknown>('/api/stats/languages'))
 
+  const getProjectStats = async (period = 'week') =>
+    withStatsResult(apiFetch<unknown>(`/api/stats/projects?period=${period}`))
+
   const getTimeStats = async (period = 'week') =>
     withStatsResult(apiFetch<unknown>(`/api/stats/time?period=${period}`))
 
@@ -33,6 +36,7 @@ export const useStats = () => {
     getActivityHistory,
     getDashboardStats,
     getLanguageStats,
+    getProjectStats,
     getTimeStats,
   }
 }
