@@ -38,6 +38,33 @@ const normalizeProject = (item: any): ProjectStatsItem | null => {
   }
 }
 
+const groupProjects = (items: ProjectStatsItem[]) => {
+  const grouped = new Map<string, ProjectStatsItem>()
+
+  for (const item of items) {
+    const key = `${item.projectName}::${item.path}`
+    const current = grouped.get(key)
+
+    if (!current) {
+      grouped.set(key, { ...item })
+      continue
+    }
+
+    const nextCreatedAt = item.createdAt > current.createdAt ? item.createdAt : current.createdAt
+
+    grouped.set(key, {
+      ...current,
+      createdAt: nextCreatedAt,
+      email: current.email || item.email,
+      id: current.id || item.id,
+      userId: current.userId || item.userId,
+      value: current.value + item.value,
+    })
+  }
+
+  return Array.from(grouped.values()).sort((left, right) => right.value - left.value)
+}
+
 export const useProjectStatsData = (
   enabled = true,
   initialPeriod: ProjectStatsPeriod = 'week',
@@ -76,9 +103,11 @@ export const useProjectStatsData = (
     const items = Array.isArray(raw) ? raw : (raw as any)?.data ?? []
 
     setProjects(
-      items
-        .map(normalizeProject)
-        .filter((item: ProjectStatsItem | null): item is ProjectStatsItem => item !== null),
+      groupProjects(
+        items
+          .map(normalizeProject)
+          .filter((item: ProjectStatsItem | null): item is ProjectStatsItem => item !== null),
+      ),
     )
 
     if (!silent) {
