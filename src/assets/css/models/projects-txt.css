@@ -90,16 +90,16 @@
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
+  gap: 18px;
   align-items: stretch;
 }
 
 .project-card {
   display: flex;
   flex-direction: column;
-  min-height: 260px;
-  padding: 18px 22px 24px;
-  border-radius: 20px;
+  min-height: 168px;
+  padding: 14px 16px 16px;
+  border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.02);
   color: inherit;
@@ -108,9 +108,9 @@
 }
 
 .project-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-2px);
   border-color: rgba(77, 158, 247, 0.3);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
 }
 
 .project-card-meta {
@@ -118,12 +118,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 28px;
+  margin-bottom: 12px;
 }
 
 .project-card-meta-tag {
   color: rgba(225, 225, 230, 0.62);
-  font-size: 13px;
+  font-size: 11px;
   text-transform: lowercase;
 }
 
@@ -131,34 +131,37 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  gap: 18px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  text-align: left;
+  gap: 10px;
 }
 
 .project-card-title {
   margin: 0;
   color: #5ca7ff;
-  font-size: clamp(28px, 3vw, 38px);
+  font-size: clamp(18px, 1.6vw, 24px);
   font-weight: 500;
-  line-height: 1.15;
+  line-height: 1.25;
   overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .project-card-time {
   margin: 0;
   color: var(--fg-color);
-  font-size: clamp(28px, 2.4vw, 40px);
+  font-size: clamp(16px, 1.3vw, 22px);
+  font-weight: 600;
   line-height: 1.1;
 }
 
 .project-card-path {
   margin: 0;
   color: rgba(225, 225, 230, 0.5);
-  font-size: 13px;
+  font-size: 11px;
   line-height: 1.5;
   overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .projects-empty-state {
@@ -395,6 +398,6 @@
   }
 
   .project-card {
-    min-height: 220px;
+    min-height: 150px;
   }
 }
