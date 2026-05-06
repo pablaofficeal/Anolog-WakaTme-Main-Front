@@ -54,7 +54,6 @@ function Projects() {
           )}
         </div>
       </main>
-      <Footer />
     </>
   )
 }
