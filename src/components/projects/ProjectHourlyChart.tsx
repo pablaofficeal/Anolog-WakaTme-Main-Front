@@ -1,4 +1,4 @@
-import ReactECharts from 'echarts-for-react'
+import { LineChart } from '@mui/x-charts/LineChart'
 import type { ProjectChartPoint } from '../../lib/useProjectDetailData'
 
 type Props = {
@@ -6,74 +6,6 @@ type Props = {
 }
 
 function ProjectHourlyChart({ data }: Props) {
-  const option = {
-    tooltip: {
-      trigger: 'axis',
-      backgroundColor: 'rgba(14,14,16,0.95)',
-      borderColor: 'rgba(255,255,255,0.08)',
-      textStyle: { color: '#e1e1e6' },
-    },
-    grid: {
-      left: '2%',
-      right: '2%',
-      bottom: '3%',
-      top: '10%',
-      containLabel: true,
-    },
-    xAxis: {
-      type: 'category',
-      data: data.map((item) => item.label),
-      axisLine: { show: false },
-      axisTick: { show: false },
-      axisLabel: { color: '#6b7280', fontSize: 11 },
-    },
-    yAxis: {
-      type: 'value',
-      axisLine: { show: false },
-      axisTick: { show: false },
-      axisLabel: {
-        color: '#6b7280',
-        fontSize: 11,
-        formatter: (value: number) => `${Math.floor(value / 60)}m`,
-      },
-      splitLine: {
-        lineStyle: {
-          color: 'rgba(255,255,255,0.04)',
-          type: 'dashed',
-        },
-      },
-    },
-    series: [
-      {
-        type: 'line',
-        smooth: 0.4,
-        symbol: 'circle',
-        symbolSize: 6,
-        showSymbol: false,
-        lineStyle: {
-          color: '#33c15a',
-          width: 3,
-        },
-        itemStyle: {
-          color: '#33c15a',
-          borderColor: '#0e0e10',
-          borderWidth: 2,
-        },
-        areaStyle: {
-          color: {
-            type: 'linear',
-            x: 0, y: 0, x2: 0, y2: 1,
-            colorStops: [
-              { offset: 0, color: 'rgba(51,193,90,0.28)' },
-              { offset: 1, color: 'rgba(51,193,90,0.02)' },
-            ],
-          },
-        },
-        data: data.map((item) => item.value),
-      },
-    ],
-  }
-
   return (
     <section className="project-chart-section">
       <div className="project-chart-header">
@@ -84,7 +16,62 @@ function ProjectHourlyChart({ data }: Props) {
           <p>No hourly activity for this project.</p>
         </div>
       ) : (
-        <ReactECharts option={option} style={{ height: 280, width: '100%' }} theme="dark" />
+        <div className="project-mui-chart-shell">
+          <LineChart
+            height={320}
+            margin={{ bottom: 30, left: 48, right: 24, top: 16 }}
+            series={[
+              {
+                color: '#f6c344',
+                curve: 'natural',
+                data: data.map((item) => item.value),
+                label: 'Time by hour',
+                showMark: false,
+              },
+            ]}
+            slotProps={{
+              legend: { hidden: true },
+              tooltip: { trigger: 'item' },
+            }}
+            sx={{
+              '& .MuiAreaElement-root': {
+                fill: 'url(#projectHourGradient)',
+              },
+              '& .MuiChartsAxis-line, & .MuiChartsAxis-tick': {
+                stroke: 'rgba(255,255,255,0.1)',
+              },
+              '& .MuiChartsAxis-tickLabel': {
+                fill: '#8b95a7',
+                fontSize: 11,
+              },
+              '& .MuiChartsGrid-line': {
+                stroke: 'rgba(255,255,255,0.06)',
+                strokeDasharray: '4 6',
+              },
+              '& .MuiLineElement-root': {
+                strokeWidth: 3,
+              },
+            }}
+            xAxis={[
+              {
+                data: data.map((item) => item.label),
+                scaleType: 'point',
+              },
+            ]}
+            yAxis={[
+              {
+                valueFormatter: (value) => `${Math.floor(Number(value) / 60)}m`,
+              },
+            ]}
+          >
+            <defs>
+              <linearGradient id="projectHourGradient" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stopColor="rgba(246,195,68,0.35)" />
+                <stop offset="100%" stopColor="rgba(246,195,68,0.02)" />
+              </linearGradient>
+            </defs>
+          </LineChart>
+        </div>
       )}
     </section>
   )

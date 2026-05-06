@@ -266,6 +266,11 @@
   font-size: 20px;
 }
 
+.project-mui-chart-shell {
+  width: 100%;
+  min-height: 320px;
+}
+
 .project-bubbles-wrap {
   width: 100%;
   overflow: hidden;
