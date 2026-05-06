@@ -8,12 +8,10 @@ type ResetResponse = {
 }
 
 const REQUEST_ENDPOINTS = [
-  '/v1/api/password/reset',
   '/v7/api/v1/api/password/reset',
 ]
 
 const CONFIRM_ENDPOINTS = [
-  '/v1/api/password/reset/confirm',
   '/v7/api/v1/api/password/reset/confirm',
 ]
 
