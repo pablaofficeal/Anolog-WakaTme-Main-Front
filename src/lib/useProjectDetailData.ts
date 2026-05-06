@@ -2,25 +2,23 @@ import { useEffect, useRef, useState } from 'react'
 import { apiFetch, getErrorMessage } from './useApi'
 import type { ProjectStatsPeriod } from './useProjectStatsData'
 
-type ExportActivity = {
+type RawProjectActivity = {
+  created_at?: string
   createdAt?: string
-  date?: string
+  email?: string
   filename?: string
   fileName?: string
   hour?: number | string
+  ide_name?: string
+  ideName?: string
   language?: string
   lines?: number | string
   path?: string
   project_name?: string
   projectName?: string
   time?: number | string
-}
-
-type ExportPayload = {
-  activities?: ExportActivity[]
-  metadata?: {
-    email?: string
-  }
+  user_id?: number | string
+  value?: number | string
 }
 
 export type ProjectDetailSummary = {
@@ -39,6 +37,7 @@ export type ProjectChartPoint = {
 }
 
 export type ProjectFilePoint = {
+  lines: number
   name: string
   value: number
 }
@@ -62,19 +61,18 @@ const toNumber = (value: unknown) => {
   return 0
 }
 
-const getProjectName = (item: ExportActivity) =>
-  typeof item.project_name === 'string'
-    ? item.project_name
-    : typeof item.projectName === 'string'
-      ? item.projectName
-      : ''
+const getString = (...values: unknown[]) => {
+  for (const value of values) {
+    if (typeof value === 'string' && value) return value
+  }
+  return ''
+}
 
-const getFileName = (item: ExportActivity) =>
-  typeof item.filename === 'string'
-    ? item.filename
-    : typeof item.fileName === 'string'
-      ? item.fileName
-      : ''
+const getProjectName = (item: RawProjectActivity) =>
+  getString(item.project_name, item.projectName)
+
+const getFileName = (item: RawProjectActivity) =>
+  getString(item.filename, item.fileName)
 
 const getPeriodStart = (period: ProjectStatsPeriod) => {
   const now = new Date()
@@ -124,13 +122,13 @@ export const useProjectDetailData = (
       setError('')
 
       try {
-        const payload = await apiFetch<ExportPayload>('/api/export/my-activity-data')
-        const items = Array.isArray(payload?.activities) ? payload.activities : []
+        const items = await apiFetch<RawProjectActivity[]>(`/api/stats/projects?period=${selectedPeriod}`)
+        const safeItems = Array.isArray(items) ? items : []
+        const projectActivities = safeItems.filter((item) => getProjectName(item) === projectName)
         const periodStart = getPeriodStart(selectedPeriod)
-        const email = typeof payload?.metadata?.email === 'string' ? payload.metadata.email : ''
         const dayMap = new Map<string, number>()
         const hourMap = new Map<number, number>()
-        const fileMap = new Map<string, number>()
+        const fileMap = new Map<string, { lines: number; value: number }>()
         const uniqueDays = new Set<string>()
         const uniqueFiles = new Set<string>()
 
@@ -139,18 +137,14 @@ export const useProjectDetailData = (
         let totalLines = 0
         let totalTime = 0
 
-        for (const item of items) {
-          if (getProjectName(item) !== projectName) {
-            continue
-          }
-
-          const rawDate = typeof item.date === 'string' ? item.date : ''
+        for (const item of projectActivities) {
+          const rawDate = getString(item.created_at, item.createdAt)
           const date = new Date(rawDate)
           if (Number.isNaN(date.getTime()) || date < periodStart) {
             continue
           }
 
-          const timeValue = toNumber(item.time)
+          const timeValue = toNumber(item.value ?? item.time)
           const linesValue = toNumber(item.lines)
           const hourValue = toNumber(item.hour)
           const fileName = getFileName(item) || String(item.path ?? '')
@@ -161,7 +155,11 @@ export const useProjectDetailData = (
 
           if (fileName) {
             uniqueFiles.add(fileName)
-            fileMap.set(fileName, (fileMap.get(fileName) ?? 0) + timeValue)
+            const current = fileMap.get(fileName) ?? { lines: 0, value: 0 }
+            fileMap.set(fileName, {
+              lines: current.lines + linesValue,
+              value: current.value + timeValue,
+            })
           }
 
           if (dayKey) {
@@ -173,20 +171,18 @@ export const useProjectDetailData = (
             hourMap.set(hourValue, (hourMap.get(hourValue) ?? 0) + timeValue)
           }
 
-          if (!path && typeof item.path === 'string' && item.path) {
-            path = item.path
+          if (!path) {
+            path = getString(item.path)
           }
 
-          const createdAt = typeof item.createdAt === 'string' ? item.createdAt : ''
-          const candidate = createdAt || rawDate
-          if (candidate && candidate > lastActivity) {
-            lastActivity = candidate
+          if (rawDate && rawDate > lastActivity) {
+            lastActivity = rawDate
           }
         }
 
         setSummary({
           activeDays: uniqueDays.size,
-          email,
+          email: getString(projectActivities[0]?.email),
           filesCount: uniqueFiles.size,
           lastActivity: lastActivity ? lastActivity.slice(0, 10) : '',
           path,
@@ -206,9 +202,12 @@ export const useProjectDetailData = (
         )
         setFileData(
           Array.from(fileMap.entries())
-            .sort((left, right) => right[1] - left[1])
-            .slice(0, 10)
-            .map(([name, value]) => ({ name, value })),
+            .sort((left, right) => right[1].value - left[1].value)
+            .map(([name, meta]) => ({
+              lines: meta.lines,
+              name,
+              value: meta.value,
+            })),
         )
       } catch (loadError) {
         setError(getErrorMessage(loadError, 'Failed to load project details'))
