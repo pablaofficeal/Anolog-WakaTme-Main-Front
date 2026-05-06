@@ -1,5 +1,6 @@
 .ProjectMainContainers {
   width: 100%;
+  max-width: 1180px;
   padding: 0 24px 80px;
 }
 
@@ -178,6 +179,8 @@
 
 .project-page {
   width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
   padding: 48px 24px 80px;
 }
 
@@ -241,9 +244,13 @@
   gap: 18px;
 }
 
-.project-chart-card,
-.project-files-panel {
-  padding: 24px;
+.project-chart-section,
+.project-files-section {
+  padding: 8px 0 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .project-chart-header {
@@ -251,7 +258,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+}
+
+.project-chart-section .dashboard-echarts-title,
+.project-files-section .dashboard-echarts-title {
+  font-size: 20px;
 }
 
 .project-bubbles-wrap {
@@ -278,6 +290,7 @@
 }
 
 @media (max-width: 960px) {
+
   .projects-grid,
   .project-detail-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -285,6 +298,7 @@
 }
 
 @media (max-width: 720px) {
+
   .projects-toolbar,
   .project-detail-hero {
     flex-direction: column;
@@ -293,6 +307,7 @@
 }
 
 @media (max-width: 640px) {
+
   .ProjectMainContainers,
   .project-page {
     padding-left: 16px;

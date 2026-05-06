@@ -56,11 +56,11 @@ function Projects() {
                 projectName={decodedProjectName}
                 selectedPeriod={selectedPeriod}
               />
+              <ProjectFilesChart data={fileData} />
               <section className="project-detail-grid">
                 <ProjectDailyChart data={dailyData} />
                 <ProjectHourlyChart data={hourlyData} />
               </section>
-              <ProjectFilesChart data={fileData} />
             </div>
           )}
         </div>

@@ -75,7 +75,7 @@ function ProjectHourlyChart({ data }: Props) {
   }
 
   return (
-    <section className="dashboard-card project-chart-card">
+    <section className="project-chart-section">
       <div className="project-chart-header">
         <h2 className="dashboard-echarts-title">Time by hour</h2>
       </div>

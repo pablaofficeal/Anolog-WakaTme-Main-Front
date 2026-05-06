@@ -106,10 +106,7 @@ function ProjectFilesChart({ data }: Props) {
   const packed = packNodes(data)
 
   return (
-    <section className="dashboard-card project-files-panel">
-      <div className="project-chart-header">
-        <h2 className="dashboard-echarts-title">Files breakdown</h2>
-      </div>
+    <section className="project-files-section">
       {data.length === 0 ? (
         <div className="projects-empty-state">
           <p>No file breakdown for this project.</p>
