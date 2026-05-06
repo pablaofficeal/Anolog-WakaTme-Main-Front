@@ -6,6 +6,9 @@ type Props = {
 }
 
 function ProjectHourlyChart({ data }: Props) {
+  const xLabels = data.map((item) => item.label)
+  const values = data.map((item) => item.value)
+
   return (
     <section className="project-chart-section">
       <div className="project-chart-header">
@@ -24,15 +27,12 @@ function ProjectHourlyChart({ data }: Props) {
               {
                 color: '#f6c344',
                 curve: 'natural',
-                data: data.map((item) => item.value),
-                label: 'Time by hour',
+                data: values,
                 showMark: false,
               },
             ]}
-            slotProps={{
-              legend: { hidden: true },
-              tooltip: { trigger: 'item' },
-            }}
+            hideLegend
+            slotProps={{ tooltip: { trigger: 'item' } }}
             sx={{
               '& .MuiAreaElement-root': {
                 fill: 'url(#projectHourGradient)',
@@ -54,8 +54,9 @@ function ProjectHourlyChart({ data }: Props) {
             }}
             xAxis={[
               {
-                data: data.map((item) => item.label),
+                data: xLabels.map((_, index) => index),
                 scaleType: 'point',
+                valueFormatter: (value) => xLabels[Number(value)] ?? '',
               },
             ]}
             yAxis={[

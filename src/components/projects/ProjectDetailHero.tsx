@@ -20,7 +20,10 @@ function ProjectDetailHero({
         <h1 className="project-detail-title">{projectName}</h1>
         <p className="project-detail-path">{path || 'Path not available yet'}</p>
       </div>
-
+      <ProjectPeriodTabs
+        selected={selectedPeriod}
+        onChange={onChangePeriod}
+      />
     </section>
   )
 }
