@@ -7,7 +7,7 @@ function StartProjectText({ count }: Props) {
     <div className="StartProjectText">
       <h2 className="StartProjectText-title">Projects</h2>
       <p className="StartProjectText-subtitle">
-        {count > 0 ? `${count} projects from core API` : 'No projects yet for this period'}
+        {count > 0 ? `${count} Projects` : 'No projects yet for this period'}
       </p>
     </div>
   )
