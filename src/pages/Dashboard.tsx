@@ -135,6 +135,7 @@ function Dashboard() {
           />
         </section>
       </main>
+      <ProjectMainContainers />
       <Footer />
     </>
   )
