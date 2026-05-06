@@ -41,7 +41,7 @@ function ProjectHourlyChart({ data }: Props) {
                 stroke: 'rgba(255,255,255,0.1)',
               },
               '& .MuiChartsAxis-tickLabel': {
-                fill: '#8b95a7',
+                fill: '#ffffff',
                 fontSize: 11,
               },
               '& .MuiChartsGrid-line': {
