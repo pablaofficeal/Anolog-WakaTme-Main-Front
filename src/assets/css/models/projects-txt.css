@@ -235,39 +235,6 @@
   overflow-wrap: anywhere;
 }
 
-.project-overview-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.project-overview-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-height: 150px;
-  padding: 22px;
-  border-radius: 22px;
-  border: 1px solid var(--form-border);
-  background: var(--form-bg);
-  box-shadow:
-    0 0 24px var(--accent-shadow),
-    0 0 48px rgba(0, 0, 0, 0.16);
-}
-
-.project-overview-label {
-  color: rgba(225, 225, 230, 0.56);
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.project-overview-value {
-  color: var(--fg-color);
-  font-size: clamp(26px, 3vw, 40px);
-  line-height: 1.05;
-}
-
 .project-detail-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -287,81 +254,7 @@
   margin-bottom: 16px;
 }
 
-.project-files-table {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.project-files-table-head,
-.project-file-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.8fr) 180px 120px;
-  gap: 18px;
-  align-items: center;
-}
-
-.project-files-table-head {
-  padding: 0 8px 10px;
-  color: rgba(225, 225, 230, 0.5);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.project-files-table-body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.project-file-row {
-  padding: 18px;
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(255, 255, 255, 0.02);
-}
-
-.project-file-main,
-.project-file-copy {
-  min-width: 0;
-}
-
-.project-file-name {
-  margin: 0 0 10px;
-  color: var(--fg-color);
-  font-size: 15px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.project-file-bar {
-  width: 100%;
-  height: 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  overflow: hidden;
-}
-
-.project-file-bar-fill {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #4d9ef7 0%, #33c15a 100%);
-}
-
-.project-file-time,
-.project-file-lines {
-  color: var(--fg-color);
-  font-size: 15px;
-  font-weight: 600;
-}
-
 @media (max-width: 960px) {
-  .project-overview-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .projects-grid,
   .project-detail-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -386,14 +279,6 @@
   .project-overview-grid,
   .projects-grid,
   .project-detail-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .project-files-table-head {
-    display: none;
-  }
-
-  .project-file-row {
     grid-template-columns: 1fr;
   }
 

@@ -45,11 +45,29 @@ function ProjectHourlyChart({ data }: Props) {
     },
     series: [
       {
-        type: 'bar',
-        barWidth: '58%',
-        itemStyle: {
-          borderRadius: [8, 8, 0, 0],
+        type: 'line',
+        smooth: 0.4,
+        symbol: 'circle',
+        symbolSize: 6,
+        showSymbol: false,
+        lineStyle: {
           color: '#33c15a',
+          width: 3,
+        },
+        itemStyle: {
+          color: '#33c15a',
+          borderColor: '#0e0e10',
+          borderWidth: 2,
+        },
+        areaStyle: {
+          color: {
+            type: 'linear',
+            x: 0, y: 0, x2: 0, y2: 1,
+            colorStops: [
+              { offset: 0, color: 'rgba(51,193,90,0.28)' },
+              { offset: 1, color: 'rgba(51,193,90,0.02)' },
+            ],
+          },
         },
         data: data.map((item) => item.value),
       },

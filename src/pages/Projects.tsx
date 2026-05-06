@@ -5,7 +5,6 @@ import ProjectDailyChart from '../components/projects/ProjectDailyChart'
 import ProjectDetailHero from '../components/projects/ProjectDetailHero'
 import ProjectFilesChart from '../components/projects/ProjectFilesChart'
 import ProjectHourlyChart from '../components/projects/ProjectHourlyChart'
-import ProjectOverviewCards from '../components/projects/ProjectOverviewCards'
 import { useAuth } from '../lib/useAuth'
 import { useProjectDetailData } from '../lib/useProjectDetailData'
 
@@ -57,7 +56,6 @@ function Projects() {
                 projectName={decodedProjectName}
                 selectedPeriod={selectedPeriod}
               />
-              <ProjectOverviewCards summary={summary} />
               <section className="project-detail-grid">
                 <ProjectDailyChart data={dailyData} />
                 <ProjectHourlyChart data={hourlyData} />
