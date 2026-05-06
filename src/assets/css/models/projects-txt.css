@@ -1,14 +1,17 @@
 .ProjectMainContainers {
   width: 100%;
   max-width: 1180px;
-  padding: 0 24px 80px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
 }
 
 .ProjectMainContainers-inner,
 .project-page-inner {
   width: 100%;
-  max-width: none;
+  max-width: 1180px;
   margin: 0 auto;
+    padding: 48px 24px 80px;
+
 }
 
 .projects-toolbar {
