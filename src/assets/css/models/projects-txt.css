@@ -254,6 +254,29 @@
   margin-bottom: 16px;
 }
 
+.project-bubbles-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.project-bubbles-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-bubble-title {
+  fill: rgba(12, 16, 24, 0.92);
+  font-weight: 700;
+  dominant-baseline: middle;
+}
+
+.project-bubble-subtitle {
+  fill: rgba(12, 16, 24, 0.72);
+  font-weight: 500;
+  dominant-baseline: middle;
+}
+
 @media (max-width: 960px) {
   .projects-grid,
   .project-detail-grid {
