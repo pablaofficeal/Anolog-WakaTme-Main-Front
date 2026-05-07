@@ -32,6 +32,7 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
+    gap: 18px;
 }
 
 .navbar-brand {
@@ -48,7 +49,57 @@
 .nav-links-horizontal {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 14px;
+    flex-wrap: wrap;
+}
+
+.navbar.landing-nav .nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 16px;
+    border-radius: 14px;
+    color: var(--fg-color);
+    text-decoration: none;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    border: 1px solid transparent;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.navbar.landing-nav .nav-link:hover,
+.navbar.landing-nav .btn-secondary:hover,
+.navbar.landing-nav .btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-1px);
+}
+
+.navbar.landing-nav .btn {
+    min-height: 46px;
+    padding: 12px 18px;
+    border-radius: 14px;
+}
+
+.navbar.landing-nav .btn-secondary {
+    border-color: var(--form-border);
+}
+
+@media (max-width: 860px) {
+    .navbar.landing-nav {
+        padding: 0 16px;
+    }
+
+    .navbar.landing-nav .navbar-content {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .navbar.landing-nav .nav-links-horizontal {
+        justify-content: center;
+        width: 100%;
+    }
 }
 
 /* ==========================================================================
@@ -108,11 +159,22 @@
     z-index: 1001;
     transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s ease;
     box-shadow: 20px 0 50px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.sidebar.expanded {
+    width: 280px;
 }
 
 /* Схлопнутый вид */
 .sidebar.collapsed {
     width: 84px;
+}
+
+.sidebar.collapsed .nav-link {
+    padding-left: 0;
+    padding-right: 0;
+    justify-content: center;
 }
 
 /* Внутрянка сайдбара */
@@ -142,6 +204,7 @@
     position: relative;
     display: flex;
     align-items: center;
+    justify-content: flex-start;
     gap: 16px;
     padding: 14px 16px;
     border-radius: 14px;
