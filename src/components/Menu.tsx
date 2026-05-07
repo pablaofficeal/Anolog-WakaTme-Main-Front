@@ -7,12 +7,8 @@ function Menu() {
   const location = useLocation();
   const { isAuthenticated, logout } = useAuth();
   
-  // Состояние для открытия/закрытия бокового меню
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true); 
-  // Состояние для мобилки (выезд справа)
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
-  const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
   const toggleMobile = () => setIsMobileOpen(!isMobileOpen);
 
   useEffect(() => {
@@ -41,55 +37,54 @@ function Menu() {
     );
   }
 
-  // --- 2. ВАРИАНТ ДЛЯ АВТОРИЗОВАННЫХ (Sidebar + Mobile) ---
+  // --- 2. ВАРИАНТ ДЛЯ АВТОРИЗОВАННЫХ (Sidebar слева + Mobile справа) ---
   return (
     <>
-      {/* Верхняя тонкая плашка с кнопкой бургера для управления сайдбаром */}
+      {/* Верхняя плашка */}
       <header className="app-header">
-        <button className="sidebar-toggle" onClick={toggleSidebar}>
-          ☰
-        </button>
+        <div></div>
         <div className="header-logo">
-           <span>Dashboard</span>
+           Dashboard
         </div>
-        <button className="mobile-burger" onClick={toggleMobile}>
+        <a href="#" className="mobile-burger" onClick={(event) => { event.preventDefault(); toggleMobile(); }}>
           ☰
-        </button>
+        </a>
       </header>
 
-      {/* Основной Сайдбар */}
-      <nav className={`sidebar ${isSidebarOpen ? 'expanded' : 'collapsed'} ${isMobileOpen ? 'mobile-open' : ''}`}>
+      {/* Сайдбар - ВСЕГДА ВИДИМ НА ДЕСКТОПЕ */}
+      <nav className={`sidebar ${isMobileOpen ? 'mobile-open' : ''}`}>
         <div className="sidebar-top">
           <Link to="/" className="sidebar-brand">
             <img src="/icon-flash.png" alt="logo" width={32} height={32} />
-            {isSidebarOpen && <span>Analog WakaTime</span>}
+            <span>Analog WakaTime</span>
           </Link>
 
           <div className="sidebar-links">
             <Link to="/dashboard" className={`nav-link ${isActive('/dashboard') ? 'active' : ''}`}>
                <span className="icon">📊</span>
-               {isSidebarOpen && <span>Dashboard</span>}
+               <span>Dashboard</span>
             </Link>
             <Link to="/profile" className={`nav-link ${isActive('/profile') ? 'active' : ''}`}>
                <span className="icon">👤</span>
-               {isSidebarOpen && <span>Profile</span>}
+               <span>Profile</span>
             </Link>
             <a href="/blog" className="nav-link">
                <span className="icon">📝</span>
-               {isSidebarOpen && <span>Blog</span>}
+               <span>Blog</span>
             </a>
           </div>
         </div>
 
         <div className="sidebar-bottom">
           <UserInfoMenu />
-          <button className="btn-logout" onClick={() => logout('/login')}>
-            {isSidebarOpen ? 'Logout' : '➞'}
-          </button>
+          <a href="#" className="nav-link logout-link" onClick={(event) => { event.preventDefault(); logout('/login'); }}>
+            <span className="icon">⏻</span>
+            <span>Logout</span>
+          </a>
         </div>
         
-        {/* Кнопка закрытия только для мобилки (выезд справа) */}
-        {isMobileOpen && <button className="mobile-close" onClick={toggleMobile}>✕</button>}
+        {/* Кнопка закрытия только для мобилки */}
+        {isMobileOpen && <a href="#" className="mobile-close" onClick={(event) => { event.preventDefault(); toggleMobile(); }}>✕</a>}
       </nav>
 
       {/* Бэкдроп для мобилки */}
