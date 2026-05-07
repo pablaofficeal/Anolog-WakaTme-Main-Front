@@ -1,12 +1,10 @@
 import { cloneElement, useMemo } from 'react'
 import CalendarHeatmap from 'react-calendar-heatmap'
-import 'react-calendar-heatmap/dist/styles.css'
 import type { ActivityDataItem } from '../../lib/useActivityData'
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const WEEKDAY_LABELS = ['', 'Mon', '', 'Wed', '', 'Fri', '']
-const HEATMAP_COLORS = ['#171d26', '#27405c', '#3d628a', '#5f87b2', '#c4d8eb'] as const
-
+const HEATMAP_COLORS = ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'] as const
 type HeatmapValue = {
   count: number
   date: string
@@ -111,10 +109,8 @@ function ProfileActivityHeatmap({ data, error, isLoading }: Props) {
     <section className="profile-activity-section">
       <div className="profile-activity-heading">
         <div>
-          <p className="profile-activity-eyebrow">Activity last year</p>
           <h2 className="profile-activity-summary">{activeDays} active days</h2>
         </div>
-        <p className="profile-activity-meta">Daily coding overview for the last 12 months</p>
       </div>
 
       {error ? (

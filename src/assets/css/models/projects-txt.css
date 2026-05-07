@@ -288,6 +288,19 @@ padding: 48px 24px 80px;
   padding: 0;
   box-sizing: border-box;
 }
+@media (max-width: 840px) {
+  .project-bubbles-wrap {
+    width: 100%;
+    padding: 0 16px;
+  }
+  .project-bubbles-svg {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    height: 100%;
+    align-items: center;
+  }
+}
 
 .project-bubbles-svg {
   display: flex;
