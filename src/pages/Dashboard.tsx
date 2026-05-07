@@ -99,25 +99,7 @@ function Dashboard() {
 
           {activityErrors ? <p className="form-message form-message-error profile-page-error">{activityErrors}</p> : null}
         </div>
-        <section className={`dashboard-top-layout${showSummaryGrid ? '' : ' is-summary-hidden'}`}>
-          
-          <div className="dashboard-top-aside">
-            <LanguageDonutCard
-              error={langError}
-              isLoading={langLoading}
-              stats={stats}
-              period={langPeriod}
-              onChangePeriod={changeLangPeriod}
-            />
-          </div>
 
-          {showSummaryGrid ? (
-            <div className="dashboard-summary-grid">
-              <TimeCode value={summaryStats.todayTime} />
-              <LineCode totalLines={summaryStats.totalLines} />
-            </div>
-          ) : null}
-        </section>
 
         <section className="dashboard-charts-section">
           <ActivityChartCard
