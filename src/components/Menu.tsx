@@ -6,137 +6,95 @@ import UserInfoMenu from './UserInfoMenu';
 function Menu() {
   const location = useLocation();
   const { isAuthenticated, logout } = useAuth();
+  
+  // Состояние для открытия/закрытия бокового меню
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true); 
+  // Состояние для мобилки (выезд справа)
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
+  const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
   const toggleMobile = () => setIsMobileOpen(!isMobileOpen);
-  const closeMobile = () => setIsMobileOpen(false);
 
   useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      const target = e.target as Node;
-      const nav = document.querySelector('.navbar-nav');
-      const burger = document.querySelector('.burger-btn');
-
-      if (
-        isMobileOpen &&
-        nav &&
-        !nav.contains(target) &&
-        burger &&
-        !burger.contains(target)
-      ) {
-        closeMobile();
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [isMobileOpen]);
-
-  useEffect(() => {
-    closeMobile();
+    setIsMobileOpen(false);
   }, [location.pathname]);
 
   const isActive = (path: string) => location.pathname === path;
 
-  return (
-    <nav className={`navbar ${isMobileOpen ? 'open' : ''}`}>
-      <div className="navbar-content">
-        <Link to="/" className="navbar-brand" onClick={closeMobile}>
-          <img
-            src="/icon-flash.png"
-            alt="logo"
-            width={32}
-            height={32}
-          />
-          <span>Analog WakaTime</span>
-        </Link>
-
-        <button
-          className="burger-btn"
-          onClick={toggleMobile}
-          aria-expanded={isMobileOpen}
-          aria-label="Открыть/закрыть меню"
-        >
-          {isMobileOpen ? '✕' : '☰'}
-        </button>
-      </div>
-
-      <div className={`navbar-nav ${isMobileOpen ? 'open' : ''}`}>
-        <div className="mobile-header">
-          <div className="mobile-logo">
-            <img
-              src="/icon-flash.png"
-              alt="logo"
-              width={40}
-              height={40}
-            />
+  // --- 1. ВАРИАНТ ДЛЯ ГОСТЕЙ (Лендинг, Логин, Регистрация) ---
+  if (!isAuthenticated) {
+    return (
+      <nav className="navbar landing-nav">
+        <div className="navbar-content">
+          <Link to="/" className="navbar-brand">
+            <img src="/icon-flash.png" alt="logo" width={32} height={32} />
             <span>Analog WakaTime</span>
+          </Link>
+          
+          <div className="nav-links-horizontal">
+            <a href="/blog" className="nav-link">Blog</a>
+            <Link to="/login" className="btn btn-secondary">Login</Link>
+            <Link to="/register" className="btn">Register</Link>
           </div>
-          <button className="close-btn" onClick={closeMobile}>
-            ✕
-          </button>
+        </div>
+      </nav>
+    );
+  }
+
+  // --- 2. ВАРИАНТ ДЛЯ АВТОРИЗОВАННЫХ (Sidebar + Mobile) ---
+  return (
+    <>
+      {/* Верхняя тонкая плашка с кнопкой бургера для управления сайдбаром */}
+      <header className="app-header">
+        <button className="sidebar-toggle" onClick={toggleSidebar}>
+          ☰
+        </button>
+        <div className="header-logo">
+           <span>Dashboard</span>
+        </div>
+        <button className="mobile-burger" onClick={toggleMobile}>
+          ☰
+        </button>
+      </header>
+
+      {/* Основной Сайдбар */}
+      <nav className={`sidebar ${isSidebarOpen ? 'expanded' : 'collapsed'} ${isMobileOpen ? 'mobile-open' : ''}`}>
+        <div className="sidebar-top">
+          <Link to="/" className="sidebar-brand">
+            <img src="/icon-flash.png" alt="logo" width={32} height={32} />
+            {isSidebarOpen && <span>Analog WakaTime</span>}
+          </Link>
+
+          <div className="sidebar-links">
+            <Link to="/dashboard" className={`nav-link ${isActive('/dashboard') ? 'active' : ''}`}>
+               <span className="icon">📊</span>
+               {isSidebarOpen && <span>Dashboard</span>}
+            </Link>
+            <Link to="/profile" className={`nav-link ${isActive('/profile') ? 'active' : ''}`}>
+               <span className="icon">👤</span>
+               {isSidebarOpen && <span>Profile</span>}
+            </Link>
+            <a href="/blog" className="nav-link">
+               <span className="icon">📝</span>
+               {isSidebarOpen && <span>Blog</span>}
+            </a>
+          </div>
         </div>
 
-        <Link
-          to="/"
-          className={`nav-link ${isActive('/') ? 'active' : ''}`}
-          onClick={closeMobile}
-        >
-          Home
-        </Link>
+        <div className="sidebar-bottom">
+          <UserInfoMenu />
+          <button className="btn-logout" onClick={() => logout('/login')}>
+            {isSidebarOpen ? 'Logout' : '➞'}
+          </button>
+        </div>
+        
+        {/* Кнопка закрытия только для мобилки (выезд справа) */}
+        {isMobileOpen && <button className="mobile-close" onClick={toggleMobile}>✕</button>}
+      </nav>
 
-        {isAuthenticated ? (
-          <>
-            <a href="/blog" className="nav-link">Blog</a>
-            <Link
-              to="/dashboard"
-              className={`nav-link ${isActive('/dashboard') ? 'active' : ''}`}
-              onClick={closeMobile}
-            >
-              Dashboard
-            </Link>
-
-            <Link
-              to="/profile"
-              className={`nav-link ${isActive('/profile') ? 'active' : ''}`}
-              onClick={closeMobile}
-            >
-              Profile
-            </Link>
-
-            <UserInfoMenu />
-            <button
-              className="btn-logout"
-              onClick={() => {
-                closeMobile();
-                logout('/login');
-              }}
-            >
-              Logout
-            </button>
-          </>
-        ) : (
-          <>
-            <a href="/blog" className="nav-link">Blog</a>
-
-            <Link
-              to="/login"
-              className="btn btn-secondary"
-              onClick={closeMobile}
-            >
-              Login
-            </Link>
-            <Link to="/register" className="btn" onClick={closeMobile}>
-              Register
-            </Link>
-          </>
-        )}
-      </div>
-
-      {isMobileOpen && (
-        <div className="mobile-backdrop" onClick={closeMobile} />
-      )}
-    </nav>
+      {/* Бэкдроп для мобилки */}
+      {isMobileOpen && <div className="mobile-overlay" onClick={toggleMobile} />}
+    </>
   );
 }
 

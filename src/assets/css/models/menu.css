@@ -1,3 +1,93 @@
+/* Основной контейнер навбара теперь просто шапка с бургером */
+.navbar {
+    position: fixed; /* Чтобы всегда был сверху */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    background: rgba(14, 14, 16, 0.96);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--form-border);
+    z-index: 1000;
+}
+
+/* Кнопка бургера теперь видна всегда */
+.burger-btn {
+    display: inline-flex !important; 
+    order: -1; /* Ставим перед логотипом, если нужно */
+}
+
+/* Сама боковая панель (Sidebar) */
+.navbar-nav {
+    position: fixed;
+    top: 0;
+    left: 0; /* Меню выезжает слева */
+    bottom: 0;
+    width: 280px; /* Фиксированная ширина на десктопе */
+    background: #0e0e10;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    gap: 8px;
+    z-index: 1002;
+    border-right: 1px solid var(--form-border);
+    
+    /* Анимация закрытого состояния */
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar-nav.open {
+    transform: translateX(0);
+}
+
+/* Ссылки внутри меню */
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    width: 100%;
+    border-radius: 12px;
+}
+
+/* Секция с кнопками внизу меню (Логин/Рега) */
+.nav-auth-group {
+    margin-top: auto; /* Прижимает кнопки к низу */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Фон-затемнение */
+.mobile-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.navbar.open .mobile-backdrop {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Адаптив для мобилок */
+@media (max-width: 560px) {
+    .navbar-nav {
+        width: 85%; /* На мобилках почти на весь экран */
+    }
+}
+
 .navbar {
     position: sticky;
     top: 0;
