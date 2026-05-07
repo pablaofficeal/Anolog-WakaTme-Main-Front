@@ -1,15 +1,4 @@
-/* ==========================================================================
-   1. ОБЩИЕ ПАРАМЕТРЫ И ФИКСЫ
-   ========================================================================== */
-.navbar, .sidebar {
-    font-family: var(--font-body);
-    -webkit-font-smoothing: antialiased;
-}
-
-/* ==========================================================================
-   2. LANDING NAVBAR (Для тех, кто не залогинен)
-   ========================================================================== */
-.navbar.landing-nav {
+.navbar {
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -21,245 +10,143 @@
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     gap: 32px;
-    background: linear-gradient(180deg, rgba(14, 14, 16, 0.96), rgba(14, 14, 16, 0.9));
+}
+
+.navbar::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 50%;
+    width: 100vw;
+    height: 100%;
+    transform: translateX(-50%);
+    z-index: -1;
+    background:
+        linear-gradient(180deg, rgba(14, 14, 16, 0.96), rgba(14, 14, 16, 0.9));
     border-bottom: 1px solid var(--form-border);
     backdrop-filter: blur(18px);
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
 }
 
-.navbar.landing-nav .navbar-content {
+.navbar-content {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    gap: 18px;
+    justify-self: start;
+    min-width: 0;
 }
 
-.navbar-brand {
+.navbar-brand,
+.mobile-logo {
     display: flex;
     align-items: center;
     gap: 14px;
     color: var(--fg-color);
     text-decoration: none;
     font-weight: 700;
+}
+
+.navbar-brand {
     font-size: 1.08rem;
     letter-spacing: 0.01em;
 }
 
-.nav-links-horizontal {
+.burger-btn,
+.close-btn {
+    border: 0;
+    background: transparent;
+    color: var(--fg-color);
+}
+
+.burger-btn {
+    display: none;
+    width: 46px;
+    height: 46px;
+    margin-left: 12px;
+    padding: 0;
+    border-radius: 14px;
+    font-size: 1.65rem;
+    line-height: 1;
+}
+
+.navbar-nav {
     display: flex;
     align-items: center;
     justify-content: flex-end;
+    justify-self: end;
     gap: 14px;
-    flex-wrap: wrap;
+    min-width: 0;
 }
 
-.navbar.landing-nav .nav-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 16px;
-    border-radius: 14px;
-    color: var(--fg-color);
-    text-decoration: none;
-    font-weight: 700;
-    transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
-    border: 1px solid transparent;
-    background: rgba(255, 255, 255, 0.04);
-}
-
-.navbar.landing-nav .nav-link:hover,
-.navbar.landing-nav .btn-secondary:hover,
-.navbar.landing-nav .btn:hover {
-    background: rgba(255, 255, 255, 0.08);
-    transform: translateY(-1px);
-}
-
-.navbar.landing-nav .btn {
-    min-height: 46px;
-    padding: 12px 18px;
-    border-radius: 14px;
-}
-
-.navbar.landing-nav .btn-secondary {
-    border-color: var(--form-border);
-}
-
-@media (max-width: 860px) {
-    .navbar.landing-nav {
-        padding: 0 16px;
-    }
-
-    .navbar.landing-nav .navbar-content {
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 12px;
-    }
-
-    .navbar.landing-nav .nav-links-horizontal {
-        justify-content: center;
-        width: 100%;
-    }
-}
-
-/* ==========================================================================
-   3. APP SIDEBAR (Для авторизованных - Твой основной движ)
-   ========================================================================== */
-
-/* Верхняя плашка приложения */
-.app-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 70px;
-    background: rgba(14, 14, 16, 0.94);
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid var(--form-border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 24px;
-    z-index: 990;
-}
-
-.header-logo {
-    color: var(--fg-color);
-    font-size: 1.1rem;
-    font-weight: 700;
-}
-
-/* Кнопки управления */
-.sidebar-toggle, .mobile-burger {
-    border: 1px solid var(--form-border);
-    background: var(--form-input-bg);
-    color: var(--fg-color);
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.4rem;
-    transition: all 0.2s ease;
-    padding: 0;
-    font-family: inherit;
-}
-
-.mobile-burger {
+.mobile-header {
     display: none;
 }
 
-.sidebar-toggle:hover, .mobile-burger:hover {
-    background: rgba(255, 255, 255, 0.08);
+.nav-link {
+    padding: 10px 14px;
+    border-radius: 12px;
+    color: rgba(225, 225, 230, 0.78);
+    text-decoration: none;
+    font-family: "Raleway", sans-serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--fg-color);
+    background: rgba(77, 158, 247, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(77, 158, 247, 0.16);
+}
+
+.btn,
+.btn-logout {
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-family: "Raleway", sans-serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.btn:hover,
+.btn-logout:hover {
     transform: translateY(-1px);
 }
 
-/* ОСНОВНОЙ САЙДБАР - ВСЕГДА ВИДИМ НА ДЕСКТОПЕ */
-.sidebar {
-    position: fixed;
-    top: 70px;
-    left: 0;
-    bottom: 0;
-    width: 280px;
-    height: calc(100vh - 70px);
-    background: linear-gradient(180deg, #0e0e10 0%, #0b0b0d 100%);
-    border-right: 1px solid var(--form-border);
-    display: flex;
-    flex-direction: column;
-    z-index: 1001;
-    box-shadow: 20px 0 50px rgba(0, 0, 0, 0.3);
-    overflow: hidden;
-    transform: translateX(0);
-}
-
-.sidebar.collapsed {
-    width: 280px;
-}
-
-.sidebar-top {
-    flex: 1;
-    padding: 32px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    overflow-y: auto;
-    overflow-x: hidden;
-}
-
-.sidebar-brand {
-    padding-left: 6px;
-    min-height: 40px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+.btn {
     color: var(--fg-color);
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--form-border);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
 }
 
-.sidebar-brand img {
-    width: 32px;
-    height: 32px;
-}
-
-.sidebar-links {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.sidebar .nav-link {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 16px;
-    padding: 14px 18px;
-    color: rgba(255, 255, 255, 0.88);
-    text-decoration: none;
-    font-family: var(--font-body);
-    font-size: 0.95rem;
-    font-weight: 600;
-    transition: color 0.2s ease, background 0.2s ease;
-    border-radius: 12px;
-    border: none;
-    white-space: nowrap;
-}
-
-.sidebar .nav-link:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.06);
-}
-
-.sidebar .nav-link.active {
-    color: #ffffff;
-    background: rgba(77, 158, 247, 0.05);
-}
-
-.sidebar .nav-link.active::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 12px;
-    bottom: 12px;
-    width: 4px;
-    border-radius: 999px;
-    background: var(--accent-color);
-}
-
-.sidebar .icon {
-    font-size: 1.4rem;
-    min-width: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.btn-secondary {
+    color: var(--fg-color);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--form-border);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
 }
 
 .user-menu {
-    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: 8px;
+    padding-left: 8px;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .user-info {
@@ -270,192 +157,194 @@
 
 .user-avatar,
 .user-avatar-placeholder {
-    width: 46px;
-    height: 46px;
-    border-radius: 16px;
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.06);
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    border: 1px solid rgba(77, 158, 247, 0.18);
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+}
+
+.user-avatar {
+    object-fit: cover;
+}
+
+.user-name {
+    color: var(--fg-color);
+    font-family: "Raleway", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.btn-logout {
     border: 1px solid rgba(255, 255, 255, 0.08);
-    overflow: hidden;
+    color: var(--fg-color);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.mobile-backdrop {
+    display: none;
+}
+
+@media (max-width: 860px) {
+    .navbar {
+        width: 100%;
+        min-height: 74px;
+        padding: 0 16px;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .navbar::before {
+        inset: 0;
+        width: 100%;
+        transform: none;
+    }
+
+    .navbar-content {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .navbar-brand {
+        min-width: 0;
+        font-size: 0.98rem;
+    }
+
+    .navbar-brand span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .burger-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .navbar-nav {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1002;
+        width: min(360px, 88vw);
+        padding: 24px 16px;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 12px;
+        background:
+            linear-gradient(180deg, rgba(12, 15, 20, 0.98), rgba(19, 20, 28, 0.98));
+        border-left: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: -24px 0 48px rgba(0, 0, 0, 0.35);
+        overflow-y: auto;
+        transform: translateX(100%);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+            transform 0.28s ease,
+            opacity 0.28s ease,
+            visibility 0.28s ease;
+    }
+
+    .navbar-nav.open {
+        transform: translateX(0);
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .mobile-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 20px;
+        margin-bottom: 6px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mobile-logo {
+        font-size: 1rem;
+    }
+
+    .close-btn {
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        border-radius: 12px;
+        font-size: 1.3rem;
+        line-height: 1;
+        background: rgba(255, 255, 255, 0.06);
+    }
+
+    .navbar-nav .nav-link {
+        padding: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.03);
+        text-align: center;
+    }
+
+    .navbar-nav .btn,
+    .navbar-nav .btn-logout {
+        width: 100%;
+    }
+
+    .user-menu {
+        margin: 8px 0 0;
+        padding: 20px;
+        flex-direction: column;
+        align-items: stretch;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+    }
+
+    .mobile-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 1001;
+        display: block;
+        background: rgba(3, 6, 12, 0.68);
+        backdrop-filter: blur(6px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.28s ease;
+    }
+
+    .navbar.open .mobile-backdrop {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+@media (max-width: 560px) {
+
+    .navbar-brand img,
+    .mobile-logo img {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+    }
+
+    .navbar-nav {
+        width: 100%;
+        padding: 20px 16px 24px;
+        border-left: 0;
+    }
 }
 
 .user-avatar img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
-}
-
-.user-avatar-placeholder {
-    color: var(--fg-color);
-    font-weight: 700;
-}
-
-.user-name {
-    color: rgba(255, 255, 255, 0.92);
-    font-size: 0.95rem;
-    font-weight: 600;
-    line-height: 1.2;
-    flex: 1;
-}
-
-.sidebar .logout-link {
-    width: 100%;
-}
-
-.sidebar .logout-link .icon {
-    min-width: 24px;
-    justify-content: center;
-}
-
-.sidebar-bottom {
-    padding: 24px 18px;
-    border-top: 1px solid var(--form-border);
-    background: rgba(14, 14, 16, 0.55);
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-/* КОНТЕНТНАЯ ОБЛАСТЬ */
-.layout {
-    width: 100%;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-.page,
-.dashboard-page {
-    margin-left: 280px;
-    margin-top: 70px;
-    flex: 1 0 auto;
-    width: calc(100% - 280px);
-}
-
-.page {
-    width: 100%;
-    flex: 1 0 auto;
-}
-
-.dashboard-page {
-    width: 100%;
-    flex: 1 0 auto;
-    max-width: 100%;
-}
-
-.profile-page {
-    margin-left: 280px;
-    margin-top: 70px;
-    width: calc(100% - 280px);
-}
-
-@media (max-width: 860px) {
-    .sidebar-toggle { display: none; }
-    .mobile-burger { display: inline-flex; }
-
-    .sidebar {
-        position: fixed;
-        top: 0;
-        left: auto;
-        right: 0;
-        bottom: 0;
-        width: min(340px, 85vw);
-        height: 100vh;
-        transform: translateX(100%);
-        box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
-        z-index: 1100;
-    }
-
-    .sidebar.mobile-open {
-        transform: translateX(0);
-    }
-
-    .sidebar-top {
-        padding-top: 70px;
-    }
-
-    .page,
-    .dashboard-page,
-    .profile-page {
-        margin-left: 0;
-        margin-top: 70px;
-        width: 100%;
-    }
-
-    .app-header {
-        left: 0;
-        width: 100%;
-    }
-
-    .mobile-close {
-        position: absolute;
-        top: 20px;
-        left: 20px;
-        width: 42px;
-        height: 42px;
-        border-radius: 12px;
-        background: var(--form-input-bg);
-        border: 1px solid var(--form-border);
-        color: var(--fg-color);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        z-index: 1120;
-        padding: 0;
-        font-size: 1.4rem;
-        font-family: inherit;
-    }
-
-    .mobile-overlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(3, 6, 12, 0.72);
-        backdrop-filter: blur(8px);
-        z-index: 1050;
-        opacity: 1;
-    }
-}
-
-@keyframes fadeIn {
-    to { opacity: 1; }
-}
-
-/* ==========================================================================
-   5. ВАШИ КНОПКИ LOGIN/REGISTER (Без изменений)
-   ========================================================================== */
-.btn {
-    min-height: 48px;
-    padding: 12px 22px;
-    border-radius: 14px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    font-family: var(--font-body);
-    font-size: 0.98rem;
-    font-weight: 700;
-    transition: all 0.2s ease;
-}
-
-.btn-secondary {
-    color: var(--fg-color);
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--form-border);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
-}
-
-.btn:not(.btn-secondary) {
-    background: var(--accent-color);
-    color: #fff;
-    box-shadow: 0 4px 15px var(--accent-shadow);
-}
-
-.btn:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.1);
+    margin: auto;
 }

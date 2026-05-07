@@ -90,7 +90,17 @@ function Dashboard() {
     <>
       <Menu />
       <main className="dashboard-page">
+                <div className="profile-content">
+          <ProfileActivityHeatmap
+            data={activityDatas}
+            error={activityErrors}
+            isLoading={isActivityLoading}
+          />
+
+          {activityErrors ? <p className="form-message form-message-error profile-page-error">{activityErrors}</p> : null}
+        </div>
         <section className={`dashboard-top-layout${showSummaryGrid ? '' : ' is-summary-hidden'}`}>
+          
           <div className="dashboard-top-aside">
             <LanguageDonutCard
               error={langError}
@@ -108,15 +118,6 @@ function Dashboard() {
             </div>
           ) : null}
         </section>
-        <div className="profile-content">
-          <ProfileActivityHeatmap
-            data={activityDatas}
-            error={activityErrors}
-            isLoading={isActivityLoading}
-          />
-
-          {activityErrors ? <p className="form-message form-message-error profile-page-error">{activityErrors}</p> : null}
-        </div>
 
         <section className="dashboard-charts-section">
           <ActivityChartCard

@@ -160,13 +160,11 @@ function ProfileActivityHeatmap({ data, error, isLoading }: Props) {
           </div>
 
           <div className="profile-heatmap-legend">
-            <span>Less</span>
             <span className="profile-heatmap-swatch is-level-0" />
             <span className="profile-heatmap-swatch is-level-1" />
             <span className="profile-heatmap-swatch is-level-2" />
             <span className="profile-heatmap-swatch is-level-3" />
             <span className="profile-heatmap-swatch is-level-4" />
-            <span>More</span>
           </div>
         </div>
       )}
