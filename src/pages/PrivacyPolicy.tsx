@@ -15,7 +15,7 @@ const PrivacyPolicy: React.FC = () => {
 
         <section className="privacy-section">
           <p>
-            This Privacy Policy explains how <strong>AnalogWakaTime</strong> collects, uses, and protects your information.
+            This Privacy Policy explains how <strong>Analog Code Monitor</strong> collects, uses, and protects your information.
             As a tool built by developers for developers, we prioritize transparency and data security in compliance with the GDPR.
           </p>
         </section>
@@ -48,7 +48,7 @@ const PrivacyPolicy: React.FC = () => {
           <h2>2. Storage and Infrastructure</h2>
           <div className="privacy-highlight">
             <strong>Centralized Management:</strong> All data is stored and processed on our private infrastructure.
-            AnalogWakaTime does not use a self-hosted or decentralized data model.
+            Analog Code Monitor does not use a self-hosted or decentralized data model.
           </div>
           <p>
             Our servers are located in <strong>Sweden</strong>, complying with the General Data Protection Regulation (GDPR) and the Swedish Data Protection Act (Dataskyddslagen).
@@ -89,8 +89,8 @@ const PrivacyPolicy: React.FC = () => {
           <h2>5. Contact Support</h2>
           <p>For privacy inquiries or to exercise your data rights, please contact us at:</p>
           <p style={{ marginTop: '10px' }}>
-            <a href="mailto:support@analogwakatime.com" className="privacy-email">
-              support@analogwakatime.com
+            <a href="mailto:support@analogcode-monitor.com" className="privacy-email">
+              support@analogcode-monitor.com
             </a>
           </p>
         </section>

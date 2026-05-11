@@ -12,7 +12,7 @@ const TermsOfService: React.FC = () => {
 
         <section className="privacy-section">
           <p>
-            Welcome to <strong>AnalogWakaTime</strong>. By accessing or using our service, you agree to be bound by these Terms. 
+            Welcome to <strong>Analog Code Monitor</strong>. By accessing or using our service, you agree to be bound by these Terms. 
             If you do not agree to these terms, please do not use the service.
           </p>
         </section>
@@ -20,7 +20,7 @@ const TermsOfService: React.FC = () => {
         <section className="privacy-section">
           <h2>1. Service "AS IS" & Liability</h2>
           <p>
-            AnalogWakaTime is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis. 
+            Analog Code Monitor is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis. 
             We strive for accuracy, but we do not guarantee that the service will be uninterrupted, error-free, or completely accurate.
           </p>
           <p style={{ marginTop: '10px' }}>
@@ -71,8 +71,8 @@ const TermsOfService: React.FC = () => {
           <h2>6. Contact</h2>
           <p>Questions about these terms? Reach out to us:</p>
           <p style={{ marginTop: '10px' }}>
-            <a href="mailto:support@analogwakatime.com" className="privacy-email">
-              support@analogwakatime.com
+            <a href="mailto:support@analogcode-monitor.com" className="privacy-email">
+              support@analogcode-monitor.com
             </a>
           </p>
         </section>

@@ -48,7 +48,7 @@ function Menu() {
             width={32}
             height={32}
           />
-          <span>Analog WakaTime</span>
+          <span>Analog Code Monitor</span>
         </Link>
 
         <button
@@ -70,7 +70,7 @@ function Menu() {
               width={40}
               height={40}
             />
-            <span>Analog WakaTime</span>
+            <span>Analog Code Monitor</span>
           </div>
           <button className="close-btn" onClick={closeMobile}>
             ✕

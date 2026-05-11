@@ -8,7 +8,7 @@ const ALLOWED_HOSTS = ['analogwakatime.com']
 
 const getBaseSeed = () => {
   const buildTime = new Date().toISOString().split('T')[0]
-  return `analog-v4-waka-time-front:${buildTime}:${Math.random().toString(36).slice(2, 8)}`
+  return `analog-v4-code-monitor-monitor-front:${buildTime}:${Math.random().toString(36).slice(2, 8)}`
 }
 
 const generateDynamicSeed = () => {
@@ -73,18 +73,18 @@ export default defineConfig(({ mode }) => {
     build: {
       sourcemap: false,
       outDir: 'dist',
-      assetsDir: 'analogwakatime/static/assets',
+      assetsDir: 'analogcode-monitor/static/assets',
       rollupOptions: {
         output: {
           entryFileNames: (chunkInfo) => {
             const baseName = chunkInfo.name || 'entry'
             const hashedName = obfuscationEnabled ? createHashedFileName(baseName, dynamicFileSeed) : baseName
-            return `analogwakatime/static/js/${hashedName}.js`
+            return `analogcode-monitor/static/js/${hashedName}.js`
           },
           chunkFileNames: (chunkInfo) => {
             const baseName = chunkInfo.name || 'chunk'
             const hashedName = obfuscationEnabled ? createHashedFileName(baseName, dynamicFileSeed) : baseName
-            return `analogwakatime/static/js/${hashedName}.js`
+            return `analogcode-monitor/static/js/${hashedName}.js`
           },
           assetFileNames: (assetInfo) => {
             const assetName =
@@ -101,17 +101,17 @@ export default defineConfig(({ mode }) => {
             const hashedName = obfuscationEnabled ? createHashedFileName(baseName, dynamicFileSeed) : baseName
             
             if (['css'].includes(ext)) {
-              return `analogwakatime/static/css/${hashedName}.${ext}`
+              return `analogcode-monitor/static/css/${hashedName}.${ext}`
             } else if (['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'ico'].includes(ext)) {
-              return `analogwakatime/static/media/${hashedName}.${ext}`
+              return `analogcode-monitor/static/media/${hashedName}.${ext}`
             } else if (['woff', 'woff2', 'ttf', 'otf', 'eot'].includes(ext)) {
-              return `analogwakatime/static/fonts/${hashedName}.${ext}`
+              return `analogcode-monitor/static/fonts/${hashedName}.${ext}`
             } else if (['json', 'xml'].includes(ext)) {
-              return `analogwakatime/static/data/${hashedName}.${ext}`
+              return `analogcode-monitor/static/data/${hashedName}.${ext}`
             } else if (['html'].includes(ext)) {
               return `${assetName}`
             }
-            return `analogwakatime/static/${hashedName}.${ext}`
+            return `analogcode-monitor/static/${hashedName}.${ext}`
           },
         },
       },

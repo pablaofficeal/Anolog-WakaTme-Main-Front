@@ -8,12 +8,12 @@ const FAQ: React.FC = () => {
       <Menu />
       <div className="privacy-container">
         <h1 className="privacy-header">System Info / FAQ</h1>
-        <p className="privacy-date">Everything you need to know about AnalogWakaTime. Initializing...</p>
+        <p className="privacy-date">Everything you need to know about Analog Code Monitor. Initializing...</p>
 
         <div className="faq-list">
           
           <div className="faq-item">
-            <p className="faq-question">What is AnalogWakaTime?</p>
+            <p className="faq-question">What is Analog Code Monitor?</p>
             <p className="faq-answer">
               A high-performance developer activity tracking platform. We analyze your heartbeat from the IDE 
               to build precise productivity metrics.
@@ -40,8 +40,8 @@ const FAQ: React.FC = () => {
             <p className="faq-question">How to manage my account?</p>
             <p className="faq-answer">
               Full control via dashboard. For total data purge, ping us at: 
-              <a href="mailto:support@analogwakatime.com" className="privacy-email" style={{marginLeft: '8px'}}>
-                support@analogwakatime.com
+              <a href="mailto:support@analogcode-monitor.com" className="privacy-email" style={{marginLeft: '8px'}}>
+                support@analogcode-monitor.com
               </a>
             </p>
           </div>

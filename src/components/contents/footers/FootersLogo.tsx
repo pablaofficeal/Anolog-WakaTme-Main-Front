@@ -1,6 +1,6 @@
 function FootersLogo() {
     return (
-        <span className="site-footer__logo">Analog WakaTime</span>
+        <span className="site-footer__logo">Analog Code Monitor</span>
 
     );
 }

@@ -96,7 +96,7 @@ const createObfuscatedFileName = (fileName: string, seed: string): string => {
   const fullFileName = ext ? `${obfuscatedName}.${ext}` : obfuscatedName
   
   // Возвращаем путь с типом файла
-  return `analogwakatime/static/${dir}/${fullFileName}`
+  return `analogcode-monitor/static/${dir}/${fullFileName}`
 }
 
 export const createFileNameObfuscatorPlugin = (options: { seed: string }) => {

@@ -1,7 +1,7 @@
 function MainText() {
     return (
         <div>
-            <h1>Analog-WakaTime</h1>
+            <h1>Analog-CodeMonitor</h1>
         </div>
     );
 }
