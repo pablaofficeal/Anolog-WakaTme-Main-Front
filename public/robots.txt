@@ -1,6 +1,9 @@
 User-agent: *
 Allow: /
 
+User-agent: Mediapartners-Google
+Disallow: /
+
 User-agent: GPTBot
 Disallow: /
 
