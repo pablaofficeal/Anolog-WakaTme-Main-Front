@@ -1,10 +1,10 @@
-import androidstudio from '../../assets/icon/lllll/android-studio.png'
-import intellij from '../../assets/icon/lllll/intellij.png'
-import jetbrains from '../../assets/icon/lllll/jetbrains.png'
-import vsCode from '../../assets/icon/lllll/vs-code.png'
-import pycharm from '../../assets/icon/lllll/pycharm.png'
-import phpstorm from '../../assets/icon/lllll/php-storm.png'
-import clion from '../../assets/icon/lllll/Clion.png'
+import androidstudio from '../../assets/icon/lllll/android-studio.webp'
+import intellij from '../../assets/icon/lllll/intellij.webp'
+import jetbrains from '../../assets/icon/lllll/jetbrains.webp'
+import vsCode from '../../assets/icon/lllll/vs-code.webp'
+import pycharm from '../../assets/icon/lllll/pycharm.webp'
+import phpstorm from '../../assets/icon/lllll/php-storm.webp'
+import clion from '../../assets/icon/lllll/Clion.webp'
 
 
 
