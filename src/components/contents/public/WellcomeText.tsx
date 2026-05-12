@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
-const text = "Analog Code Monitor";
+const fullText = "Analog Code Monitor";
 
 function WellcomeText() {
-const [typed, setTyped] = useState("");
+  const [typed, setTyped] = useState("");
   const [showRest, setShowRest] = useState(false);
 
   useEffect(() => {
@@ -24,7 +24,13 @@ const [typed, setTyped] = useState("");
   }, []);
 
   return (
-    <div style={{ fontSize: "35px", fontWeight: "bold", color: "var(--fg-color)", textAlign: "center" }}>
+    <div style={{ 
+      fontSize: "35px", 
+      fontWeight: "bold", 
+      color: "var(--fg-color)", 
+      textAlign: "center",
+      lineHeight: 1.4
+    }}>
       <span>{typed}</span>
 
       {showRest && (
@@ -32,25 +38,22 @@ const [typed, setTyped] = useState("");
           <motion.span
             initial={{ opacity: 0, y: -20, filter: "blur(8px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{
-              duration: 0.8,
-              ease: "easeOut",
-            }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
             style={{ marginLeft: 8 }}
           >
             to
           </motion.span>
 
-          <span style={{ marginLeft: 8, display: "inline-flex" }}>
-            {text.split("").map((char, i) => (
+          <span style={{ marginLeft: 8, display: "inline-flex", whiteSpace: "pre" }}>
+            {fullText.split("").map((char, i) => (
               <motion.span
                 key={i}
                 initial={{
                   opacity: 0,
-                  x: Math.random() * 200 - 100,
-                  y: Math.random() * 200 - 100,
-                  scale: 0.8,
-                  filter: "blur(10px)",
+                  x: Math.random() * 80 - 40,     // уменьшил разброс
+                  y: Math.random() * 60 - 30,
+                  scale: 0.6,
+                  filter: "blur(6px)",
                 }}
                 animate={{
                   opacity: 1,
@@ -60,8 +63,8 @@ const [typed, setTyped] = useState("");
                   filter: "blur(0px)",
                 }}
                 transition={{
-                  delay: 0.4 + i * 0.08,
-                  duration: 0.9,
+                  delay: 0.35 + i * 0.035,       // чуть быстрее и ровнее
+                  duration: 0.6,
                   ease: "easeOut",
                 }}
               >
@@ -74,4 +77,5 @@ const [typed, setTyped] = useState("");
     </div>
   );
 }
-export default WellcomeText
+
+export default WellcomeText;
