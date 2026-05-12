@@ -24,12 +24,16 @@ function WellcomeText() {
   }, []);
 
   return (
-    <div style={{ 
-      fontSize: "35px", 
-      fontWeight: "bold", 
-      color: "var(--fg-color)", 
-      textAlign: "center",
-      lineHeight: 1.4
+    <div style={{
+      marginLeft: 8,
+      display: "inline-flex",
+      whiteSpace: "pre",
+      flexWrap: "wrap",           // разрешаем перенос
+      justifyContent: "center",    // центрируем
+      color: "var(--login-text-input-color)",
+      fontSize: 24,
+      fontWeight: 600,
+      fontFamily: "Inter, sans-serif",
     }}>
       <span>{typed}</span>
 
