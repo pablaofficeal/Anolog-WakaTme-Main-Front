@@ -46,3 +46,17 @@ h2 {
     "YPN1" 0,
     "YPN2" 0;
 }
+
+
+.main-wallcome-text {
+  font-size: 35px;
+  font-weight: bold;
+  color: var(--fg-color);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .main-wallcome-text {
+    font-size: 28px;
+  }
+}

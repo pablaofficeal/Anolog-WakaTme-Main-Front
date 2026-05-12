@@ -24,17 +24,7 @@ function WellcomeText() {
   }, []);
 
   return (
-    <div style={{
-      marginLeft: 8,
-      display: "inline-flex",
-      whiteSpace: "pre",
-      flexWrap: "wrap",           // разрешаем перенос
-      justifyContent: "center",    // центрируем
-      color: "var(--login-text-input-color)",
-      fontSize: 24,
-      fontWeight: 600,
-      fontFamily: "Inter, sans-serif",
-    }}>
+    <div className="main-wallcome-text">
       <span>{typed}</span>
 
       {showRest && (
