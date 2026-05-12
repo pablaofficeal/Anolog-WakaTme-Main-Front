@@ -17,13 +17,13 @@ function StatisticsSection() {
                 </div>
             </div>
             <div className="Ide-Images">
-                <img className='ide-images' src={androidstudio} alt="android studio" />
-                <img className='ide-images' src={intellij} alt="intellij" />
-                <img className='ide-images' src={jetbrains} alt="jetbrains" />
-                <img className='ide-images' src={pycharm} alt="pycharm" />
-                <img className='ide-images' src={phpstorm} alt="phpstorm" />
-                <img className='ide-images' src={clion} alt="clion" />
-                <img className='ide-images' src={vsCode} alt="vs code" />
+                <img className='ide-images' src={androidstudio} alt="android studio" loading="eager" />
+                <img className='ide-images' src={intellij} alt="intellij" loading="eager" />
+                <img className='ide-images' src={jetbrains} alt="jetbrains" loading="eager" />
+                <img className='ide-images' src={pycharm} alt="pycharm" loading="eager" />
+                <img className='ide-images' src={phpstorm} alt="phpstorm" loading="eager" />
+                <img className='ide-images' src={clion} alt="clion" loading="eager" />
+                <img className='ide-images' src={vsCode} alt="vs code" loading="eager" />
             </div>
         </section>
     );

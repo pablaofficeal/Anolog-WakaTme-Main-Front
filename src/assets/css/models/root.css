@@ -76,6 +76,7 @@
     --font-tag: "Space Mono", monospace;
     --blog-post-content-border-color: rgb(255, 255, 255);
     --blog-comment-content-color: #fff;
+    --login-text-input-color: #fff;
 }
 
 html {

@@ -36,10 +36,9 @@
 .form-item-email label,
 .form-item-password label,
 .form-item-confirm-password label {
-    color: var(--fg-color);
+    color: var(--login-text-input-color);
     font-family: "Segoe UI", sans-serif;
     font-size: 13px;
-    opacity: 0.6;
     letter-spacing: 0.4px;
 }
 
@@ -51,7 +50,7 @@
     border: 1px solid var(--form-border);
     border-radius: 10px;
     padding: 11px 14px;
-    color: var(--fg-color);
+    color: var(--login-text-input-color);
     font-family: "Segoe UI", sans-serif;
     font-size: 14px;
     outline: none;
@@ -71,7 +70,7 @@
 .form-item-email input::placeholder,
 .form-item-password input::placeholder,
 .form-item-confirm-password input::placeholder {
-    color: var(--form-placeholder);
+    color: var(--login-text-placeholder)!important;
 }
 
 .form-container form button[type="submit"] {
