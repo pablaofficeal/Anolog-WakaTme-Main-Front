@@ -2,33 +2,33 @@ function FeaturesSection() {
     const features = [
         {
             id: 1,
-            title: "Real-Time Activity Tracking",
-            description: "Automatic detection and logging of your development activities across all IDEs without any configuration required."
+            title: "Seamless Activity Tracking",
+            description: "Zero-config background logging for your entire workflow. Focus on your code while we capture every milestone automatically."
         },
         {
             id: 2,
-            title: "Advanced Analytics Dashboard",
-            description: "Detailed reports on your programming languages, coding time, and project distribution with interactive visualizations."
+            title: "Deep Code Analytics",
+            description: "Visualize your productivity trends, language distribution, and project timelines with high-fidelity interactive dashboards."
         },
         {
             id: 3,
-            title: "Team Collaboration",
-            description: "Share analytics with your team, track collective progress, and identify opportunities for workflow optimization."
+            title: "Team Workflow Sync",
+            description: "Align your team with shared performance metrics. Identify bottlenecks and optimize collective delivery cycles in real-time."
         },
         {
             id: 4,
-            title: "VS Code Integration",
-            description: "Seamless integration with Visual Studio Code with automatic activity detection and real-time tracking."
+            title: "Multi-IDE Support",
+            description: "Full native integration for VS Code, JetBrains, Cursor, and Antigravity. Experience lightning-fast sync across your entire setup."
         },
         {
             id: 5,
-            title: "Security & Privacy",
-            description: "Data encryption, GDPR compliance, and protection of your statistical data confidentiality."
+            title: "Privacy by Design",
+            description: "Enterprise-grade encryption and full GDPR compliance. Your data is strictly confidential and protected by industry-leading protocols."
         },
         {
             id: 6,
-            title: "API & Integrations",
-            description: "REST API and webhooks for programmatic access to your data and integration with other tools."
+            title: "Developer-First API",
+            description: "Build custom workflows with robust REST APIs and webhooks. Seamlessly push your data to any third-party tool or internal dashboard."
         }
     ];
 
