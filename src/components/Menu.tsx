@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../lib/useAuth';
 import UserInfoMenu from './UserInfoMenu';
+import logo from '../assets/icon/lllll/icon-flash.webp';
 
 function Menu() {
   const location = useLocation();
@@ -43,10 +44,8 @@ function Menu() {
       <div className="navbar-content">
         <Link to="/" className="navbar-brand" onClick={closeMobile}>
           <img
-            src="/icon-flash.png"
+            src={logo}
             alt="logo"
-            width={32}
-            height={32}
           />
           <span>Analog Code Monitor</span>
         </Link>
@@ -65,10 +64,8 @@ function Menu() {
         <div className="mobile-header">
           <div className="mobile-logo">
             <img
-              src="/icon-flash.png"
+              src={logo}
               alt="logo"
-              width={40}
-              height={40}
             />
             <span>Analog Code Monitor</span>
           </div>
