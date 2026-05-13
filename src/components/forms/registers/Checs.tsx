@@ -19,7 +19,7 @@ const Checkbox = ({ checked, disabled = false, onChange }: CheckboxProps) => {
             <path d="M20 6L9 17L4 12" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
-        <span className="label">I agree to the <a href="/privacy-policy">Privacy Policy</a> or <a href="/terms-of-service">Terms of Service</a></span>
+        <span className="label">I agree to the <a className="login-policy-color" href="/privacy-policy">Privacy Policy</a> or <a className="login-policy-color" href="/terms-of-service">Terms of Service</a></span>
       </label>
   );
 }

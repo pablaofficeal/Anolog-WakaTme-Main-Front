@@ -106,6 +106,14 @@
     transition: all 0.3s;
 }
 
+.login-policy-color {
+    color: var(--login-text-input-color);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    cursor: pointer;
+    font-weight: bold;
+}
+
 .checkbox-wrapper:hover .label {
     opacity: 1;
     transform: translateX(5px);
