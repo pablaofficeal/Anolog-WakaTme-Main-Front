@@ -6,20 +6,17 @@ type CheckboxProps = {
 
 const Checkbox = ({ checked, disabled = false, onChange }: CheckboxProps) => {
   return (
-      <label className="checkbox-wrapper">
+     <label className="checkbox-btn">
+        <label htmlFor="checkbox" />
         <input
+          id="checkbox"
           type="checkbox"
           checked={checked}
           disabled={disabled}
-          onChange={(event) => onChange(event.target.checked)}
-          required
+          onChange={(e) => onChange(e.target.checked)}
         />
-        <div className="checkmark">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            <path d="M20 6L9 17L4 12" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </div>
-        <span className="label">I agree to the <a className="login-policy-color" href="/privacy-policy">Privacy Policy</a> or <a className="login-policy-color" href="/terms-of-service">Terms of Service</a></span>
+        <span className="checkmark" />
+        <span className="label-span-checkbox">I agree to the <a className="login-policy-color" href="/privacy-policy">Privacy Policy</a> or <a className="login-policy-color" href="/terms-of-service">Terms of Service</a></span>
       </label>
   );
 }
