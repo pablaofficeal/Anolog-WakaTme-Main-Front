@@ -3,12 +3,10 @@ import Footer from '../components/Footer'
 import Menu from '../components/Menu'
 import ConfirmPasswordResetForm from '../components/forms/reset-password/ConfirmPasswordResetForm'
 import RequestPasswordResetForm from '../components/forms/reset-password/RequestPasswordResetForm'
-import { useExternalTracker } from '../lib/useExternalTracker'
 import '../lib/logo'
 import { usePasswordReset } from '../lib/usePasswordReset'
 
 function ResetPassword() {
-  useExternalTracker()
   const location = useLocation()
   const token = new URLSearchParams(location.search).get('token')?.trim() || ''
   const isConfirmMode = token.length > 0
