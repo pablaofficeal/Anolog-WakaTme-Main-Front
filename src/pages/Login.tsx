@@ -8,13 +8,11 @@ import Buttons from '../components/forms/logins/Buttons'
 import OAuthDrawer from '../components/forms/oauth/OAuthDrawer'
 import { getAuthErrorMessage } from '../lib/getAuthErrorMessage'
 import { type OAuthProvider, useAuth } from '../lib/useAuth'
-import { useExternalTracker } from '../lib/useExternalTracker'
 import '../lib/logo'
 import Footer from '../components/Footer'
 
 
 function Login() {
-    useExternalTracker()
     const navigate = useNavigate()
     const location = useLocation()
     const { initOAuth, isAuthenticated, login } = useAuth()

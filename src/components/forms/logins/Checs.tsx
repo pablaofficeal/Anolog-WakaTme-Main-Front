@@ -15,6 +15,7 @@ const Checkbox = ({ checked, disabled = false, onChange }: CheckboxProps) => {
           disabled={disabled}
           onChange={(e) => onChange(e.target.checked)}
         />
+        <span className="checkmark" />
         <span className="label-span-checkbox">I agree to the <a className="login-policy-color" href="/privacy-policy">Privacy Policy</a> or <a className="login-policy-color" href="/terms-of-service">Terms of Service</a></span>
       </label>
   );

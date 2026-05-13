@@ -10,12 +10,10 @@ import Buttons from '../components/forms/registers/Buttons'
 import OAuthDrawer from '../components/forms/oauth/OAuthDrawer'
 import { getAuthErrorMessage } from '../lib/getAuthErrorMessage'
 import { type OAuthProvider, useAuth } from '../lib/useAuth'
-import { useExternalTracker } from '../lib/useExternalTracker'
 import '../lib/logo'
 import Footer from '../components/Footer'
 
 function Registers() {
-    useExternalTracker()
     const navigate = useNavigate()
     const location = useLocation()
     const { initOAuth, isAuthenticated, register } = useAuth()
