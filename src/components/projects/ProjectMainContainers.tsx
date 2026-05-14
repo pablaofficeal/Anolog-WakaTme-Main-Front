@@ -11,7 +11,7 @@ function ProjectMainContainers() {
     isLoading,
     projects,
     selectedPeriod,
-  } = useProjectStatsData(true, 'week')
+  } = useProjectStatsData(true, 'day')
   const [search, setSearch] = useState('')
 
   const normalizedSearch = search.trim().toLowerCase()
