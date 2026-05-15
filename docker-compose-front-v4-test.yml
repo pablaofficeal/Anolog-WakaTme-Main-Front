@@ -12,18 +12,6 @@ services:
         aliases:
           - frontend-v4-test
 
-  download-pages:
-    build:
-      context: ./downloads
-      dockerfile: Dockerfile
-    ports:
-      - "4090:3000"
-    restart: unless-stopped
-    networks:
-      analog-waka-time-mikroservice:
-        aliases:
-          - download-pages-v4-test
-
 networks:
   analog-waka-time-mikroservice:
     external: true
