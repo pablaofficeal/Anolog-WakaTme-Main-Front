@@ -21,7 +21,6 @@ const PersonalsSettings = lazy(() => import('./pages/PersonalsSettings'))
 const Blog = lazy(() => import('./pages/Blog'))
 const BlogPost = lazy(() => import('./pages/BlogPost'))
 const Projects = lazy(() => import('./pages/Projects'))
-const DownloadPlugMyIDE = lazy(() => import('./pages/DownloadPlugMyIDE'))
 
 
 
@@ -65,7 +64,6 @@ function Router() {
                     <Route path="/faq" element={<Faq />} />
                     <Route path="/terms-of-service" element={<TermsOfService />} />
                     <Route path="/projects/:ProjectName" element={<Projects />} />
-                    <Route path="/download-plug-my-ide" element={<DownloadPlugMyIDE />} />
                     <Route path="/register" element={<Register />} />
                     <Route path="/profile" element={<Profile />} />
                     <Route path="/plugin-auth" element={<PluginAuth />} />
