@@ -59,7 +59,7 @@ const config: Config = {
         },
         {
           href: 'https://gitea.com/Analog-Code-Monitor',
-          label: 'GitHub',
+          label: 'Gitea',
           position: 'right',
         },
       ],
