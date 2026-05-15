@@ -4,6 +4,7 @@ services:
     build:
       context: my-website/analog-wakatime
       dockerfile: Dockerfile
+      container_name: analog-wakatime-front-docs
     ports:
       - "4090:3000"
     restart: unless-stopped
