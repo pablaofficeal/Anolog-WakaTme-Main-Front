@@ -19,9 +19,7 @@ function DownloadPlugMyIDE() {
                     <br />
                     <span className="and-text">And</span>
                     <p className=""></p>
-                    <div className="instructions-with-pictures">
-                        <img src={photo1} alt="screenshot1" className="all-screenshots" loading="lazy" />     
-                    </div>
+
 
 
             </div>

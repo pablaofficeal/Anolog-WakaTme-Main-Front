@@ -1,7 +1,11 @@
-<script setup="ts">
+<script setup lang="ts">
+import { onMounted } from 'vue'
 
-const router = useRouter()
+const targetPath = '/docs/download/plugins/my/ide/'
+
 onMounted(() => {
-  router.push('/docs/download/plug/my/ide')
+  if (window.location.pathname !== targetPath) {
+    window.history.replaceState({}, '', targetPath)
+  }
 })
 </script>

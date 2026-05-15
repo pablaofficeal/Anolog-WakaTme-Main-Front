@@ -32,3 +32,43 @@
 .and-text {
     font-weight: 800;
 }
+
+.instructions-with-pictures {
+    background-color: var(--photo-bg-color);
+}
+.all-screenshots {
+    margin: -20px -20px 8px;
+    height: 180px;
+    max-height: none;
+    flex: 0 0 180px;
+    align-items: stretch;
+    justify-content: stretch;
+    background: transparent;
+    border-radius: 8px 8px 0 0;
+    
+}
+
+.all-screenshots img {
+     display: flex;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    object-fit: cover;
+    justify-content: center;
+}
+
+@media screen and (max-width: 768px) {
+    .instructions-with-pictures {
+        flex-direction: column;
+    }
+    .all-screenshots {
+        height: 160px;
+        flex-basis: 160px;
+    }
+
+}
