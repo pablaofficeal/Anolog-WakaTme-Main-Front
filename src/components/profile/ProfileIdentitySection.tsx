@@ -35,7 +35,7 @@ function ProfileIdentitySection({
         <p className="profile-handle">{handle}</p>
 
         <div className="profile-profile-tags">
-          <span className="profile-profile-tag">Analog Code Monitor</span>
+          <span className="profile-profile-tag">Analog WakaTime</span>
           <span className="profile-profile-tag is-accent">{totalTrackedText}</span>
         </div>
 

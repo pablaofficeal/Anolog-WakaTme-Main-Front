@@ -15,7 +15,7 @@ const PrivacyPolicy: React.FC = () => {
 
         <section className="privacy-section">
           <p>
-            This Privacy Policy explains how <strong>Analog Code Monitor</strong> collects, uses, and protects your information.
+            This Privacy Policy explains how <strong>Analog WakaTime</strong> collects, uses, and protects your information.
             As a tool built by developers for developers, we prioritize transparency and data security in compliance with the GDPR.
           </p>
         </section>
@@ -48,7 +48,7 @@ const PrivacyPolicy: React.FC = () => {
           <h2>2. Storage and Infrastructure</h2>
           <div className="privacy-highlight">
             <strong>Centralized Management:</strong> All data is stored and processed on our private infrastructure.
-            Analog Code Monitor does not use a self-hosted or decentralized data model.
+            Analog WakaTime does not use a self-hosted or decentralized data model.
           </div>
           <p>
             Our servers are located in <strong>Sweden</strong>, complying with the General Data Protection Regulation (GDPR) and the Swedish Data Protection Act (Dataskyddslagen).

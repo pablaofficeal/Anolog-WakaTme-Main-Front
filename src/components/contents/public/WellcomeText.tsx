@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
-const fullText = "Analog Code Monitor";
+const fullText = "Analog WakaTime";
 
 function WellcomeText() {
   const [typed, setTyped] = useState("");

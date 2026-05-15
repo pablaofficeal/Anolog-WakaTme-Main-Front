@@ -46,8 +46,9 @@ function Menu() {
           <img
             src={logo}
             alt="logo"
+            className='analog-wakatime-logo'
           />
-          <span>Analog Code Monitor</span>
+          <span>Analog WakaTime</span>
         </Link>
 
         <button
@@ -66,8 +67,9 @@ function Menu() {
             <img
               src={logo}
               alt="logo"
+              className='analog-wakatime-logo'
             />
-            <span>Analog Code Monitor</span>
+            <span>Analog WakaTime</span>
           </div>
           <button className="close-btn" onClick={closeMobile}>
             ✕

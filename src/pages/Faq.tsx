@@ -8,12 +8,12 @@ const FAQ: React.FC = () => {
       <Menu />
       <div className="privacy-container">
         <h1 className="privacy-header">System Info / FAQ</h1>
-        <p className="privacy-date">Everything you need to know about Analog Code Monitor. Initializing...</p>
+        <p className="privacy-date">Everything you need to know about Analog WakaTime. Initializing...</p>
 
         <div className="faq-list">
           
           <div className="faq-item">
-            <p className="faq-question">What is Analog Code Monitor?</p>
+            <p className="faq-question">What is Analog WakaTime?</p>
             <p className="faq-answer">
               A high-performance developer activity tracking platform. We analyze your heartbeat from the IDE 
               to build precise productivity metrics.

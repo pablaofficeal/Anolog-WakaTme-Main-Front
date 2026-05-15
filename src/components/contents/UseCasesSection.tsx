@@ -43,7 +43,7 @@ function UseCasesSection() {
             <div className="usecases-container">
                 <div className="section-header">
                     <h2 className="section-title">Built for Every Development Scenario</h2>
-                    <p className="section-subtitle">From individual developers to large teams, Analog Code Monitor adapts to your specific needs</p>
+                    <p className="section-subtitle">From individual developers to large teams, Analog WakaTime adapts to your specific needs</p>
                 </div>
                 <div className="usecases-grid">
                     {useCases.map((useCase) => (

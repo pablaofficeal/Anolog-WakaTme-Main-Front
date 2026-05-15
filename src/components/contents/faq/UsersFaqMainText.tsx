@@ -3,9 +3,9 @@ function UsersFaqMainText() {
         <section className="faq">
             <h2>FAQ</h2>
             <div className="faq-item">
-                <p className="faq-question">1. What is Analog Code Monitor?</p>
+                <p className="faq-question">1. What is Analog WakaTime?</p>
                 <p className="faq-answer">
-                    Analog Code Monitor is a developer activity tracking platform that analyzes your coding time,
+                    Analog WakaTime is a developer activity tracking platform that analyzes your coding time,
                     programming languages, and productivity statistics.
                 </p>
             </div>
