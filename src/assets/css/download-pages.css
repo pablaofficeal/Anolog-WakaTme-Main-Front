@@ -1,3 +1,13 @@
+.main-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.main-text-title {
+    flex: 1 0 auto;
+}
+
 .titless {
     font-size: 32px;
     font-weight: bold;
