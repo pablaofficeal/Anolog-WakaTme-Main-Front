@@ -9,7 +9,7 @@ function DownloadPlugMyIDE() {
         <div className="main-container">
             <Menu />
             <div className="main-text-title">
-                <h1 className="titless">Download Plug My IDE</h1>
+                <h1 className="titless"></h1>
             </div>
             <div className="download-vs-code-marketplace">
                     <span className="download-text">Go to Vs Code Marketplace and download</span>
