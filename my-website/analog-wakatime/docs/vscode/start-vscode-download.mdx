@@ -1,47 +1,88 @@
 ---
 sidebar_position: 1
 ---
-import ImageMarket from '@site/static/img/imagemarketplase.png';
-import ImageCSX from '@site/static/img/imagecsx-market.png';
+import ImageMarketplace from '@site/static/img/imagemarketplase.png';
+import ImageCSXMarket from '@site/static/img/imagecsx-market.png';
 import ImageInstall from '@site/static/img/imageinstall.png';
-import ImageVSCode from '@site/static/img/imagevscode.png';
+import ImageVSCodeInstall from '@site/static/img/image-vscode-install.png';
+import ImageInstallCSX from '@site/static/img/image-install-c+s+x-vscode.png';
+import ImageLogin from '@site/static/img/image-login.png';
+import ImageLoginBrowser from '@site/static/img/image-login-browser.png';
+import ImageCode from '@site/static/img/image-code.png';
+import ImageTerminal from '@site/static/img/image-terminal.png';
+import ImageDashboard from '@site/static/img/image-dashboard.png';
+import ImageSECBrawser from '@site/static/img/image-sec-browser.png';
+import ImageWindows from '@site/static/img/image-window.png';
 
-# VS Code Plugin Installation
-
-There are two ways to install the **Analog WakaTime** extension. Choose the one that is more convenient for you.
-
-## Method 1: Via Marketplace (Command)
-
-1. Go to the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=pablaofficeals.analog-wakatime).
-2. Click the **Copy** button next to the installation command.
-
-<img src={ImageMarket} alt="Marketplace Copy" style={{ borderRadius: '10px', border: '1px solid #333', marginBottom: '20px' }} />
-
-3. Open **VS Code** and press `Ctrl` + `Shift` + `P`.
-4. Paste the command and press **Enter**.
-
-<img src={ImageInstall} alt="Paste installation command" style={{ borderRadius: '10px', border: '1px solid #333', marginBottom: '20px' }} />
+# Installation
 
 ---
 
-## Method 2: Direct Search in VS Code
-
-1. Open your **VS Code**.
-2. Click on the **Extensions** icon in the Activity Bar on the side (where your red arrow points!).
-
-<img src={ImageVSCode} alt="Extensions icon" style={{ borderRadius: '10px', border: '1px solid #333', marginBottom: '20px' }} />
-
-3. Type `analog waka` in the search bar.
-4. Find **Analog WakaTime** by `pablaofficeals` and click **Install**.
-
-<img src={ImageCSX} alt="Search and Install" style={{ borderRadius: '10px', border: '1px solid #333', marginBottom: '20px' }} />
-
-:::tip[Success]
-Once the "Install" button changes to a gear icon, the plugin is ready to go!
-:::
+Hello, my dear reader, today I want to explain to you how to install our product without any downtime. It's done in just a few clicks. Below I'll describe what you need to do.
 
 ---
 
-## Next Step
-Great job! Now you need to link your editor to your account.
-Go to the **[Configuration Guide](./plugins/docs.mdx)** to set up your API Key.
+### Follow these steps to install and configure **Analog WakaTime**.
+
+---
+
+## 1. Finding the Plugin
+
+1. Look, go to the Marketplace now. So you don't have to search, I've provided you with a handy link. Here it is. [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=pablaofficeals.analog-wakatime). Click it. Your browser will open. And the Marketplace will open right away. If you chose this first step, listen up.
+
+<img src={ImageMarketplace} alt="Marketplace" style={{ borderRadius: '10px', border: '1px solid #333', marginBottom: '10px' }} />
+2. Okay, let's move on. Look, here's the command you need to copy from the window that opens.
+```text
+ext install pablaofficeals.analog-wakatime
+```
+This is a standard command.
+
+3. Okay, after you've copied this command, go to Visual Studio Code, open it, and press Ctrl+P in the window that opens.
+<img src={ImageInstall} alt="Install via Palette" style={{ borderRadius: '10px', marginBottom: '10px' }} />
+
+
+```text
+ext install pablaofficeals.analog-wakatime
+```
+
+Press Enter and a window like this will open. 
+
+<img src={ImageWindows} alt="ImageWindows" style={{ borderRadius: '10px', marginBottom: '10px' }} />
+
+
+Click Install.
+
+4. After that, scroll down to Login & Authentication and follow the steps described here. Login & Authentication
+---
+
+## 2. Installation in VS Code
+
+Inside VS Code, you can install it via the Command Palette or the Extensions menu (`Ctrl+Shift+X`).
+<img src={ImageInstallCSX} alt="Install Shortcut View" style={{ borderRadius: '10px', marginBottom: '20px' }} />
+
+<img src={ImageCSXMarket} alt="Marketplace Search" style={{ borderRadius: '10px', border: '1px solid #333', marginBottom: '20px' }} />
+
+<img src={ImageVSCodeInstall} alt="VS Code Install View" style={{ borderRadius: '10px', marginBottom: '10px' }} />
+
+---
+
+## 3. Login & Authentication
+After installation, the plugin will ask you to log in. This is a crucial step to sync your data.
+
+1. A terminal with a log will open.
+Don't be alarmed; this is just technical information about the plugin's operation. It will say that the token was not inserted, and after a few seconds, an authorization window will appear.
+<img src={ImageTerminal} alt="Terminal Status" style={{ borderRadius: '10px', border: '2px solid #e74c3c', marginBottom: '20px' }} />
+2. This is the window that will open. Click the "Login" button.
+<img src={ImageLogin} alt="Login Notification" style={{ borderRadius: '8px', marginBottom: '10px' }} />
+3. Next, the following window will open. Here it is. Click the "Log in via browser" button.
+<img src={ImageCode} alt="Authorization Code" style={{ borderRadius: '8px', border: '1px solid #444', marginBottom: '20px' }} />
+4. The following window will open confirming that you want to open the browser.
+<img src={ImageSECBrawser} alt="ImageSECBrawser" style={{ borderRadius: '8px', border: '1px solid #444', marginBottom: '20px' }} />
+5. Your built-in browser will now open. You'll see a form. Here it is. There are three authorization methods. You can log in via GitHub, Google, or the classic login and password.
+<img src={ImageLoginBrowser} alt="Login in Browser" style={{ borderRadius: '8px', marginBottom: '20px' }} />
+---
+
+Choose the most convenient authorization method for you. You're not forced to choose any one login. Our team offers you the option to log in using several authentication methods.
+
+---
+

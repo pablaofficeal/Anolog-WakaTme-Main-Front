@@ -5,7 +5,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'Analog WakaTime Download Plug',
   tagline: 'Analog WakaTime Download Plug',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/icon-flash.webp',
 
   future: {
     v4: true,
@@ -40,7 +40,7 @@ const config: Config = {
   ],
 
   themeConfig: {
-    image: 'img/docusaurus-social-card.jpg',
+    image: 'img/icon-flash.webp',
     colorMode: {
       respectPrefersColorScheme: true,
     },
@@ -48,7 +48,7 @@ const config: Config = {
       title: 'Analog WakaTime Docs',
       logo: {
         alt: 'Analog WakaTime Logo',
-        src: 'img/logo.svg',
+        src: 'img/icon-flash.webp',
       },
       items: [
         {
