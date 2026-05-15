@@ -1,0 +1,18 @@
+
+services:
+  frontend-docs:
+    build:
+      context: my-website/analog-wakatime
+      dockerfile: Dockerfile
+    ports:
+      - "4090:3000"
+    restart: unless-stopped
+    networks:
+      analog-waka-time-mikroservice:
+        aliases:
+          - frontend-docs
+          
+networks:
+  analog-waka-time-mikroservice:
+    external: true
+    name: analog-waka-time-mikroservice
