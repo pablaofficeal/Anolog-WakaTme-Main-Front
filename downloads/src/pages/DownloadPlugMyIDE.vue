@@ -7,8 +7,7 @@
             Download on VS Code Marketplace
         </a>
         <br />
-        <span class="and-text">And</span>
-        <br>
+
         
         <div class="instructions-with-pictures">
             <img :src="photo1" alt="screenshot2" class="all-screenshots" loading="lazy" />

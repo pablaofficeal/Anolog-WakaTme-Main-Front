@@ -1,9 +1,8 @@
 .main-container {
-
     min-height: 100vh;
     width: 100%;
-}
 
+}
 
 .titless {
     font-family: "Bungee", sans-serif;
@@ -15,9 +14,7 @@
     margin-top: 50px;
 }
 
-
 .download-text {
-    text-align: end !important;
     font-size: 24px;
     line-height: 36px;
     font-family: "Google Sans Code", monospace;
@@ -25,50 +22,53 @@
     font-weight: 800;
     font-style: normal;
     font-variation-settings: "MONO" 1;
-        color: var(--blog-comment-content-color);
-
+    color: var(--blog-comment-content-color);
 }
 
-.and-text {
+a {
     font-weight: 800;
+    font-style: normal;
+    font-variation-settings: "MONO" 1;
+    color: var(--link-color);
+    font-optical-sizing: auto;
+    font-size: 24px;
+    line-height: 36px;
+
 }
 
 .instructions-with-pictures {
-    background-color: var(--photo-bg-color);
-}
-.all-screenshots {
-    margin: -20px -20px 8px;
-    height: 180px;
-    max-height: none;
-    flex: 0 0 180px;
-    align-items: stretch;
-    justify-content: stretch;
-    background: transparent;
-    border-radius: 8px 8px 0 0;
-    
-}
-
-.all-screenshots img {
-     display: flex;
+    display: flex;
+    max-width: 980px;
     width: 100%;
-    height: 100%;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: cover;
-    margin: 0;
-    border: none;
-    border-radius: 0;
-    object-fit: cover;
     justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin: 0 auto;
 }
 
-@media screen and (max-width: 768px) {
-    .instructions-with-pictures {
-        flex-direction: column;
-    }
-    .all-screenshots {
-        height: 160px;
-        flex-basis: 160px;
+.all-screenshots {
+    width: 100%;
+    height: auto;
+    max-height: 640px;
+    object-fit: contain;
+    border-radius: 12px;
+    border: 3px solid var(--border-color);
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65);
+    display: block;
+    background: var(--photo-bg-color);
+}
+
+@media (max-width: 768px) {
+    .main-container {
+        padding: 40px 16px 80px;
     }
 
+    .instructions-with-pictures {
+        padding: 22px 22px 30px;
+    }
+
+    .all-screenshots {
+        max-height: 480px;
+        border-width: 10px;
+    }
 }
