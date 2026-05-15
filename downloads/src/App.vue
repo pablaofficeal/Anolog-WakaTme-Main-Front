@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { downloadPagePaths } from './constants/downloadPages'
+import DownloadJetBrains from './pages/DownloadJetBrains.vue'
 import DownloadPlugMyIDE from './pages/DownloadPlugMyIDE.vue'
 
-const targetPath = '/docs/download/plugins/my/ide/'
+const defaultPath = downloadPagePaths.vsCode
 const currentPath = ref(window.location.pathname)
 
 const normalizedPath = computed(() => {
@@ -15,7 +17,13 @@ const normalizedPath = computed(() => {
     : `${currentPath.value}/`
 })
 
-const isDownloadPage = computed(() => normalizedPath.value === targetPath)
+const currentPage = computed(() => {
+  if (normalizedPath.value === downloadPagePaths.jetBrains) {
+    return downloadPagePaths.jetBrains
+  }
+
+  return downloadPagePaths.vsCode
+})
 
 const syncPath = (nextPath: string) => {
   if (window.location.pathname !== nextPath) {
@@ -25,18 +33,32 @@ const syncPath = (nextPath: string) => {
   currentPath.value = window.location.pathname
 }
 
+const handlePopState = () => {
+  currentPath.value = window.location.pathname
+}
+
 onMounted(() => {
+  window.addEventListener('popstate', handlePopState)
+
   if (window.location.pathname === '/') {
-    syncPath(targetPath)
+    syncPath(defaultPath)
     return
   }
 
-  if (normalizedPath.value === targetPath && window.location.pathname !== targetPath) {
-    syncPath(targetPath)
+  if (normalizedPath.value === downloadPagePaths.jetBrains && window.location.pathname !== downloadPagePaths.jetBrains) {
+    syncPath(downloadPagePaths.jetBrains)
+  } else if (normalizedPath.value !== downloadPagePaths.vsCode || window.location.pathname !== downloadPagePaths.vsCode) {
+    syncPath(defaultPath)
   }
+
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('popstate', handlePopState)
 })
 </script>
 
 <template>
-  <DownloadPlugMyIDE v-if="isDownloadPage" />
+  <DownloadPlugMyIDE v-if="currentPage === downloadPagePaths.vsCode" />
+  <DownloadJetBrains v-else />
 </template>

@@ -5,8 +5,9 @@
 </template>
 
 <script setup lang="ts">
-const telemetryItems = [
+const downloadItems = [
   { to: '/VsCode', label: 'Download on VS Code Marketplace' },
+  { to: '/JetBrains', label: 'Download on JetBrains Marketplace' },
 ] as const
 
 </script>
