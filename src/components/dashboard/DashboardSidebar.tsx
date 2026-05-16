@@ -73,7 +73,7 @@ function DashboardSidebar() {
 
   return (
     <aside className="dashboard-sidebar">
-      <Link className="dashboard-sidebar__brand" to="/dashboard">
+      <Link className="dashboard-sidebar__brand" to="/">
         <img src={logo} alt="" className="analog-wakatime-logo" />
         <span>Analog WakaTime</span>
       </Link>
