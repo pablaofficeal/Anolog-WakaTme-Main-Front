@@ -10,10 +10,7 @@ function ProjectDailyChart({ data }: Props) {
   const values = data.map((item) => item.value)
 
   return (
-    <section className="project-chart-section">
-      <div className="project-chart-header">
-        <h2 className="dashboard-echarts-title">Time by day</h2>
-      </div>
+    <section className="dashboard-card dashboard-echarts-card project-chart-section">
       {data.length === 0 ? (
         <div className="projects-empty-state">
           <p>No daily activity for this project.</p>
@@ -38,14 +35,14 @@ function ProjectDailyChart({ data }: Props) {
                 fill: 'url(#projectDailyGradient)',
               },
               '& .MuiChartsAxis-line, & .MuiChartsAxis-tick': {
-                stroke: 'rgba(255,255,255,0.1)',
+                stroke: 'rgb(255, 255, 255)',
               },
               '& .MuiChartsAxis-tickLabel': {
                 fill: '#ffffff',
                 fontSize: 11,
               },
               '& .MuiChartsGrid-line': {
-                stroke: 'rgba(255,255,255,0.06)',
+                stroke: 'rgb(255, 255, 255)',
                 strokeDasharray: '4 6',
               },
               '& .MuiLineElement-root': {
@@ -68,7 +65,7 @@ function ProjectDailyChart({ data }: Props) {
             <defs>
               <linearGradient id="projectDailyGradient" x1="0" x2="0" y1="0" y2="1">
                 <stop offset="0%" stopColor="rgba(77,158,247,0.35)" />
-                <stop offset="100%" stopColor="rgba(77,158,247,0.02)" />
+                <stop offset="100%" stopColor="rgb(255, 255, 255)" />
               </linearGradient>
             </defs>
           </LineChart>

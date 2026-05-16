@@ -10,10 +10,7 @@ function ProjectHourlyChart({ data }: Props) {
   const values = data.map((item) => item.value)
 
   return (
-    <section className="project-chart-section">
-      <div className="project-chart-header">
-        <h2 className="dashboard-echarts-title">Time by hour</h2>
-      </div>
+    <section className="dashboard-card dashboard-echarts-card project-chart-section">
       {data.every((item) => item.value === 0) ? (
         <div className="projects-empty-state">
           <p>No hourly activity for this project.</p>
