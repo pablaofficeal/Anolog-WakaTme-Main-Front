@@ -45,8 +45,13 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 20px;
+    margin-top: 50px;
     gap: 10px;
     flex-wrap: wrap;
-    
+}
+
+@media screen and (max-width: 768px) {
+    .Download-BTN {
+        margin-top: 40px;
+    }
 }
