@@ -179,27 +179,6 @@
     margin-left: auto;
 }
 
-.dashboard-topbar__icon-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    border: 1px solid var(--form-border);
-    background: var(--form-bg);
-    color: var(--fg-color);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-}
-
-.dashboard-topbar__icon-btn svg {
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.7;
-}
-
 .dashboard-topbar__user {
     display: flex;
     align-items: center;

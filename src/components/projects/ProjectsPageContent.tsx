@@ -40,10 +40,6 @@ function ProjectsPageContent() {
   return (
     <section className="projects-page-content">
       <div className="projects-page-content-inner">
-        <div className="projects-page-toolbar">
-          <StartProjectText count={filteredProjects.length} />
-          <ProjectPeriodTabs selected={selectedPeriod} onChange={changePeriod} />
-        </div>
 
         <div className="projects-page-controls">
           <input
@@ -55,7 +51,10 @@ function ProjectsPageContent() {
           />
           <ProjectSortDropdown selected={sortBy} onChange={setSortBy} />
         </div>
-
+            <div className="projects-page-toolbar">
+          <StartProjectText count={filteredProjects.length} />
+          <ProjectPeriodTabs selected={selectedPeriod} onChange={changePeriod} />
+        </div>
         {error ? (
           <div className="projects-empty-state">
             <p>{error}</p>

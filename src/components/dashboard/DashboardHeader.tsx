@@ -36,12 +36,6 @@ function DashboardHeader() {
   return (
     <header className="dashboard-topbar">
       <div className="dashboard-topbar__actions">
-        <button className="dashboard-topbar__icon-btn" type="button" aria-label="Notifications">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 4.5a4.5 4.5 0 0 0-4.5 4.5v2.8l-1.4 2.3h11.8l-1.4-2.3V9A4.5 4.5 0 0 0 12 4.5Z" />
-            <path d="M10 18.5a2 2 0 0 0 4 0" />
-          </svg>
-        </button>
 
         <div className="dashboard-topbar__user">
           {avatarUrl ? (
