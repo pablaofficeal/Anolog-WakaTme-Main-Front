@@ -1,9 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import ActivityChartCard from '../components/dashboard/ActivityChartCard'
+import CodingIntensityCard from '../components/dashboard/CodingIntensityCard'
+import DashboardHeader from '../components/dashboard/DashboardHeader'
+import DashboardSidebar from '../components/dashboard/DashboardSidebar'
+import DashboardSummaryCards from '../components/dashboard/DashboardSummaryCards'
 import LanguageDonutCard from '../components/dashboard/LanguageDonutCard'
 import Menu from '../components/Menu'
-import TimeChartCard from '../components/dashboard/TimeChartCard'
 import ScreenLoader from '../components/ScreenLoader'
 import {
   beginDashboardEntryLoader,
@@ -11,14 +14,12 @@ import {
   DASHBOARD_ENTRY_LOADER_MS,
   getDashboardEntryLoaderState,
 } from '../lib/dashboardEntryLoader'
+import { computeCodingStreak, formatPrimaryTechStack } from '../lib/dashboardUtils'
 import { useAuth } from '../lib/useAuth'
 import { useLanguageStatsData } from '../lib/useLanguageStatsData'
 import { useActivityData } from '../lib/useActivityData'
-import { useTimeData } from '../lib/useTimeData'
-import Footer from '../components/Footer'
-import LineCode from '../components/dashboard/LineCode'
-import TimeCode from '../components/dashboard/TimeCode'
 import { useDashboardStatsData } from '../lib/useDashboardStatsData'
+import Footer from '../components/Footer'
 import ProfileActivityHeatmap from '../components/profile/ProfileActivityHeatmap'
 import ProjectMainContainers from '../components/projects/ProjectMainContainers'
 
@@ -30,34 +31,36 @@ function Dashboard() {
     isLoading: activityLoading,
     selectedPeriod: activityPeriod,
     changePeriod: changeActivityPeriod,
-  } = useActivityData(isAuthenticated)
+  } = useActivityData(isAuthenticated, 'week')
+
   const {
-    data: timeData,
-    error: timeError,
-    isLoading: timeLoading,
-    selectedPeriod: timePeriod,
-    changePeriod: changeTimePeriod,
-  } = useTimeData(isAuthenticated)
+    data: intensityData,
+    error: intensityError,
+    isLoading: intensityLoading,
+  } = useActivityData(isAuthenticated, 'week')
+
   const {
     error: summaryError,
     isLoading: summaryLoading,
     stats: summaryStats,
   } = useDashboardStatsData(isAuthenticated)
+
   const {
     error: langError,
     isLoading: langLoading,
-    stats,
+    stats: langStats,
     period: langPeriod,
     changePeriod: changeLangPeriod,
   } = useLanguageStatsData(isAuthenticated)
 
   const {
-    data: activityDatas,
-    error: activityErrors,
-    isLoading: isActivityLoading,
+    data: heatmapData,
+    error: heatmapError,
+    isLoading: heatmapLoading,
   } = useActivityData(isAuthenticated, 'year')
 
-  const showSummaryGrid = !summaryLoading && !summaryError
+  const streakDays = useMemo(() => computeCodingStreak(heatmapData), [heatmapData])
+  const primaryStack = useMemo(() => formatPrimaryTechStack(langStats), [langStats])
 
   const [showEntryLoader, setShowEntryLoader] = useState(
     () => getDashboardEntryLoaderState(DASHBOARD_ENTRY_LOADER_MS).shouldShow,
@@ -86,41 +89,65 @@ function Dashboard() {
   if (!isAuthenticated) return <Navigate to="/login" replace />
   if (showEntryLoader) return <ScreenLoader />
 
+  const summaryBusy = summaryLoading && !summaryError
+
   return (
-    <>
+    <div className="dashboard-layout">
       <Menu />
-      <main className="dashboard-page">
-                <div className="profile-content">
-          <ProfileActivityHeatmap
-            data={activityDatas}
-            error={activityErrors}
-            isLoading={isActivityLoading}
-          />
 
-          {activityErrors ? <p className="form-message form-message-error profile-page-error">{activityErrors}</p> : null}
+      <div className="dashboard-app">
+        <DashboardSidebar />
+
+        <div className="dashboard-main">
+          <div className="dashboard-main__content dashboard-page">
+            <DashboardHeader />
+
+            <DashboardSummaryCards
+              totalTime={summaryStats.totalTime}
+              streakDays={streakDays}
+              primaryStack={primaryStack}
+              isLoading={summaryBusy || langLoading}
+            />
+
+            <section className="dashboard-card dashboard-heatmap-wrap">
+              <ProfileActivityHeatmap
+                data={heatmapData}
+                error={heatmapError}
+                isLoading={heatmapLoading}
+              />
+            </section>
+
+            <section className="dashboard-charts-grid">
+              <ActivityChartCard
+                data={activityData}
+                error={activityError}
+                isLoading={activityLoading}
+                selectedPeriod={activityPeriod}
+                onChangePeriod={changeActivityPeriod}
+              />
+              <LanguageDonutCard
+                error={langError}
+                isLoading={langLoading}
+                stats={langStats}
+                period={langPeriod}
+                onChangePeriod={changeLangPeriod}
+              />
+              <CodingIntensityCard
+                data={intensityData}
+                error={intensityError}
+                isLoading={intensityLoading}
+              />
+            </section>
+
+            <section className="dashboard-projects-block" id="projects">
+              <ProjectMainContainers />
+            </section>
+          </div>
+
+          <Footer />
         </div>
-
-
-        <section className="dashboard-charts-section">
-          <ActivityChartCard
-            data={activityData}
-            error={activityError}
-            isLoading={activityLoading}
-            selectedPeriod={activityPeriod}
-            onChangePeriod={changeActivityPeriod}
-          />
-          <TimeChartCard
-            data={timeData}
-            error={timeError}
-            isLoading={timeLoading}
-            selectedPeriod={timePeriod}
-            onChangePeriod={changeTimePeriod}
-          />
-        </section>
-      </main>
-      <ProjectMainContainers />
-      <Footer />
-    </>
+      </div>
+    </div>
   )
 }
 

@@ -1,5 +1,5 @@
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts'
-import type { NormalizedLanguageStats, LanguagePeriod } from '../../lib/languageStats'
+import type { LanguagePeriod, NormalizedLanguageStats } from '../../lib/languageStats'
 import PeriodTabs from './PeriodTabs'
 
 type Props = {
@@ -49,16 +49,26 @@ const CustomTooltip = ({ active, payload }: any) => {
   const timeStr = hours > 0 ? `${hours}h ${mins}m` : `${mins}m`
 
   return (
-    <div style={{
-      background: 'rgba(14,14,16,0.95)',
-      border: '1px solid rgba(255,255,255,0.08)',
-      borderRadius: 10,
-      padding: '10px 14px',
-      fontSize: 13,
-      color: '#e1e1e6',
-    }}>
+    <div
+      style={{
+        background: 'rgba(14,14,16,0.95)',
+        border: '1px solid rgba(255,255,255,0.08)',
+        borderRadius: 10,
+        padding: '10px 14px',
+        fontSize: 13,
+        color: '#e1e1e6',
+      }}
+    >
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-        <span style={{ width: 10, height: 10, borderRadius: '50%', background: d.color, display: 'inline-block' }} />
+        <span
+          style={{
+            width: 10,
+            height: 10,
+            borderRadius: '50%',
+            background: d.color,
+            display: 'inline-block',
+          }}
+        />
         <span style={{ fontWeight: 700 }}>{d.label}</span>
       </div>
       <div style={{ color: 'rgba(225,225,230,0.6)', paddingLeft: 18 }}>
@@ -74,45 +84,55 @@ const PERIODS: { label: string; value: LanguagePeriod }[] = [
   { label: 'Month', value: 'month' },
   { label: 'Year', value: 'year' },
 ]
+
 function LanguageDonutCard({ error, isLoading, stats, period, onChangePeriod }: Props) {
+  const chartData =
+    stats?.items.map((item) => ({
+      id: item.label,
+      label: item.label,
+      value: item.value,
+      percentage: item.percentage,
+      color: item.color,
+    })) ?? []
+
   return (
     <section className="dashboard-card dashboard-chart-card">
-      <div className="dashboard-echarts-header" style={{ marginBottom: 8 }}>
-        <h2 className="dashboard-echarts-title">Languages</h2>
+      <div className="dashboard-chart-header">
+        <h2 className="dashboard-chart-title">Top Languages</h2>
+        <PeriodTabs<LanguagePeriod>
+          selected={period}
+          onChange={onChangePeriod}
+          periods={PERIODS}
+          variant="arrows"
+        />
       </div>
 
-      <PeriodTabs<LanguagePeriod>
-        selected={period}
-        onChange={onChangePeriod}
-        periods={PERIODS}
-        variant="arrows"
-      />
-
       {error ? (
-        <div className="dashboard-chart-empty"><p>{error}</p></div>
+        <div className="dashboard-chart-empty">
+          <p>{error}</p>
+        </div>
       ) : isLoading ? (
-        <div className="language-chart-empty"><p>Reading language distribution...</p></div>
+        <div className="language-chart-empty dashboard-chart-empty--inline">
+          <p>Reading language distribution...</p>
+        </div>
       ) : !stats || stats.items.length === 0 ? (
-        <div className="language-chart-empty"><p>No data for this period.</p></div>
+        <div className="language-chart-empty dashboard-chart-empty--inline">
+          <p>No data for this period.</p>
+        </div>
       ) : (
-        <ResponsiveContainer width="100%" height={300}>
-          <PieChart>
+        <div className="dashboard-chart-canvas dashboard-chart-canvas--pie">
+          <ResponsiveContainer width="100%" height={260}>
+            <PieChart>
             <Pie
-              data={stats.items.map((item) => ({
-                id: item.label,
-                label: item.label,
-                value: item.value,
-                percentage: item.percentage,
-                color: item.color,
-              }))}
+              data={chartData}
               cx="50%"
               cy="50%"
-              outerRadius="62%"
+              outerRadius="58%"
               dataKey="value"
               paddingAngle={0.5}
               startAngle={90}
               endAngle={-270}
-              isAnimationActive={true}
+              isAnimationActive
               animationBegin={0}
               animationDuration={900}
               animationEasing="ease-out"
@@ -121,13 +141,14 @@ function LanguageDonutCard({ error, isLoading, stats, period, onChangePeriod }: 
               stroke="rgba(14,14,16,0.8)"
               strokeWidth={2}
             >
-              {stats.items.map((item, index) => (
+              {chartData.map((item, index) => (
                 <Cell key={index} fill={item.color} />
               ))}
             </Pie>
             <Tooltip content={<CustomTooltip />} />
-          </PieChart>
-        </ResponsiveContainer>
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
       )}
     </section>
   )

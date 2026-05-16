@@ -1,5 +1,6 @@
 import ReactECharts from 'echarts-for-react'
 import type { ActivityDataItem } from '../../lib/useActivityData'
+import { formatStatsTime } from '../../lib/useDashboardStatsData'
 
 type Props = {
   data: ActivityDataItem[]
@@ -16,7 +17,13 @@ const PERIODS = [
   { label: 'Year', value: 'year' },
 ]
 
-function ActivityChartCard({ data, error, isLoading, selectedPeriod, onChangePeriod }: Props) {
+function ActivityChartCard({
+  data,
+  error,
+  isLoading,
+  selectedPeriod,
+  onChangePeriod,
+}: Props) {
   const category = data.map((item) => {
     const d = new Date(item.date)
     return `${d.getDate()}.${d.getMonth() + 1}`
@@ -25,6 +32,7 @@ function ActivityChartCard({ data, error, isLoading, selectedPeriod, onChangePer
   const values = data.map((item) => item.value)
 
   const option = {
+    backgroundColor: 'transparent',
     tooltip: {
       trigger: 'axis',
       backgroundColor: 'rgba(14,14,16,0.95)',
@@ -39,16 +47,9 @@ function ActivityChartCard({ data, error, isLoading, selectedPeriod, onChangePer
           type: 'dashed',
         },
       },
-      formatter: (params: any) => {
-        const p = Array.isArray(params) ? params[0] : params
-        const val = p.value
-        const hours = Math.floor(val / 3600)
-        const mins = Math.floor((val % 3600) / 60)
-        const timeStr = hours > 0 ? `${hours}h ${mins}m` : `${mins}m`
-        return `
-          <div style="font-weight:600;margin-bottom:4px">${p.name}</div>
-          <div style="color:rgba(225,225,230,0.7)">Activity: <span style="color:#fff;font-weight:700">${timeStr}</span></div>
-        `
+      formatter: (params: { name: string; value: number }[]) => {
+        const p = params[0]
+        return `${p.name}<br/>Activity: ${formatStatsTime(p.value)}`
       },
     },
     grid: {
@@ -65,7 +66,7 @@ function ActivityChartCard({ data, error, isLoading, selectedPeriod, onChangePer
       axisLine: { show: false },
       axisTick: { show: false },
       axisLabel: {
-        color: '#6b7280',
+        color: 'rgba(225,225,230,0.45)',
         fontSize: 11,
         rotate: category.length > 14 ? 45 : 0,
       },
@@ -76,7 +77,7 @@ function ActivityChartCard({ data, error, isLoading, selectedPeriod, onChangePer
       axisLine: { show: false },
       axisTick: { show: false },
       axisLabel: {
-        color: '#6b7280',
+        color: 'rgba(225,225,230,0.45)',
         fontSize: 11,
         formatter: (v: number) => {
           if (v >= 3600) return `${Math.floor(v / 3600)}h`
@@ -100,11 +101,11 @@ function ActivityChartCard({ data, error, isLoading, selectedPeriod, onChangePer
         symbolSize: 6,
         showSymbol: false,
         lineStyle: {
-          color: '#4c00ff',
+          color: '#4d9ef7',
           width: 2.5,
         },
         itemStyle: {
-          color: '#8b5cf6',
+          color: '#4d9ef7',
           borderColor: '#ffffff',
           borderWidth: 2,
         },
@@ -115,11 +116,14 @@ function ActivityChartCard({ data, error, isLoading, selectedPeriod, onChangePer
         areaStyle: {
           color: {
             type: 'linear',
-            x: 0, y: 0, x2: 0, y2: 1,
+            x: 0,
+            y: 0,
+            x2: 0,
+            y2: 1,
             colorStops: [
-              { offset: 0, color: 'rgba(34, 7, 99, 0.97)' },
-              { offset: 0.6, color: 'rgba(28, 116, 73, 0.5)' },
-              { offset: 1, color: 'rgba(139,92,246,0.0)' },
+              { offset: 0, color: 'rgba(77, 158, 247, 0.42)' },
+              { offset: 0.65, color: 'rgba(77, 158, 247, 0.12)' },
+              { offset: 1, color: 'rgba(77, 158, 247, 0)' },
             ],
           },
         },
@@ -137,6 +141,7 @@ function ActivityChartCard({ data, error, isLoading, selectedPeriod, onChangePer
             <button
               className={`dashboard-period-tab ${selectedPeriod === p.value ? 'is-active' : ''}`}
               key={p.value}
+              type="button"
               onClick={() => onChangePeriod(p.value)}
             >
               {p.label}
@@ -146,23 +151,21 @@ function ActivityChartCard({ data, error, isLoading, selectedPeriod, onChangePer
       </div>
 
       {error ? (
-        <div className="dashboard-chart-empty">
+        <div className="dashboard-chart-empty dashboard-chart-empty--inline">
           <p>{error}</p>
         </div>
       ) : isLoading ? (
-        <div className="dashboard-chart-empty">
+        <div className="dashboard-chart-empty dashboard-chart-empty--inline">
           <p>Loading activity...</p>
         </div>
       ) : data.length === 0 ? (
-        <div className="dashboard-chart-empty">
+        <div className="dashboard-chart-empty dashboard-chart-empty--inline">
           <p>No activity data available.</p>
         </div>
       ) : (
-        <ReactECharts
-          option={option}
-          style={{ height: 240, width: '100%' }}
-          theme="dark"
-        />
+        <div className="dashboard-chart-canvas">
+          <ReactECharts option={option} style={{ height: 220, width: '100%' }} />
+        </div>
       )}
     </section>
   )

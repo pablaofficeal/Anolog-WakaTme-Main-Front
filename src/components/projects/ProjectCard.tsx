@@ -50,9 +50,7 @@ function ProjectCard({ project }: Props) {
       <div className="project-card-body">
         <h3 className="project-card-title">{displayName}</h3>
         <p className="project-card-time">{formatStatsTime(project.value)}</p>
-        {displayPath ? (
-          <p className="project-card-path">{displayPath}</p>
-        ) : null}
+        {displayPath ? <p className="project-card-path">{displayPath}</p> : null}
       </div>
     </Link>
   )

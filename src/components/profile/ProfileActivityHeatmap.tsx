@@ -109,7 +109,7 @@ function ProfileActivityHeatmap({ data, error, isLoading }: Props) {
     <section className="profile-activity-section">
       <div className="profile-activity-heading">
         <div>
-          <h2 className="profile-activity-summary">{activeDays} active days</h2>
+          <h2 className="profile-activity-summary">{activeDays} active days in the last year</h2>
         </div>
       </div>
 

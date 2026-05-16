@@ -3,12 +3,12 @@ import { normalizeLanguageStats, type NormalizedLanguageStats, type LanguagePeri
 import { apiFetch } from './useApi'
 import { useStatsWsTick } from './useStatsWsTick'
 
-export const useLanguageStatsData = (enabled = true) => {
+export const useLanguageStatsData = (enabled = true, initialPeriod: LanguagePeriod = 'week') => {
   const wsTick = useStatsWsTick()
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(true)
   const [stats, setStats] = useState<NormalizedLanguageStats | null>(null)
-  const [period, setPeriod] = useState<LanguagePeriod>('week')
+  const [period, setPeriod] = useState<LanguagePeriod>(initialPeriod)
   const hasLoaded = useRef(false)
   const isFetching = useRef(false)
   const lastWsRefreshAt = useRef(0)

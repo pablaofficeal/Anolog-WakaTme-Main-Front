@@ -16,14 +16,14 @@ export type NormalizedLanguageStats = {
 }
 
 const CHART_COLORS = [
-  '#ee6666',
+  '#4d9ef7',
+  '#357de8',
+  '#8ec0ff',
+  '#5f87b2',
   '#73c0de',
-  '#3ba272',
-  '#fc8452',
   '#9a60b4',
-  '#ea7ccc',
-  '#5470c6',
   '#91cc75',
+  '#fc8452',
 ]
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

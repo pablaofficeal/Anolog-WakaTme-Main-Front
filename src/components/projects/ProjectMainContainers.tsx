@@ -27,10 +27,7 @@ function ProjectMainContainers() {
       <div className="ProjectMainContainers-inner">
         <div className="projects-toolbar">
           <StartProjectText count={filteredProjects.length} />
-          <ProjectPeriodTabs
-            selected={selectedPeriod}
-            onChange={changePeriod}
-          />
+          <ProjectPeriodTabs selected={selectedPeriod} onChange={changePeriod} />
         </div>
 
         <div className="projects-search-row">
@@ -66,4 +63,5 @@ function ProjectMainContainers() {
     </section>
   )
 }
+
 export default ProjectMainContainers
