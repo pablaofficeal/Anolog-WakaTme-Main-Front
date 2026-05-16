@@ -2,7 +2,7 @@ import { Navigate } from 'react-router-dom'
 import Menu from '../components/Menu'
 import DashboardSidebar from '../components/dashboard/DashboardSidebar'
 import Footer from '../components/Footer'
-import ProjectMainContainers from '../components/projects/ProjectMainContainers'
+import ProjectsPageContent from '../components/projects/ProjectsPageContent'
 import { useAuth } from '../lib/useAuth'
 
 function ProjectsList() {
@@ -18,7 +18,7 @@ function ProjectsList() {
 
         <div className="dashboard-main">
           <div className="dashboard-main__content dashboard-page">
-            <ProjectMainContainers />
+            <ProjectsPageContent />
           </div>
           <Footer />
         </div>
