@@ -321,7 +321,6 @@ padding: 48px 24px 80px;
 .project-page-header {
   display: flex;
   justify-content: flex-end;
-  padding: 0 0 24px;
 }
 
 .project-page-header .projects-period-tabs {
@@ -343,6 +342,39 @@ padding: 48px 24px 80px;
   gap: 32px;
   width: 100%;
   padding: 0;
+}
+
+.project-top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  gap: 24px;
+}
+
+.project-meta-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.project-ide-name {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.8;
+  color: #ffffff;
+}
+
+@media (max-width: 720px) {
+  .project-top-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .project-meta-wrapper {
+    align-items: flex-start;
+  }
 }
 
 .project-detail-hero {
@@ -451,23 +483,30 @@ padding: 48px 24px 80px;
 .project-chart-section,
 .project-files-section {
   padding: 20px 18px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 14px;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+
+}
+
+.project-chart-wrapper {
+  width: 100%;
 }
 
 .project-chart-header {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 18px;
 }
 
+.project-chart-header > *:last-child {
+  text-align: right;
+}
+
 .project-chart-section .dashboard-echarts-title,
 .project-files-section .dashboard-echarts-title {
   font-size: 20px;
+  margin: 0;
 }
 
 .project-mui-chart-shell {

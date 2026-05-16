@@ -29,6 +29,7 @@ export type ProjectDetailSummary = {
   path: string
   totalLines: number
   totalTime: number
+  ideName: string
 }
 
 export type ProjectChartPoint = {
@@ -50,6 +51,7 @@ const EMPTY_SUMMARY: ProjectDetailSummary = {
   path: '',
   totalLines: 0,
   totalTime: 0,
+  ideName: '',
 }
 
 const toNumber = (value: unknown) => {
@@ -136,6 +138,7 @@ export const useProjectDetailData = (
         let path = ''
         let totalLines = 0
         let totalTime = 0
+        let ideName = ''
 
         for (const item of projectActivities) {
           const rawDate = getString(item.created_at, item.createdAt)
@@ -175,6 +178,10 @@ export const useProjectDetailData = (
             path = getString(item.path)
           }
 
+          if (!ideName) {
+            ideName = getString(item.ide_name, item.ideName)
+          }
+
           if (rawDate && rawDate > lastActivity) {
             lastActivity = rawDate
           }
@@ -188,6 +195,7 @@ export const useProjectDetailData = (
           path,
           totalLines,
           totalTime,
+          ideName,
         })
         setDailyData(
           Array.from(dayMap.entries())

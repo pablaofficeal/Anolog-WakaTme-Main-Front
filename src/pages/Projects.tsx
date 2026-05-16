@@ -59,34 +59,41 @@ function Projects() {
                     </div>
                   ) : (
                     <div className="project-detail-layout">
-                      <ProjectDetailHero
-                        path={summary.path}
-                        projectName={decodedProjectName}
-                      />
-                      <div className="project-page-header">
-                        <ProjectPeriodTabs
-                          selected={selectedPeriod}
-                          onChange={changePeriod}
+                      <div className="project-top-header">
+                        <ProjectDetailHero
+                          path={summary.path}
+                          projectName={decodedProjectName}
                         />
+                        <div className="project-meta-wrapper">
+                          {summary.ideName && <p className="project-ide-name">IDE: {summary.ideName}</p>}
+                          <div className="project-page-header">
+                            <ProjectPeriodTabs
+                              selected={selectedPeriod}
+                              onChange={changePeriod}
+                            />
+                          </div>
+                        </div>
                       </div>
                       <ProjectFilesChart data={fileData} />
-                      <div className="project-charts-section">
-                        <div className="project-charts-header">
-                          <h2 className="dashboard-echarts-title">Time by day
+                      <section className="project-detail-grid">
+                        <div className="project-chart-wrapper">
+                          <div className="project-chart-header">
+                            <h2 className="dashboard-echarts-title">Time by day</h2>
                             <ProjectSessionStats
                               totalTime={summary.totalTime}
                               lastActivity={summary.lastActivity}
-                            /></h2>
-
-                          <h2 className="dashboard-echarts-title">Time by hour
-                            <Blat lastActivity={summary.lastActivity} />
-                          </h2>
-                        </div>
-                        <section className="project-detail-grid">
+                            />
+                          </div>
                           <ProjectDailyChart data={dailyData} />
+                        </div>
+                        <div className="project-chart-wrapper">
+                          <div className="project-chart-header">
+                            <h2 className="dashboard-echarts-title">Time by hour</h2>
+                            <Blat lastActivity={summary.lastActivity} />
+                          </div>
                           <ProjectHourlyChart data={hourlyData} />
-                        </section>
-                      </div>
+                        </div>
+                      </section>
                     </div>
                   )}
                 </div>
