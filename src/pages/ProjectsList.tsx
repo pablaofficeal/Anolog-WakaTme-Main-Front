@@ -20,9 +20,9 @@ function ProjectsList() {
           <div className="dashboard-main__content dashboard-page">
             <ProjectsPageContent />
           </div>
-          <Footer />
         </div>
       </div>
+          <Footer />
     </div>
   )
 }

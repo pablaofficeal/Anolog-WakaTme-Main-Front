@@ -144,9 +144,9 @@ function Dashboard() {
             </section>
           </div>
 
-          <Footer />
         </div>
       </div>
+          <Footer />
     </div>
   )
 }
