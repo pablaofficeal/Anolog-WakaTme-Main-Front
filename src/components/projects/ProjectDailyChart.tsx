@@ -26,27 +26,29 @@ function ProjectDailyChart({ data }: Props) {
                 curve: 'natural',
                 data: values,
                 showMark: false,
+                area: true,
               },
             ]}
             hideLegend
-            slotProps={{ tooltip: { trigger: 'item' } }}
+            grid={{ vertical: true, horizontal: true }}
+            slotProps={{ tooltip: { trigger: 'axis' } }}
             sx={{
-              '& .MuiAreaElement-root': {
-                fill: 'url(#projectDailyGradient)',
-              },
               '& .MuiChartsAxis-line, & .MuiChartsAxis-tick': {
-                stroke: 'rgb(255, 255, 255)',
+                stroke: 'rgba(255,255,255,0.5)',
               },
               '& .MuiChartsAxis-tickLabel': {
                 fill: '#ffffff',
                 fontSize: 11,
               },
               '& .MuiChartsGrid-line': {
-                stroke: 'rgb(255, 255, 255)',
+                stroke: 'rgba(255,255,255,0.08)',
                 strokeDasharray: '4 6',
               },
               '& .MuiLineElement-root': {
-                strokeWidth: 3,
+                strokeWidth: 2,
+              },
+              '& .MuiAreaElement-root': {
+                fill: 'rgba(77, 158, 247, 0.15)',
               },
             }}
             xAxis={[

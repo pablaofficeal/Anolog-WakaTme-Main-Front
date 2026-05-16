@@ -98,8 +98,7 @@ padding: 48px 24px 80px;
 
 .projects-period-tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+
 }
 
 .projects-period-tab {
@@ -325,8 +324,6 @@ padding: 48px 24px 80px;
 
 .project-page-header .projects-period-tabs {
   display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
 }
 
 .project-page-inner {
@@ -361,8 +358,7 @@ padding: 48px 24px 80px;
 
 .project-ide-name {
   margin: 0;
-  font-size: 14px;
-  opacity: 0.8;
+  font-size: 18px;
   color: #ffffff;
 }
 

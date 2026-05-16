@@ -60,12 +60,12 @@ function Projects() {
                   ) : (
                     <div className="project-detail-layout">
                       <div className="project-top-header">
+                        {summary.ideName && <p className="project-ide-name">{summary.ideName}</p>}
                         <ProjectDetailHero
                           path={summary.path}
                           projectName={decodedProjectName}
                         />
                         <div className="project-meta-wrapper">
-                          {summary.ideName && <p className="project-ide-name">IDE: {summary.ideName}</p>}
                           <div className="project-page-header">
                             <ProjectPeriodTabs
                               selected={selectedPeriod}

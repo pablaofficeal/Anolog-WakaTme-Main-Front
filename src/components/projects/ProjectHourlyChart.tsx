@@ -26,27 +26,29 @@ function ProjectHourlyChart({ data }: Props) {
                 curve: 'natural',
                 data: values,
                 showMark: false,
+                area: true,
               },
             ]}
             hideLegend
-            slotProps={{ tooltip: { trigger: 'item' } }}
+            grid={{ vertical: true, horizontal: true }}
+            slotProps={{ tooltip: { trigger: 'axis' } }}
             sx={{
-              '& .MuiAreaElement-root': {
-                fill: 'url(#projectHourGradient)',
-              },
               '& .MuiChartsAxis-line, & .MuiChartsAxis-tick': {
-                stroke: 'rgba(255,255,255,0.1)',
+                stroke: 'rgba(255,255,255,0.5)',
               },
               '& .MuiChartsAxis-tickLabel': {
                 fill: '#ffffff',
                 fontSize: 11,
               },
               '& .MuiChartsGrid-line': {
-                stroke: 'rgba(255,255,255,0.06)',
+                stroke: 'rgba(255,255,255,0.08)',
                 strokeDasharray: '4 6',
               },
               '& .MuiLineElement-root': {
-                strokeWidth: 3,
+                strokeWidth: 2,
+              },
+              '& .MuiAreaElement-root': {
+                fill: 'rgba(246, 195, 68, 0.15)',
               },
             }}
             xAxis={[
