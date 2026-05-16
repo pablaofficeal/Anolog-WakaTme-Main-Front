@@ -1,0 +1,8 @@
+Contact: mailto:security@твой-домен.ru
+Contact: https://твой-сайт.ru/report-vulnerability
+Expires: 2027-05-16T12:00:00.000Z
+Encryption: https://твой-сайт.ru/.well-known/pgp-key.asc
+Policy: https://твой-сайт.ru/security-policy
+Acknowledgments: https://твой-сайт.ru/hall-of-fame
+Preferred-Languages: ru, en
+Canonical: https://твой-сайт.ru/.well-known/security.txt
