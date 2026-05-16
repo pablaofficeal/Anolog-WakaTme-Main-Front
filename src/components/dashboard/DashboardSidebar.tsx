@@ -4,7 +4,7 @@ import logo from '../../assets/icon/lllll/icon-flash.webp'
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: 'grid', match: 'dashboard' },
-  { to: '/dashboard#projects', label: 'Projects', icon: 'folder', match: 'projects' },
+  { to: '/projectss', label: 'Projects', icon: 'folder', match: 'projectss' },
   { to: '/dashboard', label: 'Stats', icon: 'chart', match: 'stats' },
   { to: '/profile', label: 'Profile', icon: 'user', match: 'profile' },
   { to: '/settings', label: 'Settings', icon: 'settings', match: 'settings' },
@@ -61,10 +61,10 @@ function DashboardSidebar() {
 
   const isActive = (match: (typeof NAV_ITEMS)[number]['match']) => {
     if (match === 'dashboard') {
-      return location.pathname === '/dashboard' && location.hash !== '#projects'
+      return location.pathname === '/dashboard'
     }
-    if (match === 'projects') {
-      return location.pathname === '/dashboard' && location.hash === '#projects'
+    if (match === 'projectss') {
+      return location.pathname === '/projectss'
     }
     if (match === 'stats') return false
     if (match === 'profile') return location.pathname === '/profile'

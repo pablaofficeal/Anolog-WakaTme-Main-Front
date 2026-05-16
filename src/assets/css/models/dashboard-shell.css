@@ -12,9 +12,36 @@
 
 .dashboard-app {
     display: grid;
-    grid-template-columns: 248px minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
     width: 100%;
     min-height: 100vh;
+}
+
+.dashboard-sidebar-wrapper {
+    position: relative;
+}
+
+.sidebar-toggle-btn {
+    position: absolute;
+    top: 28px;
+    right: -16px;
+    z-index: 21;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--form-border);
+    background: var(--bg-color);
+    color: var(--fg-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.18s ease;
+}
+
+.sidebar-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.04);
 }
 
 .dashboard-sidebar {
@@ -198,6 +225,13 @@
     fill: none;
     stroke: currentColor;
     stroke-width: 1.7;
+}
+
+.page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 28px;
+    color: var(--fg-color);
 }
 
 .dashboard-topbar__user {
