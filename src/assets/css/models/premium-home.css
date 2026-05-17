@@ -848,11 +848,11 @@
     border-radius: 2px;
 }
 
-.legend-cell.level-0 { background: #1a1a1a; }
-.legend-cell.level-1 { background: #0e375a; }
-.legend-cell.level-2 { background: #1d4ed8; }
-.legend-cell.level-3 { background: #4483f6; }
-.legend-cell.level-4 { background: #22d3ee; }
+.legend-cell.level-0 { background: #061106; }
+.legend-cell.level-1 { background: #0f4011; }
+.legend-cell.level-2 { background: #1a8c2f; }
+.legend-cell.level-3 { background: #2fc64f; }
+.legend-cell.level-4 { background: #7ef276; }
 
 .months-footer {
     display: flex;
@@ -1223,7 +1223,7 @@
 .hitmap-hour-labels,
 .hitmap-row {
     display: grid;
-    grid-template-columns: minmax(56px, max-content) repeat(24, minmax(14px, 1fr));
+    grid-template-columns: minmax(42px, max-content) repeat(24, 12px);
     gap: 4px;
     align-items: center;
 }
@@ -1234,7 +1234,7 @@
 
 .hitmap-hour-label {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 9px;
     color: var(--fg-secondary);
     text-align: center;
     white-space: nowrap;
@@ -1246,17 +1246,17 @@
 
 .hitmap-day-label {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 11px;
     color: var(--fg-secondary);
     text-align: right;
     padding-right: 8px;
 }
 
 .hitmap-cell {
-    width: 100%;
-    min-height: 18px;
+    width: 12px;
+    height: 12px;
     border-radius: 3px;
-    background: #1a1a1a;
+    background: #061106;
     transition: transform 0.2s ease, background 0.2s ease;
 }
 
@@ -1264,16 +1264,16 @@
     transform: translateY(-1px);
 }
 
-.hitmap-cell.level-0 { background: #1a1a1a; }
-.hitmap-cell.level-1 { background: #0e375a; }
-.hitmap-cell.level-2 { background: #1d4ed8; }
-.hitmap-cell.level-3 { background: #4483f6; }
-.hitmap-cell.level-4 { background: #22d3ee; }
+.hitmap-cell.level-0 { background: #061106; }
+.hitmap-cell.level-1 { background: #0f4011; }
+.hitmap-cell.level-2 { background: #1a8c2f; }
+.hitmap-cell.level-3 { background: #2fc64f; }
+.hitmap-cell.level-4 { background: #7ef276; }
 
 @media (max-width: 768px) {
     .hitmap-hour-labels,
     .hitmap-row {
-        grid-template-columns: minmax(44px, max-content) repeat(12, minmax(14px, 1fr));
+        grid-template-columns: minmax(38px, max-content) repeat(12, 10px);
     }
 
     .hitmap-hour-label:not(.blank):nth-child(2n) {
