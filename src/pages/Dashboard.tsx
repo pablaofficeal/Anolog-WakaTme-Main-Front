@@ -8,12 +8,7 @@ import DashboardSummaryCards from '../components/dashboard/DashboardSummaryCards
 import LanguageDonutCard from '../components/dashboard/LanguageDonutCard'
 import Menu from '../components/Menu'
 import ScreenLoader from '../components/ScreenLoader'
-import {
-  beginDashboardEntryLoader,
-  completeDashboardEntryLoader,
-  DASHBOARD_ENTRY_LOADER_MS,
-  getDashboardEntryLoaderState,
-} from '../lib/dashboardEntryLoader'
+import { beginDashboardEntryLoader, completeDashboardEntryLoader, DASHBOARD_ENTRY_LOADER_MS, getDashboardEntryLoaderState, } from '../lib/dashboardEntryLoader'
 import { computeCodingStreak, formatPrimaryTechStack } from '../lib/dashboardUtils'
 import { useAuth } from '../lib/useAuth'
 import { useLanguageStatsData } from '../lib/useLanguageStatsData'
@@ -108,8 +103,7 @@ function Dashboard() {
               primaryStack={primaryStack}
               isLoading={summaryBusy || langLoading}
             />
-
-            <section className="dashboard-card dashboard-heatmap-wrap">
+            <section>
               <ProfileActivityHeatmap
                 data={heatmapData}
                 error={heatmapError}
@@ -146,7 +140,7 @@ function Dashboard() {
 
         </div>
       </div>
-          <Footer />
+      <Footer />
     </div>
   )
 }

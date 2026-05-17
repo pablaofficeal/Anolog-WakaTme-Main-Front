@@ -360,12 +360,7 @@ padding: 48px 24px 80px;
 }
 
 .project-meta-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0;
-  min-width: auto;
-  justify-content: flex-start;
+  display: none;
 }
 
 .project-ide-name {
@@ -398,9 +393,12 @@ padding: 48px 24px 80px;
 .project-detail-title {
   margin: 0;
   color: var(--fg-color);
-  font-size: clamp(40px, 5vw, 64px);
-  line-height: 1.05;
+  font-size: 35px;
   font-weight: 700;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  margin-right: 8px;
+
 }
 
 .project-detail-time {
@@ -411,7 +409,7 @@ padding: 48px 24px 80px;
 
 .project-detail-path {
   margin: 0;
-  color: rgba(225, 225, 230, 0.72);
+  color: #ffffff;
   font-size: 14px;
   line-height: 1.6;
   overflow-wrap: anywhere;

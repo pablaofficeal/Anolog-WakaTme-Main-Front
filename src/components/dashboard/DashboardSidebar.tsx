@@ -5,7 +5,7 @@ import logo from '../../assets/icon/lllll/icon-flash.webp'
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: 'grid', match: 'dashboard' },
   { to: '/projectss', label: 'Projects', icon: 'folder', match: 'projectss' },
-  { to: '/dashboard', label: 'Stats', icon: 'chart', match: 'stats' },
+  { to: '/blog', label: 'Blogs', icon: 'chart', match: 'blog' },
   { to: '/profile', label: 'Profile', icon: 'user', match: 'profile' },
   { to: '/settings', label: 'Settings', icon: 'settings', match: 'settings' },
 ] as const
@@ -33,7 +33,7 @@ function NavIcon({ name }: { name: (typeof NAV_ITEMS)[number]['icon'] }) {
   if (name === 'chart') {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M5 18V10M10 18V6M15 18V12M20 18V8" />
+        <path d="M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M17.7 6.3l-1.4 1.4M7.7 16.3l-1.4 1.4" />
       </svg>
     )
   }
@@ -66,6 +66,7 @@ function DashboardSidebar() {
     if (match === 'projectss') {
       return location.pathname === '/projectss'
     }
+    if (match === 'blog') return location.pathname === '/blog'
     if (match === 'stats') return false
     if (match === 'profile') return location.pathname === '/profile'
     return location.pathname === '/settings' || location.pathname.startsWith('/settings/')

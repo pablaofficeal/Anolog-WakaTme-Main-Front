@@ -60,18 +60,18 @@ function Projects() {
                   ) : (
                     <div className="project-detail-layout">
                       <div className="project-top-header">
-                        {summary.ideName && <p className="project-ide-name">{summary.ideName}</p>}
-                        <ProjectDetailHero
-                          path={summary.path}
-                          projectName={decodedProjectName}
-                        />
-                        <div className="project-meta-wrapper">
-                          <div className="project-page-header">
-                            <ProjectPeriodTabs
-                              selected={selectedPeriod}
-                              onChange={changePeriod}
-                            />
-                          </div>
+                        <div>
+                          {summary.ideName && <p className="project-ide-name">{summary.ideName}</p>}
+                          <ProjectDetailHero
+                            path={summary.path}
+                            projectName={decodedProjectName}
+                          />
+                        </div>
+                        <div className="project-page-header">
+                          <ProjectPeriodTabs
+                            selected={selectedPeriod}
+                            onChange={changePeriod}
+                          />
                         </div>
                       </div>
                       <ProjectFilesChart data={fileData} />
