@@ -1210,6 +1210,7 @@
 }
 
 .hitmap-chart {
+    width: 100%;
     overflow-x: auto;
     padding-bottom: 16px;
     margin-bottom: 16px;
@@ -1217,14 +1218,17 @@
 
 .hitmap-grid {
     display: grid;
-    gap: 6px;
+    gap: 4px;
+    width: 100%;
+    min-width: 100%;
 }
 
 .hitmap-hour-labels,
 .hitmap-row {
     display: grid;
-    grid-template-columns: minmax(52px, max-content) repeat(24, 18px);
-    gap: 6px;
+    width: 100%;
+    grid-template-columns: minmax(52px, max-content) repeat(24, 1fr);
+    gap: 4px;
     align-items: center;
 }
 
@@ -1253,8 +1257,7 @@
 }
 
 .hitmap-cell {
-    width: 18px;
-    height: 18px;
+    height: 100%;
     border-radius: 4px;
     background: #061106;
     transition: transform 0.2s ease, background 0.2s ease;
@@ -1273,7 +1276,7 @@
 @media (max-width: 768px) {
     .hitmap-hour-labels,
     .hitmap-row {
-        grid-template-columns: minmax(44px, max-content) repeat(12, 14px);
+        grid-template-columns: minmax(44px, max-content) repeat(12, 1fr);
     }
 
     .hitmap-hour-label:not(.blank):nth-child(2n) {
