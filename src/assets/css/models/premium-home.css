@@ -1215,6 +1215,11 @@
     margin-bottom: 16px;
 }
 
+.hitmap-grid {
+    display: grid;
+    gap: 4px;
+}
+
 .hitmap-hour-labels,
 .hitmap-row {
     display: grid;
