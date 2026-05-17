@@ -34,21 +34,21 @@ function ProjectHourlyChart({ data }: Props) {
             slotProps={{ tooltip: { trigger: 'axis' } }}
             sx={{
               '& .MuiChartsAxis-line, & .MuiChartsAxis-tick': {
-                stroke: 'rgba(255,255,255,0.5)',
+                stroke: '#fff',
               },
               '& .MuiChartsAxis-tickLabel': {
                 fill: '#ffffff',
                 fontSize: 11,
               },
               '& .MuiChartsGrid-line': {
-                stroke: 'rgba(255,255,255,0.08)',
+                stroke: '#fff',
                 strokeDasharray: '4 6',
               },
               '& .MuiLineElement-root': {
                 strokeWidth: 2,
               },
               '& .MuiAreaElement-root': {
-                fill: 'rgba(246, 195, 68, 0.15)',
+                fill: 'rgb(255, 255, 255)',
               },
             }}
             xAxis={[
