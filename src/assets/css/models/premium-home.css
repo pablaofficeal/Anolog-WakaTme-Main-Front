@@ -1217,43 +1217,17 @@
 }
 
 .hitmap-grid {
-    display: grid;
+    display: flex;
     gap: 4px;
-    width: 100%;
+    width: fit-content;
     min-width: 100%;
 }
 
-.hitmap-hour-labels,
-.hitmap-row {
-    display: grid;
-    width: 100%;
-    grid-template-columns: minmax(52px, max-content) repeat(24, 1fr);
+.hitmap-week {
+    display: flex;
+    flex-direction: column;
     gap: 4px;
     align-items: center;
-}
-
-.hitmap-hour-labels {
-    margin-bottom: 10px;
-}
-
-.hitmap-hour-label {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    color: var(--fg-secondary);
-    text-align: center;
-    white-space: nowrap;
-}
-
-.hitmap-hour-label.blank {
-    visibility: hidden;
-}
-
-.hitmap-day-label {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--fg-secondary);
-    text-align: right;
-    padding-right: 8px;
 }
 
 .hitmap-cell {
@@ -1261,10 +1235,11 @@
     border-radius: 4px;
     background: #061106;
     transition: transform 0.2s ease, background 0.2s ease;
+    cursor: pointer;
 }
 
 .hitmap-cell:hover {
-    transform: translateY(-1px);
+    transform: scale(1.15);
 }
 
 .hitmap-cell.level-0 { background: #061106; }
@@ -1273,14 +1248,42 @@
 .hitmap-cell.level-3 { background: #2fc64f; }
 .hitmap-cell.level-4 { background: #7ef276; }
 
+.days-footer {
+    display: flex;
+    justify-content: flex-start;
+    gap: 4px;
+    margin-top: 12px;
+    padding: 0 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--fg-secondary);
+    opacity: 0.6;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.days-footer span {
+    width: 12px;
+    text-align: center;
+}
+
 @media (max-width: 768px) {
-    .hitmap-hour-labels,
-    .hitmap-row {
-        grid-template-columns: minmax(44px, max-content) repeat(12, 1fr);
+    .hitmap-cell {
+        width: 10px;
+        height: 10px;
     }
 
-    .hitmap-hour-label:not(.blank):nth-child(2n) {
-        display: none;
+    .hitmap-chart {
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+    }
+
+    .hitmap-grid {
+        gap: 3px;
+    }
+
+    .hitmap-week {
+        gap: 3px;
     }
 }
 

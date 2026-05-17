@@ -2,17 +2,13 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { apiFetch } from '../../lib/useApi';
 
 type HitmapElement = {
-  dayOfWeek: number
-  hour: number
+  date: string
   value: number
 }
 
 type PublicHitmapsResponse = {
   publicHitmaps: HitmapElement[]
 }
-
-const DAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-const HOUR_LABELS = Array.from({ length: 24 }, (_, index) => String(index).padStart(2, '0'))
 
 const getHitmapLevel = (value: number, maxValue: number) => {
   if (value <= 0 || maxValue <= 0) return 0
@@ -22,6 +18,14 @@ const getHitmapLevel = (value: number, maxValue: number) => {
   if (ratio <= 0.4) return 2
   if (ratio <= 0.7) return 3
   return 4
+}
+
+const getDateRange = () => {
+  const visibleDays = 365
+  const end = new Date()
+  const start = new Date(end)
+  start.setDate(end.getDate() - (visibleDays - 1))
+  return { start, end }
 }
 
 function ActivitySection() {
@@ -54,12 +58,14 @@ function ActivitySection() {
         void fetchPublicHitmaps();
     }, [fetchPublicHitmaps]);
 
+    const { start: startDate, end: endDate } = useMemo(() => getDateRange(), [])
+
     const maxValue = useMemo(
         () => Math.max(0, ...hitmapData.map((item) => item.value)),
         [hitmapData],
     )
 
-    const activeCells = useMemo(
+    const activeDays = useMemo(
         () => hitmapData.filter((item) => item.value > 0).length,
         [hitmapData],
     )
@@ -67,10 +73,35 @@ function ActivitySection() {
     const hitmapMap = useMemo(() => {
         const map = new Map<string, number>()
         hitmapData.forEach((item) => {
-            map.set(`${item.dayOfWeek}-${item.hour}`, item.value)
+            const date = item.date.slice(0, 10)
+            map.set(date, item.value)
         })
         return map
     }, [hitmapData])
+
+    const yearGrid = useMemo(() => {
+        const grid: (HitmapElement | null)[][] = []
+        const current = new Date(startDate)
+
+        while (current <= endDate) {
+            const weekIndex = Math.floor(grid.length / 7)
+            if (!grid[weekIndex]) {
+                grid[weekIndex] = []
+            }
+
+            const dateStr = current.toISOString().split('T')[0]
+            const value = hitmapMap.get(dateStr) ?? 0
+
+            grid[weekIndex].push({
+                date: dateStr,
+                value,
+            })
+
+            current.setDate(current.getDate() + 1)
+        }
+
+        return grid
+    }, [startDate, endDate, hitmapMap])
 
     return (
         <section className="activity-section">
@@ -78,7 +109,7 @@ function ActivitySection() {
                 <div className="section-header">
                     <h2 className="section-title">
                         <span className="section-number">01</span>
-                        Activity over the year {activeCells > 0 && `(${activeCells} active cells)`}
+                        Activity over the year {activeDays > 0 && `(${activeDays} active days)`}
                     </h2>
                     <div className="heatmap-legend">
                         <span>Less</span>
@@ -103,26 +134,18 @@ function ActivitySection() {
                 ) : (
                     <>
                         <div className="hitmap-chart">
-                            <div className="hitmap-hour-labels">
-                                <span className="hitmap-hour-label blank" />
-                                {HOUR_LABELS.map((hour) => (
-                                    <span key={hour} className="hitmap-hour-label">
-                                        {hour}
-                                    </span>
-                                ))}
-                            </div>
                             <div className="hitmap-grid">
-                                {DAY_LABELS.map((day, dayIndex) => (
-                                    <div key={day} className="hitmap-row">
-                                        <div className="hitmap-day-label">{day}</div>
-                                        {HOUR_LABELS.map((hour, hourIndex) => {
-                                            const value = hitmapMap.get(`${dayIndex}-${hourIndex}`) ?? 0
-                                            const level = getHitmapLevel(value, maxValue)
+                                {yearGrid.map((week, weekIdx) => (
+                                    <div key={`week-${weekIdx}`} className="hitmap-week">
+                                        {week.map((day, dayIdx) => {
+                                            if (!day) return null
+                                            const level = getHitmapLevel(day.value, maxValue)
                                             return (
                                                 <div
-                                                    key={`${dayIndex}-${hour}`}
+                                                    key={`${weekIdx}-${dayIdx}`}
                                                     className={`hitmap-cell level-${level}`}
-                                                    title={`${day} ${hour}:00 — ${value}`}
+                                                    title={`${day.date}: ${day.value}s`}
+                                                    data-date={day.date}
                                                 />
                                             )
                                         })}
@@ -130,7 +153,7 @@ function ActivitySection() {
                                 ))}
                             </div>
                         </div>
-                        <div className="months-footer">
+                        <div className="days-footer">
                             <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
                         </div>
                     </>
