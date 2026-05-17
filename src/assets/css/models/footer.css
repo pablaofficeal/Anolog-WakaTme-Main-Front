@@ -1,4 +1,8 @@
 .site-footer {
+  width: 100vw;
+  min-width: 100vw;
+  max-width: 100vw;
+  margin: 0 auto;
   padding: 48px 24px 24px;
   border-top: 1px solid var(--form-border);
   background: var(--form-bg);
@@ -6,7 +10,7 @@
 
 .site-footer__inner {
   width: 100%;
-  max-width: 1180px;
+  max-width: 100%;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -64,7 +68,7 @@
   padding-top: 20px;
   border-top: 1px solid var(--form-border);
   color: rgb(255, 255, 255);
-  font-size: 13px;
+  font-size: 16px;
   text-align: center;
 }
 

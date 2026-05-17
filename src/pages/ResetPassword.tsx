@@ -5,6 +5,8 @@ import ConfirmPasswordResetForm from '../components/forms/reset-password/Confirm
 import RequestPasswordResetForm from '../components/forms/reset-password/RequestPasswordResetForm'
 import '../lib/logo'
 import { usePasswordReset } from '../lib/usePasswordReset'
+import '../assets/css/reset-password-pages.css'
+
 
 function ResetPassword() {
   const location = useLocation()
@@ -31,7 +33,7 @@ function ResetPassword() {
       <div>
         <h1>{isConfirmMode ? 'Set a New Password' : 'Reset Password'}</h1>
       </div>
-      <div className="form-container">
+      <div className="reset-password-page-content">
         {isConfirmMode ? (
           <ConfirmPasswordResetForm
             confirmPassword={confirmPassword}

@@ -1,73 +1,86 @@
-import { LineChart } from '@mui/x-charts/LineChart'
-import type { ProjectChartPoint } from '../../lib/useProjectDetailData'
+import Box from '@mui/material/Box';
+import { BarPlot } from '@mui/x-charts/BarChart';
+import { LineHighlightPlot, LinePlot, AreaPlot } from '@mui/x-charts/LineChart';
+import { ChartsContainer } from '@mui/x-charts/ChartsContainer';
+import { AllSeriesType } from '@mui/x-charts/models';
+import { ChartsXAxis } from '@mui/x-charts/ChartsXAxis';
+import { ChartsYAxis } from '@mui/x-charts/ChartsYAxis';
+import { ChartsTooltip } from '@mui/x-charts/ChartsTooltip';
+import { ChartsAxisHighlight } from '@mui/x-charts/ChartsAxisHighlight';
+import type { ProjectChartPoint } from '../../lib/useProjectDetailData';
 
 type Props = {
-  data: ProjectChartPoint[]
-}
+  data: ProjectChartPoint[];
+};
 
 function ProjectHourlyChart({ data }: Props) {
-  const xLabels = data.map((item) => item.label)
-  const values = data.map((item) => item.value)
+  const values = data.map((item) => item.value);
+  const xIndexes = data.map((_, index) => index); 
 
-  return (
-    <section className="dashboard-card dashboard-echarts-card project-chart-section">
-      {data.every((item) => item.value === 0) ? (
+  const series = [
+    {
+      type: 'bar',
+      yAxisId: 'activity',
+      label: 'Activity (bars)',
+      data: values,
+    },
+    {
+      type: 'line',
+      yAxisId: 'activity',
+      label: 'Activity (line)',
+      color: '#f6c344', 
+      curve: 'natural',
+      data: values,
+      showMark: false, // Отключаем стандартные метки, чтобы они не торчали белыми квадратами
+      area: true, 
+    },
+  ] as AllSeriesType[];
+
+  if (data.every((item) => item.value === 0)) {
+    return (
+      <section className="dashboard-card dashboard-echarts-card project-chart-section">
         <div className="projects-empty-state">
           <p>No hourly activity for this project.</p>
         </div>
-      ) : (
-        <div className="project-mui-chart-shell">
-          <LineChart
-            height={320}
-            margin={{ bottom: 30, left: 48, right: 24, top: 16 }}
-            series={[
-              {
-                color: '#f6c344',
-                curve: 'natural',
-                data: values,
-                showMark: false,
-                area: true,
-              },
-            ]}
-            hideLegend
-            grid={{ vertical: true, horizontal: true }}
-            slotProps={{ tooltip: { trigger: 'axis' } }}
-            sx={{
-              '& .MuiChartsAxis-line, & .MuiChartsAxis-tick': {
-                stroke: '#fff',
-                color: '#ffffff',
-              },
-              '& .MuiChartsAxis-tickLabel': {
-                fill: '#ffffff',
-                fontSize: 11,
-                color: '#ffffff',
-              },
-              '& .MuiChartsGrid-line': {
-                stroke: '#fff',
-                strokeDasharray: '4 6',
-                color: '#ffffff',
-              },
-              '& .MuiLineElement-root': {
-                strokeWidth: 2,
-                color: '#ffffff',
-              },
-              '& .MuiAreaElement-root': {
-                fill: '#ffffff',
-                color: '#ffffff',
-              },
-            }}
+      </section>
+    );
+  }
+
+  return (
+    <section className="dashboard-card dashboard-echarts-card project-chart-section">
+      <div className="project-mui-chart-shell">
+        <Box sx={{ width: '100%', height: 320 }}>
+          <ChartsContainer
+            series={series}
+            margin={{ bottom: 40, left: 55, right: 24, top: 16 }}
             xAxis={[
               {
-                data: xLabels.map((_, index) => index),
-                scaleType: 'point',
-                valueFormatter: (value) => xLabels[Number(value)] ?? '',
+                id: 'hours',
+                data: xIndexes,
+                scaleType: 'band',
+                valueFormatter: (indexValue) => data[Number(indexValue)]?.label ?? '',
               },
             ]}
             yAxis={[
               {
-                valueFormatter: (value) => `${Math.floor(Number(value) / 60)}m`,
+                id: 'activity',
+                scaleType: 'linear',
+                position: 'left',
+                valueFormatter: (value) => `${Math.floor(Number(value))}m`,
               },
             ]}
+            /* ЖЕСТКИЙ ПЕРЕБИВ ЦВЕТА ЧЕРЕЗ SX */
+            sx={{
+              // Находим все прямоугольники баров внутри SVG и заливаем их белым с прозрачностью 15%
+              '& .MuiBarElement-root': {
+                fill: 'rgb(255, 255, 255) !important',
+                stroke: 'transparent !important',
+              },
+              // Стили текста для осей, чтобы они тоже были аккуратными и светлыми
+              '& .MuiChartsAxis-tickLabel': {
+                fill: '#ffffff !important',
+              }
+            }}
           >
             <defs>
               <linearGradient id="projectHourGradient" x1="0" x2="0" y1="0" y2="1">
@@ -75,11 +88,31 @@ function ProjectHourlyChart({ data }: Props) {
                 <stop offset="100%" stopColor="rgba(246,195,68,0.02)" />
               </linearGradient>
             </defs>
-          </LineChart>
-        </div>
-      )}
+
+            <ChartsAxisHighlight x="band" />
+            
+            <BarPlot />
+            <AreaPlot /> 
+            <LinePlot />
+            <LineHighlightPlot />
+
+            <ChartsXAxis
+              axisId="hours"
+              tickLabelStyle={{ fontSize: 10 }}
+              tickInterval={(value, index) => index % 2 === 0}
+            />
+
+            <ChartsYAxis
+              axisId="activity"
+              tickLabelStyle={{ fontSize: 10 }}
+            />
+
+            <ChartsTooltip trigger="axis" />
+          </ChartsContainer>
+        </Box>
+      </div>
     </section>
-  )
+  );
 }
 
-export default ProjectHourlyChart
+export default ProjectHourlyChart;
