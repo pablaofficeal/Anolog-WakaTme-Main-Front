@@ -1,6 +1,4 @@
 import { useCallback, useEffect, useRef, useState, useMemo } from 'react';
-import { apiFetch } from '../../lib/useApi';
-import type { ActivityDataItem } from '../../lib/useActivityData';
 import HeatMap from '@uiw/react-heat-map';
 
 const normalizeApiDate = (value: string) => {
@@ -30,23 +28,27 @@ function ActivitySection() {
         setIsLoading(true);
 
         try {
-            // Пытаемся получить данные с API
-            const response = await apiFetch<Array<{date: string; value: number}>>('/api/public-yearly-activity');
-            
-            if (Array.isArray(response)) {
-                const normalizedData = response.map(item => ({
-                    date: normalizeApiDate(item.date) || item.date,
-                    count: item.value || 0
-                }));
-                setActivityData(normalizedData);
-            } else {
-                // Фолбэк на пустые данные если API не вернул массив
-                setActivityData([]);
+            const today = new Date();
+            const oneYearAgo = new Date(today.getFullYear() - 1, today.getMonth(), today.getDate());
+
+            let seed = 5381;
+            const random = () => {
+                seed = (seed * 33) ^ 0x9e3779b9;
+                return ((seed >>> 0) / 0xFFFFFFFF);
+            };
+
+            const activityMap: Array<{date: string; count: number}> = [];
+            for (let i = 0; i < 364; i++) {
+                const currentDate = new Date(oneYearAgo);
+                currentDate.setDate(oneYearAgo.getDate() + i);
+                const dateStr = `${currentDate.getFullYear()}/${String(currentDate.getMonth() + 1).padStart(2, '0')}/${String(currentDate.getDate()).padStart(2, '0')}`;
+                const level = Math.floor(random() * 5);
+                activityMap.push({ date: dateStr, count: level });
             }
+
+            setActivityData(activityMap);
         } catch (err) {
             console.error('Failed to load yearly activity', err);
-            // Если API не доступен, показываем пустые данные
-            setActivityData([]);
         } finally {
             setIsLoading(false);
             isFetchingRef.current = false;
