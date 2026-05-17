@@ -1,4 +1,5 @@
 import { Navigate, useParams } from 'react-router-dom'
+import { useState } from 'react'
 import Footer from '../components/Footer'
 import Menu from '../components/Menu'
 import DashboardSidebar from '../components/dashboard/DashboardSidebar'
@@ -27,6 +28,10 @@ function Projects() {
     summary,
   } = useProjectDetailData(decodedProjectName, isAuthenticated, 'week')
 
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true)
+
+  const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen)
+
   if (!isAuthenticated) return <Navigate to="/login" replace />
 
   const isEmpty =
@@ -40,7 +45,7 @@ function Projects() {
       <div className="dashboard-layout">
         <Menu />
         <div className="dashboard-app">
-          <DashboardSidebar />
+          <DashboardSidebar isOpen={isSidebarOpen} onToggle={toggleSidebar} />
           <div className="dashboard-main">
             <div className="dashboard-main__content dashboard-page">
               <main className="project-page">

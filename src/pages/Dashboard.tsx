@@ -61,6 +61,10 @@ function Dashboard() {
     () => getDashboardEntryLoaderState(DASHBOARD_ENTRY_LOADER_MS).shouldShow,
   )
 
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true)
+
+  const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen)
+
   useEffect(() => {
     if (!isAuthenticated || !showEntryLoader) return
 
@@ -91,7 +95,7 @@ function Dashboard() {
       <Menu />
 
       <div className="dashboard-app">
-        <DashboardSidebar />
+        <DashboardSidebar isOpen={isSidebarOpen} onToggle={toggleSidebar} />
 
         <div className="dashboard-main">
           <div className="dashboard-main__content dashboard-page">

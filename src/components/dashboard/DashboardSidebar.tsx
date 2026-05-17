@@ -10,6 +10,11 @@ const NAV_ITEMS = [
   { to: '/settings', label: 'Settings', icon: 'settings', match: 'settings' },
 ] as const
 
+interface DashboardSidebarProps {
+  isOpen?: boolean
+  onToggle?: () => void
+}
+
 function NavIcon({ name }: { name: (typeof NAV_ITEMS)[number]['icon'] }) {
   if (name === 'grid') {
     return (
@@ -55,7 +60,7 @@ function NavIcon({ name }: { name: (typeof NAV_ITEMS)[number]['icon'] }) {
   )
 }
 
-function DashboardSidebar() {
+function DashboardSidebar({ isOpen = true, onToggle }: DashboardSidebarProps) {
   const location = useLocation()
   const { logout } = useAuth()
 
@@ -67,17 +72,26 @@ function DashboardSidebar() {
       return location.pathname === '/projectss'
     }
     if (match === 'blog') return location.pathname === '/blog'
-    if (match === 'stats') return false
     if (match === 'profile') return location.pathname === '/profile'
     return location.pathname === '/settings' || location.pathname.startsWith('/settings/')
   }
 
   return (
-    <aside className="dashboard-sidebar">
-      <Link className="dashboard-sidebar__brand" to="/">
-        <img src={logo} alt="" className="analog-wakatime-logo" />
-        <span>Analog WakaTime</span>
-      </Link>
+    <aside className={`dashboard-sidebar ${!isOpen ? 'sidebar-closed' : ''}`}>
+      <div className="dashboard-sidebar__header">
+        <Link className="dashboard-sidebar__brand" to="/">
+          <img src={logo} alt="" className="analog-wakatime-logo" />
+          <span>Analog WakaTime</span>
+        </Link>
+        <button 
+          className="sidebar-toggle-btn"
+          onClick={onToggle}
+          aria-label="Закрыть/открыть боковую панель"
+          aria-expanded={isOpen}
+        >
+          {isOpen ? '✕' : '☰'}
+        </button>
+      </div>
 
       <nav className="dashboard-sidebar__nav" aria-label="Dashboard navigation">
         {NAV_ITEMS.map((item) => (
