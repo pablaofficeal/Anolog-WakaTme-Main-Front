@@ -30,23 +30,23 @@ function ActivitySection() {
         setIsLoading(true);
 
         try {
-            // Создаем данные для тепловой карты как в твоем макете из HTML
-            const today = new Date();
-            const oneYearAgo = new Date(today.getFullYear() - 1, today.getMonth(), today.getDate());
-            const activityMap: Array<{date: string; count: number}> = [];
-
-            // Заполняем 364 дня (52 недели * 7 дней) с случайными уровнями как в твоем скрипте
-            for (let i = 0; i < 364; i++) {
-                const currentDate = new Date(oneYearAgo);
-                currentDate.setDate(oneYearAgo.getDate() + i);
-                const dateStr = `${currentDate.getFullYear()}/${String(currentDate.getMonth() + 1).padStart(2, '0')}/${String(currentDate.getDate()).padStart(2, '0')}`;
-                const level = Math.floor(Math.random() * 5); // 0-4 как в макете
-                activityMap.push({ date: dateStr, count: level });
+            // Пытаемся получить данные с API
+            const response = await apiFetch<Array<{date: string; value: number}>>('/api/public-yearly-activity');
+            
+            if (Array.isArray(response)) {
+                const normalizedData = response.map(item => ({
+                    date: normalizeApiDate(item.date) || item.date,
+                    count: item.value || 0
+                }));
+                setActivityData(normalizedData);
+            } else {
+                // Фолбэк на пустые данные если API не вернул массив
+                setActivityData([]);
             }
-
-            setActivityData(activityMap);
         } catch (err) {
             console.error('Failed to load yearly activity', err);
+            // Если API не доступен, показываем пустые данные
+            setActivityData([]);
         } finally {
             setIsLoading(false);
             isFetchingRef.current = false;
@@ -85,19 +85,21 @@ function ActivitySection() {
                     </div>
                 ) : (
                     <>
-                        <HeatMap
-                            value={activityData}
-                            className='public-heat-map'
-                            startDate={new Date('2026/01/01')}
-                            style={{ color: '#ffffff' }}
-                            panelColors={{
-                                0: '#1a1a1a',
-                                1: '#0e375a',
-                                2: '#1d4ed8',
-                                3: '#4483f6',
-                                4: '#22d3ee'
-                            }}
-                        />
+                        <div className="heatmap-wrapper">
+                            <HeatMap
+                                value={activityData}
+                                className='public-heat-map'
+                                startDate={new Date('2026/01/01')}
+                                style={{ color: '#ffffff' }}
+                                panelColors={{
+                                    0: '#1a1a1a',
+                                    1: '#0e375a',
+                                    2: '#1d4ed8',
+                                    3: '#4483f6',
+                                    4: '#22d3ee'
+                                }}
+                            />
+                        </div>
                         <div className="months-footer">
                             <span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span>
                             <span>JUL</span><span>AUG</span><span>SEP</span><span>OCT</span><span>NOV</span><span>DEC</span>

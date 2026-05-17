@@ -870,6 +870,7 @@
     display: grid;
     grid-template-columns: 1fr;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(0, 0, 0, 0.3);
 }
 
 @media(min-width: 768px) {
@@ -879,12 +880,12 @@
 }
 
 .analytics-container {
-    max-width: 100%;
-    width: 100%;
+    display: contents;
 }
 
 .languages-column, .trends-column {
     padding: 48px clamp(16px, 5vw, 80px);
+    background: rgba(0, 0, 0, 0.3);
 }
 
 @media(min-width: 768px) {
@@ -1105,4 +1106,105 @@
 }
 .btn-secondary:active {
     transform: scale(0.95);
+}
+
+/* Activity Section стили */
+.activity-section {
+    width: 100%;
+    padding: 80px clamp(16px, 5vw, 80px);
+    background: rgba(0, 0, 0, 0.3);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.activity-section .activity-container {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.activity-section .section-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    gap: 16px;
+    text-align: left;
+}
+
+@media(min-width: 768px) {
+    .activity-section .section-header {
+        flex-direction: row;
+        align-items: center;
+        margin-bottom: 48px;
+    }
+}
+
+.section-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--fg-color);
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.activity-section .heatmap-legend {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--fg-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.activity-section .legend-grid {
+    display: flex;
+    gap: 4px;
+}
+
+.activity-section .legend-cell {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+.activity-section .legend-cell.level-0 { background: #1a1a1a; }
+.activity-section .legend-cell.level-1 { background: #0e375a; }
+.activity-section .legend-cell.level-2 { background: #1d4ed8; }
+.activity-section .legend-cell.level-3 { background: #4483f6; }
+.activity-section .legend-cell.level-4 { background: #22d3ee; }
+
+.activity-section .heatmap-wrapper {
+    overflow-x: auto;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+}
+
+.activity-section .public-heat-map {
+    width: 100%;
+    min-width: 900px;
+}
+
+.activity-section .public-heat-map svg {
+    width: 100%;
+    height: auto;
+}
+
+.activity-section .months-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding: 0 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--fg-secondary);
+    opacity: 0.6;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
