@@ -1,0 +1,115 @@
+.dashboard-hitmap-section {
+  width: 100%;
+}
+
+.dashboard-hitmap-heading {
+  margin-bottom: 1rem;
+}
+
+.dashboard-hitmap-summary {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--fg-color);
+  text-align: center;
+}
+
+/* Главный контейнер - центрируем и ограничиваем ширину */
+.dashboard-hitmap-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px 16px;
+  border-radius: 16px;
+}
+
+/* Контейнер для heatmap */
+.dashboard-hitmap-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+.dashboard-hitmap-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 0 8px 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(77, 158, 247, 0.3) transparent;
+}
+
+.dashboard-hitmap-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.dashboard-hitmap-scroll::-webkit-scrollbar-thumb {
+  background: rgba(77, 158, 247, 0.3);
+  border-radius: 3px;
+}
+
+/* Heatmap стили */
+.react-calendar-heatmap {
+  width: 100%;
+  max-width: 100%;
+}
+
+.react-calendar-heatmap text {
+  font-size: 13px;
+  fill: var(--fg-color);
+}
+
+.react-calendar-heatmap .react-calendar-heatmap-month-label {
+  font-size: 13px;
+  fill: var(--fg-color);
+}
+
+.dashboard-hitmap-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--fg-color);
+}
+
+.dashboard-hitmap-swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+}
+
+
+.legend-label {
+  margin-left: 6px;
+  font-size: 0.78rem;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+  .dashboard-hitmap-shell {
+    max-width: 100%;
+    margin: 0 12px;
+    padding: 16px 12px;
+    border-radius: 14px;
+  }
+  
+  .dashboard-hitmap-summary {
+    font-size: 1.35rem;
+  }
+  
+  .react-calendar-heatmap text {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-hitmap-shell {
+    padding: 14px 10px;
+  }
+  
+  .dashboard-hitmap-legend {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
