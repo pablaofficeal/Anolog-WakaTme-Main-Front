@@ -473,7 +473,9 @@
 }
 
 .profile-heatmap-library-shell .react-calendar-heatmap {
-    min-width: 760px;
+    min-width: 100%;
+    width: 100%;
+
 }
 
 .profile-heatmap-library-shell .react-calendar-heatmap text {

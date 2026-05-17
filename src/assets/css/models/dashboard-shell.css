@@ -409,8 +409,8 @@
 }
 
 .dashboard-heatmap-wrap .profile-heatmap-library-shell .react-calendar-heatmap {
-    min-width: 0;
-    width: 100%;
+    max-width: 620px !important;
+    width: 620px;
 }
 
 /* Легенда в зелёных тонах heatmap (клетки не трогаем — только swatch) */

@@ -15,7 +15,7 @@ import { useLanguageStatsData } from '../lib/useLanguageStatsData'
 import { useActivityData } from '../lib/useActivityData'
 import { useDashboardStatsData } from '../lib/useDashboardStatsData'
 import Footer from '../components/Footer'
-import ProfileActivityHeatmap from '../components/profile/ProfileActivityHeatmap'
+import DashboardHitMap from '../components/dashboard/HitMap'
 import ProjectMainContainers from '../components/projects/ProjectMainContainers'
 
 function Dashboard() {
@@ -117,7 +117,7 @@ function Dashboard() {
               isLoading={summaryBusy || langLoading}
             />
             <section>
-              <ProfileActivityHeatmap
+              <DashboardHitMap
                 data={heatmapData}
                 error={heatmapError}
                 isLoading={heatmapLoading}
