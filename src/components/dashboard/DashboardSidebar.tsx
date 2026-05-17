@@ -80,13 +80,13 @@ function DashboardSidebar({ isOpen = true, onToggle }: DashboardSidebarProps) {
     <aside className={`dashboard-sidebar ${!isOpen ? 'sidebar-closed' : ''}`}>
       <div className="dashboard-sidebar__header">
         <Link className="dashboard-sidebar__brand" to="/">
-          <img src={logo} alt="" className="analog-wakatime-logo" />
+          <img src={logo} alt="Analog WakaTime logo" className="analog-wakatime-logo" />
           <span>Analog WakaTime</span>
         </Link>
         <button 
           className="sidebar-toggle-btn"
           onClick={onToggle}
-          aria-label="Закрыть/открыть боковую панель"
+          aria-label="Toggle sidebar"
           aria-expanded={isOpen}
         >
           {isOpen ? '✕' : '☰'}

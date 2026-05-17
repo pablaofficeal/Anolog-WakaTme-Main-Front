@@ -34,9 +34,17 @@
     display: none;
 }
 
-.dashboard-sidebar.sidebar-closed .sidebar-toggle-btn {
-    margin-left: auto;
-    margin-right: auto;
+.dashboard-sidebar__header {
+    flex-direction: column;
+    gap: 16px;
+}
+
+.dashboard-sidebar.sidebar-closed .dashboard-sidebar__header {
+    align-items: center;
+}
+
+.sidebar-toggle-btn {
+    align-self: flex-end;
 }
 
 .dashboard-app .dashboard-sidebar.sidebar-closed ~ .dashboard-main {
