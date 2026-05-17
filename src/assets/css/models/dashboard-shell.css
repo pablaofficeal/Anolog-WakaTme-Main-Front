@@ -47,14 +47,6 @@
     transition: width 0.3s ease, margin-left 0.3s ease, opacity 0.3s ease;
 }
 
-.dashboard-sidebar.sidebar-closed {
-    width: 0;
-    padding: 28px 0 24px;
-    border-right: 0;
-    overflow: hidden;
-    opacity: 0;
-}
-
 .dashboard-sidebar__header {
     position: relative;
     display: flex;

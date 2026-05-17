@@ -28,9 +28,18 @@ function Projects() {
     summary,
   } = useProjectDetailData(decodedProjectName, isAuthenticated, 'week')
 
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true)
+  const [isSidebarOpen, setIsSidebarOpen] = useState(() => {
+    const saved = localStorage.getItem('sidebar-open')
+    return saved !== null ? JSON.parse(saved) : true
+  })
 
-  const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen)
+  const toggleSidebar = () => {
+    setIsSidebarOpen((prev: boolean) => {
+      const newState = !prev
+      localStorage.setItem('sidebar-open', JSON.stringify(newState))
+      return newState
+    })
+  }
 
   if (!isAuthenticated) return <Navigate to="/login" replace />
 
@@ -44,7 +53,7 @@ function Projects() {
     <>
       <div className="dashboard-layout">
         <Menu />
-        <div className="dashboard-app">
+        <div className={`dashboard-app ${!isSidebarOpen ? 'sidebar-collapsed' : ''}`}>
           <DashboardSidebar isOpen={isSidebarOpen} onToggle={toggleSidebar} />
           <div className="dashboard-main">
             <div className="dashboard-main__content dashboard-page">
