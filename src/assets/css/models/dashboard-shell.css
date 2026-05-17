@@ -35,16 +35,37 @@
 }
 
 .dashboard-sidebar__header {
+    display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 8px;
+    margin-bottom: 36px;
 }
 
 .dashboard-sidebar.sidebar-closed .dashboard-sidebar__header {
     align-items: center;
+    margin-bottom: 24px;
 }
 
 .sidebar-toggle-btn {
     align-self: flex-end;
+    margin-right: 4px;
+}
+
+.dashboard-sidebar.sidebar-closed .sidebar-toggle-btn {
+    align-self: center;
+    margin-right: 0;
+}
+
+.dashboard-sidebar__link {
+    justify-content: flex-start;
+}
+
+.dashboard-sidebar.sidebar-closed .dashboard-sidebar__link {
+    justify-content: center;
+    padding: 0;
+    min-width: 44px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .dashboard-app .dashboard-sidebar.sidebar-closed ~ .dashboard-main {
@@ -105,12 +126,15 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 36px;
     color: var(--fg-color);
     text-decoration: none;
     font-family: var(--font-body);
     font-size: 0.98rem;
     font-weight: 700;
+}
+
+.dashboard-sidebar.sidebar-closed .dashboard-sidebar__brand {
+    gap: 0;
 }
 
 .sidebar-toggle-btn {
