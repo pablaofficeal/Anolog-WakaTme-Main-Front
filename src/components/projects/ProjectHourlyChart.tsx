@@ -1,21 +1,21 @@
-import Box from '@mui/material/Box';
-import { BarPlot } from '@mui/x-charts/BarChart';
-import { LineHighlightPlot, LinePlot, AreaPlot } from '@mui/x-charts/LineChart';
-import { ChartsContainer } from '@mui/x-charts/ChartsContainer';
-import { AllSeriesType } from '@mui/x-charts/models';
-import { ChartsXAxis } from '@mui/x-charts/ChartsXAxis';
-import { ChartsYAxis } from '@mui/x-charts/ChartsYAxis';
-import { ChartsTooltip } from '@mui/x-charts/ChartsTooltip';
-import { ChartsAxisHighlight } from '@mui/x-charts/ChartsAxisHighlight';
-import type { ProjectChartPoint } from '../../lib/useProjectDetailData';
+import Box from '@mui/material/Box'
+import { BarPlot } from '@mui/x-charts/BarChart'
+import { LineHighlightPlot, LinePlot, AreaPlot } from '@mui/x-charts/LineChart'
+import { ChartsContainer } from '@mui/x-charts/ChartsContainer'
+import { AllSeriesType } from '@mui/x-charts/models'
+import { ChartsXAxis } from '@mui/x-charts/ChartsXAxis'
+import { ChartsYAxis } from '@mui/x-charts/ChartsYAxis'
+import { ChartsTooltip } from '@mui/x-charts/ChartsTooltip'
+import { ChartsAxisHighlight } from '@mui/x-charts/ChartsAxisHighlight'
+import type { ProjectChartPoint } from '../../lib/useProjectDetailData'
 
 type Props = {
-  data: ProjectChartPoint[];
-};
+  data: ProjectChartPoint[]
+}
 
 function ProjectHourlyChart({ data }: Props) {
-  const values = data.map((item) => item.value);
-  const xIndexes = data.map((_, index) => index); 
+  const values = data.map((item) => item.value)
+  const xIndexes = data.map((_, index) => index)
 
   const series = [
     {
@@ -28,13 +28,13 @@ function ProjectHourlyChart({ data }: Props) {
       type: 'line',
       yAxisId: 'activity',
       label: 'Activity (line)',
-      color: '#f6c344', 
+      color: '#f6c344',
       curve: 'natural',
       data: values,
-      showMark: false, // Отключаем стандартные метки, чтобы они не торчали белыми квадратами
-      area: true, 
+      showMark: false,
+      area: true,
     },
-  ] as AllSeriesType[];
+  ] as AllSeriesType[]
 
   if (data.every((item) => item.value === 0)) {
     return (
@@ -43,7 +43,7 @@ function ProjectHourlyChart({ data }: Props) {
           <p>No hourly activity for this project.</p>
         </div>
       </section>
-    );
+    )
   }
 
   return (
@@ -69,17 +69,14 @@ function ProjectHourlyChart({ data }: Props) {
                 valueFormatter: (value) => `${Math.floor(Number(value))}m`,
               },
             ]}
-            /* ЖЕСТКИЙ ПЕРЕБИВ ЦВЕТА ЧЕРЕЗ SX */
             sx={{
-              // Находим все прямоугольники баров внутри SVG и заливаем их белым с прозрачностью 15%
               '& .MuiBarElement-root': {
                 fill: 'rgb(255, 255, 255) !important',
                 stroke: 'transparent !important',
               },
-              // Стили текста для осей, чтобы они тоже были аккуратными и светлыми
               '& .MuiChartsAxis-tickLabel': {
                 fill: '#ffffff !important',
-              }
+              },
             }}
           >
             <defs>
@@ -90,9 +87,9 @@ function ProjectHourlyChart({ data }: Props) {
             </defs>
 
             <ChartsAxisHighlight x="band" />
-            
+
             <BarPlot />
-            <AreaPlot /> 
+            <AreaPlot />
             <LinePlot />
             <LineHighlightPlot />
 
@@ -112,7 +109,7 @@ function ProjectHourlyChart({ data }: Props) {
         </Box>
       </div>
     </section>
-  );
+  )
 }
 
-export default ProjectHourlyChart;
+export default ProjectHourlyChart

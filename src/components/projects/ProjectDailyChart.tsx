@@ -33,26 +33,12 @@ function ProjectDailyChart({ data }: Props) {
             grid={{ vertical: true, horizontal: true }}
             slotProps={{ tooltip: { trigger: 'axis' } }}
             sx={{
-              '& .MuiChartsAxis-line, & .MuiChartsAxis-tick': {
-                stroke: '#fff',
+              '& .MuiBarElement-root': {
+                fill: 'rgb(255, 255, 255) !important',
+                stroke: 'transparent !important',
               },
               '& .MuiChartsAxis-tickLabel': {
-                fill: '#ffffff',
-                fontSize: 11,
-                color: '#ffffff',
-              },
-              '& .MuiChartsGrid-line': {
-                stroke: '#fff',
-                strokeDasharray: '4 6',
-                color: '#ffffff',
-              },
-              '& .MuiLineElement-root': {
-                strokeWidth: 2,
-                color: '#ffffff',
-              },
-              '& .MuiAreaElement-root': {
-                fill: '#fff',
-                color: '#ffffff',
+                fill: '#ffffff !important',
               },
             }}
             xAxis={[
