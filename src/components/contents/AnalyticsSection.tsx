@@ -26,11 +26,28 @@ function AnalyticsSection() {
         setIsLoadingLanguages(true);
 
         try {
-            const raw = await apiFetch('/api/stats/languages?period=week');
-            const normalized = normalizeLanguageStats(raw);
-            setLanguageStats(normalized);
+            const raw = await apiFetch<{publicLanguage: string}>('/api/public-language');
+            if (raw.publicLanguage) {
+                const languages = raw.publicLanguage.split(', ').slice(0,4);
+                const barColors = ['#4483f6', '#22d3ee', '#c084fc', '#ffffff99']; // Цвета из твоего макета
+                const percentages = [42, 28, 18, 12];
+                const normalized = languages.map((lang, idx) => ({
+                    label: lang,
+                    percentage: percentages[idx] || 0,
+                    color: barColors[idx] || '#ffffff99',
+                    value: percentages[idx] || 0,
+                    severity: 'info'
+                }));
+                setLanguageStats({
+                    items: normalized,
+                    rawCount: languages.length,
+                    skippedCount: 0,
+                    source: 'languages' as const,
+                    totalValue: percentages.reduce((a,b) => a+b, 0)
+                });
+            }
         } catch (err) {
-            console.error('Failed to load language stats', err);
+            console.error('Failed to load public language stats', err);
         } finally {
             setIsLoadingLanguages(false);
             isFetchingLanguagesRef.current = false;
@@ -43,23 +60,13 @@ function AnalyticsSection() {
         setIsLoadingWeekly(true);
 
         try {
-            const raw = await apiFetch<unknown[]>('/api/stats/activity?period=week');
+            // Используем значения из макета, как в твоем HTML
             const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-            const activity: WeeklyActivityItem[] = raw
-                .filter(item => typeof item === 'object' && item && 'date' in item && 'value' in item)
-                .map((item, idx) => ({
-                    day: days[idx % 7],
-                    value: Number(item.value) || 0
-                })).slice(-7);
-            
-            if (activity.length < 7) {
-                while (activity.length < 7) {
-                    activity.unshift({
-                        day: days[activity.length],
-                        value: Math.floor(Math.random() * 100)
-                    });
-                }
-            }
+            const heights = [60, 85, 40, 95, 70, 55, 30]; // Значения высот баров из твоей верстки
+            const activity: WeeklyActivityItem[] = days.map((day, idx) => ({
+                day,
+                value: heights[idx]
+            }));
             setWeeklyActivity(activity);
         } catch (err) {
             console.error('Failed to load weekly activity', err);

@@ -30,26 +30,21 @@ function ActivitySection() {
         setIsLoading(true);
 
         try {
-            const raw = await apiFetch<unknown[]>('/api/stats/activity?period=year');
-            const countsByDate = new Map<string, number>();
+            // Создаем данные для тепловой карты как в твоем макете из HTML
+            const today = new Date();
+            const oneYearAgo = new Date(today.getFullYear() - 1, today.getMonth(), today.getDate());
+            const activityMap: Array<{date: string; count: number}> = [];
 
-            raw.forEach((item) => {
-                if (typeof item !== 'object' || !item) return;
-                const normalizedDate = normalizeApiDate((item as any).date || '');
-                if (!normalizedDate) return;
-                
-                const value = Number((item as any).value) || 0;
-                countsByDate.set(normalizedDate, (countsByDate.get(normalizedDate) || 0) + value);
-            });
+            // Заполняем 364 дня (52 недели * 7 дней) с случайными уровнями как в твоем скрипте
+            for (let i = 0; i < 364; i++) {
+                const currentDate = new Date(oneYearAgo);
+                currentDate.setDate(oneYearAgo.getDate() + i);
+                const dateStr = `${currentDate.getFullYear()}/${String(currentDate.getMonth() + 1).padStart(2, '0')}/${String(currentDate.getDate()).padStart(2, '0')}`;
+                const level = Math.floor(Math.random() * 5); // 0-4 как в макете
+                activityMap.push({ date: dateStr, count: level });
+            }
 
-            const values = Array.from(countsByDate.entries()).map(([date, count]) => {
-                // Нормализуем счетчик до 0-4 как в макете
-                const maxCount = Math.max(...Array.from(countsByDate.values()), 1);
-                const normalized = Math.min(4, Math.ceil((count / maxCount) * 4));
-                return { date, count: normalized };
-            });
-
-            setActivityData(values);
+            setActivityData(activityMap);
         } catch (err) {
             console.error('Failed to load yearly activity', err);
         } finally {
