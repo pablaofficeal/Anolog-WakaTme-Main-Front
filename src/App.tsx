@@ -9,6 +9,8 @@ import UseCasesSection from './components/contents/UseCasesSection'
 import CtaSection from './components/contents/CtaSection'
 import SupportWidget from './components/support/SupportWidget'
 import PublicTimeApi from './components/contents/public/Time'
+import ActivitySection from './components/contents/ActivitySection'
+import AnalyticsSection from './components/contents/AnalyticsSection'
 
 
 function App() {
@@ -18,8 +20,10 @@ function App() {
       <section className="page">
         <HeroSection />
         <PublicTimeApi />
-        <FeaturesSection />
+        <ActivitySection />
+        <AnalyticsSection />
         <StatisticsSection />
+        <FeaturesSection />
         <UseCasesSection />
         <CtaSection />
       </section>
