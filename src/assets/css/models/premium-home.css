@@ -1038,3 +1038,71 @@
     width: 100%;
     height: auto;
 }
+
+/* Sub-Hero Section стили как в макете */
+.sub-hero-section {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 24px;
+    text-align: center;
+}
+.sub-hero-description {
+    max-width: 800px;
+    margin: 0 auto 32px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.6);
+}
+.sub-hero-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+}
+@media (min-width: 640px) {
+    .sub-hero-buttons {
+        flex-direction: row;
+    }
+}
+.btn-primary {
+    background-color: #4483f6;
+    color: white;
+    padding: 16px 48px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 2px;
+}
+.btn-primary:hover {
+    box-shadow: 0 0 30px rgba(68,131,246,0.4);
+}
+.btn-primary:active {
+    transform: scale(0.95);
+}
+.btn-secondary {
+    background: transparent;
+    color: white;
+    padding: 16px 48px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(255,255,255,0.1);
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 2px;
+}
+.btn-secondary:hover {
+    background-color: rgba(255,255,255,0.05);
+}
+.btn-secondary:active {
+    transform: scale(0.95);
+}
