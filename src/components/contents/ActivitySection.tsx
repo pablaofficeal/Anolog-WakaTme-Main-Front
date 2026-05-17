@@ -73,31 +73,43 @@ function ActivitySection() {
     const hitmapMap = useMemo(() => {
         const map = new Map<string, number>()
         hitmapData.forEach((item) => {
-            const date = item.date.slice(0, 10)
-            map.set(date, item.value)
+            if (!item || !item.date) return
+            const rawDate = typeof item.date === 'string'
+                ? item.date
+                : item.date instanceof Date
+                ? item.date.toISOString()
+                : String(item.date)
+            const date = rawDate.slice(0, 10)
+            if (!date) return
+            map.set(date, Number(item.value) || 0)
         })
         return map
     }, [hitmapData])
 
     const yearGrid = useMemo(() => {
-        const grid: (HitmapElement | null)[][] = []
+        const grid: Array<Array<{ date: string; value: number }>> = []
         const current = new Date(startDate)
+        let currentWeek: Array<{ date: string; value: number }> = []
 
         while (current <= endDate) {
-            const weekIndex = Math.floor(grid.length / 7)
-            if (!grid[weekIndex]) {
-                grid[weekIndex] = []
-            }
-
             const dateStr = current.toISOString().split('T')[0]
             const value = hitmapMap.get(dateStr) ?? 0
 
-            grid[weekIndex].push({
+            currentWeek.push({
                 date: dateStr,
                 value,
             })
 
+            if (current.getDay() === 6 || current.toDateString() === endDate.toDateString()) {
+                grid.push(currentWeek)
+                currentWeek = []
+            }
+
             current.setDate(current.getDate() + 1)
+        }
+
+        if (currentWeek.length > 0) {
+            grid.push(currentWeek)
         }
 
         return grid
