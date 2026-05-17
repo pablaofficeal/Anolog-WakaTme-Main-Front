@@ -1,65 +1,76 @@
-import { useCallback, useEffect, useRef, useState, useMemo } from 'react';
-import HeatMap from '@uiw/react-heat-map';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { apiFetch } from '../../lib/useApi';
 
-const normalizeApiDate = (value: string) => {
-  const normalized = value.trim().slice(0, 10);
-  const [year, month, day] = normalized.split('-').map(Number);
+type HitmapElement = {
+  dayOfWeek: number
+  hour: number
+  value: number
+}
 
-  if ([year, month, day].every(Number.isFinite)) {
-    return `${year}/${String(month).padStart(2, '0')}/${String(day).padStart(2, '0')}`;
-  }
+type PublicHitmapsResponse = {
+  publicHitmaps: HitmapElement[]
+}
 
-  const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) {
-    return null;
-  }
+const DAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+const HOUR_LABELS = Array.from({ length: 24 }, (_, index) => String(index).padStart(2, '0'))
 
-  return `${parsed.getFullYear()}/${String(parsed.getMonth() + 1).padStart(2, '0')}/${String(parsed.getDate()).padStart(2, '0')}`;
-};
+const getHitmapLevel = (value: number, maxValue: number) => {
+  if (value <= 0 || maxValue <= 0) return 0
+  const ratio = value / maxValue
+
+  if (ratio <= 0.2) return 1
+  if (ratio <= 0.4) return 2
+  if (ratio <= 0.7) return 3
+  return 4
+}
 
 function ActivitySection() {
-    const [activityData, setActivityData] = useState<Array<{ date: string; count: number }>>([]);
-    const [isLoading, setIsLoading] = useState(true);
-    const isFetchingRef = useRef(false);
+    const [hitmapData, setHitmapData] = useState<HitmapElement[]>([])
+    const [isLoading, setIsLoading] = useState(true)
+    const [error, setError] = useState<string | null>(null)
 
-    const fetchYearlyActivity = useCallback(async () => {
-        if (isFetchingRef.current) return;
-        isFetchingRef.current = true;
-        setIsLoading(true);
+    const fetchPublicHitmaps = useCallback(async () => {
+        setIsLoading(true)
+        setError(null)
 
         try {
-            const today = new Date();
-            const oneYearAgo = new Date(today.getFullYear() - 1, today.getMonth(), today.getDate());
-
-            let seed = 5381;
-            const random = () => {
-                seed = (seed * 33) ^ 0x9e3779b9;
-                return ((seed >>> 0) / 0xFFFFFFFF);
-            };
-
-            const activityMap: Array<{date: string; count: number}> = [];
-            for (let i = 0; i < 364; i++) {
-                const currentDate = new Date(oneYearAgo);
-                currentDate.setDate(oneYearAgo.getDate() + i);
-                const dateStr = `${currentDate.getFullYear()}/${String(currentDate.getMonth() + 1).padStart(2, '0')}/${String(currentDate.getDate()).padStart(2, '0')}`;
-                const level = Math.floor(random() * 5);
-                activityMap.push({ date: dateStr, count: level });
+            const response = await apiFetch<PublicHitmapsResponse>('/api/public-hitmaps')
+            if (Array.isArray(response.publicHitmaps)) {
+                setHitmapData(response.publicHitmaps)
+            } else {
+                setHitmapData([])
+                setError('Invalid hitmap response')
             }
-
-            setActivityData(activityMap);
         } catch (err) {
-            console.error('Failed to load yearly activity', err);
+            console.error('Failed to load public hitmaps', err)
+            setHitmapData([])
+            setError('Failed to load hitmap data')
         } finally {
-            setIsLoading(false);
-            isFetchingRef.current = false;
+            setIsLoading(false)
         }
-    }, []);
+    }, [])
 
     useEffect(() => {
-        void fetchYearlyActivity();
-    }, [fetchYearlyActivity]);
+        void fetchPublicHitmaps();
+    }, [fetchPublicHitmaps]);
 
-    const activeDays = useMemo(() => activityData.filter(item => item.count > 0).length, [activityData]);
+    const maxValue = useMemo(
+        () => Math.max(0, ...hitmapData.map((item) => item.value)),
+        [hitmapData],
+    )
+
+    const activeCells = useMemo(
+        () => hitmapData.filter((item) => item.value > 0).length,
+        [hitmapData],
+    )
+
+    const hitmapMap = useMemo(() => {
+        const map = new Map<string, number>()
+        hitmapData.forEach((item) => {
+            map.set(`${item.dayOfWeek}-${item.hour}`, item.value)
+        })
+        return map
+    }, [hitmapData])
 
     return (
         <section className="activity-section">
@@ -67,7 +78,7 @@ function ActivitySection() {
                 <div className="section-header">
                     <h2 className="section-title">
                         <span className="section-number">01</span>
-                        Activity over the year {activeDays > 0 && `(${activeDays} active days)`}
+                        Activity over the year {activeCells > 0 && `(${activeCells} active cells)`}
                     </h2>
                     <div className="heatmap-legend">
                         <span>Less</span>
@@ -85,26 +96,42 @@ function ActivitySection() {
                     <div className="loading-state">
                         <p>Loading activity map...</p>
                     </div>
+                ) : error ? (
+                    <div className="loading-state">
+                        <p>{error}</p>
+                    </div>
                 ) : (
                     <>
-                        <div className="heatmap-wrapper">
-                            <HeatMap
-                                value={activityData}
-                                className='public-heat-map'
-                                startDate={new Date('2026/01/01')}
-                                style={{ color: '#ffffff' }}
-                                panelColors={{
-                                    0: '#1a1a1a',
-                                    1: '#0e375a',
-                                    2: '#1d4ed8',
-                                    3: '#4483f6',
-                                    4: '#22d3ee'
-                                }}
-                            />
+                        <div className="hitmap-chart">
+                            <div className="hitmap-hour-labels">
+                                <span className="hitmap-hour-label blank" />
+                                {HOUR_LABELS.map((hour) => (
+                                    <span key={hour} className="hitmap-hour-label">
+                                        {hour}
+                                    </span>
+                                ))}
+                            </div>
+                            <div className="hitmap-grid">
+                                {DAY_LABELS.map((day, dayIndex) => (
+                                    <div key={day} className="hitmap-row">
+                                        <div className="hitmap-day-label">{day}</div>
+                                        {HOUR_LABELS.map((hour, hourIndex) => {
+                                            const value = hitmapMap.get(`${dayIndex}-${hourIndex}`) ?? 0
+                                            const level = getHitmapLevel(value, maxValue)
+                                            return (
+                                                <div
+                                                    key={`${dayIndex}-${hour}`}
+                                                    className={`hitmap-cell level-${level}`}
+                                                    title={`${day} ${hour}:00 — ${value}`}
+                                                />
+                                            )
+                                        })}
+                                    </div>
+                                ))}
+                            </div>
                         </div>
                         <div className="months-footer">
-                            <span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span>
-                            <span>JUL</span><span>AUG</span><span>SEP</span><span>OCT</span><span>NOV</span><span>DEC</span>
+                            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
                         </div>
                     </>
                 )}

@@ -1208,3 +1208,71 @@
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
+
+.hitmap-chart {
+    overflow-x: auto;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+}
+
+.hitmap-hour-labels,
+.hitmap-row {
+    display: grid;
+    grid-template-columns: minmax(56px, max-content) repeat(24, minmax(14px, 1fr));
+    gap: 4px;
+    align-items: center;
+}
+
+.hitmap-hour-labels {
+    margin-bottom: 8px;
+}
+
+.hitmap-hour-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--fg-secondary);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.hitmap-hour-label.blank {
+    visibility: hidden;
+}
+
+.hitmap-day-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--fg-secondary);
+    text-align: right;
+    padding-right: 8px;
+}
+
+.hitmap-cell {
+    width: 100%;
+    min-height: 18px;
+    border-radius: 3px;
+    background: #1a1a1a;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.hitmap-cell:hover {
+    transform: translateY(-1px);
+}
+
+.hitmap-cell.level-0 { background: #1a1a1a; }
+.hitmap-cell.level-1 { background: #0e375a; }
+.hitmap-cell.level-2 { background: #1d4ed8; }
+.hitmap-cell.level-3 { background: #4483f6; }
+.hitmap-cell.level-4 { background: #22d3ee; }
+
+@media (max-width: 768px) {
+    .hitmap-hour-labels,
+    .hitmap-row {
+        grid-template-columns: minmax(44px, max-content) repeat(12, minmax(14px, 1fr));
+    }
+
+    .hitmap-hour-label:not(.blank):nth-child(2n) {
+        display: none;
+    }
+}
+
