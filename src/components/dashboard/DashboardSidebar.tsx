@@ -103,7 +103,7 @@ function DashboardSidebar({ isOpen = true, onToggle }: DashboardSidebarProps) {
             <span className="dashboard-sidebar__link-icon">
               <NavIcon name={item.icon} />
             </span>
-            {item.label}
+            <span className="dashboard-sidebar__link-text">{item.label}</span>
           </Link>
         ))}
       </nav>
@@ -117,7 +117,7 @@ function DashboardSidebar({ isOpen = true, onToggle }: DashboardSidebarProps) {
               <circle cx="12" cy="17.2" r="0.8" fill="currentColor" stroke="none" />
             </svg>
           </span>
-          Support
+          <span className="dashboard-sidebar__link-text">Support</span>
         </a>
         <button
           className="dashboard-sidebar__link dashboard-sidebar__logout"
@@ -130,7 +130,7 @@ function DashboardSidebar({ isOpen = true, onToggle }: DashboardSidebarProps) {
               <path d="M14 12H4M7.5 8.5 4 12l3.5 3.5" />
             </svg>
           </span>
-          Logout
+          <span className="dashboard-sidebar__link-text">Logout</span>
         </button>
       </div>
     </aside>

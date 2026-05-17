@@ -28,9 +28,8 @@
     overflow: hidden;
 }
 
-.dashboard-sidebar.sidebar-closed .dashboard-sidebar__brand span,
-.dashboard-sidebar.sidebar-closed .dashboard-sidebar__link span:last-child,
-.dashboard-sidebar.sidebar-closed .dashboard-sidebar__logout span:last-child {
+.dashboard-sidebar.sidebar-closed .dashboard-sidebar__brand > span,
+.dashboard-sidebar.sidebar-closed .dashboard-sidebar__link-text {
     display: none;
 }
 
