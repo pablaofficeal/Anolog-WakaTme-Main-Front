@@ -1210,39 +1210,44 @@
 }
 
 .hitmap-chart {
-    width: 100%;
-    overflow-x: auto;
+    width: 900px;
+    min-width: 900px;
     padding-bottom: 16px;
     margin-bottom: 16px;
 }
 
 .hitmap-grid {
     display: flex;
-    gap: 4px;
+    flex-direction: row;
+    gap: 6px;
     width: fit-content;
-    min-width: 100%;
+    padding: 0;
 }
 
 .hitmap-week {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    align-items: center;
+    gap: 6px;
 }
 
 .hitmap-cell {
-    height: 100%;
-    border-radius: 4px;
-    background: #061106;
-    transition: transform 0.2s ease, background 0.2s ease;
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    min-height: 16px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     cursor: pointer;
 }
 
 .hitmap-cell:hover {
     transform: scale(1.15);
+    border-color: rgba(126, 242, 118, 0.7);
 }
 
-.hitmap-cell.level-0 { background: #061106; }
+.hitmap-cell.level-0 { background: rgba(255, 255, 255, 0.05); }
 .hitmap-cell.level-1 { background: #0f4011; }
 .hitmap-cell.level-2 { background: #1a8c2f; }
 .hitmap-cell.level-3 { background: #2fc64f; }
@@ -1251,26 +1256,26 @@
 .days-footer {
     display: flex;
     justify-content: flex-start;
-    gap: 4px;
-    margin-top: 12px;
+    gap: 6px;
+    margin-top: 16px;
     padding: 0 8px;
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 11px;
     color: var(--fg-secondary);
     opacity: 0.6;
-    text-transform: uppercase;
+    text-transform: capitalize;
     letter-spacing: 0.05em;
 }
 
 .days-footer span {
-    width: 12px;
+    width: 16px;
     text-align: center;
 }
 
 @media (max-width: 768px) {
     .hitmap-cell {
-        width: 10px;
-        height: 10px;
+        width: 14px;
+        height: 14px;
     }
 
     .hitmap-chart {
@@ -1279,11 +1284,19 @@
     }
 
     .hitmap-grid {
-        gap: 3px;
+        gap: 4px;
     }
 
     .hitmap-week {
-        gap: 3px;
+        gap: 4px;
+    }
+
+    .days-footer {
+        gap: 4px;
+    }
+
+    .days-footer span {
+        width: 14px;
     }
 }
 
