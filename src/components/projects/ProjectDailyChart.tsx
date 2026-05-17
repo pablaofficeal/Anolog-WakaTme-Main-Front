@@ -39,16 +39,20 @@ function ProjectDailyChart({ data }: Props) {
               '& .MuiChartsAxis-tickLabel': {
                 fill: '#ffffff',
                 fontSize: 11,
+                color: '#ffffff',
               },
               '& .MuiChartsGrid-line': {
                 stroke: '#fff',
                 strokeDasharray: '4 6',
+                color: '#ffffff',
               },
               '& .MuiLineElement-root': {
                 strokeWidth: 2,
+                color: '#ffffff',
               },
               '& .MuiAreaElement-root': {
                 fill: '#fff',
+                color: '#ffffff',
               },
             }}
             xAxis={[
@@ -66,7 +70,7 @@ function ProjectDailyChart({ data }: Props) {
           >
             <defs>
               <linearGradient id="projectDailyGradient" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stopColor="rgba(77,158,247,0.35)" />
+                <stop offset="0%" stopColor="rgb(255, 255, 255)" />
                 <stop offset="100%" stopColor="rgb(255, 255, 255)" />
               </linearGradient>
             </defs>

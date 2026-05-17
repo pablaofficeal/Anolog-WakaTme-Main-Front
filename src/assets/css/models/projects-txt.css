@@ -319,11 +319,20 @@ padding: 48px 24px 80px;
 
 .project-page-header {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 8px 12px;
+  gap: 8px;
+  width: auto;
 }
 
 .project-page-header .projects-period-tabs {
   display: flex;
+  gap: 8px;
+  align-items: center;
 }
 
 .project-page-inner {
@@ -344,16 +353,19 @@ padding: 48px 24px 80px;
 .project-top-header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: flex-start;
   width: 100%;
-  gap: 24px;
+  gap: 48px;
+  padding: 0;
 }
 
 .project-meta-wrapper {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 12px;
+  gap: 0;
+  min-width: auto;
+  justify-content: flex-start;
 }
 
 .project-ide-name {
@@ -366,26 +378,13 @@ padding: 48px 24px 80px;
   .project-top-header {
     flex-direction: column;
     align-items: flex-start;
+    gap: 22px;
   }
   
   .project-meta-wrapper {
     align-items: flex-start;
+    width: 100%;
   }
-}
-
-.project-detail-hero {
-  background: none;
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-  padding: 0;
-  border-radius: 0;
-  border: none;
-  width: 100%;
-}
-
-.project-detail-hero-copy {
-  min-width: 0;
 }
 
 .project-detail-kicker {
@@ -399,8 +398,9 @@ padding: 48px 24px 80px;
 .project-detail-title {
   margin: 0;
   color: var(--fg-color);
-  font-size: clamp(30px, 4vw, 52px);
+  font-size: clamp(40px, 5vw, 64px);
   line-height: 1.05;
+  font-weight: 700;
 }
 
 .project-detail-time {
@@ -410,12 +410,18 @@ padding: 48px 24px 80px;
 }
 
 .project-detail-path {
-  margin: 14px 0 0;
-  color: rgba(225, 225, 230, 0.6);
+  margin: 0;
+  color: rgba(225, 225, 230, 0.72);
   font-size: 14px;
   line-height: 1.6;
   overflow-wrap: anywhere;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 8px 12px;
+  border-radius: 999px;
+  display: inline-block;
+  width: fit-content;
 }
+
 
 .project-detail-grid {
   display: grid;
@@ -508,6 +514,7 @@ padding: 48px 24px 80px;
 .project-mui-chart-shell {
   width: 100%;
   min-height: 320px;
+  color: #fff;
 }
 
 .project-bubbles-wrap {
