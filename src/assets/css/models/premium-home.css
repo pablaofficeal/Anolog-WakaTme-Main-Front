@@ -1070,7 +1070,7 @@
 .btn-primary {
     background-color: #4483f6;
     color: white;
-    padding: 16px 48px;
+    padding: 14px 36px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 12px;
     font-weight: bold;
@@ -1079,7 +1079,10 @@
     border: none;
     cursor: pointer;
     transition: all 0.2s;
-    border-radius: 2px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 280px;
+    box-sizing: border-box;
 }
 .btn-primary:hover {
     box-shadow: 0 0 30px rgba(68,131,246,0.4);
@@ -1090,7 +1093,7 @@
 .btn-secondary {
     background: transparent;
     color: white;
-    padding: 16px 48px;
+    padding: 14px 36px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 12px;
     font-weight: bold;
@@ -1099,13 +1102,23 @@
     border: 1px solid rgba(255,255,255,0.1);
     cursor: pointer;
     transition: all 0.2s;
-    border-radius: 2px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 280px;
+    box-sizing: border-box;
 }
 .btn-secondary:hover {
     background-color: rgba(255,255,255,0.05);
 }
 .btn-secondary:active {
     transform: scale(0.95);
+}
+
+@media (min-width: 640px) {
+    .btn-primary, .btn-secondary {
+        width: auto;
+        max-width: none;
+    }
 }
 
 /* Activity Section стили */
@@ -1294,31 +1307,75 @@
 
 @media (max-width: 768px) {
     .hitmap-cell {
-        width: 12px;
-        height: 12px;
-        min-width: 12px;
-        min-height: 12px;
+        width: 10px;
+        height: 10px;
+        min-width: 10px;
+        min-height: 10px;
     }
 
     .hitmap-grid {
-        min-width: 720px;
-        gap: 4px;
+        min-width: 680px;
+        gap: 3px;
     }
 
     .hitmap-week {
-        gap: 4px;
+        gap: 3px;
     }
 
     .days-footer {
-        gap: 4px;
+        gap: 3px;
+        font-size: 10px;
     }
 
     .days-footer span {
-        width: 12px;
+        width: 10px;
     }
     
     .legend-cell {
         width: 10px;
         height: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hitmap-cell {
+        width: 6px;
+        height: 6px;
+        min-width: 6px;
+        min-height: 6px;
+    }
+
+    .hitmap-grid {
+        min-width: 100%;
+        width: 100%;
+        gap: 1.5px;
+    }
+
+    .hitmap-week {
+        gap: 1.5px;
+    }
+
+    .days-footer {
+        gap: 1.5px;
+        font-size: 7px;
+    }
+
+    .days-footer span {
+        width: 6px;
+    }
+    
+    .legend-cell {
+        width: 7px;
+        height: 7px;
+    }
+
+    .hitmap-chart {
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .months-footer {
+        font-size: 7px !important;
+        padding: 0 4px !important;
     }
 }
