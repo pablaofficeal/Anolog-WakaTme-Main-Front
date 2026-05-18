@@ -13,6 +13,7 @@ import { computeCodingStreak, formatPrimaryTechStack } from '../lib/dashboardUti
 import { useAuth } from '../lib/useAuth'
 import { useLanguageStatsData } from '../lib/useLanguageStatsData'
 import { useActivityData } from '../lib/useActivityData'
+import { useTimeData } from '../lib/useTimeData'
 import { useDashboardStatsData } from '../lib/useDashboardStatsData'
 import Footer from '../components/Footer'
 // import DashboardHitMap from '../components/dashboard/HitMap'
@@ -54,6 +55,14 @@ function Dashboard() {
     error: heatmapError,
     isLoading: heatmapLoading,
   } = useActivityData(isAuthenticated, 'year')
+
+  const {
+    data: timeData,
+    error: timeError,
+    isLoading: timeLoading,
+    selectedPeriod: timePeriod,
+    changePeriod: changeTimePeriod,
+  } = useTimeData(isAuthenticated, 'day')
 
   const streakDays = useMemo(() => computeCodingStreak(heatmapData), [heatmapData])
   const primaryStack = useMemo(() => formatPrimaryTechStack(langStats), [langStats])
@@ -140,9 +149,11 @@ function Dashboard() {
                 isLoading={intensityLoading}
               />
               <TimeChartCard
-                data={heatmapData}
-                error={heatmapError}
-                isLoading={heatmapLoading}
+                data={timeData}
+                error={timeError}
+                isLoading={timeLoading}
+                selectedPeriod={timePeriod}
+                onChangePeriod={changeTimePeriod}
               />
             </section>
             <section className="dashboard-projects-block" id="projects">

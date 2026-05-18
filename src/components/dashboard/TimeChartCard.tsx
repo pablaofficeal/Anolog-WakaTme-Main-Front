@@ -5,8 +5,8 @@ type Props = {
   data: TimeDataItem[]
   error: string
   isLoading: boolean
-  selectedPeriod: string
-  onChangePeriod: (period: string) => void
+  selectedPeriod?: string
+  onChangePeriod?: (period: string) => void
 }
 
 const PERIODS = [
@@ -16,15 +16,13 @@ const PERIODS = [
   { label: 'Year', value: 'year' },
 ]
 
-function TimeChartCard({ data, error, isLoading, selectedPeriod, onChangePeriod }: Props) {
+function TimeChartCard({ data, error, isLoading, selectedPeriod = 'day', onChangePeriod = () => {} }: Props) {
   const xAxisData = data.map((item) => `${item.hour}:00`)
   const seriesData = data.map((item) => item.value)
 
   const option = {
     tooltip: {
       trigger: 'axis',
-      backgroundColor: 'rgba(14,14,16,0.92)',
-      borderColor: 'rgba(255,255,255,0.08)',
       textStyle: { color: '#e1e1e6' },
       formatter: (params: any) => {
         const p = Array.isArray(params) ? params[0] : params
