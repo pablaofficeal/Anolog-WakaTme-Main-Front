@@ -21,39 +21,63 @@ function TimeChartCard({ data, error, isLoading, selectedPeriod = 'day', onChang
   const seriesData = data.map((item) => item.value)
 
   const option = {
+    backgroundColor: 'transparent',
     tooltip: {
       trigger: 'axis',
-      textStyle: { color: '#e1e1e6' },
+      backgroundColor: 'rgba(14,14,16,0.95)',
+      borderColor: 'rgba(255,255,255,0.08)',
+      borderWidth: 1,
+      textStyle: { color: '#e1e1e6', fontSize: 13 },
+      axisPointer: {
+        type: 'line',
+        lineStyle: {
+          color: 'rgba(255,255,255,0.15)',
+          width: 1,
+          type: 'dashed',
+        },
+      },
       formatter: (params: any) => {
         const p = Array.isArray(params) ? params[0] : params
         return `${p.name}<br/>Activity: ${p.value}m`
       },
     },
     grid: {
-      left: '3%',
-      right: '4%',
+      left: '2%',
+      right: '2%',
       bottom: '3%',
-      top: '10%',
+      top: '8%',
       containLabel: true,
     },
     xAxis: {
       type: 'category',
       boundaryGap: false,
       data: xAxisData,
-      axisLine: { lineStyle: { color: '#6b7280' } },
-      axisLabel: { color: '#9ca3af', fontSize: 11 },
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: {
+        color: 'rgba(225,225,230,0.45)',
+        fontSize: 11,
+      },
+      splitLine: { show: false },
     },
     yAxis: {
       type: 'value',
-      boundaryGap: [0, '30%'],
-      axisLine: { lineStyle: { color: '#6b7280' } },
+      axisLine: { show: false },
+      axisTick: { show: false },
       axisLabel: {
-        color: '#9ca3af',
+        color: 'rgba(225,225,230,0.45)',
         fontSize: 11,
-        formatter: (v: number) => `${v}m`,
+        formatter: (v: number) => {
+          if (v >= 3600) return `${Math.floor(v / 3600)}h`
+          if (v >= 60) return `${Math.floor(v / 60)}m`
+          return `${v}`
+        },
       },
       splitLine: {
-        lineStyle: { color: 'rgba(255,255,255,0.06)', type: 'dashed' },
+        lineStyle: {
+          color: 'rgba(255,255,255,0.04)',
+          type: 'dashed',
+        },
       },
     },
     series: [
@@ -87,6 +111,7 @@ function TimeChartCard({ data, error, isLoading, selectedPeriod = 'day', onChang
             <button
               className={`dashboard-period-tab ${selectedPeriod === p.value ? 'is-active' : ''}`}
               key={p.value}
+              type="button"
               onClick={() => onChangePeriod(p.value)}
             >
               {p.label}
@@ -108,11 +133,13 @@ function TimeChartCard({ data, error, isLoading, selectedPeriod = 'day', onChang
           <p>No time data available.</p>
         </div>
       ) : (
-        <ReactECharts
-          option={option}
-          style={{ height: 240, width: '100%' }}
-          theme="dark"
-        />
+        <div className="dashboard-chart-canvas">
+          <ReactECharts
+            option={option}
+            style={{ height: 220, width: '100%' }}
+            theme="dark"
+          />
+        </div>
       )}
     </section>
   )
