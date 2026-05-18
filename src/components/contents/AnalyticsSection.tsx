@@ -21,11 +21,6 @@ function AnalyticsSection() {
     const isFetchingLanguagesRef = useRef(false);
     const isFetchingWeeklyRef = useRef(false);
 
-    const getBarColor = (index: number) => {
-      const colors = ["primary", "secondary", "primary", "tertiary", "primary", "secondary", "primary"];
-      return colors[index % colors.length];
-    };
-
     const fetchLanguageStats = useCallback(async () => {
         if (isFetchingLanguagesRef.current) return;
         isFetchingLanguagesRef.current = true;
@@ -33,25 +28,20 @@ function AnalyticsSection() {
 
         try {
             const raw = await apiFetch<any>('/api/public-language');
-            if (raw.publicLanguage) {
-                const barColors = ['#4483f6', '#22d3ee', '#c084fc', '#ffffff99']; // Цвета из твоего макета
-                if (Array.isArray(raw.publicLanguage)) {
-                     const validLanguages = (raw.publicLanguage as LanguageResponseItem[]).slice(0,4);
-                     const normalized = validLanguages.map((lang: LanguageResponseItem, idx: number) => ({
-                           label: lang.language || String(lang),
-                           percentage: lang.percentage || 0,
-                           color: barColors[idx] || '#ffffff99',
-                           value: lang.count || 0,
-                           severity: 'info'
-                       }));
-                       setLanguageStats({
-                           items: normalized,
-                           rawCount: raw.publicLanguage.length,
-                           skippedCount: Math.max(0, raw.publicLanguage.length - 4),
-                           source: 'languages' as const,
-                           totalValue: normalized.reduce((sum: number, item: { percentage: number }) => sum + item.percentage, 0)
-                       });
-                 }
+            if (Array.isArray(raw.publicLanguage)) {
+                const validLanguages = (raw.publicLanguage as LanguageResponseItem[]).slice(0,4);
+                const normalized = validLanguages.map((lang: LanguageResponseItem, idx: number) => ({
+                    label: lang.language || String(lang),
+                    percentage: lang.percentage || 0,
+                    value: lang.count || 0
+                }));
+                setLanguageStats({
+                    items: normalized,
+                    rawCount: raw.publicLanguage.length,
+                    skippedCount: Math.max(0, raw.publicLanguage.length - 4),
+                    source: 'languages' as const,
+                    totalValue: normalized.reduce((sum: number, item: { percentage: number }) => sum + item.percentage, 0)
+                });
             }
         } catch (err) {
             console.error('Failed to load public language stats', err);
@@ -104,20 +94,50 @@ function AnalyticsSection() {
                                 <p>Loading language stats...</p>
                             </div>
                         ) : languageStats && languageStats.items.length > 0 ? (
-                            languageStats.items.slice(0, 4).map((lang, idx) => (
-                                <div key={idx} className="language-item">
+                            <>
+                                <div className="language-item language-bar-1">
                                     <div className="language-header">
-                                        <span className="language-name">{lang.label}</span>
-                                        <span className={`language-percentage ${getBarColor(idx)}`}>{lang.percentage}%</span>
+                                        <span className="language-name">{languageStats.items[0]?.label}</span>
+                                        <span className="language-percentage">{languageStats.items[0]?.percentage}%</span>
                                     </div>
                                     <div className="language-bar-container">
-                                        <div 
-                                            className={`language-bar ${getBarColor(idx)}`}
-                                            style={{ width: `${lang.percentage}%` }}
-                                        ></div>
+                                        <div className="language-bar"></div>
                                     </div>
                                 </div>
-                            ))
+                                {languageStats.items.length > 1 && (
+                                <div className="language-item language-bar-2">
+                                    <div className="language-header">
+                                        <span className="language-name">{languageStats.items[1]?.label}</span>
+                                        <span className="language-percentage">{languageStats.items[1]?.percentage}%</span>
+                                    </div>
+                                    <div className="language-bar-container">
+                                        <div className="language-bar"></div>
+                                    </div>
+                                </div>
+                                )}
+                                {languageStats.items.length > 2 && (
+                                <div className="language-item language-bar-3">
+                                    <div className="language-header">
+                                        <span className="language-name">{languageStats.items[2]?.label}</span>
+                                        <span className="language-percentage">{languageStats.items[2]?.percentage}%</span>
+                                    </div>
+                                    <div className="language-bar-container">
+                                        <div className="language-bar"></div>
+                                    </div>
+                                </div>
+                                )}
+                                {languageStats.items.length > 3 && (
+                                <div className="language-item language-bar-4">
+                                    <div className="language-header">
+                                        <span className="language-name">{languageStats.items[3]?.label}</span>
+                                        <span className="language-percentage">{languageStats.items[3]?.percentage}%</span>
+                                    </div>
+                                    <div className="language-bar-container">
+                                        <div className="language-bar"></div>
+                                    </div>
+                                </div>
+                                )}
+                            </>
                         ) : (
                             <div className="empty-state">
                                 <p>No language data available yet</p>
@@ -138,13 +158,13 @@ function AnalyticsSection() {
                         ) : weeklyActivity.length > 0 ? (
                             <>
                                 <div className="chart-bars">
-                                    {weeklyActivity.map((item, idx) => (
-                                        <div 
-                                            key={idx} 
-                                            className={`chart-bar ${getBarColor(idx)}`}
-                                            style={{ height: `${(item.value / maxWeeklyValue) * 100}%` }}
-                                        ></div>
-                                    ))}
+                                    <div className="chart-bar-1"></div>
+                                      <div className="chart-bar-2"></div>
+                                      <div className="chart-bar-3"></div>
+                                      <div className="chart-bar-4"></div>
+                                      <div className="chart-bar-5"></div>
+                                      <div className="chart-bar-6"></div>
+                                      <div className="chart-bar-7"></div>
                                 </div>
                                 <div className="chart-labels">
                                     {weeklyActivity.map((item, idx) => (

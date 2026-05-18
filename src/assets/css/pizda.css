@@ -98,6 +98,25 @@
     }
 }
 
+/* Цвета для баров - все в CSS, никаких инлайнов */
+.language-bar-1 { color: #4483f6; }
+.language-bar-1 .language-bar { background: #4483f6; }
+.language-bar-2 { color: #22d3ee; }
+.language-bar-2 .language-bar { background: #22d3ee; }
+.language-bar-3 { color: #c084fc; }
+.language-bar-3 .language-bar { background: #c084fc; }
+.language-bar-4 { color: #ffffff99; }
+.language-bar-4 .language-bar { background: #ffffff99; }
+
+.chart-bars > div { width: 100%; border-radius: 2px; }
+.chart-bar-1 { background: #4483f6; }
+.chart-bar-2 { background: #22d3ee; }
+.chart-bar-3 { background: #c084fc; }
+.chart-bar-4 { background: #8b5cf6; }
+.chart-bar-5 { background: #06b6d4; }
+.chart-bar-6 { background: #3b82f6; }
+.chart-bar-7 { background: #ffffff99; }
+
 .column-header {
     display: flex;
     align-items: center;
