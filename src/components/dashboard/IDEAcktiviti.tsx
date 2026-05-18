@@ -30,7 +30,7 @@ function IDEAcktiviti({ error, isLoading, stats, period, onChangePeriod }: Props
   return (
     <section className="dashboard-card dashboard-chart-card">
       <div className="dashboard-chart-header">
-        <h2 className="dashboard-chart-title">Top Languages</h2>
+        <h2 className="dashboard-chart-title">Top IDEs</h2>
         <PeriodTabs<LanguagePeriod>
           selected={period}
           onChange={onChangePeriod}
@@ -45,11 +45,11 @@ function IDEAcktiviti({ error, isLoading, stats, period, onChangePeriod }: Props
         </div>
       ) : isLoading ? (
         <div className="language-chart-empty dashboard-chart-empty--inline">
-          <p>Reading language distribution...</p>
+          <p>Reading IDE distribution...</p>
         </div>
       ) : !stats || stats.items.length === 0 ? (
         <div className="language-chart-empty dashboard-chart-empty--inline">
-          <p>No data for this period.</p>
+          <p>No IDE data for this period.</p>
         </div>
       ) : (
         <div className="dashboard-chart-canvas dashboard-chart-canvas--pie" style={{ display: 'flex', justifyContent: 'center' }}>

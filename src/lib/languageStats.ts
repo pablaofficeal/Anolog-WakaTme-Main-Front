@@ -86,6 +86,45 @@ export const normalizeLanguageStats = (payload: unknown): NormalizedLanguageStat
   }
 }
 
+export const normalizeIDEStats = (payload: unknown): NormalizedLanguageStats => {
+  const { items, source } = getItemsSource(payload)
+  let skippedCount = 0
+  const ideMap = new Map<string, number>()
+
+  items.forEach((item) => {
+    if (!isRecord(item)) {
+      skippedCount += 1
+      return
+    }
+    const ideName = readString(item, ['ide_name', 'ideName', 'name', 'label', 'title']) || 'Unknown IDE'
+    const timeValue = readNumber(item, ['value', 'hours', 'time', 'total', 'seconds', 'total_seconds'])
+    if (timeValue === null || timeValue <= 0) {
+      skippedCount += 1
+      return
+    }
+    ideMap.set(ideName, (ideMap.get(ideName) || 0) + timeValue)
+  })
+
+  const parsed = Array.from(ideMap.entries())
+    .map(([label, value]) => ({ label, value }))
+    .sort((a, b) => b.value - a.value)
+
+  const totalValue = parsed.reduce((sum, item) => sum + item.value, 0)
+
+  return {
+    items: parsed.map((item, index) => ({
+      color: CHART_COLORS[index % CHART_COLORS.length],
+      label: item.label,
+      percentage: totalValue > 0 ? Number(((item.value / totalValue) * 100).toFixed(1)) : 0,
+      value: item.value,
+    })),
+    rawCount: items.length,
+    skippedCount,
+    source,
+    totalValue,
+  }
+}
+
 export const formatLanguageMetric = (value: number) =>
   new Intl.NumberFormat('en-US', {
     maximumFractionDigits: value >= 100 ? 0 : 1,
