@@ -10,16 +10,6 @@ type PublicHitmapsResponse = {
   publicHitmaps: HitmapElement[]
 }
 
-const getHitmapLevel = (value: number, maxValue: number) => {
-  if (value <= 0 || maxValue <= 0) return 0
-  const ratio = value / maxValue
-
-  if (ratio <= 0.2) return 1
-  if (ratio <= 0.4) return 2
-  if (ratio <= 0.7) return 3
-  return 4
-}
-
 const getDateRange = () => {
   const visibleDays = 365
   const end = new Date()
@@ -60,16 +50,6 @@ function ActivitySection() {
 
     const { start: startDate, end: endDate } = useMemo(() => getDateRange(), [])
 
-    const maxValue = useMemo(
-        () => Math.max(0, ...hitmapData.map((item) => item.value)),
-        [hitmapData],
-    )
-
-    const activeDays = useMemo(
-        () => hitmapData.filter((item) => item.value > 0).length,
-        [hitmapData],
-    )
-
     const hitmapMap = useMemo(() => {
         const map = new Map<string, number>()
         hitmapData.forEach((item) => {
@@ -85,6 +65,11 @@ function ActivitySection() {
         })
         return map
     }, [hitmapData])
+
+    const activeDays = useMemo(
+        () => hitmapData.filter((item) => item.value > 0).length,
+        [hitmapData],
+    )
 
     const yearGrid = useMemo(() => {
         const grid: Array<Array<{ date: string; value: number }>> = []
@@ -126,11 +111,11 @@ function ActivitySection() {
                     <div className="heatmap-legend">
                         <span>Less</span>
                         <div className="legend-grid">
-                            <div className="legend-cell-0"></div>
-                            <div className="legend-cell-1"></div>
-                            <div className="legend-cell-2"></div>
-                            <div className="legend-cell-3"></div>
-                            <div className="legend-cell-4"></div>
+                            <div className="legend-box-zero"></div>
+                            <div className="legend-box-one"></div>
+                            <div className="legend-box-two"></div>
+                            <div className="legend-box-three"></div>
+                            <div className="legend-box-four"></div>
                         </div>
                         <span>More</span>
                     </div>
@@ -151,13 +136,13 @@ function ActivitySection() {
                                     <div key={`week-${weekIdx}`} className="hitmap-week">
                                         {week.map((day, dayIdx) => {
                                             if (!day) return null
-                                            const level = getHitmapLevel(day.value, maxValue)
+                                            const val = day.value
                                             return (
                                                 <div
                                                     key={`${weekIdx}-${dayIdx}`}
-                                                    className={`hitmap-cell-${level}`}
-                                                    title={`${day.date}: ${day.value}s`}
-                                                    data-date={day.date}
+                                                    className="hitmap-day"
+                                                    title={`${day.date}: ${val}s`}
+                                                    data-value={val}
                                                 />
                                             )
                                         })}
