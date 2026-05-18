@@ -1339,29 +1339,33 @@
 
 @media (max-width: 480px) {
     .hitmap-cell {
-        width: 6px;
-        height: 6px;
-        min-width: 6px;
-        min-height: 6px;
+        width: 5px;
+        height: 5px;
+        min-width: 5px;
+        min-height: 5px;
     }
 
     .hitmap-grid {
         min-width: 100%;
         width: 100%;
-        gap: 1.5px;
+        gap: 1px;
+        transform: scale(0.98);
+        transform-origin: left center;
     }
 
     .hitmap-week {
-        gap: 1.5px;
+        gap: 1px;
     }
 
     .days-footer {
-        gap: 1.5px;
+        gap: 1px;
         font-size: 7px;
+        transform: scale(0.98);
+        transform-origin: left center;
     }
 
     .days-footer span {
-        width: 6px;
+        width: 5px;
     }
     
     .legend-cell {
@@ -1372,10 +1376,11 @@
     .hitmap-chart {
         overflow-x: hidden;
         -webkit-overflow-scrolling: touch;
+        padding-left: 0;
+        margin-left: 0;
     }
 
-    .months-footer {
-        font-size: 7px !important;
-        padding: 0 4px !important;
+    .activity-section {
+        padding: 40px 12px;
     }
 }
