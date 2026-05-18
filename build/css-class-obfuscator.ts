@@ -31,7 +31,7 @@ const TEMPLATE_BLOCK_RE = /<template\b[^>]*>([\s\S]*?)<\/template>/gi
 const STYLE_BLOCK_RE = /<style\b[^>]*>([\s\S]*?)<\/style>/gi
 const SCRIPT_BLOCK_RE = /<script\b[^>]*>([\s\S]*?)<\/script>/gi
 
-const STATIC_CLASS_ATTR_RE = /(?<![:@-])\bclass\s*=\s*(["'])([\s\S]*?)\1/g
+const STATIC_CLASS_ATTR_RE = /(?<![:@-]|\.\/|\.\.\/)\bclass\s*=\s*(["'])([\s\S]*?)\1/g
 const MARKUP_CLASS_ATTR_RE = /\bclass\s*=\s*(\\?["'])([A-Za-z0-9_:\-\/\[\]\s]+)\1/g
 const CLASS_BINDING_RE = /\b(?:\:class|v-bind:class)\s*=\s*(["'])([\s\S]*?)\1/g
 const STRING_LITERAL_RE = /(['"`])((?:\\.|(?!\1)[\s\S])*?)\1/g
@@ -800,9 +800,9 @@ export const createCssClassObfuscatorPlugin = (options: {
       }
 
       const cleanId = id.split('?')[0] ?? id
-      if (!cleanId.startsWith(resolvedSourceDir) || cleanId.includes('/node_modules/')) {
-        return null
-      }
+  if (!cleanId.startsWith(resolvedSourceDir) || cleanId.includes('/node_modules/')) {
+    return null
+  }
 
       const extension = extname(cleanId).toLowerCase()
 

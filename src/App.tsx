@@ -12,6 +12,7 @@ import PublicTimeApi from './components/contents/public/Time'
 import SubHeroSection from './components/contents/SubHeroSection'
 import ActivitySection from './components/contents/ActivitySection'
 import AnalyticsSection from './components/contents/AnalyticsSection'
+import './assets/css/pizda.css'
 
 function App() {
   return (
