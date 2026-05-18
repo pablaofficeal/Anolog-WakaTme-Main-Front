@@ -87,22 +87,30 @@ export const normalizeLanguageStats = (payload: unknown): NormalizedLanguageStat
 }
 
 export const normalizeIDEStats = (payload: unknown): NormalizedLanguageStats => {
+  console.log('Raw payload for IDE stats:', payload)
   const { items, source } = getItemsSource(payload)
+  console.log('Extracted items from payload:', items)
   let skippedCount = 0
   const ideMap = new Map<string, number>()
 
-  items.forEach((item) => {
+  items.forEach((item, index) => {
+    console.log(`Processing item ${index}:`, item)
     if (!isRecord(item)) {
+      console.log(`Item ${index} is not a record`)
       skippedCount += 1
       return
     }
     const ideName = readString(item, ['ide_name', 'ideName', 'name', 'label', 'title']) || 'Unknown IDE'
+    console.log(`Extracted ideName: ${ideName}`)
     const timeValue = readNumber(item, ['value', 'hours', 'time', 'total', 'seconds', 'total_seconds'])
+    console.log(`Extracted timeValue: ${timeValue}`)
     if (timeValue === null || timeValue <= 0) {
+      console.log(`Item ${index} has invalid timeValue`)
       skippedCount += 1
       return
     }
     ideMap.set(ideName, (ideMap.get(ideName) || 0) + timeValue)
+    console.log(`Updated ideMap:`, Array.from(ideMap.entries()))
   })
 
   const parsed = Array.from(ideMap.entries())

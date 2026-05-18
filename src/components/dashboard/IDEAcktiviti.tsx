@@ -57,8 +57,8 @@ function IDEAcktiviti({ error, isLoading, stats, period, onChangePeriod }: Props
             series={[
               {
                 data: chartData,
-                startAngle: -90,
-                endAngle: 90,
+                startAngle: 0,
+                endAngle: 360,
                 innerRadius: '50%',
                 outerRadius: '80%',
                 paddingAngle: 1,
