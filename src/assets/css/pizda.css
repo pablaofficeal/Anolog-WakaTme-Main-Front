@@ -46,17 +46,16 @@
     gap: 4px;
 }
 
-.legend-cell {
+.legend-grid > div {
     width: 12px;
     height: 12px;
     border-radius: 2px;
 }
-
-.legend-cell.level-0 { background: #061106; }
-.legend-cell.level-1 { background: #0f4011; }
-.legend-cell.level-2 { background: #1a8c2f; }
-.legend-cell.level-3 { background: #2fc64f; }
-.legend-cell.level-4 { background: #7ef276; }
+.legend-cell-0 { background: #061106; }
+.legend-cell-1 { background: #0f4011; }
+.legend-cell-2 { background: #1a8c2f; }
+.legend-cell-3 { background: #2fc64f; }
+.legend-cell-4 { background: #7ef276; }
 
 .months-footer {
     display: flex;

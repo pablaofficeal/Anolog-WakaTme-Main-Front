@@ -126,11 +126,11 @@ function ActivitySection() {
                     <div className="heatmap-legend">
                         <span>Less</span>
                         <div className="legend-grid">
-                            <div className="legend-cell level-0"></div>
-                            <div className="legend-cell level-1"></div>
-                            <div className="legend-cell level-2"></div>
-                            <div className="legend-cell level-3"></div>
-                            <div className="legend-cell level-4"></div>
+                            <div className="legend-cell-0"></div>
+                            <div className="legend-cell-1"></div>
+                            <div className="legend-cell-2"></div>
+                            <div className="legend-cell-3"></div>
+                            <div className="legend-cell-4"></div>
                         </div>
                         <span>More</span>
                     </div>
@@ -155,7 +155,7 @@ function ActivitySection() {
                                             return (
                                                 <div
                                                     key={`${weekIdx}-${dayIdx}`}
-                                                    className={`hitmap-cell level-${level}`}
+                                                    className={`hitmap-cell-${level}`}
                                                     title={`${day.date}: ${day.value}s`}
                                                     data-date={day.date}
                                                 />
