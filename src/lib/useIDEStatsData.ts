@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
-import { normalizeIDEStats, type NormalizedLanguageStats, type LanguagePeriod } from './languageStats'
+import { normalizeIDEStats, type NormalizedIDEStats, type LanguagePeriod } from './ideStats'
 import { apiFetch } from './useApi'
 import { useStatsWsTick } from './useStatsWsTick'
 
@@ -7,7 +7,7 @@ export const useIDEStatsData = (enabled = true, initialPeriod: LanguagePeriod = 
   const wsTick = useStatsWsTick()
   const [error, setError] = useState('')
   const [isLoading, setIsLoading] = useState(true)
-  const [stats, setStats] = useState<NormalizedLanguageStats | null>(null)
+  const [stats, setStats] = useState<NormalizedIDEStats | null>(null)
   const [period, setPeriod] = useState<LanguagePeriod>(initialPeriod)
   const hasLoaded = useRef(false)
   const isFetching = useRef(false)

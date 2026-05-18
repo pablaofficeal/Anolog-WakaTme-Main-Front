@@ -1,11 +1,12 @@
 import { PieChart } from '@mui/x-charts/PieChart'
-import type { LanguagePeriod, NormalizedLanguageStats } from '../../lib/languageStats'
+import type { LanguagePeriod } from '../../lib/languageStats'
+import type { NormalizedIDEStats } from '../../lib/ideStats'
 import PeriodTabs from './PeriodTabs'
 
 type Props = {
   error: string
   isLoading: boolean
-  stats: NormalizedLanguageStats | null
+  stats: NormalizedIDEStats | null
   period: LanguagePeriod
   onChangePeriod: (period: LanguagePeriod) => void
 }
@@ -56,14 +57,19 @@ function IDEAcktiviti({ error, isLoading, stats, period, onChangePeriod }: Props
           <PieChart
             series={[
               {
-                data: chartData,
+                data: chartData.map(item => ({
+                  ...item,
+                  label: `${item.label}: ${item.percentage}%`
+                })),
                 startAngle: 0,
                 endAngle: 360,
-                innerRadius: '50%',
-                outerRadius: '80%',
-                paddingAngle: 1,
+                innerRadius: '40%',
+                outerRadius: '85%',
+                paddingAngle: 3,
                 cx: '50%',
                 cy: '50%',
+                arcLabel: 'label',
+                arcLabelMinAngle: 15,
                 valueFormatter: (item) => {
                   const val = item.value
                   const hours = Math.floor(val / 3600)
@@ -76,42 +82,47 @@ function IDEAcktiviti({ error, isLoading, stats, period, onChangePeriod }: Props
             slotProps={{
             }}
             sx={{
-              '& .MuiChartsTooltip-root': {
-                background: 'rgba(20, 20, 22, 0.95) !important',
-                border: '1px solid rgba(255, 255, 255, 0.08) !important',
-                borderRadius: '8px !important',
-                boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5) !important'
-              },
-              '& .MuiChartsTooltip-paper': {
-                background: 'transparent !important',
-                backgroundImage: 'none !important'
-              },
-              '& .MuiChartsTooltip-mark, & .MuiChartsTooltip-cell mark, & mark': {
-                display: 'none !important'
-              },
-              '& .MuiChartsLegend-root, .MuiChartsLegend-vertical': {
-                display: 'none !important',
-                visibility: 'hidden !important',
-                opacity: '0 !important',
-                height: '0 !important',
-                width: '0 !important',
-                overflow: 'hidden !important'
-              },
-              '& .MuiChartsTooltip-label': {
-                color: '#ffffff !important',
-                fontWeight: 600,
-                fontSize: '13px !important'
-              },
-              '& .MuiChartsTooltip-cell': {
-                color: 'rgba(225, 225, 230, 0.7) !important',
-                fontSize: '12px !important',
-                padding: '4px 0 0 0 !important'
-              },
-              '& .MuiChartsTooltip-row': {
-                display: 'flex !important',
-                flexDirection: 'column !important',
-                alignItems: 'flex-start !important'
-              }
+                '& .MuiPieChart-seriesLabels': {
+                  color: '#ffffff !important',
+                  fontSize: '11px !important',
+                  fontWeight: 500,
+                },
+                '& .MuiChartsTooltip-root': {
+                  background: 'rgba(20, 20, 22, 0.95) !important',
+                  border: '1px solid rgba(255, 255, 255, 0.08) !important',
+                  borderRadius: '8px !important',
+                  boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5) !important'
+                },
+                '& .MuiChartsTooltip-paper': {
+                  background: 'transparent !important',
+                  backgroundImage: 'none !important'
+                },
+                '& .MuiChartsTooltip-mark, & .MuiChartsTooltip-cell mark, & mark': {
+                  display: 'none !important'
+                },
+                '& .MuiChartsLegend-root, .MuiChartsLegend-vertical': {
+                  display: 'none !important',
+                  visibility: 'hidden !important',
+                  opacity: '0 !important',
+                  height: '0 !important',
+                  width: '0 !important',
+                  overflow: 'hidden !important'
+                },
+                '& .MuiChartsTooltip-label': {
+                  color: '#ffffff !important',
+                  fontWeight: 600,
+                  fontSize: '13px !important'
+                },
+                '& .MuiChartsTooltip-cell': {
+                  color: 'rgba(225, 225, 230, 0.7) !important',
+                  fontSize: '12px !important',
+                  padding: '4px 0 0 0 !important'
+                },
+                '& .MuiChartsTooltip-row': {
+                  display: 'flex !important',
+                  flexDirection: 'column !important',
+                  alignItems: 'flex-start !important'
+                }
             }}
           />
         </div>
