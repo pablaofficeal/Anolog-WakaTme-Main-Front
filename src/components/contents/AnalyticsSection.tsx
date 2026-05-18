@@ -57,9 +57,8 @@ function AnalyticsSection() {
         setIsLoadingWeekly(true);
 
         try {
-            // Используем значения из макета, как в твоем HTML
             const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-            const heights = [60, 85, 40, 95, 70, 55, 30]; // Значения высот баров из твоей верстки
+            const heights = [60, 85, 40, 95, 70, 55, 30];
             const activity: WeeklyActivityItem[] = days.map((day, idx) => ({
                 day,
                 value: heights[idx]

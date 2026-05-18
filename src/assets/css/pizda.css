@@ -535,18 +535,6 @@
     }
 }
 
-.section-title {
-    font-size: 32px;
-    font-weight: 600;
-    color: var(--fg-color);
-    font-family: var(--font-heading);
-    letter-spacing: -0.01em;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0;
-}
-
 .activity-section .heatmap-legend {
     display: flex;
     align-items: center;
@@ -594,12 +582,9 @@
 
 .hitmap-chart {
     width: 100%;
-    overflow-x: auto;
+    overflow-x: hidden;
     padding-bottom: 16px;
-    margin-bottom: 16px;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(77, 158, 247, 0.3) transparent;
-}
+    margin-bottom: 16px;}
 
 .hitmap-chart::-webkit-scrollbar {
     height: 6px;
@@ -659,7 +644,7 @@
 }
 
 .days-footer span {
-    width: 16px;
+    width: 20px;
     text-align: center;
 }
 

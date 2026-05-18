@@ -30,7 +30,7 @@ function ActivitySection() {
 
         try {
             const response = await apiFetch<PublicHitmapsResponse>('/api/public-hitmaps')
-            if (Array.isArray(response.publicHitmaps)) {
+            if (Array.isArray(response?.publicHitmaps)) {
                 setHitmapData(response.publicHitmaps)
             } else {
                 setHitmapData([])
@@ -51,16 +51,18 @@ function ActivitySection() {
 
     const { start: startDate, end: endDate } = useMemo(() => getDateRange(), [])
 
+    // Находим максимальное значение, чтобы правильно распределить цвета по уровням
+    const maxCount = useMemo(() => {
+        if (hitmapData.length === 0) return 0;
+        return Math.max(...hitmapData.map(item => item.value), 0);
+    }, [hitmapData]);
+
     const hitmapMap = useMemo(() => {
         const map = new Map<string, number>()
         hitmapData.forEach((item) => {
             if (!item || !item.date) return
-            const rawDate = typeof item.date === 'string'
-                ? item.date
-                : item.date instanceof Date
-                    ? item.date.toISOString()
-                    : String(item.date)
-            const date = rawDate.slice(0, 10)
+            // Так как в типе HitmapElement date — это string, берем ее напрямую
+            const date = item.date.slice(0, 10)
             if (!date) return
             map.set(date, Number(item.value) || 0)
         })
@@ -101,6 +103,17 @@ function ActivitySection() {
         return grid
     }, [startDate, endDate, hitmapMap])
 
+    // Функция для определения индекса цвета (от 0 до 4)
+    const getColorLevel = (value: number, max: number): number => {
+        if (value <= 0 || max <= 0) return 0;
+        // Распределяем значения по 4 уровням яркости (1, 2, 3, 4)
+        const percentage = value / max;
+        if (percentage <= 0.25) return 1;
+        if (percentage <= 0.5) return 2;
+        if (percentage <= 0.75) return 3;
+        return 4;
+    };
+
     return (
         <section className="activity-section">
             <div className="activity-container">
@@ -138,19 +151,17 @@ function ActivitySection() {
                                         {week.map((day, dayIdx) => {
                                             if (!day) return null
                                             const val = day.value
+                                            const colorLevel = getColorLevel(val, maxCount)
+                                            
                                             return (
                                                 <div
                                                     key={`${weekIdx}-${dayIdx}`}
                                                     className="hitmap-day"
                                                     title={`${day.date}: ${val}s`}
                                                     data-value={val}
-                                                    transformDayElement={(element, value) => {
-                                                        const level = getHeatmapLevel(value?.count ?? 0, maxCount)
-                                                        return cloneElement(element, {
-                                                            rx: 3,
-                                                            ry: 3,
-                                                            style: { fill: HEATMAP_COLORS[level] }
-                                                        })
+                                                    style={{ 
+                                                        backgroundColor: HEATMAP_COLORS[colorLevel],
+                                                        borderRadius: '3px' // замена rx/ry для div
                                                     }}
                                                 />
                                             )

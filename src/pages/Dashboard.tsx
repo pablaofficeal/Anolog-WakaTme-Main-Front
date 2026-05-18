@@ -15,7 +15,8 @@ import { useLanguageStatsData } from '../lib/useLanguageStatsData'
 import { useActivityData } from '../lib/useActivityData'
 import { useDashboardStatsData } from '../lib/useDashboardStatsData'
 import Footer from '../components/Footer'
-import DashboardHitMap from '../components/dashboard/HitMap'
+// import DashboardHitMap from '../components/dashboard/HitMap'
+import TimeChartCard from '../components/dashboard/TimeChartCard'
 import ProjectMainContainers from '../components/projects/ProjectMainContainers'
 
 function Dashboard() {
@@ -116,13 +117,7 @@ function Dashboard() {
               primaryStack={primaryStack}
               isLoading={summaryBusy || langLoading}
             />
-            <section>
-              <DashboardHitMap
-                data={heatmapData}
-                error={heatmapError}
-                isLoading={heatmapLoading}
-              />
-            </section>
+
 
             <section className="dashboard-charts-grid">
               <ActivityChartCard
@@ -144,8 +139,12 @@ function Dashboard() {
                 error={intensityError}
                 isLoading={intensityLoading}
               />
+              <TimeChartCard
+                data={heatmapData}
+                error={heatmapError}
+                isLoading={heatmapLoading}
+              />
             </section>
-
             <section className="dashboard-projects-block" id="projects">
               <ProjectMainContainers />
             </section>
