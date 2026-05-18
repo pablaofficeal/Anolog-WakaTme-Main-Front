@@ -95,7 +95,7 @@ function AnalyticsSection() {
                             </div>
                         ) : languageStats && languageStats.items.length > 0 ? (
                             <>
-                                <div className="language-item language-bar-1">
+                                <div className="language-bar-1">
                                     <div className="language-header">
                                         <span className="language-name">{languageStats.items[0]?.label}</span>
                                         <span className="language-percentage">{languageStats.items[0]?.percentage}%</span>
@@ -105,7 +105,7 @@ function AnalyticsSection() {
                                     </div>
                                 </div>
                                 {languageStats.items.length > 1 && (
-                                <div className="language-item language-bar-2">
+                                <div className="language-bar-2">
                                     <div className="language-header">
                                         <span className="language-name">{languageStats.items[1]?.label}</span>
                                         <span className="language-percentage">{languageStats.items[1]?.percentage}%</span>
@@ -116,7 +116,7 @@ function AnalyticsSection() {
                                 </div>
                                 )}
                                 {languageStats.items.length > 2 && (
-                                <div className="language-item language-bar-3">
+                                <div className="language-bar-3">
                                     <div className="language-header">
                                         <span className="language-name">{languageStats.items[2]?.label}</span>
                                         <span className="language-percentage">{languageStats.items[2]?.percentage}%</span>
@@ -127,7 +127,7 @@ function AnalyticsSection() {
                                 </div>
                                 )}
                                 {languageStats.items.length > 3 && (
-                                <div className="language-item language-bar-4">
+                                <div className="language-bar-4">
                                     <div className="language-header">
                                         <span className="language-name">{languageStats.items[3]?.label}</span>
                                         <span className="language-percentage">{languageStats.items[3]?.percentage}%</span>
@@ -139,7 +139,7 @@ function AnalyticsSection() {
                                 )}
                             </>
                         ) : (
-                            <div className="empty-state">
+                            <div>
                                 <p>No language data available yet</p>
                             </div>
                         )}
