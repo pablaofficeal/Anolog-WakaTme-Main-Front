@@ -23,7 +23,7 @@ export const useIDEStatsData = (enabled = true, initialPeriod: LanguagePeriod = 
     setError('')
 
     try {
-      const data = await apiFetch<unknown>(`/api/stats/languages?period=${p}`)
+      const data = await apiFetch<unknown>(`/api/stats/projects?period=${p}`)
       setStats(normalizeIDEStats(data))
     } catch (err: any) {
       setError(err?.message || 'Failed to load IDE stats')
