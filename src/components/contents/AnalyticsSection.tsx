@@ -2,6 +2,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiFetch } from '../../lib/useApi';
 import { normalizeLanguageStats, type NormalizedLanguageStats } from '../../lib/languageStats';
 
+type LanguageResponseItem = {
+  language: string;
+  count: number;
+  percentage: number;
+}
+
 type WeeklyActivityItem = {
   day: string;
   value: number;
@@ -30,22 +36,22 @@ function AnalyticsSection() {
             if (raw.publicLanguage) {
                 const barColors = ['#4483f6', '#22d3ee', '#c084fc', '#ffffff99']; // Цвета из твоего макета
                 if (Array.isArray(raw.publicLanguage)) {
-                    const validLanguages = raw.publicLanguage.slice(0,4);
-                    const normalized = validLanguages.map((lang, idx) => ({
-                        label: lang.language || String(lang),
-                        percentage: lang.percentage || 0,
-                        color: barColors[idx] || '#ffffff99',
-                        value: lang.count || 0,
-                        severity: 'info'
-                    }));
-                    setLanguageStats({
-                        items: normalized,
-                        rawCount: raw.publicLanguage.length,
-                        skippedCount: Math.max(0, raw.publicLanguage.length - 4),
-                        source: 'languages' as const,
-                        totalValue: normalized.reduce((sum, item) => sum + item.percentage, 0)
-                    });
-                }
+                     const validLanguages = (raw.publicLanguage as LanguageResponseItem[]).slice(0,4);
+                     const normalized = validLanguages.map((lang: LanguageResponseItem, idx: number) => ({
+                           label: lang.language || String(lang),
+                           percentage: lang.percentage || 0,
+                           color: barColors[idx] || '#ffffff99',
+                           value: lang.count || 0,
+                           severity: 'info'
+                       }));
+                       setLanguageStats({
+                           items: normalized,
+                           rawCount: raw.publicLanguage.length,
+                           skippedCount: Math.max(0, raw.publicLanguage.length - 4),
+                           source: 'languages' as const,
+                           totalValue: normalized.reduce((sum: number, item: { percentage: number }) => sum + item.percentage, 0)
+                       });
+                 }
             }
         } catch (err) {
             console.error('Failed to load public language stats', err);
