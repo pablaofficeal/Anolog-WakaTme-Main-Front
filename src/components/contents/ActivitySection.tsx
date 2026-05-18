@@ -2,21 +2,22 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { apiFetch } from '../../lib/useApi';
 
 type HitmapElement = {
-  date: string
-  value: number
+    date: string
+    value: number
 }
 
 type PublicHitmapsResponse = {
-  publicHitmaps: HitmapElement[]
+    publicHitmaps: HitmapElement[]
 }
 
 const getDateRange = () => {
-  const visibleDays = 365
-  const end = new Date()
-  const start = new Date(end)
-  start.setDate(end.getDate() - (visibleDays - 1))
-  return { start, end }
+    const visibleDays = 365
+    const end = new Date()
+    const start = new Date(end)
+    start.setDate(end.getDate() - (visibleDays - 1))
+    return { start, end }
 }
+const HEATMAP_COLORS = ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'] as const
 
 function ActivitySection() {
     const [hitmapData, setHitmapData] = useState<HitmapElement[]>([])
@@ -57,8 +58,8 @@ function ActivitySection() {
             const rawDate = typeof item.date === 'string'
                 ? item.date
                 : item.date instanceof Date
-                ? item.date.toISOString()
-                : String(item.date)
+                    ? item.date.toISOString()
+                    : String(item.date)
             const date = rawDate.slice(0, 10)
             if (!date) return
             map.set(date, Number(item.value) || 0)
@@ -143,6 +144,14 @@ function ActivitySection() {
                                                     className="hitmap-day"
                                                     title={`${day.date}: ${val}s`}
                                                     data-value={val}
+                                                    transformDayElement={(element, value) => {
+                                                        const level = getHeatmapLevel(value?.count ?? 0, maxCount)
+                                                        return cloneElement(element, {
+                                                            rx: 3,
+                                                            ry: 3,
+                                                            style: { fill: HEATMAP_COLORS[level] }
+                                                        })
+                                                    }}
                                                 />
                                             )
                                         })}
