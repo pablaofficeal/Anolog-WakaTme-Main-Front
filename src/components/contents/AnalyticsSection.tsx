@@ -26,25 +26,26 @@ function AnalyticsSection() {
         setIsLoadingLanguages(true);
 
         try {
-            const raw = await apiFetch<{publicLanguage: string}>('/api/public-language');
+            const raw = await apiFetch<any>('/api/public-language');
             if (raw.publicLanguage) {
-                const languages = raw.publicLanguage.split(', ').slice(0,4);
                 const barColors = ['#4483f6', '#22d3ee', '#c084fc', '#ffffff99']; // Цвета из твоего макета
-                const percentages = [42, 28, 18, 12];
-                const normalized = languages.map((lang, idx) => ({
-                    label: lang,
-                    percentage: percentages[idx] || 0,
-                    color: barColors[idx] || '#ffffff99',
-                    value: percentages[idx] || 0,
-                    severity: 'info'
-                }));
-                setLanguageStats({
-                    items: normalized,
-                    rawCount: languages.length,
-                    skippedCount: 0,
-                    source: 'languages' as const,
-                    totalValue: percentages.reduce((a,b) => a+b, 0)
-                });
+                if (Array.isArray(raw.publicLanguage)) {
+                    const validLanguages = raw.publicLanguage.slice(0,4);
+                    const normalized = validLanguages.map((lang, idx) => ({
+                        label: lang.language || String(lang),
+                        percentage: lang.percentage || 0,
+                        color: barColors[idx] || '#ffffff99',
+                        value: lang.count || 0,
+                        severity: 'info'
+                    }));
+                    setLanguageStats({
+                        items: normalized,
+                        rawCount: raw.publicLanguage.length,
+                        skippedCount: Math.max(0, raw.publicLanguage.length - 4),
+                        source: 'languages' as const,
+                        totalValue: normalized.reduce((sum, item) => sum + item.percentage, 0)
+                    });
+                }
             }
         } catch (err) {
             console.error('Failed to load public language stats', err);
