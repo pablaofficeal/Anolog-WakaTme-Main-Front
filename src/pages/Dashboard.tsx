@@ -19,6 +19,7 @@ import { useTimeData } from '../lib/useTimeData'
 import { useDashboardStatsData } from '../lib/useDashboardStatsData'
 import Footer from '../components/Footer'
 // import DashboardHitMap from '../components/dashboard/HitMap'
+import MyTopLanguages from '../components/dashboard/MyTopLanguages'
 import TimeChartCard from '../components/dashboard/TimeChartCard'
 import ProjectMainContainers from '../components/projects/ProjectMainContainers'
 
@@ -172,6 +173,11 @@ function Dashboard() {
                 stats={ideStats}
                 period={idePeriod}
                 onChangePeriod={changeIdePeriod}
+              />
+              <MyTopLanguages 
+                stats={langStats}
+                period={langPeriod}
+                onChangePeriod={changeLangPeriod}
               />
             </section>
             <section className="dashboard-projects-block" id="projects">
