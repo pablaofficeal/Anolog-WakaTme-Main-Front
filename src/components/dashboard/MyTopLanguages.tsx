@@ -17,13 +17,10 @@ function MyTopLanguages() {
   const values = items.map((item: any) => item.value);
 
   return (
-    <div className="dashboard-top-languages">
-      <h2 className="dashboard-top-languages-title">Top Languages</h2>
-      <p className="dashboard-top-languages-description">
-        Your most used programming languages.
-      </p>
+    <section className="dashboard-card dashboard-echarts-card">
+      <div className="dashboard-echarts-header">
+        <h2 className="dashboard-echarts-title">Top Languages</h2>
 
-      <div className="dashboard-top-languages-list">
         <PeriodTabs
           selected={period}
           onChange={changePeriod}
@@ -35,13 +32,23 @@ function MyTopLanguages() {
           ]}
           variant="tabs"
         />
+      </div>
 
-        <div className="dashboard-chart-container" style={{ height: 380, marginTop: '16px' }}>
-          {isLoading ? (
-            <div className="dashboard-chart-loading">Loading languages...</div>
-          ) : error ? (
-            <div className="dashboard-chart-error">{error}</div>
-          ) : (
+      <div className="dashboard-chart-container">
+        {isLoading ? (
+          <div className="dashboard-chart-empty">
+            <p>Loading languages...</p>
+          </div>
+        ) : error ? (
+          <div className="dashboard-chart-empty">
+            <p>{error}</p>
+          </div>
+        ) : items.length === 0 ? (
+          <div className="dashboard-chart-empty">
+            <p>No language data available.</p>
+          </div>
+        ) : (
+          <div className="dashboard-chart-canvas">
             <BarChart
               xAxis={[
                 {
@@ -52,27 +59,42 @@ function MyTopLanguages() {
                     angle: -45,
                     textAnchor: 'end',
                     fontSize: 11,
+                    fill: 'rgba(225,225,230,0.6)',
                   },
                 },
               ]}
-              yAxis={[{ label: 'Hours' }]}
+              yAxis={[
+                {
+                  label: 'Hours',
+                  labelStyle: { fill: 'rgba(225,225,230,0.6)' },
+                  tickLabelStyle: {
+                    fill: 'rgba(225,225,230,0.45)',
+                    fontSize: 11,
+                  },
+                },
+              ]}
               series={[
                 {
                   data: values,
-                  color: '#4d9ef7',
+                  color: '#8b02aa',
                   valueFormatter: (value) => `${(value / 3600).toFixed(1)}h`,
                 },
               ]}
-              height={340}
-              margin={{ top: 10, right: 20, bottom: 95, left: 60 }}
+              height={250}
+              margin={{ top: 10, right: 20, bottom: 20, left: 0 }}
               sx={{
-                '& .MuiBarElement-root': { rx: 4 },
+                '& .MuiBarElement-root': {
+                  rx: 4,
+                },
+                '& .MuiChartsAxis-line': {
+                  stroke: 'rgba(255,255,255,0.08)',
+                },
               }}
             />
-          )}
-        </div>
+          </div>
+        )}
       </div>
-    </div>
+    </section>
   );
 }
 
