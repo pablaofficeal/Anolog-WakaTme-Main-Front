@@ -56,21 +56,20 @@ function MyTopLanguages({ error, isLoading, stats, period, onChangePeriod }: Pro
             </defs>
           </svg>
           <BarChart
-            layout="horizontal"
-            yAxis={[{
+            xAxis={[{
               scaleType: 'band',
               data: languageLabels,
-              tickLabelStyle: { fontSize: 18, fontWeight: 'bold' },
-              categoryGapRatio: 0.15
+              tickLabelStyle: { fontSize: 16, fontWeight: 'bold' },
+              categoryGapRatio: 0.01 // Минимальные отступы между столбиками - максимальная толщина
             }]}
-            xAxis={[{
+            yAxis={[{
               valueFormatter: (value: any) => {
                 const numValue = Number(value)
                 const hours = Math.floor(numValue / 3600)
                 const mins = Math.floor((numValue % 3600) / 60)
                 return hours > 0 ? `${hours}h` : `${mins}m`
               },
-              tickLabelStyle: { fontSize: 16, fontWeight: 'bold' }
+              tickLabelStyle: { fontSize: 14, fontWeight: 'bold' }
             }]}
             series={[{
               data: languageValues,
@@ -82,10 +81,10 @@ function MyTopLanguages({ error, isLoading, stats, period, onChangePeriod }: Pro
               '& .MuiBarElement-root': {
                 fill: 'url(#barGradient) !important',
                 stroke: 'transparent',
-                borderRadius: 16,
-                minWidth: '100% !important',
-                height: '85% !important',
-                boxShadow: '0 12px 32px rgba(255, 71, 87, 0.6)'
+                borderRadius: 4, // Острые углы - грубее
+                minHeight: '100% !important',
+                width: '99.5% !important', // Максимальная ширина столбиков
+                boxShadow: '0 8px 24px rgba(255, 71, 87, 0.7)'
               },
               '& .MuiChartsAxis-tickLabel': {
                 fill: '#ffffff !important'
