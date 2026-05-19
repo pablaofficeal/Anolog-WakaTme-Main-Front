@@ -58,36 +58,21 @@ function MyTopLanguages() {
                   tickLabelStyle: {
                     angle: -45,
                     textAnchor: 'end',
-                    fontSize: 11,
-                    fill: 'rgba(225,225,230,0.6)',
-                  },
-                },
-              ]}
-              yAxis={[
-                {
-                  label: 'Hours',
-                  labelStyle: { fill: 'rgba(225,225,230,0.6)' },
-                  tickLabelStyle: {
-                    fill: 'rgba(225,225,230,0.45)',
-                    fontSize: 11,
+                    fontSize: 10,
                   },
                 },
               ]}
               series={[
                 {
                   data: values,
-                  color: '#8b02aa',
+                  color: '#8b02aa',           // ← фиолетовый как на твоём скрине
                   valueFormatter: (value) => `${(value / 3600).toFixed(1)}h`,
                 },
               ]}
-              height={250}
-              margin={{ top: 10, right: 20, bottom: 20, left: 0 }}
+              height={240}                    // ← уменьшил высоту
               sx={{
                 '& .MuiBarElement-root': {
                   rx: 4,
-                },
-                '& .MuiChartsAxis-line': {
-                  stroke: 'rgba(255,255,255,0.08)',
                 },
               }}
             />
