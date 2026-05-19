@@ -76,8 +76,8 @@ function MyTopLanguages({ error, isLoading, stats, period, onChangePeriod }: Pro
               data: languageValues,
               color: 'url(#barGradient)'
             }]}
-            height={500}
-            margin={{ bottom: 50, left: 140, right: 100, top: 30 }}
+            height={260}
+            margin={{ bottom: 50, left: 20, right: 20, top: 30 }}
             sx={{
               '& .MuiBarElement-root': {
                 fill: 'url(#barGradient) !important',
