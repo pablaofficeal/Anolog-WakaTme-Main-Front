@@ -59,6 +59,16 @@ function MyTopLanguages() {
                     angle: -45,
                     textAnchor: 'end',
                     fontSize: 10,
+                    fill: '#e1e1e6',
+                  },
+                },
+              ]}
+              yAxis={[
+                {
+                  labelStyle: { fill: '#e1e1e6' },
+                  tickLabelStyle: {
+                    fill: '#e1e1e6',
+                    fontSize: 11,
                   },
                 },
               ]}
@@ -69,12 +79,7 @@ function MyTopLanguages() {
                   valueFormatter: (value) => `${(value / 3600).toFixed(1)}h`,
                 },
               ]}
-              height={240}                    // ← уменьшил высоту
-              sx={{
-                '& .MuiBarElement-root': {
-                  rx: 4,
-                },
-              }}
+              height={240}
             />
           </div>
         )}

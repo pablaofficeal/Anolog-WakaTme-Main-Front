@@ -1,7 +1,7 @@
 function ScreenLoaderText() {
   return (
     <div className="loader">
-      <span className="loader-text">AnalogCodeMonitor...</span>
+      <span className="loader-text">AnalogWakaTime...</span>
     </div>
   )
 }

@@ -55,7 +55,7 @@ function Menu() {
           className="burger-btn"
           onClick={toggleMobile}
           aria-expanded={isMobileOpen}
-          aria-label="Открыть/закрыть меню"
+          aria-label="Toggle menu"
         >
           {isMobileOpen ? '✕' : '☰'}
         </button>
@@ -93,6 +93,13 @@ function Menu() {
               onClick={closeMobile}
             >
               Dashboard
+            </Link>
+            <Link
+              to="/projectss"
+              className={`nav-link ${isActive('/projectss') ? 'active' : ''}`}
+              onClick={closeMobile}
+            >
+              Projects
             </Link>
 
             <Link
