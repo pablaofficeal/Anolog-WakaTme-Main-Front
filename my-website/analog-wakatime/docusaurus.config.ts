@@ -11,7 +11,7 @@ const config: Config = {
     v4: true,
   },
 
-  url: 'https://analogwakatime.com',
+  url: 'https://docs.analogwakatime.com',
   baseUrl: '/download-plug-my-ide/',
 
   organizationName: 'analogwakatime',
