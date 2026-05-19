@@ -174,13 +174,7 @@ function Dashboard() {
                 period={idePeriod}
                 onChangePeriod={changeIdePeriod}
               />
-              <MyTopLanguages 
-                error={langError}
-                isLoading={langLoading}
-                stats={langStats}
-                period={langPeriod}
-                onChangePeriod={changeLangPeriod}
-              />
+              <MyTopLanguages />
             </section>
             <section className="dashboard-projects-block" id="projects">
               <ProjectMainContainers />
