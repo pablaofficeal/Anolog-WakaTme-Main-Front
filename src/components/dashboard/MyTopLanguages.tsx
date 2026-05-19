@@ -2,7 +2,7 @@ import { BarChart } from '@mui/x-charts/BarChart'
 import type { LanguagePeriod, NormalizedLanguageStats } from '../../lib/languageStats'
 import PeriodTabs from './PeriodTabs'
 
-const PERIODS: { label: string; value: LanguagePeriod }[] = [
+const PERIODS = [
   { label: 'Day', value: 'day' },
   { label: 'Week', value: 'week' },
   { label: 'Month', value: 'month' },
