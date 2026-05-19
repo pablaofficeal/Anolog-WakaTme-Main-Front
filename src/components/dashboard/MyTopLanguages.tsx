@@ -6,7 +6,7 @@ const PERIODS: { label: string; value: LanguagePeriod }[] = [
   { label: 'Day', value: 'day' },
   { label: 'Week', value: 'week' },
   { label: 'Month', value: 'month' },
-  { label: 'Year', value: 'year' }
+  { label: 'Year', value: 'year' },
 ]
 
 type Props = {
@@ -25,7 +25,6 @@ function MyTopLanguages({ error, isLoading, stats, period, onChangePeriod }: Pro
     <section className="dashboard-card dashboard-chart-card">
       <div className="dashboard-chart-header">
           <h2 className="dashboard-chart-title">My Top Languages</h2>
-          {/* СВОЙ СОБСТВЕННЫЙ PeriodTabs! У него свое состояние, не связанное с LanguageDonutCard */}
           <PeriodTabs<LanguagePeriod>
             selected={period}
             onChange={onChangePeriod}
@@ -61,7 +60,7 @@ function MyTopLanguages({ error, isLoading, stats, period, onChangePeriod }: Pro
               scaleType: 'band',
               data: languageLabels,
               tickLabelStyle: { fontSize: 16, fontWeight: 'bold' },
-              categoryGapRatio: 0.01 // Минимальные отступы между столбиками - максимальная толщина
+              categoryGapRatio: 0.01
             }]}
             yAxis={[{
               valueFormatter: (value: any) => {
@@ -82,9 +81,9 @@ function MyTopLanguages({ error, isLoading, stats, period, onChangePeriod }: Pro
               '& .MuiBarElement-root': {
                 fill: 'url(#barGradient) !important',
                 stroke: 'transparent',
-                borderRadius: 4, // Острые углы - грубее
+                borderRadius: 4,
                 minHeight: '100% !important',
-                width: '99.5% !important', // Максимальная ширина столбиков
+                width: '99.5% !important',
                 boxShadow: '0 8px 24px rgba(255, 71, 87, 0.7)'
               },
               '& .MuiChartsAxis-tickLabel': {
