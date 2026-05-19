@@ -20,7 +20,6 @@ type Props = {
 function MyTopLanguages({ error, isLoading, stats, period, onChangePeriod }: Props) {
   const languageLabels = stats?.items.map(item => item.label) ?? []
   const languageValues = stats?.items.map(item => item.value) ?? []
-  const languageColors = stats?.items.map(item => item.color) ?? []
 
   return (
     <section className="dashboard-card dashboard-chart-card">
@@ -50,42 +49,43 @@ function MyTopLanguages({ error, isLoading, stats, period, onChangePeriod }: Pro
         <div className="dashboard-chart-canvas dashboard-chart-canvas--bar">
           <svg width="0" height="0">
             <defs>
-              <linearGradient id="barGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#ee4122" />
-                <stop offset="100%" stopColor="#ee8222" />
+              <linearGradient id="barGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#ff4757" />
+                <stop offset="100%" stopColor="#ff6b81" />
               </linearGradient>
             </defs>
           </svg>
           <BarChart
-            xAxis={[{
+            layout="horizontal"
+            yAxis={[{
               scaleType: 'band',
               data: languageLabels,
-              tickLabelStyle: { fontSize: 16, fontWeight: 'bold' },
-              categoryGapRatio: 0.05
+              tickLabelStyle: { fontSize: 18, fontWeight: 'bold' },
+              categoryGapRatio: 0.15
             }]}
-            yAxis={[{
+            xAxis={[{
               valueFormatter: (value: any) => {
                 const numValue = Number(value)
                 const hours = Math.floor(numValue / 3600)
                 const mins = Math.floor((numValue % 3600) / 60)
                 return hours > 0 ? `${hours}h` : `${mins}m`
               },
-              tickLabelStyle: { fontSize: 14, fontWeight: 'bold' }
+              tickLabelStyle: { fontSize: 16, fontWeight: 'bold' }
             }]}
             series={[{
               data: languageValues,
               color: 'url(#barGradient)'
             }]}
-            height={400}
-            margin={{ bottom: 60, left: 80, right: 50, top: 30 }}
+            height={500}
+            margin={{ bottom: 50, left: 140, right: 100, top: 30 }}
             sx={{
               '& .MuiBarElement-root': {
                 fill: 'url(#barGradient) !important',
                 stroke: 'transparent',
                 borderRadius: 16,
-                minHeight: '100% !important',
-                width: '98% !important',
-                boxShadow: '0 8px 24px rgba(34, 211, 238, 0.4)'
+                minWidth: '100% !important',
+                height: '85% !important',
+                boxShadow: '0 12px 32px rgba(255, 71, 87, 0.6)'
               },
               '& .MuiChartsAxis-tickLabel': {
                 fill: '#ffffff !important'
