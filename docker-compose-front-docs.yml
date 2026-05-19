@@ -12,6 +12,20 @@ services:
       analog-waka-time-mikroservice:
         aliases:
           - frontend-docs
+  
+  nginx-docs:
+    image: nginx:stable-alpine
+    container_name: analog-wakatime-nginx-docs
+    build:
+      context: ./my-website/analog-wakatime/nginx
+      dockerfile: Dockerfile
+    ports:
+      - "4765:4765"
+    restart: unless-stopped
+    networks:
+      analog-waka-time-mikroservice:
+        aliases:
+          - nginx-docs
           
 networks:
   analog-waka-time-mikroservice:
