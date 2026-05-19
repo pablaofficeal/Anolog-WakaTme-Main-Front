@@ -12,7 +12,7 @@ const config: Config = {
   },
 
   url: 'https://docs.analogwakatime.com',
-  baseUrl: '/download-plug-my-ide/',
+  baseUrl: '/',
 
   organizationName: 'analogwakatime',
   projectName: 'download-plug-my-ide',
