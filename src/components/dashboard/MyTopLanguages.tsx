@@ -51,8 +51,8 @@ function MyTopLanguages({ error, isLoading, stats, period, onChangePeriod }: Pro
           <svg width="0" height="0">
             <defs>
               <linearGradient id="barGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#22d3ee" />
-                <stop offset="100%" stopColor="#0891b2" />
+                <stop offset="0%" stopColor="#ee4122" />
+                <stop offset="100%" stopColor="#ee8222" />
               </linearGradient>
             </defs>
           </svg>
