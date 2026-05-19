@@ -53,6 +53,15 @@ function Dashboard() {
     changePeriod: changeLangPeriod,
   } = useLanguageStatsData(isAuthenticated)
 
+  // Отдельный хук для MyTopLanguages - свое собственное состояние!
+  const {
+    error: myLangError,
+    isLoading: myLangLoading,
+    stats: myLangStats,
+    period: myLangPeriod,
+    changePeriod: changeMyLangPeriod,
+  } = useLanguageStatsData(isAuthenticated)
+
   const {
     error: ideError,
     isLoading: ideLoading,
@@ -174,7 +183,13 @@ function Dashboard() {
                 period={idePeriod}
                 onChangePeriod={changeIdePeriod}
               />
-              <MyTopLanguages />
+              <MyTopLanguages 
+                error={myLangError}
+                isLoading={myLangLoading}
+                stats={myLangStats}
+                period={myLangPeriod}
+                onChangePeriod={changeMyLangPeriod}
+              />
             </section>
             <section className="dashboard-projects-block" id="projects">
               <ProjectMainContainers />

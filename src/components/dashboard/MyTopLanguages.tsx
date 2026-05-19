@@ -1,7 +1,6 @@
 import { BarChart } from '@mui/x-charts/BarChart'
 import type { LanguagePeriod, NormalizedLanguageStats } from '../../lib/languageStats'
 import PeriodTabs from './PeriodTabs'
-import { useLanguageStatsData } from '../../lib/useLanguageStatsData'
 
 const PERIODS: { label: string; value: LanguagePeriod }[] = [
   { label: 'Day', value: 'day' },
@@ -10,9 +9,15 @@ const PERIODS: { label: string; value: LanguagePeriod }[] = [
   { label: 'Year', value: 'year' }
 ]
 
-function MyTopLanguages() {
-  // СВОЙ СОБСТВЕННЫЙ ХУК! У компонента свое отдельное состояние, не связанное с LanguageDonutCard
-  const { error, isLoading, stats, period, changePeriod } = useLanguageStatsData(true, 'month') // сразу с другим начальным периодом
+type Props = {
+  error: string
+  isLoading: boolean
+  stats: NormalizedLanguageStats | null
+  period: LanguagePeriod
+  onChangePeriod: (period: LanguagePeriod) => void
+}
+
+function MyTopLanguages({ error, isLoading, stats, period, onChangePeriod }: Props) {
   const languageLabels = stats?.items.map(item => item.label) ?? []
   const languageValues = stats?.items.map(item => item.value) ?? []
 
@@ -23,7 +28,7 @@ function MyTopLanguages() {
           {/* СВОЙ СОБСТВЕННЫЙ PeriodTabs! У него свое состояние, не связанное с LanguageDonutCard */}
           <PeriodTabs<LanguagePeriod>
             selected={period}
-            onChange={changePeriod}
+            onChange={onChangePeriod}
             periods={PERIODS}
             variant="arrows"
           />
