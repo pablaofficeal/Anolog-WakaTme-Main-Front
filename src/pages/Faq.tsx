@@ -40,8 +40,8 @@ const FAQ: React.FC = () => {
             <p className="faq-question">How to manage my account?</p>
             <p className="faq-answer">
               Full control via dashboard. For total data purge, ping us at: 
-              <a href="mailto:support@analogcode-monitor.com" className="privacy-email" style={{marginLeft: '8px'}}>
-                support@analogcode-monitor.com
+              <a href="mailto:support@analogwakatime.com" className="privacy-email" style={{marginLeft: '8px'}}>
+                support@analogwakatime.com
               </a>
             </p>
           </div>
