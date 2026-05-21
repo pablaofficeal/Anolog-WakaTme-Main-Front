@@ -15,7 +15,7 @@ const PrivacyPolicy: React.FC = () => {
         <section className="privacy-section">
           <p>
             This Privacy Policy governs the collection, use, storage, and disclosure of personal information by 
-            <strong>Analog WakaTime</strong> ("we", "us", "our" or "Analog WakaTime"), operated by Analog Code Monitor. 
+            <strong>Analog WakaTime</strong> ("we", "us", "our" or "Analog WakaTime"), operated by Analog WakaTime. 
             We are committed to protecting your privacy in full compliance with the EU General Data Protection Regulation (GDPR), 
             the Swedish Data Protection Act (Dataskyddslagen 2018:218), and other applicable data protection laws.
           </p>
@@ -195,7 +195,7 @@ const PrivacyPolicy: React.FC = () => {
             <li><strong>Right to lodge a complaint</strong> with the Swedish Authority for Privacy Protection (IMY) or your national supervisory authority.</li>
           </ul>
           <p>
-            To exercise any of these rights, please contact us at <a href="mailto:support@analogcode-monitor.com">support@analogcode-monitor.com</a>. 
+            To exercise any of these rights, please contact us at <a href="mailto:support@analogwakatime.com">support@analogwakatime.com</a>. 
             We will respond within one month (extendable in complex cases in accordance with GDPR).
           </p>
         </section>
@@ -222,35 +222,56 @@ const PrivacyPolicy: React.FC = () => {
         <section id="children" className="privacy-section">
           <h2>9. Children's Privacy</h2>
           <p>
-            Our services are not directed to, nor intended for use by, children under the age of 16. 
-            We do not knowingly collect, process, or store personal data of children under 16 years old.
+            Analog WakaTime is not directed to, nor intended for use by, children under the age of 16. 
+            We do not knowingly collect, process, or store personal data from children under 16 years of age. 
+            Our service does not collect date of birth or any other information that would allow us to determine a user's age.
           </p>
           
           <p>
-            If we become aware or have reason to believe that we have inadvertently collected personal data 
-            from a user under the age of 16, we will take the following immediate actions:
+            We reserve the right to deactivate or block any account if we have reasonable suspicion that the user is under the age of 16. 
+            Upon such deactivation:
           </p>
           
           <ul className="privacy-list">
-            <li>Cease any further collection of that user’s data;</li>
-            <li>Block and deactivate the child’s account to prevent additional data processing;</li>
-            <li>Take all reasonable steps to promptly delete or irreversibly anonymize the collected personal data;</li>
-            <li>Retain the data only as long as strictly necessary to handle the matter.</li>
+            <li>The account will be immediately deactivated and further data collection will cease;</li>
+            <li>The user will no longer be able to access the service.</li>
           </ul>
           
           <p>
-            The account will remain blocked until a parent or legal guardian contacts us, verifies their identity, 
-            and provides verifiable parental consent in accordance with applicable law. 
-            Upon receipt and verification of such consent, we may reactivate the account.
+            If an account is deactivated due to suspected age violation and the user is in fact 16 years or older, 
+            the user may contact our support team at <a href="mailto:support@analogcode-monitor.com">support@analogcode-monitor.com</a>. 
+            Upon successful age verification, we will reactivate the account.
           </p>
           
           <p>
-            If you are a parent or legal guardian and believe that your child under 16 has created an account 
-            or that we may have collected their personal data, please contact us immediately at 
-            <a href="mailto:support@analogcode-monitor.com">support@analogcode-monitor.com</a>. 
-            We will respond promptly and handle the matter with priority.
+            If it is confirmed that the user is under the age of 16, we will permanently and irreversibly delete the account 
+            and all associated personal data and activity records, except where retention is required by applicable law.
+          </p>
+          
+          <p>
+            We cannot guarantee that a user whose account has been deleted or deactivated will not create a new account. 
+            If we detect (including through IP address, device fingerprinting, or other technical means) that a previously 
+            blocked or deleted underage user has created a new account, we reserve the right to unilaterally and immediately 
+            deactivate and permanently delete such account without prior notice.
+          </p>
+          
+          <p>
+            In cases of suspected underage usage, we may keep the account deactivated for up to <strong>7 business days</strong>. 
+            If no verifiable parental consent or satisfactory response is received within this period, we will proceed with 
+            permanent deletion of the account and all associated data.
+          </p>
+          
+          <p>
+            A user under the age of 16 may use the service only with verifiable parental or legal guardian consent. 
+            If a parent or legal guardian contacts us, verifies their identity, and provides consent, we may, at our sole discretion, 
+            reactivate the account.
+          </p>
+          
+          <p>
+            This policy is designed to ensure full compliance with applicable data protection laws, including the GDPR.
           </p>
         </section>
+
         <section id="changes" className="privacy-section">
           <h2>10. Changes to This Privacy Policy</h2>
           <p>
@@ -280,4 +301,4 @@ const PrivacyPolicy: React.FC = () => {
   );
 };
 
-export default PrivacyPolicy;
+export default PrivacyPolicy
