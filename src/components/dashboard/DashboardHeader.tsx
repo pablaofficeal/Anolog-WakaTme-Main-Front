@@ -27,16 +27,21 @@ const getAvatarUrl = (user: AuthUser | null) => {
   return `${getBackendUrl()}${rawAvatar.startsWith('/') ? rawAvatar : `/${rawAvatar}`}`
 }
 
-function DashboardHeader() {
+function DashboardHeader({ projectSearch, onProjectSearchChange }: Props) {
   const { user } = useAuth()
   const userName = useMemo(() => getUserName(user), [user])
   const avatarUrl = useMemo(() => getAvatarUrl(user), [user])
   const userInitials = useMemo(() => getUserInitials(user), [user])
-
   return (
     <header className="dashboard-topbar">
       <div className="dashboard-topbar__actions">
-
+        <a href="/notifications" type="button" className="dashboard-topbar__icon-btn" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4.5a4.5 4.5 0 0 0-4.5 4.5v2.8l-1.4 2.3h11.8l-1.4-2.3V9A4.5 4.5 0 0 0 12 4.5Z" />
+            <path d="M10 18.5a2 2 0 0 0 4 0" />
+          </svg>
+        </a>
+        
         <div className="dashboard-topbar__user">
           {avatarUrl ? (
             <img className="dashboard-topbar__avatar" src={avatarUrl} alt="" loading="lazy" />
@@ -51,5 +56,4 @@ function DashboardHeader() {
     </header>
   )
 }
-
 export default DashboardHeader

@@ -22,6 +22,7 @@ const Blog = lazy(() => import('./pages/Blog'))
 const BlogPost = lazy(() => import('./pages/BlogPost'))
 const Projects = lazy(() => import('./pages/Projects'))
 const ProjectsList = lazy(() => import('./pages/ProjectsList'))
+const Notifications = lazy(() => import('./pages/Notifications'))
 
 
 
@@ -69,6 +70,7 @@ function Router() {
                     <Route path="/register" element={<Register />} />
                     <Route path="/profile" element={<Profile />} />
                     <Route path="/plugin-auth" element={<PluginAuth />} />
+                    <Route path="/notifications" element={<Notifications />} />
                     <Route path="*" element={<Navigate replace to="/" />} />
                 </Routes>
             </Suspense>
