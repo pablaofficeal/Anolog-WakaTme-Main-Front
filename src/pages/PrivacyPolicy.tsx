@@ -239,7 +239,7 @@ const PrivacyPolicy: React.FC = () => {
           
           <p>
             If an account is deactivated due to suspected age violation and the user is in fact 16 years or older, 
-            the user may contact our support team at <a href="mailto:support@analogcode-monitor.com">support@analogcode-monitor.com</a>. 
+            the user may contact our support team at <a href="mailto:support@analogwakatime.com">support@analogwakatime.com</a>. 
             Upon successful age verification, we will reactivate the account.
           </p>
           
@@ -290,8 +290,8 @@ const PrivacyPolicy: React.FC = () => {
             For any questions, requests regarding your data, or to exercise your GDPR rights, please contact our Data Protection contact:
           </p>
           <p style={{ marginTop: '12px' }}>
-            <strong>Email:</strong> <a href="mailto:support@analogcode-monitor.com" className="privacy-email">
-              support@analogcode-monitor.com
+            <strong>Email:</strong> <a href="mailto:support@analogwakatime.com" className="privacy-email">
+              support@analogwakatime.com
             </a>
           </p>
         </section>
