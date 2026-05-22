@@ -4,14 +4,13 @@ import DashboardSidebar from '../components/dashboard/DashboardSidebar'
 import Menu from '../components/Menu'
 import ScreenLoader from '../components/ScreenLoader'
 import Footer from '../components/Footer'
+import NotificationsPageContent from '../components/notifications/NotificationsPageContent'
 import '../assets/css/notification.css'
 import { beginDashboardEntryLoader, completeDashboardEntryLoader, DASHBOARD_ENTRY_LOADER_MS, getDashboardEntryLoaderState } from '../lib/dashboardEntryLoader'
 import { useAuth } from '../lib/useAuth'
-import { useNotifications, type Notification } from '../lib/getmynotifications'
 
 function Notifications() {
   const { isAuthenticated } = useAuth()
-  const { notifications, isLoading, error, refetch } = useNotifications()
 
   const [showEntryLoader, setShowEntryLoader] = useState(
     () => getDashboardEntryLoaderState(DASHBOARD_ENTRY_LOADER_MS).shouldShow,
@@ -63,32 +62,7 @@ function Notifications() {
             <div className="dashboard-page__header">
               <h1>Notifications</h1>
             </div>
-
-            {error && <div className="error-message">{error}</div>}
-
-            {isLoading ? (
-              <p>Loading notifications...</p>
-            ) : notifications.length === 0 ? (
-              <p>You have no notifications yet.</p>
-            ) : (
-              <div className="notifications-list">
-                {notifications.map((notif: Notification) => (
-                  <div key={notif.id} className="notification-card">
-                    <h3>{notif.title}</h3>
-                    <p>{notif.message}</p>
-                    <small>
-                      {new Date(notif.created_at).toLocaleDateString('en-US', {
-                        day: '2-digit',
-                        month: '2-digit',
-                        year: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })}
-                    </small>
-                  </div>
-                ))}
-              </div>
-            )}
+            <NotificationsPageContent />
           </div>
         </div>
       </div>
