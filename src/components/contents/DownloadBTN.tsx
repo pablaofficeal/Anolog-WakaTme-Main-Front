@@ -3,7 +3,7 @@ import '../../assets/css/models/download-btn.css'
 function Button() {
   return (
     <a 
-      href="https://analogwakatime.com/download-plug-my-ide/" 
+      href="https://docs.analogwakatime.com/download-plug-my-ide/docs/start" 
       className="button"
       target="_blank" 
       rel="noopener noreferrer"
