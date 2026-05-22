@@ -19,7 +19,7 @@ function MyTopLanguages() {
   return (
     <section className="dashboard-card dashboard-echarts-card">
       <div className="dashboard-echarts-header">
-        <h2 className="dashboard-echarts-title">Top Languages</h2>
+        <h2 className="dashboard-echarts-title">My Top Languages</h2>
 
         <PeriodTabs
           selected={period}
