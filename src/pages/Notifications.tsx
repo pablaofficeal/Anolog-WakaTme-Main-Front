@@ -8,6 +8,8 @@ import NotificationsPageContent from '../components/notifications/NotificationsP
 import '../assets/css/notification.css'
 import { beginDashboardEntryLoader, completeDashboardEntryLoader, DASHBOARD_ENTRY_LOADER_MS, getDashboardEntryLoaderState } from '../lib/dashboardEntryLoader'
 import { useAuth } from '../lib/useAuth'
+import '../assets/css/notification.css'
+
 
 function Notifications() {
   const { isAuthenticated } = useAuth()

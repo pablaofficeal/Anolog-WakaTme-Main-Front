@@ -1,19 +1,17 @@
+import { Link } from 'react-router-dom'
 import type { FC } from 'react'
 import type { Notification } from '../../lib/getmynotifications'
 
 type NotificationListItemProps = {
   notification: Notification
-  isSelected: boolean
-  onClick: () => void
 }
 
-const NotificationListItem: FC<NotificationListItemProps> = ({ notification, isSelected, onClick }) => {
+const NotificationListItem: FC<NotificationListItemProps> = ({ notification }) => {
   return (
-    <div 
-      className={`notification-list-item ${!notification.is_read ? 'unread' : ''} ${isSelected ? 'selected' : ''}`}
-      onClick={onClick}
+    <Link
+      to={`/notifications/${notification.id}`}
+      className={`notification-list-item ${!notification.is_read ? 'unread' : ''}`}
     >
-      <div className="notification-list-item__indicator" />
       <div className="notification-list-item__content">
         <h3>{notification.title}</h3>
         <p>{notification.message.slice(0, 80)}...</p>
@@ -25,7 +23,7 @@ const NotificationListItem: FC<NotificationListItemProps> = ({ notification, isS
           })}
         </small>
       </div>
-    </div>
+    </Link>
   )
 }
 
