@@ -5,13 +5,7 @@ import Menu from '../components/Menu'
 import ScreenLoader from '../components/ScreenLoader'
 import Footer from '../components/Footer'
 import '../assets/css/notification.css'
-import { 
-  beginDashboardEntryLoader, 
-  completeDashboardEntryLoader, 
-  DASHBOARD_ENTRY_LOADER_MS, 
-  getDashboardEntryLoaderState 
-} from '../lib/dashboardEntryLoader'
-
+import { beginDashboardEntryLoader, completeDashboardEntryLoader, DASHBOARD_ENTRY_LOADER_MS, getDashboardEntryLoaderState } from '../lib/dashboardEntryLoader'
 import { useAuth } from '../lib/useAuth'
 import { useNotifications, type Notification } from '../lib/getmynotifications'
 
