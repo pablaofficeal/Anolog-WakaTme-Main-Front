@@ -75,7 +75,7 @@ function MyTopLanguages() {
               series={[
                 {
                   data: values,
-                  color: '#8b02aa',           // ← фиолетовый как на твоём скрине
+                  color: '#8b02aa',
                   valueFormatter: (value) => `${(value / 3600).toFixed(1)}h`,
                 },
               ]}
