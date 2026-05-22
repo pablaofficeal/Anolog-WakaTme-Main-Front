@@ -4,7 +4,7 @@ import DashboardSidebar from '../components/dashboard/DashboardSidebar'
 import Menu from '../components/Menu'
 import ScreenLoader from '../components/ScreenLoader'
 import Footer from '../components/Footer'
-
+import '../assets/css/notification.css'
 import { 
   beginDashboardEntryLoader, 
   completeDashboardEntryLoader, 
@@ -68,9 +68,6 @@ function Notifications() {
           <div className="dashboard-main__content dashboard-page">
             <div className="dashboard-page__header">
               <h1>Notifications</h1>
-              <button onClick={refetch} className="btn-refresh">
-                Refresh
-              </button>
             </div>
 
             {error && <div className="error-message">{error}</div>}
