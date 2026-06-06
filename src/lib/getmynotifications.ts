@@ -67,7 +67,7 @@ export const useNotifications = () => {
   const handleMarkAllAsRead = useCallback(async () => {
     setNotifications(prev => prev.map(n => ({ ...n, is_read: true })))
   }, [])
-
+ 
   const handleDelete = useCallback(async (id: number) => {
     setNotifications(prev => prev.filter(n => n.id !== id))
   }, [])
