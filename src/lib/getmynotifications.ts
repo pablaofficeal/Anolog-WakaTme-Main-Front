@@ -31,7 +31,6 @@ export const getMyAllNotifications = async (): Promise<Notification[]> => {
   }
 }
 
-// Только локальное управление (API на бэкенде не поддерживает эти действия, поэтому изменения только на клиенте)
 export const useNotifications = () => {
   const { isAuthenticated } = useAuth()
   const [notifications, setNotifications] = useState<Notification[]>([])
