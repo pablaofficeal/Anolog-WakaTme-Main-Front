@@ -53,7 +53,6 @@ function Dashboard() {
     changePeriod: changeLangPeriod,
   } = useLanguageStatsData(isAuthenticated)
 
-  // Отдельный хук для MyTopLanguages - свое собственное состояние!
   const {
     error: myLangError,
     isLoading: myLangLoading,
