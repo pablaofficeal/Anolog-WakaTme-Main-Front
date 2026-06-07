@@ -1,27 +1,27 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Navigate } from 'react-router-dom'
-import ActivityChartCard from '../components/dashboard/ActivityChartCard'
-import CodingIntensityCard from '../components/dashboard/CodingIntensityCard'
-import DashboardHeader from '../components/dashboard/DashboardHeader'
-import DashboardSidebar from '../components/dashboard/DashboardSidebar'
-import DashboardSummaryCards from '../components/dashboard/DashboardSummaryCards'
-import LanguageDonutCard from '../components/dashboard/LanguageDonutCard'
-import IDEAcktiviti from '../components/dashboard/IDEAcktiviti'
-import Menu from '../components/Menu'
-import ScreenLoader from '../components/ScreenLoader'
-import { beginDashboardEntryLoader, completeDashboardEntryLoader, DASHBOARD_ENTRY_LOADER_MS, getDashboardEntryLoaderState, } from '../lib/dashboardEntryLoader'
-import { computeCodingStreak, formatPrimaryTechStack } from '../lib/dashboardUtils'
-import { useAuth } from '../lib/useAuth'
-import { useLanguageStatsData } from '../lib/useLanguageStatsData'
-import { useIDEStatsData } from '../lib/useIDEStatsData'
-import { useActivityData } from '../lib/useActivityData'
-import { useTimeData } from '../lib/useTimeData'
-import { useDashboardStatsData } from '../lib/useDashboardStatsData'
-import Footer from '../components/Footer'
+import ActivityChartCard from '../../components/dashboard/ActivityChartCard'
+import CodingIntensityCard from '../../components/dashboard/CodingIntensityCard'
+import DashboardHeader from '../../components/dashboard/DashboardHeader'
+import DashboardSidebar from '../../components/dashboard/DashboardSidebar'
+import DashboardSummaryCards from '../../components/dashboard/DashboardSummaryCards'
+import LanguageDonutCard from '../../components/dashboard/LanguageDonutCard'
+import IDEAcktiviti from '../../components/dashboard/IDEAcktiviti'
+import Menu from '../../components/Menu'
+import ScreenLoader from '../../components/ScreenLoader'
+import { beginDashboardEntryLoader, completeDashboardEntryLoader, DASHBOARD_ENTRY_LOADER_MS, getDashboardEntryLoaderState, } from '../../lib/dashboardEntryLoader'
+import { computeCodingStreak, formatPrimaryTechStack } from '../../lib/dashboardUtils'
+import { useAuth } from '../../lib/useAuth'
+import { useLanguageStatsData } from '../../lib/useLanguageStatsData'
+import { useIDEStatsData } from '../../lib/useIDEStatsData'
+import { useActivityData } from '../../lib/useActivityData'
+import { useTimeData } from '../../lib/useTimeData'
+import { useDashboardStatsData } from '../../lib/useDashboardStatsData'
+import Footer from '../../components/Footer'
 // import DashboardHitMap from '../components/dashboard/HitMap'
-import MyTopLanguages from '../components/dashboard/MyTopLanguages'
-import TimeChartCard from '../components/dashboard/TimeChartCard'
-import ProjectMainContainers from '../components/projects/ProjectMainContainers'
+import MyTopLanguages from '../../components/dashboard/MyTopLanguages'
+import TimeChartCard from '../../components/dashboard/TimeChartCard'
+import ProjectMainContainers from '../../components/projects/ProjectMainContainers'
 
 function Dashboard() {
   const { isAuthenticated } = useAuth()
@@ -53,7 +53,6 @@ function Dashboard() {
     changePeriod: changeLangPeriod,
   } = useLanguageStatsData(isAuthenticated)
 
-  // Отдельный хук для MyTopLanguages - свое собственное состояние!
   const {
     error: myLangError,
     isLoading: myLangLoading,
@@ -183,7 +182,7 @@ function Dashboard() {
                 period={idePeriod}
                 onChangePeriod={changeIdePeriod}
               />
-              <MyTopLanguages 
+              <MyTopLanguages
                 error={myLangError}
                 isLoading={myLangLoading}
                 stats={myLangStats}

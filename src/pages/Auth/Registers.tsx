@@ -1,35 +1,35 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import Menu from '../components/Menu'
-import Email from '../components/forms/logins/Email'
-import Password from '../components/forms/logins/Password'
-import Checkbox from '../components/forms/logins/Checs'
-import Buttons from '../components/forms/logins/Buttons'
-import OAuthDrawer from '../components/forms/oauth/OAuthDrawer'
-import { getAuthErrorMessage } from '../lib/getAuthErrorMessage'
-import { type OAuthProvider, useAuth } from '../lib/useAuth'
-import '../lib/logo'
-import Footer from '../components/Footer'
+import Menu from '../../components/Menu'
+import Name from '../../components/forms/registers/Name'
+import Email from '../../components/forms/registers/Email'
+import Password from '../../components/forms/registers/Password'
+import ConfirmPassword from '../../components/forms/registers/ConfirmPassword'
+import Checkbox from '../../components/forms/registers/Checs'
+import Buttons from '../../components/forms/registers/Buttons'
+import OAuthDrawer from '../../components/forms/oauth/OAuthDrawer'
+import { getAuthErrorMessage } from '../../lib/getAuthErrorMessage'
+import { type OAuthProvider, useAuth } from '../../lib/useAuth'
+import '../../lib/logo'
+import Footer from '../../components/Footer'
 
-
-function Login() {
+function Registers() {
     const navigate = useNavigate()
     const location = useLocation()
-    const { initOAuth, isAuthenticated, login } = useAuth()
+    const { initOAuth, isAuthenticated, register } = useAuth()
+    const [name, setName] = useState('')
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
+    const [confirmPassword, setConfirmPassword] = useState('')
     const [agreeToPrivacy, setAgreeToPrivacy] = useState(false)
     const [error, setError] = useState('')
     const [isLoading, setIsLoading] = useState(false)
 
     useEffect(() => {
-        const params = new URLSearchParams(location.search)
-        const redirectTarget = params.get('redirect') || '/dashboard'
-
         if (isAuthenticated) {
-            navigate(redirectTarget, { replace: true })
+            navigate('/dashboard', { replace: true })
         }
-    }, [isAuthenticated, location.search, navigate])
+    }, [isAuthenticated, navigate])
 
     useEffect(() => {
         const params = new URLSearchParams(location.search)
@@ -43,8 +43,13 @@ function Login() {
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault()
 
-        if (!email || !password) {
+        if (!name || !email || !password || !confirmPassword) {
             setError('Fill in all fields')
+            return
+        }
+
+        if (password !== confirmPassword) {
+            setError('Passwords do not match')
             return
         }
 
@@ -56,16 +61,15 @@ function Login() {
         setIsLoading(true)
         setError('')
 
-        const result = await login(email.trim(), password)
+        const result = await register(email.trim(), password, name.trim())
 
         if (!result.success) {
-            setError(result.error || 'Login error')
+            setError(result.error || 'Registration error')
             setIsLoading(false)
             return
         }
 
-        const redirectTarget = new URLSearchParams(location.search).get('redirect') || '/dashboard'
-        navigate(redirectTarget, { replace: true })
+        navigate('/dashboard', { replace: true })
     }
 
     const handleOAuth = async (provider: OAuthProvider) => {
@@ -87,12 +91,18 @@ function Login() {
         <>
             <Menu />
             <div>
-                <h1>Login</h1>
+                <h1>Register</h1>
             </div>
             <div className="form-container">
                 <form onSubmit={handleSubmit}>
+                    <Name value={name} onChange={setName} disabled={isLoading} />
                     <Email value={email} onChange={setEmail} disabled={isLoading} />
                     <Password value={password} onChange={setPassword} disabled={isLoading} />
+                    <ConfirmPassword
+                        value={confirmPassword}
+                        onChange={setConfirmPassword}
+                        disabled={isLoading}
+                    />
                     <Checkbox
                         checked={agreeToPrivacy}
                         onChange={setAgreeToPrivacy}
@@ -100,12 +110,9 @@ function Login() {
                     />
                     {error ? <p className="form-message form-message-error">{error}</p> : null}
                     <Buttons disabled={isLoading || !agreeToPrivacy} isLoading={isLoading} />
-                    <p className="form-message form-message-inline">
-                        Forgot your password? <Link to="/reset-password">Reset it</Link>
-                    </p>
                     <OAuthDrawer disabled={isLoading} onSelect={handleOAuth} />
                     <p className="form-message">
-                        No account yet? <Link to="/register">Create one</Link>
+                        Already registered? <Link to="/login">Login</Link>
                     </p>
                 </form>
             </div>
@@ -114,4 +121,4 @@ function Login() {
     )
 }
 
-export default Login
+export default Registers

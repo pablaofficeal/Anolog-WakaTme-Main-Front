@@ -21,7 +21,6 @@ function App() {
       <section className="page">
         <HeroSection />
         <PublicTimeApi />
-        {/* <ActivitySection /> */}
         <AnalyticsSection />
         <StatisticsSection />
         <FeaturesSection />

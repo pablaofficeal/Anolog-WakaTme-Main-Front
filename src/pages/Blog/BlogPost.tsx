@@ -1,11 +1,11 @@
 import React from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import Menu from '../components/Menu'
-import Footer from '../components/Footer'
-import BlogPostContent from '../components/blog/BlogPostContent'
-import BlogComments from '../components/blog/BlogComments'
-import type { BlogPostData } from '../types'
-import backIcon from '../assets/icon/icon-left-arrow.png'
+import Menu from '../../components/Menu'
+import Footer from '../../components/Footer'
+import BlogPostContent from '../../components/blog/BlogPostContent'
+import BlogComments from '../../components/blog/BlogComments'
+import type { BlogPostData } from '../../types'
+import backIcon from '../../assets/icon/icon-left-arrow.png'
 
 const BlogPost: React.FC = () => {
   const { slug } = useParams<{ slug: string }>()

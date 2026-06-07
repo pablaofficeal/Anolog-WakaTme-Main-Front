@@ -66,9 +66,6 @@ function PublicTimeApi() {
         <div className="public-time-card" aria-live="polite">
             <div className="public-time-card__ambient" aria-hidden="true" />
             <div className="public-time-card__content">
-                <span className="public-time-card__subtitle">
-                    Coding time already tracked (seconds)
-                </span>
                 <div className="public-time-card__number-wrap">
                     <span className="public-time-card__number">
                         {formatSeconds(publicTime)}
@@ -80,6 +77,9 @@ function PublicTimeApi() {
                         onAnimationIteration={fetchPublicTime}
                     />
                 </div>
+                <span className="public-time-card__subtitle">
+                    Coding time already tracked Minutes
+                </span>
             </div>
         </div>
     );

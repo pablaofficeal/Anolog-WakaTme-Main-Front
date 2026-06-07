@@ -1,6 +1,6 @@
 import React from 'react';
-import Footer from '../components/Footer';
-import Menu from '../components/Menu';
+import Footer from '../../components/Footer';
+import Menu from '../../components/Menu';
 
 const PrivacyPolicy: React.FC = () => {
   const lastUpdated = "May 21, 2026";
@@ -14,14 +14,13 @@ const PrivacyPolicy: React.FC = () => {
 
         <section className="privacy-section">
           <p>
-            This Privacy Policy governs the collection, use, storage, and disclosure of personal information by 
-            <strong>Analog WakaTime</strong> ("we", "us", "our" or "Analog WakaTime"), operated by Analog WakaTime. 
-            We are committed to protecting your privacy in full compliance with the EU General Data Protection Regulation (GDPR), 
+            This Privacy Policy governs the collection, use, storage, and disclosure of personal information by
+            <strong>Analog WakaTime</strong> ("we", "us", "our" or "Analog WakaTime"), operated by Analog WakaTime.
+            We are committed to protecting your privacy in full compliance with the EU General Data Protection Regulation (GDPR),
             the Swedish Data Protection Act (Dataskyddslagen 2018:218), and other applicable data protection laws.
           </p>
         </section>
 
-        {/* Table of Contents for better SEO and UX */}
         <section className="privacy-section">
           <h2>Table of Contents</h2>
           <ol className="privacy-toc">
@@ -42,8 +41,8 @@ const PrivacyPolicy: React.FC = () => {
         <section id="data-collection" className="privacy-section">
           <h2>1. Information We Collect</h2>
           <p>
-            We follow the principle of data minimization. We collect only the information strictly necessary to provide 
-            our time-tracking service. <strong>We do not collect any third-party data</strong> from external sources, 
+            We follow the principle of data minimization. We collect only the information strictly necessary to provide
+            our time-tracking service. <strong>We do not collect any third-party data</strong> from external sources,
             advertising networks, or data brokers.
           </p>
 
@@ -81,13 +80,13 @@ const PrivacyPolicy: React.FC = () => {
 
           <h3>2.1 Essential / Strictly Necessary Cookies</h3>
           <p>
-            These cookies are required for the website to function properly. They include <strong>session cookies</strong> 
+            These cookies are required for the website to function properly. They include <strong>session cookies</strong>
             that maintain your login state so you are not logged out during active use. These cookies are deleted when you close your browser.
           </p>
 
           <h3>2.2 Telemetry and Functional Cookies</h3>
           <p>
-            We set limited telemetry cookies to understand basic usage patterns (e.g., which pages are visited most) and to improve our service. 
+            We set limited telemetry cookies to understand basic usage patterns (e.g., which pages are visited most) and to improve our service.
             These cookies are first-party only and do not track you across other websites.
           </p>
 
@@ -108,11 +107,11 @@ const PrivacyPolicy: React.FC = () => {
           </ul>
         </section>
 
-<section id="sharing" className="privacy-section">
+        <section id="sharing" className="privacy-section">
           <h2>4. Disclosure and Third-Party Sharing</h2>
           <p>
-            We do not sell, rent, lease, or trade personal data. We do not share your personal information with third parties 
-            for marketing, advertising, or any commercial purposes. Any disclosure of personal data is strictly limited to the 
+            We do not sell, rent, lease, or trade personal data. We do not share your personal information with third parties
+            for marketing, advertising, or any commercial purposes. Any disclosure of personal data is strictly limited to the
             following cases and only to the extent necessary:
           </p>
           <ul className="privacy-list">
@@ -122,7 +121,7 @@ const PrivacyPolicy: React.FC = () => {
             <li>In the event of a merger, acquisition, or reorganization, provided that the successor entity agrees to be bound by this Privacy Policy.</li>
           </ul>
           <p>
-            We ensure that all third-party service providers processing data on our behalf implement adequate technical and organizational measures 
+            We ensure that all third-party service providers processing data on our behalf implement adequate technical and organizational measures
             and are contractually bound to process data only on our documented instructions.
           </p>
         </section>
@@ -130,17 +129,17 @@ const PrivacyPolicy: React.FC = () => {
         <section id="storage" className="privacy-section">
           <h2>5. Data Storage and International Transfers</h2>
           <p>
-            All personal data processed by Analog WakaTime is stored on secure, private servers physically located 
-            in <strong>Sweden, European Union</strong>. We maintain full control over our infrastructure and do not rely on 
+            All personal data processed by Analog WakaTime is stored on secure, private servers physically located
+            in <strong>Sweden, European Union</strong>. We maintain full control over our infrastructure and do not rely on
             public cloud providers with broad data sharing arrangements.
           </p>
-          
+
           <p>
-            We do not transfer personal data outside the European Economic Area (EEA) unless such transfer is necessary 
-            and appropriate safeguards are implemented in full compliance with Chapter V of the GDPR. Where applicable, 
+            We do not transfer personal data outside the European Economic Area (EEA) unless such transfer is necessary
+            and appropriate safeguards are implemented in full compliance with Chapter V of the GDPR. Where applicable,
             transfers are governed by:
           </p>
-          
+
           <ul className="privacy-list">
             <li>Standard Contractual Clauses (SCCs) approved by the European Commission;</li>
             <li>Binding Corporate Rules (where relevant);</li>
@@ -148,18 +147,18 @@ const PrivacyPolicy: React.FC = () => {
           </ul>
 
           <p>
-            All data processors and sub-processors acting on our behalf are bound by formal Data Processing Agreements (DPAs) 
-            compliant with Article 28 of the GDPR. These agreements ensure that processors process personal data only on our 
+            All data processors and sub-processors acting on our behalf are bound by formal Data Processing Agreements (DPAs)
+            compliant with Article 28 of the GDPR. These agreements ensure that processors process personal data only on our
             documented instructions, implement adequate security measures, and maintain confidentiality.
           </p>
 
           <p>
-            We conduct regular reviews and audits of our infrastructure providers to ensure ongoing compliance with GDPR 
+            We conduct regular reviews and audits of our infrastructure providers to ensure ongoing compliance with GDPR
             requirements, the Swedish Data Protection Act, and industry best practices for data security and protection.
           </p>
 
           <p className="privacy-note">
-            Should the legal framework change, we will take all necessary steps to ensure continued lawful processing and 
+            Should the legal framework change, we will take all necessary steps to ensure continued lawful processing and
             storage of your personal data.
           </p>
         </section>
@@ -195,7 +194,7 @@ const PrivacyPolicy: React.FC = () => {
             <li><strong>Right to lodge a complaint</strong> with the Swedish Authority for Privacy Protection (IMY) or your national supervisory authority.</li>
           </ul>
           <p>
-            To exercise any of these rights, please contact us at <a href="mailto:support@analogwakatime.com">support@analogwakatime.com</a>. 
+            To exercise any of these rights, please contact us at <a href="mailto:support@analogwakatime.com">support@analogwakatime.com</a>.
             We will respond within one month (extendable in complex cases in accordance with GDPR).
           </p>
         </section>
@@ -203,7 +202,7 @@ const PrivacyPolicy: React.FC = () => {
         <section id="security" className="privacy-section">
           <h2>8. Data Security</h2>
           <p>
-            We implement and maintain appropriate technical and organizational measures to ensure a level of security appropriate to the risk, 
+            We implement and maintain appropriate technical and organizational measures to ensure a level of security appropriate to the risk,
             including but not limited to:
           </p>
           <ul className="privacy-list">
@@ -214,7 +213,7 @@ const PrivacyPolicy: React.FC = () => {
             <li>Incident response procedures and notification mechanisms compliant with GDPR Article 33–34.</li>
           </ul>
           <p>
-            While we strive to protect your personal data, no security system is impenetrable. We cannot guarantee absolute security, 
+            While we strive to protect your personal data, no security system is impenetrable. We cannot guarantee absolute security,
             but we will notify you and the competent supervisory authority in case of a personal data breach where required by law.
           </p>
         </section>
@@ -222,51 +221,51 @@ const PrivacyPolicy: React.FC = () => {
         <section id="children" className="privacy-section">
           <h2>9. Children's Privacy</h2>
           <p>
-            Analog WakaTime is not directed to, nor intended for use by, children under the age of 16. 
-            We do not knowingly collect, process, or store personal data from children under 16 years of age. 
+            Analog WakaTime is not directed to, nor intended for use by, children under the age of 16.
+            We do not knowingly collect, process, or store personal data from children under 16 years of age.
             Our service does not collect date of birth or any other information that would allow us to determine a user's age.
           </p>
-          
+
           <p>
-            We reserve the right to deactivate or block any account if we have reasonable suspicion that the user is under the age of 16. 
+            We reserve the right to deactivate or block any account if we have reasonable suspicion that the user is under the age of 16.
             Upon such deactivation:
           </p>
-          
+
           <ul className="privacy-list">
             <li>The account will be immediately deactivated and further data collection will cease;</li>
             <li>The user will no longer be able to access the service.</li>
           </ul>
-          
+
           <p>
-            If an account is deactivated due to suspected age violation and the user is in fact 16 years or older, 
-            the user may contact our support team at <a href="mailto:support@analogwakatime.com">support@analogwakatime.com</a>. 
+            If an account is deactivated due to suspected age violation and the user is in fact 16 years or older,
+            the user may contact our support team at <a href="mailto:support@analogwakatime.com">support@analogwakatime.com</a>.
             Upon successful age verification, we will reactivate the account.
           </p>
-          
+
           <p>
-            If it is confirmed that the user is under the age of 16, we will permanently and irreversibly delete the account 
+            If it is confirmed that the user is under the age of 16, we will permanently and irreversibly delete the account
             and all associated personal data and activity records, except where retention is required by applicable law.
           </p>
-          
+
           <p>
-            We cannot guarantee that a user whose account has been deleted or deactivated will not create a new account. 
-            If we detect (including through IP address, device fingerprinting, or other technical means) that a previously 
-            blocked or deleted underage user has created a new account, we reserve the right to unilaterally and immediately 
+            We cannot guarantee that a user whose account has been deleted or deactivated will not create a new account.
+            If we detect (including through IP address, device fingerprinting, or other technical means) that a previously
+            blocked or deleted underage user has created a new account, we reserve the right to unilaterally and immediately
             deactivate and permanently delete such account without prior notice.
           </p>
-          
+
           <p>
-            In cases of suspected underage usage, we may keep the account deactivated for up to <strong>7 business days</strong>. 
-            If no verifiable parental consent or satisfactory response is received within this period, we will proceed with 
+            In cases of suspected underage usage, we may keep the account deactivated for up to <strong>7 business days</strong>.
+            If no verifiable parental consent or satisfactory response is received within this period, we will proceed with
             permanent deletion of the account and all associated data.
           </p>
-          
+
           <p>
-            A user under the age of 16 may use the service only with verifiable parental or legal guardian consent. 
-            If a parent or legal guardian contacts us, verifies their identity, and provides consent, we may, at our sole discretion, 
+            A user under the age of 16 may use the service only with verifiable parental or legal guardian consent.
+            If a parent or legal guardian contacts us, verifies their identity, and provides consent, we may, at our sole discretion,
             reactivate the account.
           </p>
-          
+
           <p>
             This policy is designed to ensure full compliance with applicable data protection laws, including the GDPR.
           </p>
@@ -275,11 +274,11 @@ const PrivacyPolicy: React.FC = () => {
         <section id="changes" className="privacy-section">
           <h2>10. Changes to This Privacy Policy</h2>
           <p>
-            We may update or revise this Privacy Policy from time to time to reflect changes in our practices, legal requirements, 
+            We may update or revise this Privacy Policy from time to time to reflect changes in our practices, legal requirements,
             or operational needs. The updated version will be posted on this page with a new "Last updated" date.
           </p>
           <p>
-            We will make reasonable efforts to notify you of material changes (via email or prominent notice on the website). 
+            We will make reasonable efforts to notify you of material changes (via email or prominent notice on the website).
             Your continued use of Analog WakaTime after the effective date of the revised policy constitutes your acceptance of the changes.
           </p>
         </section>

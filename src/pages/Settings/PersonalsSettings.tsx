@@ -1,14 +1,14 @@
 import { Navigate } from 'react-router-dom'
-import Footer from '../components/Footer'
-import Menu from '../components/Menu'
-import ScreenLoader from '../components/ScreenLoader'
-import CreateBio from '../components/settings/CreateBio'
-import PersonalIdentityCard from '../components/settings/PersonalIdentityCard'
-import PersonalLocationCard from '../components/settings/PersonalLocationCard'
-import PersonalSecurityCard from '../components/settings/PersonalSecurityCard'
-import SettingsPageHeader from '../components/settings/SettingsPageHeader'
-import { useAuth } from '../lib/useAuth'
-import { usePersonalSettings } from '../lib/usePersonalSettings'
+import Footer from '../../components/Footer'
+import Menu from '../../components/Menu'
+import ScreenLoader from '../../components/ScreenLoader'
+import CreateBio from '../../components/settings/CreateBio'
+import PersonalIdentityCard from '../../components/settings/PersonalIdentityCard'
+import PersonalLocationCard from '../../components/settings/PersonalLocationCard'
+import PersonalSecurityCard from '../../components/settings/PersonalSecurityCard'
+import SettingsPageHeader from '../../components/settings/SettingsPageHeader'
+import { useAuth } from '../../lib/useAuth'
+import { usePersonalSettings } from '../../lib/usePersonalSettings'
 
 function PersonalsSettings() {
   const { isAuthenticated } = useAuth()
@@ -47,7 +47,6 @@ function PersonalsSettings() {
             backHref="/settings"
             backLabel="Back to settings"
             title="Personal Data"
-            subtitle="Update the profile details, contact info and security settings connected to your account."
           />
 
           {error ? <p className="form-message form-message-error settings-page-error">{error}</p> : null}

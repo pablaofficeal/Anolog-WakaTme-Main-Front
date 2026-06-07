@@ -1,12 +1,10 @@
-/* Dashboard layout: desktop sidebar + full-width content; mobile uses top Menu */
-
 .dashboard-layout {
     width: 100%;
     min-height: 100vh;
     background: var(--bg-color);
 }
 
-.dashboard-layout > .navbar {
+.dashboard-layout>.navbar {
     display: none;
 }
 
@@ -28,7 +26,7 @@
     overflow: hidden;
 }
 
-.dashboard-sidebar.sidebar-closed .dashboard-sidebar__brand > span,
+.dashboard-sidebar.sidebar-closed .dashboard-sidebar__brand>span,
 .dashboard-sidebar.sidebar-closed .dashboard-sidebar__link-text {
     display: none;
 }
@@ -67,7 +65,7 @@
     margin-right: auto;
 }
 
-.dashboard-app .dashboard-sidebar.sidebar-closed ~ .dashboard-main {
+.dashboard-app .dashboard-sidebar.sidebar-closed~.dashboard-main {
     margin-left: 0;
 }
 
@@ -248,7 +246,7 @@
     align-items: center;
     justify-content: flex-end;
     gap: 20px;
-    margin-bottom: 28px;
+    margin-bottom: 20px;
 }
 
 .dashboard-topbar__search {
@@ -305,6 +303,7 @@
     justify-content: center;
     cursor: pointer;
 }
+
 .dashboard-topbar__icon-btn svg {
     width: 18px;
     height: 18px;
@@ -312,6 +311,7 @@
     stroke: currentColor;
     stroke-width: 1.7;
 }
+
 .dashboard-topbar__user {
     display: flex;
     align-items: center;
@@ -432,7 +432,6 @@
     width: 620px;
 }
 
-/* Легенда в зелёных тонах heatmap (клетки не трогаем — только swatch) */
 .dashboard-heatmap-wrap .profile-heatmap-swatch.is-level-0 {
     background: #161b22;
 }
@@ -571,7 +570,7 @@
 
 /* Mobile: original top navbar, hide desktop sidebar & topbar */
 @media (max-width: 900px) {
-    .dashboard-layout > .navbar {
+    .dashboard-layout>.navbar {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: 12px;

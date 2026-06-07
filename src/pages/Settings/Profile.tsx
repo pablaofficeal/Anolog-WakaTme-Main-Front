@@ -1,22 +1,22 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Navigate } from 'react-router-dom'
-import Footer from '../components/Footer'
-import Menu from '../components/Menu'
-import ScreenLoader from '../components/ScreenLoader'
-import ProfileActivityHeatmap from '../components/profile/ProfileActivityHeatmap'
-import ProfileBioPanel from '../components/profile/ProfileBioPanel'
-import ProfileIdentitySection from '../components/profile/ProfileIdentitySection'
-import ProfileStatsPanel from '../components/profile/ProfileStatsPanel'
-import ProfileTopCoderBanner from '../components/profile/ProfileTopCoderBanner'
+import Footer from '../../components/Footer'
+import Menu from '../../components/Menu'
+import ScreenLoader from '../../components/ScreenLoader'
+import ProfileActivityHeatmap from '../../components/profile/ProfileActivityHeatmap'
+import ProfileBioPanel from '../../components/profile/ProfileBioPanel'
+import ProfileIdentitySection from '../../components/profile/ProfileIdentitySection'
+import ProfileStatsPanel from '../../components/profile/ProfileStatsPanel'
+import ProfileTopCoderBanner from '../../components/profile/ProfileTopCoderBanner'
 import {
   beginDashboardEntryLoader,
   completeDashboardEntryLoader,
   DASHBOARD_ENTRY_LOADER_MS,
   getDashboardEntryLoaderState,
-} from '../lib/dashboardEntryLoader'
-import { useActivityData } from '../lib/useActivityData'
-import { useAuth } from '../lib/useAuth'
-import { useProfileData } from '../lib/useProfileData'
+} from '../../lib/dashboardEntryLoader'
+import { useActivityData } from '../../lib/useActivityData'
+import { useAuth } from '../../lib/useAuth'
+import { useProfileData } from '../../lib/useProfileData'
 
 const getProfileHandle = (name: string, email: string) => {
   const source = email.trim().split('@')[0] || name.trim()

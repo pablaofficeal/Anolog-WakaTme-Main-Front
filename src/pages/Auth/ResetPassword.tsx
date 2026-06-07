@@ -1,11 +1,11 @@
 import { useLocation } from 'react-router-dom'
-import Footer from '../components/Footer'
-import Menu from '../components/Menu'
-import ConfirmPasswordResetForm from '../components/forms/reset-password/ConfirmPasswordResetForm'
-import RequestPasswordResetForm from '../components/forms/reset-password/RequestPasswordResetForm'
-import '../lib/logo'
-import { usePasswordReset } from '../lib/usePasswordReset'
-import '../assets/css/reset-password-pages.css'
+import Footer from '../../components/Footer'
+import Menu from '../../components/Menu'
+import ConfirmPasswordResetForm from '../../components/forms/reset-password/ConfirmPasswordResetForm'
+import RequestPasswordResetForm from '../../components/forms/reset-password/RequestPasswordResetForm'
+import '../../lib/logo'
+import { usePasswordReset } from '../../lib/usePasswordReset'
+import '../../assets/css/reset-password-pages.css'
 
 
 function ResetPassword() {
