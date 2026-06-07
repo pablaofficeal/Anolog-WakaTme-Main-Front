@@ -8,6 +8,7 @@ import LinkPrivacyPolicy from './contents/footers/LinkPrivacyPolicy'
 import LinkTermsOfService from './contents/footers/LinkTermsOfService'
 import LinkFaq from './contents/footers/LinkFaq'
 import BlogLinks from './contents/footers/BlogLinks'
+import Discord from './contents/footers/Discord'
 
 
 function Footer() {
@@ -23,6 +24,7 @@ function Footer() {
             <LinkMarketplace />
             <LinkGitHub />
             <LinkTelegram />
+            <Discord />
             <LinkPrivacyPolicy />
             <LinkTermsOfService />
             <LinkFaq />
