@@ -1,9 +1,9 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
-import Menu from '../components/Menu'
-import Footer from '../components/Footer'
-import BlogHeader from '../components/blog/BlogHeader'
-import BlogPostsGrid from '../components/blog/BlogPostsGrid'
+import Menu from '../../components/Menu'
+import Footer from '../../components/Footer'
+import BlogHeader from '../../components/blog/BlogHeader'
+import BlogPostsGrid from '../../components/blog/BlogPostsGrid'
 
 const Blog: React.FC = () => {
   const navigate = useNavigate()
