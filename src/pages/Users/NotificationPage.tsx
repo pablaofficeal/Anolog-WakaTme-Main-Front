@@ -1,13 +1,13 @@
 import { Navigate, useParams, useNavigate } from 'react-router-dom'
 import { useState, useEffect } from 'react'
-import Menu from '../components/Menu'
-import DashboardSidebar from '../components/dashboard/DashboardSidebar'
-import Footer from '../components/Footer'
-import ScreenLoader from '../components/ScreenLoader'
-import NotificationDetail from '../components/notifications/NotificationDetail'
-import { useAuth } from '../lib/useAuth'
-import { getMyAllNotifications, type Notification } from '../lib/getmynotifications'
-import '../assets/css/notification.css'
+import Menu from '../../components/Menu'
+import DashboardSidebar from '../../components/dashboard/DashboardSidebar'
+import Footer from '../../components/Footer'
+import ScreenLoader from '../../components/ScreenLoader'
+import NotificationDetail from '../../components/notifications/NotificationDetail'
+import { useAuth } from '../../lib/useAuth'
+import { getMyAllNotifications, type Notification } from '../../lib/getmynotifications'
+import '../../assets/css/notification.css'
 
 function NotificationPage() {
   const { isAuthenticated } = useAuth()
@@ -39,7 +39,7 @@ function NotificationPage() {
   useEffect(() => {
     const fetchNotification = async () => {
       if (!isAuthenticated || !notificationId) return
-      
+
       setIsLoading(true)
       try {
         const notifications = await getMyAllNotifications()
@@ -71,7 +71,7 @@ function NotificationPage() {
           <DashboardSidebar isOpen={isSidebarOpen} onToggle={toggleSidebar} />
           <div className="dashboard-main">
             <div className="dashboard-main__content dashboard-page">
-              <button 
+              <button
                 className="notification-back-btn"
                 onClick={() => navigate('/notifications')}
               >
@@ -95,14 +95,14 @@ function NotificationPage() {
         <DashboardSidebar isOpen={isSidebarOpen} onToggle={toggleSidebar} />
         <div className="dashboard-main">
           <div className="dashboard-main__content dashboard-page">
-            <button 
+            <button
               className="notification-back-btn"
               onClick={() => navigate('/notifications')}
             >
               Back to notifications
             </button>
             <div className="notification-page-full">
-              <NotificationDetail 
+              <NotificationDetail
                 notification={notification}
                 onBack={() => navigate('/notifications')}
                 onMarkAsRead={handleMarkAsRead}

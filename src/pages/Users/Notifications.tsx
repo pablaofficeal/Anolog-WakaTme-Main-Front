@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Navigate } from 'react-router-dom'
-import DashboardSidebar from '../components/dashboard/DashboardSidebar'
-import Menu from '../components/Menu'
-import ScreenLoader from '../components/ScreenLoader'
-import Footer from '../components/Footer'
-import NotificationsPageContent from '../components/notifications/NotificationsPageContent'
-import '../assets/css/notification.css'
-import { beginDashboardEntryLoader, completeDashboardEntryLoader, DASHBOARD_ENTRY_LOADER_MS, getDashboardEntryLoaderState } from '../lib/dashboardEntryLoader'
-import { useAuth } from '../lib/useAuth'
-import '../assets/css/notification.css'
+import DashboardSidebar from '../../components/dashboard/DashboardSidebar'
+import Menu from '../../components/Menu'
+import ScreenLoader from '../../components/ScreenLoader'
+import Footer from '../../components/Footer'
+import NotificationsPageContent from '../../components/notifications/NotificationsPageContent'
+import '../../assets/css/notification.css'
+import { beginDashboardEntryLoader, completeDashboardEntryLoader, DASHBOARD_ENTRY_LOADER_MS, getDashboardEntryLoaderState } from '../../lib/dashboardEntryLoader'
+import { useAuth } from '../../lib/useAuth'
 
 
 function Notifications() {
