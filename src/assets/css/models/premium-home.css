@@ -150,9 +150,9 @@
 .public-time-card__subtitle {
     max-width: 100%;
     padding: 0 8px;
-    color: var(--fg-tertiary);
+    color: var(--fg-color);
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: 17px;
     font-weight: 600;
     line-height: 1.4;
     letter-spacing: 0;

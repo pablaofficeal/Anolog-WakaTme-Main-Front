@@ -44,7 +44,7 @@ function WellcomeText() {
                 key={i}
                 initial={{
                   opacity: 0,
-                  x: Math.random() * 80 - 40,     // уменьшил разброс
+                  x: Math.random() * 80 - 40,
                   y: Math.random() * 60 - 30,
                   scale: 0.6,
                   filter: "blur(6px)",
@@ -57,7 +57,7 @@ function WellcomeText() {
                   filter: "blur(0px)",
                 }}
                 transition={{
-                  delay: 0.35 + i * 0.035,       // чуть быстрее и ровнее
+                  delay: 0.35 + i * 0.035,
                   duration: 0.6,
                   ease: "easeOut",
                 }}
