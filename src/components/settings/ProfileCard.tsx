@@ -14,11 +14,12 @@ function ProfileCard() {
   const [uuid, setUuid] = useState('')
 
   useEffect(() => {
-    apiFetch<ProfileData>('/api/auth/me')
+    apiFetch<any>('/api/auth/me')
       .then((data) => {
-        setName(data.name || '')
-        setEmail(data.email || '')
-        setUuid(data.uuid || '')
+        const profile = data?.user || data || {}
+        setName(profile.name || '')
+        setEmail(profile.email || '')
+        setUuid(profile.uuid || '')
       })
       .catch(() => {})
   }, [])

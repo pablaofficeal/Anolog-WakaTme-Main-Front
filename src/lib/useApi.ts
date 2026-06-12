@@ -171,7 +171,7 @@ export const apiFetch = async <T>(
     headers.set('Authorization', `Bearer ${token}`)
   }
 
-  const userId = user && typeof user === 'object' ? user.id : null
+  const userId = user && typeof user === 'object' ? (user.uuid || user.id) : null
   if (userId != null && !headers.has('id')) {
     headers.set('id', String(userId))
   }
