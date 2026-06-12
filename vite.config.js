@@ -3,7 +3,6 @@ import react from '@vitejs/plugin-react'
 import { createCssClassObfuscatorPlugin } from './build/css-class-obfuscator.ts'
 import { createCssVarObfuscatorPlugin } from './build/css-var-obfuscator.ts'
 import { createHash, randomBytes } from 'crypto'
-import { vitePrerenderPlugin } from 'vite-prerender-plugin'
 
 const ALLOWED_HOSTS = ['analogwakatime.com']
 
@@ -70,26 +69,6 @@ export default defineConfig(({ mode }) => {
             }),
           ]
         : []),
-      ...vitePrerenderPlugin({
-        additionalPrerenderRoutes: [
-          '/login',
-          '/register',
-          '/reset-password',
-          '/privacy-policy',
-          '/terms-of-service',
-          '/faq',
-          '/blog',
-        ],
-      }),
-      {
-        name: 'force-exit',
-        closeBundle() {
-            setTimeout(() => {
-                console.log('\n[Build] Force exiting process...');
-                process.exit(0);
-            }, 1000);
-        }
-      }
     ],
     build: {
       sourcemap: false,
