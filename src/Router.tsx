@@ -50,7 +50,6 @@ function DashboardEntryLoaderRouteWatcher() {
 function Router() {
     return (
         <>
-            <Suspense fallback={<ScreenLoader />}>
                 <Routes>
                     <Route path="/" element={<App />} />
                     <Route path="/auth/callback" element={<AuthCallback />} />
@@ -74,7 +73,6 @@ function Router() {
                     <Route path="/notifications/:notificationId" element={<NotificationPage />} />
                     <Route path="*" element={<Navigate replace to="/" />} />
                 </Routes>
-            </Suspense>
         </>
     )
 }

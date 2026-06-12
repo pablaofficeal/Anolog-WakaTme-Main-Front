@@ -2,8 +2,8 @@ import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { createCssClassObfuscatorPlugin } from './build/css-class-obfuscator.ts'
 import { createCssVarObfuscatorPlugin } from './build/css-var-obfuscator.ts'
-import vitePrerenderPlugin from 'vite-prerender-plugin'
 import { createHash, randomBytes } from 'crypto'
+import { vitePrerenderPlugin } from 'vite-prerender-plugin'
 
 const ALLOWED_HOSTS = ['analogwakatime.com']
 
@@ -70,8 +70,17 @@ export default defineConfig(({ mode }) => {
             }),
           ]
         : []),
-      vitePrerenderPlugin(),
-
+      ...vitePrerenderPlugin({
+        additionalPrerenderRoutes: [
+          '/login',
+          '/register',
+          '/reset-password',
+          '/privacy-policy',
+          '/terms-of-service',
+          '/faq',
+          '/blog',
+        ],
+      }),
     ],
     build: {
       sourcemap: false,

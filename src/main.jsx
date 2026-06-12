@@ -6,12 +6,32 @@ import TelemetryManager from './components/TelemetryManager'
 import SeoManager from './SeoManager'
 import './assets/css/main.css'
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-      <TelemetryManager />
-      <SeoManager />
-      <Router />
-    </BrowserRouter>
-  </StrictMode>,
-)
+if (typeof window !== 'undefined') {
+  createRoot(document.getElementById('root')).render(
+    <StrictMode>
+      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <TelemetryManager />
+        <SeoManager />
+        <Router />
+      </BrowserRouter>
+    </StrictMode>,
+  )
+}
+
+export async function prerender({ url }) {
+  const { renderToString } = await import('react-dom/server')
+  const { StaticRouter } = await import('react-router-dom/server')
+
+  const html = renderToString(
+    <StrictMode>
+      <StaticRouter location={url}>
+        <Router />
+      </StaticRouter>
+    </StrictMode>
+  )
+
+  return {
+    html,
+    links: [],
+  }
+}
