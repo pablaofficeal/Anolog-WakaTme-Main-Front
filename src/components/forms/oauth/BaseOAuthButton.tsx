@@ -1,7 +1,7 @@
 type BaseOAuthButtonProps = {
     badge: React.ReactNode
     className: string
-    description: string
+    description?: string
     disabled?: boolean
     label: string
     onClick: () => void
@@ -11,7 +11,6 @@ type BaseOAuthButtonProps = {
 function BaseOAuthButton({
     badge,
     className,
-    description,
     disabled = false,
     label,
     onClick,
