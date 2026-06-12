@@ -92,6 +92,11 @@ function Login() {
             <div className="form-container">
                 <form onSubmit={handleSubmit}>
                     <OAuthDrawer disabled={isLoading} onSelect={handleOAuth} />
+                    <div className="auth-divider">
+                        <span className="auth-divider-line" />
+                        <span className="auth-divider-text">or</span>
+                        <span className="auth-divider-line" />
+                    </div>
                     <Email value={email} onChange={setEmail} disabled={isLoading} />
                     <Password value={password} onChange={setPassword} disabled={isLoading} />
                     <Checkbox

@@ -1,3 +1,26 @@
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 4px 0;
+}
+
+.auth-divider-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    display: block;
+}
+
+.auth-divider-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.35);
+    letter-spacing: 0.06em;
+    text-transform: lowercase;
+    user-select: none;
+}
+
 .oauth-launcher {
     display: flex;
     flex-direction: column;
