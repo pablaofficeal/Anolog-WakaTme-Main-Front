@@ -4,21 +4,22 @@ import { lazy, Suspense } from 'react'
 import { resetDashboardEntryLoader } from './lib/dashboardEntryLoader'
 import ScreenLoader from './components/ScreenLoader'
 
-const App = lazy(() => import('./App'))
+import App from './App'
+import Login from './pages/Auth/Login'
+import Register from './pages/Auth/Registers'
+import PrivacyPolicy from './pages/Docs/PrivacyPolicy'
+import TermsOfService from './pages/Docs/TermsOfService'
+import Faq from './pages/Docs/Faq'
+import Blog from './pages/Blog/Blog'
+
 const Dashboard = lazy(() => import('./pages/Users/Dashboard'))
-const Login = lazy(() => import('./pages/Auth/Login'))
-const Register = lazy(() => import('./pages/Auth/Registers'))
 const ResetPassword = lazy(() => import('./pages/Auth/ResetPassword'))
 const AuthCallback = lazy(() => import('./pages/Auth/AuthCallback'))
 const OAuthProviderCallback = lazy(() => import('./pages/Auth/OAuthProviderCallback'))
 const Profile = lazy(() => import('./pages/Settings/Profile'))
 const PluginAuth = lazy(() => import('./pages/Auth/PluginAuth'))
-const PrivacyPolicy = lazy(() => import('./pages/Docs/PrivacyPolicy'))
-const TermsOfService = lazy(() => import('./pages/Docs/TermsOfService'))
-const Faq = lazy(() => import('./pages/Docs/Faq'))
 const Settings = lazy(() => import('./pages/Settings/Settings'))
 const PersonalsSettings = lazy(() => import('./pages/Settings/PersonalsSettings'))
-const Blog = lazy(() => import('./pages/Blog/Blog'))
 const BlogPost = lazy(() => import('./pages/Blog/BlogPost'))
 const Projects = lazy(() => import('./pages/Users/Projects'))
 const ProjectsList = lazy(() => import('./pages/Users/ProjectsList'))

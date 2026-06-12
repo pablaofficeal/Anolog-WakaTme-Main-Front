@@ -22,9 +22,13 @@ export async function prerender({ url }) {
   const { renderToString } = await import('react-dom/server')
   const { StaticRouter } = await import('react-router-dom/server')
 
+  const isServer = typeof window === 'undefined'
+
   const html = renderToString(
     <StrictMode>
       <StaticRouter location={url}>
+        {!isServer && <TelemetryManager />}
+        {!isServer && <SeoManager />}
         <Router />
       </StaticRouter>
     </StrictMode>
