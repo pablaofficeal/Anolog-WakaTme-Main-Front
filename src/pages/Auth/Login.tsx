@@ -86,11 +86,17 @@ function Login() {
     return (
         <>
             <Menu />
-            <div>
-                <h1>Login</h1>
-            </div>
             <div className="form-container">
                 <form onSubmit={handleSubmit}>
+                    <div className="form-header">
+                        <h1>Login in to Analog WakaTime</h1>
+                    </div>
+                    <OAuthDrawer disabled={isLoading} onSelect={handleOAuth} />
+                    <div className="auth-divider">
+                        <span className="auth-divider-line" />
+                        <span className="auth-divider-text">or</span>
+                        <span className="auth-divider-line" />
+                    </div>
                     <Email value={email} onChange={setEmail} disabled={isLoading} />
                     <Password value={password} onChange={setPassword} disabled={isLoading} />
                     <Checkbox
@@ -103,7 +109,6 @@ function Login() {
                     <p className="form-message form-message-inline">
                         Forgot your password? <Link to="/reset-password">Reset it</Link>
                     </p>
-                    <OAuthDrawer disabled={isLoading} onSelect={handleOAuth} />
                     <p className="form-message">
                         No account yet? <Link to="/register">Create one</Link>
                     </p>

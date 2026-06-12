@@ -1,3 +1,26 @@
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 4px 0;
+}
+
+.auth-divider-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    display: block;
+}
+
+.auth-divider-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.35);
+    letter-spacing: 0.06em;
+    text-transform: lowercase;
+    user-select: none;
+}
+
 .oauth-launcher {
     display: flex;
     flex-direction: column;
@@ -185,122 +208,91 @@
 }
 
 .oauth-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
 }
 
 .oauth-button {
-    width: 100%;
-    min-height: 84px;
-    padding: 16px 18px;
     display: flex;
+    flex-direction: row;
     align-items: center;
-    gap: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.04);
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background: transparent;
     color: var(--fg-color);
-    text-align: left;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition:
+        border-color 0.18s ease,
+        background 0.18s ease;
     opacity: 0;
-    transform: translateY(18px);
-    animation: oauth-card-in 0.42s ease forwards;
+    transform: translateY(10px);
+    animation: oauth-card-in 0.32s ease forwards;
 }
 
-.oauth-button:nth-child(1) {
-    animation-delay: 0.08s;
-}
-
-.oauth-button:nth-child(2) {
-    animation-delay: 0.14s;
-}
-
-.oauth-button:nth-child(3) {
-    animation-delay: 0.2s;
-}
+.oauth-button:nth-child(1) { animation-delay: 0.04s; }
+.oauth-button:nth-child(2) { animation-delay: 0.09s; }
+.oauth-button:nth-child(3) { animation-delay: 0.14s; }
 
 .oauth-button:hover:not(:disabled) {
-    transform: translateY(-2px);
-    border-color: rgba(142, 255, 193, 0.24);
-    background: rgba(255, 255, 255, 0.07);
-    box-shadow:
-        0 18px 30px rgba(0, 0, 0, 0.22),
-        0 0 24px rgba(125, 231, 171, 0.08);
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.oauth-button:active:not(:disabled) {
+    background: rgba(255, 255, 255, 0.08);
 }
 
 .oauth-button:disabled {
     cursor: not-allowed;
-    opacity: 0.55;
-    transform: none;
-    box-shadow: none;
+    opacity: 0.4;
 }
 
 .oauth-button-badge {
-    flex-shrink: 0;
-    width: 46px;
-    height: 46px;
+    width: 22px;
+    height: 22px;
     display: grid;
     place-items: center;
-    border-radius: 16px;
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    background: rgba(255, 255, 255, 0.06);
-    color: inherit;
+    flex-shrink: 0;
+    background: none;
+}
+
+.oauth-button-badge-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
 }
 
 .oauth-button-copy {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    flex: 1;
-    min-width: 0;
+    align-items: flex-start;
 }
 
 .oauth-button-label {
-    font-size: 17px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 600;
     letter-spacing: 0.01em;
-}
-
-.oauth-button-description {
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.58);
-    line-height: 1.45;
-}
-
-.oauth-button-arrow {
-    flex-shrink: 0;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.42);
+    white-space: nowrap;
 }
 
 .oauth-button-github {
-    color: #f6f8fa;
-}
-
-.oauth-button-github .oauth-button-badge {
-    background: linear-gradient(135deg, rgba(246, 248, 250, 0.16), rgba(246, 248, 250, 0.04));
+    color: var(--fg-color);
 }
 
 .oauth-button-google {
-    color: #f4cf65;
-}
-
-.oauth-button-google .oauth-button-badge {
-    background: linear-gradient(135deg, rgba(244, 207, 101, 0.18), rgba(229, 83, 75, 0.06));
+    color: var(--fg-color);
 }
 
 .oauth-button-telegram {
-    color: #72c2ff;
-}
-
-.oauth-button-telegram .oauth-button-badge {
-    background: linear-gradient(135deg, rgba(114, 194, 255, 0.22), rgba(84, 169, 235, 0.08));
+    color: var(--fg-color);
 }
 
 @media (max-width: 640px) {

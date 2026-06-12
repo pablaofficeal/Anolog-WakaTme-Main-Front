@@ -218,7 +218,7 @@ const initTelegramWidget = (
 
   if (hostname === 'localhost' || hostname === '127.0.0.1') {
     throw new Error(
-      'Error: Telegram Login Widget not works on localhost. Use public domain (ngrok, devtunnels and etc.)',
+      'Error: Telegram auth is only available in the browser',
     )
   }
 
