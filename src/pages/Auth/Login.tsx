@@ -86,11 +86,11 @@ function Login() {
     return (
         <>
             <Menu />
-            <div>
-                <h1>Login</h1>
-            </div>
             <div className="form-container">
                 <form onSubmit={handleSubmit}>
+                    <div className="form-header">
+                        <h1>Login in to Analog WakaTime</h1>
+                    </div>
                     <OAuthDrawer disabled={isLoading} onSelect={handleOAuth} />
                     <div className="auth-divider">
                         <span className="auth-divider-line" />

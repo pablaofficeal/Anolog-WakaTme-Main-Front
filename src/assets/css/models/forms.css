@@ -17,9 +17,6 @@
     padding: 40px 36px;
     width: 100%;
     max-width: 420px;
-    box-shadow:
-        0 0 30px var(--accent-shadow),
-        0 0 60px rgba(0, 0, 0, 0.2);
 }
 
 .form-item-name,
