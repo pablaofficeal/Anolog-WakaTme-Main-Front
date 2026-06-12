@@ -81,6 +81,15 @@ export default defineConfig(({ mode }) => {
           '/blog',
         ],
       }),
+      {
+        name: 'force-exit',
+        closeBundle() {
+            setTimeout(() => {
+                console.log('\n[Build] Force exiting process...');
+                process.exit(0);
+            }, 1000);
+        }
+      }
     ],
     build: {
       sourcemap: false,

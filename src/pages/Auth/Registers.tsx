@@ -90,11 +90,19 @@ function Registers() {
     return (
         <>
             <Menu />
-            <div>
-                <h1>Register</h1>
-            </div>
             <div className="form-container">
                 <form onSubmit={handleSubmit}>
+                    <div className="form-header">
+                        <h1>Register to Analog WakaTime</h1>
+                    </div>
+                    <OAuthDrawer disabled={isLoading} onSelect={handleOAuth} />
+
+                    <div className="auth-divider">
+                        <span className="auth-divider-line" />
+                        <span className="auth-divider-text">or</span>
+                        <span className="auth-divider-line" />
+                    </div>
+
                     <Name value={name} onChange={setName} disabled={isLoading} />
                     <Email value={email} onChange={setEmail} disabled={isLoading} />
                     <Password value={password} onChange={setPassword} disabled={isLoading} />
@@ -110,7 +118,6 @@ function Registers() {
                     />
                     {error ? <p className="form-message form-message-error">{error}</p> : null}
                     <Buttons disabled={isLoading || !agreeToPrivacy} isLoading={isLoading} />
-                    <OAuthDrawer disabled={isLoading} onSelect={handleOAuth} />
                     <p className="form-message">
                         Already registered? <Link to="/login">Login</Link>
                     </p>
