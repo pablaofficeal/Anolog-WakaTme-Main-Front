@@ -39,10 +39,6 @@ function BaseOAuthButton({
             </span>
             <span className="oauth-button-copy">
                 <span className="oauth-button-label">{label}</span>
-                <span className="oauth-button-description">{description}</span>
-            </span>
-            <span aria-hidden="true" className="oauth-button-arrow">
-                Open
             </span>
         </button>
     )
