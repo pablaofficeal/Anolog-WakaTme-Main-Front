@@ -127,12 +127,12 @@ function Menu() {
 
             <Link
               to="/login"
-              className="btn btn-secondary"
+              className="nav-link"
               onClick={closeMobile}
             >
               Login
             </Link>
-            <Link to="/register" className="btn" onClick={closeMobile}>
+            <Link to="/register" className="nav-link" onClick={closeMobile}>
               Register
             </Link>
           </>

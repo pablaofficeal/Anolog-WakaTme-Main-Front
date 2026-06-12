@@ -50,7 +50,6 @@ function DashboardEntryLoaderRouteWatcher() {
 function Router() {
     return (
         <>
-            <DashboardEntryLoaderRouteWatcher />
             <Suspense fallback={<ScreenLoader />}>
                 <Routes>
                     <Route path="/" element={<App />} />
