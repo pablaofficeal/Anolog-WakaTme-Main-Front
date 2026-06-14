@@ -10,7 +10,7 @@ import CtaSection from './components/contents/CtaSection'
 import SupportWidget from './components/support/SupportWidget'
 import PublicTimeApi from './components/contents/public/Time'
 // import SubHeroSection from './components/contents/SubHeroSection'
-// import ActivitySection from './components/contents/ActivitySection'
+// import Activity Section from './components/contents/ActivitySection'
 import AnalyticsSection from './components/contents/AnalyticsSection'
 import './assets/css/pizda.css'
 
