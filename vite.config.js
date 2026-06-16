@@ -4,7 +4,7 @@ import { createCssClassObfuscatorPlugin } from './build/css-class-obfuscator.ts'
 import { createCssVarObfuscatorPlugin } from './build/css-var-obfuscator.ts'
 import { createHash, randomBytes } from 'crypto'
 
-const ALLOWED_HOSTS = ['analogwakatime.com']
+const ALLOWED_HOSTS = ['analogwakatime.com', 'test.analogwakatime.com']
 
 const getBaseSeed = () => {
   const buildTime = new Date().toISOString().split('T')[0]
@@ -127,7 +127,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     preview: {
-      allowedHosts: ALLOWED_HOSTS,
+      allowedHosts: ALLOWED_HOSTS || true,
     },
   }
 })

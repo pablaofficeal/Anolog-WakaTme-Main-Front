@@ -12,6 +12,16 @@ services:
         aliases:
           - frontend-v4-test
 
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    networks:
+      - analog-waka-time-mikroservice
+
 networks:
   analog-waka-time-mikroservice:
     external: true
