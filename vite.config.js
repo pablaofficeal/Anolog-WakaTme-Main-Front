@@ -117,18 +117,12 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
-      host: '0.0.0.0',
       allowedHosts: ALLOWED_HOSTS,
-      hmr: {
-        host: 'test.analogwakatime.com',
-        protocol: 'ws',
-      },
       proxy: {
         '/api': {
           target: apiUrl,
           changeOrigin: true,
           secure: false,
-          ws: true,
         },
       },
     },
