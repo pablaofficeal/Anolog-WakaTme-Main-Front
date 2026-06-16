@@ -127,7 +127,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     preview: {
-      allowedHosts: ALLOWED_HOSTS || true,
+      allowedHosts: ALLOWED_HOSTS,
     },
   }
 })
