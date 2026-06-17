@@ -9,6 +9,7 @@ services:
       - "443:443"
     volumes:
       - ./nginx/nginx/ssl:/etc/nginx/ssl:ro
+      - ./nginx/configs/static:/usr/share/nginx/html/static:ro
     networks:
       - analog-waka-time-mikroservice 
 
