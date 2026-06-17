@@ -17,66 +17,232 @@ const TermsOfService: React.FC = () => {
           </p>
         </section>
 
-        <section className="privacy-section">
-          <h2>1. Service "AS IS" & Liability</h2>
-          <p>
-            Analog WakaTime is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis.
-            We strive for accuracy, but we do not guarantee that the service will be uninterrupted, error-free, or completely accurate.
-          </p>
-          <p style={{ marginTop: '10px' }}>
-            <strong>Limitation of Liability:</strong> We are not responsible for any loss of data, loss of time-tracking statistics,
-            or any other consequential damages resulting from your use of the service. You use the platform at your own risk.
-          </p>
-        </section>
+<section className="privacy-section">
+  <p>
+    These Terms of Service ("Terms") govern access to and use of Analog WakaTime,
+    including its website, applications, APIs, and related services (collectively, the "Service").
+  </p>
+  <p style={{ marginTop: '10px' }}>
+    By creating an account, accessing, or using the Service, you acknowledge that you have read,
+    understood, and agree to be bound by these Terms. If you do not agree to these Terms,
+    you must discontinue use of the Service immediately.
+  </p>
+</section>
 
-        <section className="privacy-section">
-          <h2>2. Acceptable Use Policy</h2>
-          <p>
-            We believe in developer freedom, but the platform must remain a safe and clean environment.
-            While you are free to manage and share your own coding statistics, the following activities are <strong>strictly prohibited</strong>:
-          </p>
-          <ul className="privacy-list">
-            <li><strong>Illegal Activities:</strong> Any involvement in money laundering, fraudulent schemes, or other illegal financial activities.</li>
-            <li><strong>Prohibited Content:</strong> Advertising or promoting gambling (casinos), phishing, or any form of scam.</li>
-            <li><strong>Deception:</strong> Attempting to mislead other users, impersonation, or spreading misinformation.</li>
-            <li><strong>Platform Abuse:</strong> Any attempt to harm, overload, or gain unauthorized access to our servers or infrastructure.</li>
-          </ul>
-        </section>
+<section className="privacy-section">
+  <h2>1. Eligibility</h2>
+  <p>
+    The Service is intended solely for individuals who are at least sixteen (16) years of age.
+  </p>
+  <p style={{ marginTop: '10px' }}>
+    By using the Service, you represent and warrant that:
+  </p>
+  <ul className="privacy-list">
+    <li>You are at least sixteen (16) years old.</li>
+    <li>You have the legal capacity to enter into a binding agreement.</li>
+    <li>Your use of the Service complies with all applicable laws and regulations.</li>
+  </ul>
+  <p style={{ marginTop: '10px' }}>
+    If we become aware that an account has been created or used in violation of this section,
+    we reserve the right to suspend or terminate the account without prior notice.
+  </p>
+</section>
 
-        <section className="privacy-section">
-          <h2>3. User Content & Sharing</h2>
-          <p>
-            Currently, you can view your personal coding statistics. Future updates will allow you to share these insights with friends.
-            You retain ownership of the data you generate, but you grant us the right to process this data solely to provide the service.
-          </p>
-        </section>
+<section className="privacy-section">
+  <h2>2. User Accounts</h2>
+  <p>
+    Access to the Service may require authentication through supported third-party providers,
+    including but not limited to GitHub, Google, Telegram, and any additional authentication
+    methods introduced in the future.
+  </p>
+  <p style={{ marginTop: '10px' }}>
+    You are solely responsible for maintaining the security of your account and any credentials
+    associated with it.
+  </p>
+  <p style={{ marginTop: '10px' }}>
+    We reserve the right to refuse registration, restrict access, suspend functionality,
+    or terminate accounts where reasonably necessary to protect the Service, its users,
+    or its infrastructure.
+  </p>
+</section>
 
-        <section className="privacy-section">
-          <h2>4. Termination</h2>
-          <p>
-            We reserve the right to suspend or terminate your account immediately, without notice, if we determine
-            that you have violated these Terms or engaged in prohibited conduct.
-          </p>
-        </section>
+<section className="privacy-section">
+  <h2>3. Acceptable Use</h2>
+  <p>
+    You agree not to use the Service:
+  </p>
+  <ul className="privacy-list">
+    <li>For any unlawful purpose.</li>
+    <li>To engage in fraudulent, deceptive, or misleading conduct.</li>
+    <li>To promote or facilitate money laundering, phishing, scams, or other illegal financial activities.</li>
+    <li>To impersonate any individual or entity.</li>
+    <li>To interfere with, disrupt, damage, or gain unauthorized access to the Service.</li>
+    <li>To bypass security measures or technical restrictions.</li>
+    <li>To use automated systems in a manner that negatively impacts the Service.</li>
+  </ul>
+  <p style={{ marginTop: '10px' }}>
+    Violation of this section may result in immediate suspension or termination of access without notice.
+  </p>
+</section>
 
-        <section className="privacy-section">
-          <h2>5. Governing Law</h2>
-          <p>
-            These terms are governed by the laws of <strong>Sweden</strong>. Any disputes arising from these terms
-            will be resolved within the jurisdiction of Swedish courts.
-          </p>
-        </section>
+<section className="privacy-section">
+  <h2>4. User Data and Statistics</h2>
+  <p>
+    The Service processes coding activity statistics and account-related information solely
+    for the purpose of providing its functionality.
+  </p>
+  <p style={{ marginTop: '10px' }}>
+    Unless explicitly stated otherwise, coding statistics and account-related information
+    are private and accessible only to the account holder and authorized administrators
+    responsible for operating the Service.
+  </p>
+  <p style={{ marginTop: '10px' }}>
+    You retain ownership of your data. By using the Service, you grant us a limited right
+    to process, store, and display such data solely as necessary to provide the Service.
+  </p>
+</section>
 
-        <section className="privacy-section">
-          <h2>6. Contact</h2>
-          <p>Questions about these terms? Reach out to us:</p>
-          <p style={{ marginTop: '10px' }}>
-            <a href="mailto:support@analogcode-monitor.com" className="privacy-email">
-              support@analogcode-monitor.com
-            </a>
-          </p>
-        </section>
-      </div>
+<section className="privacy-section">
+  <h2>5. Account Deletion</h2>
+  <p>
+    Users may request deletion of their accounts through available account management functionality.
+  </p>
+  <p style={{ marginTop: '10px' }}>
+    Following a deletion request, the account may remain in a pending deletion state for up to
+    thirty (30) days before permanent removal.
+  </p>
+  <p style={{ marginTop: '10px' }}>
+    During this period, access to the account may be restricted and the deletion request may be
+    reviewed for security, abuse-prevention, or administrative purposes.
+  </p>
+</section>
+
+<section className="privacy-section">
+  <h2>6. Availability of the Service</h2>
+  <p>
+    The Service is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis.
+  </p>
+  <p style={{ marginTop: '10px' }}>
+    We do not guarantee that the Service will be uninterrupted, error-free, secure,
+    or continuously available.
+  </p>
+  <p style={{ marginTop: '10px' }}>
+    We reserve the right to modify, suspend, discontinue, replace, or remove any part
+    of the Service at any time without liability.
+  </p>
+</section>
+
+<section className="privacy-section">
+  <h2>7. Disclaimer of Warranties</h2>
+  <p>
+    To the maximum extent permitted by applicable law, all warranties, representations,
+    and conditions, whether express, implied, statutory, or otherwise, are expressly disclaimed,
+    including warranties of merchantability, fitness for a particular purpose,
+    non-infringement, accuracy, reliability, and availability.
+  </p>
+  <p style={{ marginTop: '10px' }}>
+    Use of the Service is entirely at your own risk.
+  </p>
+</section>
+
+<section className="privacy-section">
+  <h2>8. Limitation of Liability</h2>
+  <p>
+    To the maximum extent permitted by applicable law, Analog WakaTime and its operator
+    shall not be liable for any direct, indirect, incidental, consequential, special,
+    exemplary, or punitive damages arising out of or relating to:
+  </p>
+  <ul className="privacy-list">
+    <li>Use of or inability to use the Service.</li>
+    <li>Loss of data.</li>
+    <li>Loss of coding statistics.</li>
+    <li>Loss of productivity.</li>
+    <li>Loss of revenue, profits, business opportunities, or goodwill.</li>
+    <li>Service interruptions.</li>
+    <li>Unauthorized access to user accounts or information.</li>
+  </ul>
+  <p style={{ marginTop: '10px' }}>
+    These limitations apply regardless of the legal theory under which liability is asserted.
+  </p>
+</section>
+
+<section className="privacy-section">
+  <h2>9. Future Paid Features</h2>
+  <p>
+    The Service is currently provided free of charge.
+  </p>
+  <p style={{ marginTop: '10px' }}>
+    We reserve the right to introduce paid features, subscriptions, premium functionality,
+    or other monetization mechanisms in the future.
+  </p>
+  <p style={{ marginTop: '10px' }}>
+    Any such offerings may be governed by additional terms and pricing information presented
+    at the time they become available.
+  </p>
+</section>
+
+<section className="privacy-section">
+  <h2>10. Changes to the Service and These Terms</h2>
+  <p>
+    We may modify, update, replace, or amend these Terms at any time.
+  </p>
+  <p style={{ marginTop: '10px' }}>
+    Updated versions will be published through the Service and become effective on the date specified.
+  </p>
+  <p style={{ marginTop: '10px' }}>
+    Continued use of the Service after changes become effective constitutes acceptance
+    of the updated Terms.
+  </p>
+</section>
+
+<section className="privacy-section">
+  <h2>11. Termination</h2>
+  <p>
+    We reserve the right to suspend, restrict, or terminate access to the Service at any time,
+    with or without notice, where deemed necessary for operational, security, legal,
+    or administrative reasons.
+  </p>
+</section>
+
+<section className="privacy-section">
+  <h2>12. Independent Project</h2>
+  <p>
+    Analog WakaTime is an independent project and is not affiliated with, endorsed by,
+    sponsored by, or otherwise associated with WakaTime or its operators.
+  </p>
+  <p style={{ marginTop: '10px' }}>
+    Any references to third-party products, services, trademarks, or trade names remain
+    the property of their respective owners.
+  </p>
+</section>
+
+<section className="privacy-section">
+  <h2>13. Governing Law</h2>
+  <p>
+    These Terms shall be governed by and construed in accordance with the laws of Sweden.
+  </p>
+  <p style={{ marginTop: '10px' }}>
+    Any dispute arising out of or relating to these Terms or the use of the Service shall
+    be subject to the exclusive jurisdiction of the competent courts of Sweden.
+  </p>
+</section>
+
+<section className="privacy-section">
+  <h2>14. Contact Information</h2>
+  <p>
+    Questions regarding these Terms may be submitted to:
+  </p>
+  <p style={{ marginTop: '10px' }}>
+    <a href="mailto:support@analogwakatime.com" className="privacy-email">
+      support@analogwakatime.com
+    </a>
+  </p>
+  <p style={{ marginTop: '10px' }}>
+    Legal inquiries may be initiated through the Service support channels and will be handled
+    through the appropriate administrative process.
+  </p>
+</section>
+    </div>
       <Footer />
     </>
   )

@@ -234,6 +234,7 @@
     opacity: 0;
     transform: translateY(10px);
     animation: oauth-card-in 0.32s ease forwards;
+    
 }
 
 .oauth-button:nth-child(1) { animation-delay: 0.04s; }
