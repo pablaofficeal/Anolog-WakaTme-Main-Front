@@ -13,7 +13,6 @@ function ExportConfirmModal({ isOpen, title, description, onConfirm, onCancel, i
   return (
     <div className="modal-overlay" onClick={onCancel}>
       <div className="modal-box" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-icon">🐱</div>
         <h3 className="modal-title">{title}</h3>
         <p className="modal-desc">{description}</p>
         <div className="modal-actions">
