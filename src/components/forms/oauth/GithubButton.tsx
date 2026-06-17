@@ -11,7 +11,7 @@ function GithubButton({ disabled = false, onClick }: GithubButtonProps) {
         <>
     <BaseOAuthButton badge={<img className="oauth-button-badge-icon" src={githubIcon} alt="GitHub" />} className="oauth-button-github" disabled={disabled} label="GitHub" onClick={onClick} />
     </>
-  );
+  )
 }
 
-export default GithubButton;
+export default GithubButton

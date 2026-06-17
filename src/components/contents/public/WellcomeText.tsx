@@ -1,27 +1,27 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react"
+import { motion } from "framer-motion"
 
-const fullText = "Analog WakaTime";
+const fullText = "Analog WakaTime"
 
 function WellcomeText() {
-  const [typed, setTyped] = useState("");
-  const [showRest, setShowRest] = useState(false);
+  const [typed, setTyped] = useState("")
+  const [showRest, setShowRest] = useState(false)
 
   useEffect(() => {
-    const word = "Welcome";
-    let i = 0;
+    const word = "Welcome"
+    let i = 0
 
     const interval = setInterval(() => {
-      setTyped(word.slice(0, i + 1));
-      i++;
+      setTyped(word.slice(0, i + 1))
+      i++
       if (i === word.length) {
-        clearInterval(interval);
-        setTimeout(() => setShowRest(true), 700);
+        clearInterval(interval)
+        setTimeout(() => setShowRest(true), 700)
       }
-    }, 140);
+    }, 140)
 
-    return () => clearInterval(interval);
-  }, []);
+    return () => clearInterval(interval)
+  }, [])
 
   return (
     <div className="main-wallcome-text">
@@ -69,7 +69,7 @@ function WellcomeText() {
         </>
       )}
     </div>
-  );
+  )
 }
 
-export default WellcomeText;
+export default WellcomeText

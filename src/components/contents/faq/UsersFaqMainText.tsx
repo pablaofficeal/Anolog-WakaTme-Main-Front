@@ -26,7 +26,7 @@ function UsersFaqMainText() {
             </div>
 
         </section>
-    );
+    )
 }
 
 export default UsersFaqMainText

@@ -1,6 +1,6 @@
-import React from 'react';
-import Footer from '../../components/Footer';
-import Menu from '../../components/Menu';
+import React from 'react'
+import Footer from '../../components/Footer'
+import Menu from '../../components/Menu'
 
 const TermsOfService: React.FC = () => {
   return (
@@ -79,7 +79,7 @@ const TermsOfService: React.FC = () => {
       </div>
       <Footer />
     </>
-  );
-};
+  )
+}
 
-export default TermsOfService;
+export default TermsOfService

@@ -1,13 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { apiFetch } from '../../../lib/useApi';
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { apiFetch } from '../../../lib/useApi'
 
 type PublicTimePayload = {
-    data?: PublicTimePayload;
-    publicTime?: number | string;
-    public_time?: number | string;
-    seconds?: number | string;
-    totalTime?: number | string;
-    total_time?: number | string;
+    data?: PublicTimePayload
+    publicTime?: number | string
+    public_time?: number | string
+    seconds?: number | string
+    totalTime?: number | string
+    total_time?: number | string
 }
 
 const readSeconds = (payload: PublicTimePayload): number | null => {
@@ -21,46 +21,46 @@ const readSeconds = (payload: PublicTimePayload): number | null => {
         payload.data?.public_time ??
         payload.data?.totalTime ??
         payload.data?.total_time ??
-        payload.data?.seconds;
+        payload.data?.seconds
 
-    const seconds = Number(value);
+    const seconds = Number(value)
 
-    return Number.isFinite(seconds) ? seconds : null;
+    return Number.isFinite(seconds) ? seconds : null
 }
 
 const formatSeconds = (seconds: number | null) =>
     seconds === null
         ? 'Loading...'
-        : new Intl.NumberFormat('en-US').format(Math.floor(seconds));
+        : new Intl.NumberFormat('en-US').format(Math.floor(seconds))
 
-function PublicTimeApi() {
-    const [publicTime, setPublicTime] = useState<number | null>(null);
-    const isFetchingRef = useRef(false);
+function PublicTime() {
+    const [publicTime, setPublicTime] = useState<number | null>(null)
+    const isFetchingRef = useRef(false)
 
     const fetchPublicTime = useCallback(async () => {
         if (isFetchingRef.current) {
-            return;
+            return
         }
 
-        isFetchingRef.current = true;
+        isFetchingRef.current = true
 
         try {
-            const data = await apiFetch<PublicTimePayload>('/api/public-time');
-            const seconds = readSeconds(data);
+            const data = await apiFetch<PublicTimePayload>('/api/public-time')
+            const seconds = readSeconds(data)
 
             if (seconds !== null) {
-                setPublicTime(seconds);
+                setPublicTime(seconds)
             }
         } catch {
-            return;
+            return
         } finally {
-            isFetchingRef.current = false;
+            isFetchingRef.current = false
         }
-    }, []);
+    }, [])
 
     useEffect(() => {
-        fetchPublicTime();
-    }, [fetchPublicTime]);
+        fetchPublicTime()
+    }, [fetchPublicTime])
 
     return (
         <div className="public-time-card" aria-live="polite">
@@ -82,7 +82,7 @@ function PublicTimeApi() {
                 </span>
             </div>
         </div>
-    );
+    )
 }
 
-export default PublicTimeApi;
+export default PublicTime

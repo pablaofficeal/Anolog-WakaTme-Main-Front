@@ -11,7 +11,7 @@ function SubHeroSection() {
                 </div>
             </div>
         </section>
-    );
+    )
 }
 
-export default SubHeroSection;
+export default SubHeroSection

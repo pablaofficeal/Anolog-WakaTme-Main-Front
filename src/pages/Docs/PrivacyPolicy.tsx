@@ -1,9 +1,9 @@
-import React from 'react';
-import Footer from '../../components/Footer';
-import Menu from '../../components/Menu';
+import React from 'react'
+import Footer from '../../components/Footer'
+import Menu from '../../components/Menu'
 
 const PrivacyPolicy: React.FC = () => {
-  const lastUpdated = "May 21, 2026";
+  const lastUpdated = "May 21, 2026"
 
   return (
     <>
@@ -115,10 +115,10 @@ const PrivacyPolicy: React.FC = () => {
             following cases and only to the extent necessary:
           </p>
           <ul className="privacy-list">
-            <li>To our hosting and infrastructure providers who act as data processors under formal Data Processing Agreements (DPA) compliant with GDPR Article 28;</li>
-            <li>To competent authorities, courts, or regulators when required by applicable law, court order, or governmental request;</li>
-            <li>To protect the legitimate interests of Analog WakaTime, enforce our Terms of Service, or defend against legal claims;</li>
-            <li>In the event of a merger, acquisition, or reorganization, provided that the successor entity agrees to be bound by this Privacy Policy.</li>
+            <li>To our hosting and infrastructure providers who act as data processors under formal Data Processing Agreements (DPA) compliant with GDPR Article 28</li>
+            <li>To competent authorities, courts, or regulators when required by applicable law, court order, or governmental request</li>
+            <li>To protect the legitimate interests of Analog WakaTime, enforce our Terms of Service, or defend against legal claims</li>
+            <li>In the event of a merger, acquisition, or reorganization, provided that the successor entity agrees to be bound by this Privacy Policy</li>
           </ul>
           <p>
             We ensure that all third-party service providers processing data on our behalf implement adequate technical and organizational measures
@@ -141,9 +141,9 @@ const PrivacyPolicy: React.FC = () => {
           </p>
 
           <ul className="privacy-list">
-            <li>Standard Contractual Clauses (SCCs) approved by the European Commission;</li>
-            <li>Binding Corporate Rules (where relevant);</li>
-            <li>or other lawful transfer mechanisms recognized under the GDPR.</li>
+            <li>Standard Contractual Clauses (SCCs) approved by the European Commission</li>
+            <li>Binding Corporate Rules (where relevant)</li>
+            <li>or other lawful transfer mechanisms recognized under the GDPR</li>
           </ul>
 
           <p>
@@ -169,9 +169,9 @@ const PrivacyPolicy: React.FC = () => {
             We retain personal data only for as long as necessary to fulfil the purposes outlined in this Privacy Policy or as required by law.
           </p>
           <ul className="privacy-list">
-            <li>Account information (email, display name, hashed password) is retained for the duration of the active account;</li>
-            <li>Coding activity statistics and technical logs are retained for a maximum of <strong>24 months</strong> from the date of collection, after which they are automatically and irreversibly deleted or anonymized;</li>
-            <li>Data may be retained longer if required by legal obligation, for the establishment, exercise or defence of legal claims, or with your explicit consent.</li>
+            <li>Account information (email, display name, hashed password) is retained for the duration of the active account</li>
+            <li>Coding activity statistics and technical logs are retained for a maximum of <strong>24 months</strong> from the date of collection, after which they are automatically and irreversibly deleted or anonymized</li>
+            <li>Data may be retained longer if required by legal obligation, for the establishment, exercise or defence of legal claims, or with your explicit consent</li>
           </ul>
           <p>
             Upon account deletion, all associated personal data is permanently deleted within 30 days, except where retention is required by law.
@@ -184,14 +184,14 @@ const PrivacyPolicy: React.FC = () => {
             In accordance with the General Data Protection Regulation, you have the following rights (subject to applicable legal limitations):
           </p>
           <ul className="privacy-list">
-            <li><strong>Right of Access</strong> (Art. 15) – to obtain confirmation and a copy of your personal data;</li>
-            <li><strong>Right to Rectification</strong> (Art. 16) – to have inaccurate or incomplete data corrected;</li>
-            <li><strong>Right to Erasure</strong> ("Right to be Forgotten") (Art. 17) – to request deletion of your personal data;</li>
-            <li><strong>Right to Restriction of Processing</strong> (Art. 18);</li>
-            <li><strong>Right to Data Portability</strong> (Art. 20) – to receive your data in a structured, commonly used and machine-readable format;</li>
-            <li><strong>Right to Object</strong> (Art. 21) – to object to processing based on legitimate interests;</li>
-            <li><strong>Right to Withdraw Consent</strong> at any time (where processing is based on consent);</li>
-            <li><strong>Right to lodge a complaint</strong> with the Swedish Authority for Privacy Protection (IMY) or your national supervisory authority.</li>
+            <li><strong>Right of Access</strong> (Art. 15) to obtain confirmation and a copy of your personal data</li>
+            <li><strong>Right to Rectification</strong> (Art. 16) to have inaccurate or incomplete data corrected</li>
+            <li><strong>Right to Erasure</strong> ("Right to be Forgotten") (Art. 17) to request deletion of your personal data</li>
+            <li><strong>Right to Restriction of Processing</strong> (Art. 18)</li>
+            <li><strong>Right to Data Portability</strong> (Art. 20) to receive your data in a structured, commonly used and machine-readable format</li>
+            <li><strong>Right to Object</strong> (Art. 21) to object to processing based on legitimate interests</li>
+            <li><strong>Right to Withdraw Consent</strong> at any time (where processing is based on consent)</li>
+            <li><strong>Right to lodge a complaint</strong> with the Swedish Authority for Privacy Protection (IMY) or your national supervisory authority</li>
           </ul>
           <p>
             To exercise any of these rights, please contact us at <a href="mailto:support@analogwakatime.com">support@analogwakatime.com</a>.
@@ -206,11 +206,11 @@ const PrivacyPolicy: React.FC = () => {
             including but not limited to:
           </p>
           <ul className="privacy-list">
-            <li>Encryption of data in transit (TLS 1.3) and at rest (AES-256);</li>
-            <li>Strict access control policies and multi-factor authentication for administrative access;</li>
-            <li>Regular security audits, penetration testing, and vulnerability assessments;</li>
-            <li> pseudonymization and data minimization wherever possible;</li>
-            <li>Incident response procedures and notification mechanisms compliant with GDPR Article 33–34.</li>
+            <li>Encryption of data in transit (TLS 1.3) and at rest (AES-256)</li>
+            <li>Strict access control policies and multi-factor authentication for administrative access</li>
+            <li>Regular security audits, penetration testing, and vulnerability assessments</li>
+            <li> pseudonymization and data minimization wherever possible</li>
+            <li>Incident response procedures and notification mechanisms compliant with GDPR Article 33–34</li>
           </ul>
           <p>
             While we strive to protect your personal data, no security system is impenetrable. We cannot guarantee absolute security,
@@ -232,8 +232,8 @@ const PrivacyPolicy: React.FC = () => {
           </p>
 
           <ul className="privacy-list">
-            <li>The account will be immediately deactivated and further data collection will cease;</li>
-            <li>The user will no longer be able to access the service.</li>
+            <li>The account will be immediately deactivated and further data collection will cease</li>
+            <li>The user will no longer be able to access the service</li>
           </ul>
 
           <p>
@@ -297,7 +297,7 @@ const PrivacyPolicy: React.FC = () => {
       </div>
       <Footer />
     </>
-  );
-};
+  )
+}
 
 export default PrivacyPolicy

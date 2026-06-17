@@ -36,7 +36,7 @@ function UseCasesSection() {
             description: "Track student coding activity, provide learning analytics, and evaluate programming skill development progress.",
             benefits: ["Learning analytics", "Progress tracking", "Skill assessment"]
         }
-    ];
+    ]
 
     return (
         <section className="usecases-section">
@@ -62,7 +62,7 @@ function UseCasesSection() {
                 </div>
             </div>
         </section>
-    );
+    )
 }
 
-export default UseCasesSection;
+export default UseCasesSection

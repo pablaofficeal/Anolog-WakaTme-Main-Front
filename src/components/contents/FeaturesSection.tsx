@@ -30,7 +30,7 @@ function FeaturesSection() {
             title: "Developer-First API",
             description: "Build custom workflows with robust REST APIs and webhooks. Seamlessly push your data to any third-party tool or internal dashboard."
         }
-    ];
+    ]
 
     return (
         <section className="features-section">
@@ -52,7 +52,7 @@ function FeaturesSection() {
                 </div>
             </div>
         </section>
-    );
+    )
 }
 
-export default FeaturesSection;
+export default FeaturesSection

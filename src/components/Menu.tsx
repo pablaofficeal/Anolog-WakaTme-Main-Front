@@ -1,22 +1,22 @@
-import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { useAuth } from '../lib/useAuth';
-import UserInfoMenu from './UserInfoMenu';
-import logo from '../assets/icon/lllll/icon-flash.webp';
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { useAuth } from '../lib/useAuth'
+import UserInfoMenu from './UserInfoMenu'
+import logo from '../assets/icon/lllll/icon-flash.webp'
 
 function Menu() {
-  const location = useLocation();
-  const { isAuthenticated, logout } = useAuth();
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const location = useLocation()
+  const { isAuthenticated, logout } = useAuth()
+  const [isMobileOpen, setIsMobileOpen] = useState(false)
 
-  const toggleMobile = () => setIsMobileOpen(!isMobileOpen);
-  const closeMobile = () => setIsMobileOpen(false);
+  const toggleMobile = () => setIsMobileOpen(!isMobileOpen)
+  const closeMobile = () => setIsMobileOpen(false)
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      const target = e.target as Node;
-      const nav = document.querySelector('.navbar-nav');
-      const burger = document.querySelector('.burger-btn');
+      const target = e.target as Node
+      const nav = document.querySelector('.navbar-nav')
+      const burger = document.querySelector('.burger-btn')
 
       if (
         isMobileOpen &&
@@ -25,19 +25,19 @@ function Menu() {
         burger &&
         !burger.contains(target)
       ) {
-        closeMobile();
+        closeMobile()
       }
-    };
+    }
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [isMobileOpen]);
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [isMobileOpen])
 
   useEffect(() => {
-    closeMobile();
-  }, [location.pathname]);
+    closeMobile()
+  }, [location.pathname])
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => location.pathname === path
 
   return (
     <nav className={`navbar ${isMobileOpen ? 'open' : ''}`}>
@@ -114,8 +114,8 @@ function Menu() {
             <button
               className="btn-logout"
               onClick={() => {
-                closeMobile();
-                logout('/login');
+                closeMobile()
+                logout('/login')
               }}
             >
               Logout
@@ -143,7 +143,7 @@ function Menu() {
         <div className="mobile-backdrop" onClick={closeMobile} />
       )}
     </nav>
-  );
+  )
 }
 
-export default Menu;
+export default Menu

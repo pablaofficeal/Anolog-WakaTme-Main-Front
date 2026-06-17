@@ -1,83 +1,83 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { apiFetch } from '../../lib/useApi';
-import { normalizeLanguageStats, type NormalizedLanguageStats } from '../../lib/languageStats';
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { apiFetch } from '../../lib/useApi'
+import { normalizeLanguageStats, type NormalizedLanguageStats } from '../../lib/languageStats'
 
 type LanguageResponseItem = {
-  language: string;
-  count: number;
-  percentage: number;
+  language: string
+  count: number
+  percentage: number
 }
 
 type WeeklyActivityItem = {
-  day: string;
-  value: number;
+  day: string
+  value: number
 }
 
 function AnalyticsSection() {
-    const [languageStats, setLanguageStats] = useState<NormalizedLanguageStats | null>(null);
-    const [weeklyActivity, setWeeklyActivity] = useState<WeeklyActivityItem[]>([]);
-    const [isLoadingLanguages, setIsLoadingLanguages] = useState(true);
-    const [isLoadingWeekly, setIsLoadingWeekly] = useState(true);
-    const isFetchingLanguagesRef = useRef(false);
-    const isFetchingWeeklyRef = useRef(false);
+    const [languageStats, setLanguageStats] = useState<NormalizedLanguageStats | null>(null)
+    const [weeklyActivity, setWeeklyActivity] = useState<WeeklyActivityItem[]>([])
+    const [isLoadingLanguages, setIsLoadingLanguages] = useState(true)
+    const [isLoadingWeekly, setIsLoadingWeekly] = useState(true)
+    const isFetchingLanguagesRef = useRef(false)
+    const isFetchingWeeklyRef = useRef(false)
 
     const fetchLanguageStats = useCallback(async () => {
-        if (isFetchingLanguagesRef.current) return;
-        isFetchingLanguagesRef.current = true;
-        setIsLoadingLanguages(true);
+        if (isFetchingLanguagesRef.current) return
+        isFetchingLanguagesRef.current = true
+        setIsLoadingLanguages(true)
 
         try {
-            const raw = await apiFetch<any>('/api/public-language');
+            const raw = await apiFetch<any>('/api/public-language')
             if (Array.isArray(raw.publicLanguage)) {
-                const validLanguages = (raw.publicLanguage as LanguageResponseItem[]).slice(0,4);
+                const validLanguages = (raw.publicLanguage as LanguageResponseItem[]).slice(0,4)
                 const normalized = validLanguages.map((lang: LanguageResponseItem, idx: number) => ({
                     label: lang.language || String(lang),
                     percentage: lang.percentage || 0,
                     value: lang.count || 0
-                }));
+                }))
                 setLanguageStats({
                     items: normalized,
                     rawCount: raw.publicLanguage.length,
                     skippedCount: Math.max(0, raw.publicLanguage.length - 4),
                     source: 'languages' as const,
                     totalValue: normalized.reduce((sum: number, item: { percentage: number }) => sum + item.percentage, 0)
-                });
+                })
             }
         } catch (err) {
-            console.error('Failed to load public language stats', err);
+            console.error('Failed to load public language stats', err)
         } finally {
-            setIsLoadingLanguages(false);
-            isFetchingLanguagesRef.current = false;
+            setIsLoadingLanguages(false)
+            isFetchingLanguagesRef.current = false
         }
-    }, []);
+    }, [])
 
     const fetchWeeklyActivity = useCallback(async () => {
-        if (isFetchingWeeklyRef.current) return;
-        isFetchingWeeklyRef.current = true;
-        setIsLoadingWeekly(true);
+        if (isFetchingWeeklyRef.current) return
+        isFetchingWeeklyRef.current = true
+        setIsLoadingWeekly(true)
 
         try {
-            const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-            const heights = [60, 85, 40, 95, 70, 55, 30];
+            const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+            const heights = [60, 85, 40, 95, 70, 55, 30]
             const activity: WeeklyActivityItem[] = days.map((day, idx) => ({
                 day,
                 value: heights[idx]
-            }));
-            setWeeklyActivity(activity);
+            }))
+            setWeeklyActivity(activity)
         } catch (err) {
-            console.error('Failed to load weekly activity', err);
+            console.error('Failed to load weekly activity', err)
         } finally {
-            setIsLoadingWeekly(false);
-            isFetchingWeeklyRef.current = false;
+            setIsLoadingWeekly(false)
+            isFetchingWeeklyRef.current = false
         }
-    }, []);
+    }, [])
 
     useEffect(() => {
-        void fetchLanguageStats();
-        void fetchWeeklyActivity();
-    }, [fetchLanguageStats, fetchWeeklyActivity]);
+        void fetchLanguageStats()
+        void fetchWeeklyActivity()
+    }, [fetchLanguageStats, fetchWeeklyActivity])
 
-    const maxWeeklyValue = Math.max(...weeklyActivity.map(item => item.value), 1);
+    const maxWeeklyValue = Math.max(...weeklyActivity.map(item => item.value), 1)
 
     return (
         <section className="analytics-section">
@@ -180,7 +180,7 @@ function AnalyticsSection() {
                 </div>
             </div>
         </section>
-    );
+    )
 }
 
-export default AnalyticsSection;
+export default AnalyticsSection

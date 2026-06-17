@@ -1,6 +1,5 @@
-import React from 'react';
-import Footer from '../../components/Footer';
-import Menu from '../../components/Menu';
+import Footer from '../../components/Footer'
+import Menu from '../../components/Menu'
 
 const FAQ: React.FC = () => {
   return (
@@ -50,7 +49,7 @@ const FAQ: React.FC = () => {
       </div>
       <Footer />
     </>
-  );
-};
+  )
+}
 
-export default FAQ;
+export default FAQ

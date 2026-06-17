@@ -30,7 +30,7 @@ function CtaSection() {
                 </div>
             </div>
         </section>
-    );
+    )
 }
 
-export default CtaSection;
+export default CtaSection

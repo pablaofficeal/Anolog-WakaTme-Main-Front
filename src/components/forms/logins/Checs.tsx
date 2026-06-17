@@ -18,7 +18,7 @@ const Checkbox = ({ checked, disabled = false, onChange }: CheckboxProps) => {
         <span className="checkmark" />
         <span className="label-span-checkbox">I agree to the <a className="login-policy-color" href="/privacy-policy">Privacy Policy</a> or <a className="login-policy-color" href="/terms-of-service">Terms of Service</a></span>
       </label>
-  );
+  )
 }
 
-export default Checkbox;
+export default Checkbox
