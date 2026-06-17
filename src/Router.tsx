@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
 import { resetDashboardEntryLoader } from './lib/dashboardEntryLoader'
-import ScreenLoader from './components/ScreenLoader'
 
 const App = lazy(() => import('./App'))
 const Dashboard = lazy(() => import('./pages/Users/Dashboard'))
@@ -29,23 +28,6 @@ const NotificationPage = lazy(() => import('./pages/Users/NotificationPage'))
 
 const isDashboardRoute = (pathname: string) =>
     pathname === '/dashboard' || pathname.startsWith('/dashboard/')
-
-function DashboardEntryLoaderRouteWatcher() {
-    const location = useLocation()
-    const previousPathnameRef = useRef(location.pathname)
-
-    useEffect(() => {
-        const previousPathname = previousPathnameRef.current
-
-        if (isDashboardRoute(previousPathname) && !isDashboardRoute(location.pathname)) {
-            resetDashboardEntryLoader()
-        }
-
-        previousPathnameRef.current = location.pathname
-    }, [location.pathname])
-
-    return null
-}
 
 function Router() {
     return (

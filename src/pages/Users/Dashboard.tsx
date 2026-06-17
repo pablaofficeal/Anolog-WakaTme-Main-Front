@@ -8,7 +8,6 @@ import DashboardSummaryCards from '../../components/dashboard/DashboardSummaryCa
 import LanguageDonutCard from '../../components/dashboard/LanguageDonutCard'
 import IDEAcktiviti from '../../components/dashboard/IDEAcktiviti'
 import Menu from '../../components/Menu'
-import ScreenLoader from '../../components/ScreenLoader'
 import { beginDashboardEntryLoader, completeDashboardEntryLoader, DASHBOARD_ENTRY_LOADER_MS, getDashboardEntryLoaderState, } from '../../lib/dashboardEntryLoader'
 import { computeCodingStreak, formatPrimaryTechStack } from '../../lib/dashboardUtils'
 import { useAuth } from '../../lib/useAuth'
@@ -124,7 +123,6 @@ function Dashboard() {
   }, [isAuthenticated, showEntryLoader])
 
   if (!isAuthenticated) return <Navigate to="/login" replace />
-  if (showEntryLoader) return <ScreenLoader />
 
   const summaryBusy = summaryLoading && !summaryError
 

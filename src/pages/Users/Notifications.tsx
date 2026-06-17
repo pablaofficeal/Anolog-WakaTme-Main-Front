@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import DashboardSidebar from '../../components/dashboard/DashboardSidebar'
 import Menu from '../../components/Menu'
-import ScreenLoader from '../../components/ScreenLoader'
 import Footer from '../../components/Footer'
 import NotificationsPageContent from '../../components/notifications/NotificationsPageContent'
 import '../../assets/css/notification.css'
@@ -49,7 +48,6 @@ function Notifications() {
   }, [isAuthenticated, showEntryLoader])
 
   if (!isAuthenticated) return <Navigate to="/login" replace />
-  if (showEntryLoader) return <ScreenLoader />
 
   return (
     <div className="dashboard-layout">

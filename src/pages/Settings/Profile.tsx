@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import Footer from '../../components/Footer'
 import Menu from '../../components/Menu'
-import ScreenLoader from '../../components/ScreenLoader'
 import ProfileActivityHeatmap from '../../components/profile/ProfileActivityHeatmap'
 import ProfileBioPanel from '../../components/profile/ProfileBioPanel'
 import ProfileIdentitySection from '../../components/profile/ProfileIdentitySection'
@@ -132,9 +131,6 @@ function Profile() {
   )
 
   if (!isAuthenticated) return <Navigate to="/login" replace />
-  if (showEntryLoader) return <ScreenLoader />
-  if (isLoading) return <ScreenLoader />
-
   return (
     <main className="layout">
       <Menu />
