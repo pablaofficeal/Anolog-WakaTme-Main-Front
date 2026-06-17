@@ -1031,3 +1031,22 @@
         flex-wrap: wrap;
     }
 }
+
+
+.btn-cancel {
+    margin-left: 10px;
+    min-width: 100%;
+    padding: 10px 16px;
+    border-radius: 12px;
+    color: var(--login-text-input-color) !important;
+    box-shadow: none;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.profile-privacy-policy-link {
+    color: #0ba11f;
+    text-decoration: underline;
+    font-weight: 700;
+    font-size: 17px;
+}

@@ -76,14 +76,10 @@ function ProfileDangerZone({ deleteStatus, isSubmitting, onStartDelete, onStopDe
                 className="profile-form-checkbox"
               />
               <label htmlFor="profile-delete-agree" className="profile-checkbox-label">
-                I agree that my account will be completely deleted. I agree that my application will be considered for
-                up to 30 days.
+                According to the <a href="/privacy-policy" className="profile-privacy-policy-link">privacy policy</a>, I confirm that my account deletion request is being processed and the account will be removed within 30 days.
               </label>
             </div>
             <div className="profile-modal-actions">
-              <button type="button" onClick={() => setShowConfirm(false)} className="btn btn-secondary">
-                Cancel
-              </button>
               <button
                 type="button"
                 onClick={confirmDelete}
@@ -97,6 +93,10 @@ function ProfileDangerZone({ deleteStatus, isSubmitting, onStartDelete, onStopDe
                 ) : (
                   'Send Request'
                 )}
+              </button>
+
+              <button type="button" onClick={() => setShowConfirm(false)} className="btn-cancel">
+                Cancel
               </button>
             </div>
           </div>

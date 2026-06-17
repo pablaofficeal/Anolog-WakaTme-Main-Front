@@ -1,7 +1,5 @@
-import { useEffect, useRef } from 'react'
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import { lazy, Suspense } from 'react'
-import { resetDashboardEntryLoader } from './lib/dashboardEntryLoader'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { lazy } from 'react'
 
 const App = lazy(() => import('./App'))
 const Dashboard = lazy(() => import('./pages/Users/Dashboard'))
@@ -32,29 +30,29 @@ const isDashboardRoute = (pathname: string) =>
 function Router() {
     return (
         <>
-                <Routes>
-                    <Route path="/" element={<App />} />
-                    <Route path="/auth/callback" element={<AuthCallback />} />
-                    <Route path="/api/auth/:provider/callback" element={<OAuthProviderCallback />} />
-                    <Route path="/dashboard" element={<Dashboard />} />
-                    <Route path="/settings" element={<Settings />} />
-                    <Route path="/settings/personal" element={<PersonalsSettings />} />
-                    <Route path="/blog" element={<Blog />} />
-                    <Route path="/blog/:slug" element={<BlogPost />} />
-                    <Route path="/login" element={<Login />} />
-                    <Route path="/reset-password" element={<ResetPassword />} />
-                    <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-                    <Route path="/faq" element={<Faq />} />
-                    <Route path="/terms-of-service" element={<TermsOfService />} />
-                    <Route path="/projectss" element={<ProjectsList />} />
-                    <Route path="/projects/:ProjectName" element={<Projects />} />
-                    <Route path="/register" element={<Register />} />
-                    <Route path="/profile" element={<Profile />} />
-                    <Route path="/plugin-auth" element={<PluginAuth />} />
-                    <Route path="/notifications" element={<Notifications />} />
-                    <Route path="/notifications/:notificationId" element={<NotificationPage />} />
-                    <Route path="*" element={<Navigate replace to="/" />} />
-                </Routes>
+            <Routes>
+                <Route path="/" element={<App />} />
+                <Route path="/auth/callback" element={<AuthCallback />} />
+                <Route path="/api/auth/:provider/callback" element={<OAuthProviderCallback />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/settings" element={<Settings />} />
+                <Route path="/settings/personal" element={<PersonalsSettings />} />
+                <Route path="/blog" element={<Blog />} />
+                <Route path="/blog/:slug" element={<BlogPost />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/reset-password" element={<ResetPassword />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                <Route path="/faq" element={<Faq />} />
+                <Route path="/terms-of-service" element={<TermsOfService />} />
+                <Route path="/projectss" element={<ProjectsList />} />
+                <Route path="/projects/:ProjectName" element={<Projects />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/profile" element={<Profile />} />
+                <Route path="/plugin-auth" element={<PluginAuth />} />
+                <Route path="/notifications" element={<Notifications />} />
+                <Route path="/notifications/:notificationId" element={<NotificationPage />} />
+                <Route path="*" element={<Navigate replace to="/" />} />
+            </Routes>
         </>
     )
 }

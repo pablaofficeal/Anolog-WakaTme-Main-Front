@@ -123,6 +123,7 @@ function Dashboard() {
   }, [isAuthenticated, showEntryLoader])
 
   if (!isAuthenticated) return <Navigate to="/login" replace />
+  if (showEntryLoader) return <ScreenLoader />
 
   const summaryBusy = summaryLoading && !summaryError
 
