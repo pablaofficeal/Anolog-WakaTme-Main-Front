@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import githubIcon from '../../assets/icon/icon-github.png'
 import googleIcon from '../../assets/icon/icon-google.png'
 import flashIcon from '../../assets/icon/icon-flash.png'
@@ -6,11 +6,14 @@ import PluginAuthAuthorizeSection from '../../components/pluginAuth/PluginAuthAu
 import PluginAuthErrorAlert from '../../components/pluginAuth/PluginAuthErrorAlert'
 import PluginAuthLoginSection from '../../components/pluginAuth/PluginAuthLoginSection'
 import PluginAuthSuccessSection from '../../components/pluginAuth/PluginAuthSuccessSection'
+import { getTurnstileSiteKey } from '../../lib/useApi'
 import { usePluginAuth } from '../../lib/usePluginAuth'
 import Footer from '../../components/Footer'
 import Menu from '../../components/Menu'
 
 function PluginAuth() {
+  const [captchaToken, setCaptchaToken] = useState('')
+  const turnstileSiteKey = getTurnstileSiteKey()
   const { authorized, authorizePlugin, currentUrl, error, isAuthenticated, isLoading, startOAuth, userCode, userLabel } =
     usePluginAuth()
 
@@ -38,11 +41,14 @@ function PluginAuth() {
             ) : !authorized && !error ? (
               <PluginAuthAuthorizeSection
                 avatarSrc={userLabel.avatar || flashIcon}
+                captchaToken={captchaToken}
                 email={userLabel.email}
                 isLoading={isLoading}
                 name={userLabel.name}
+                onCaptchaChange={setCaptchaToken}
                 userCode={userCode}
-                onAuthorize={authorizePlugin} />
+                turnstileSiteKey={turnstileSiteKey}
+                onAuthorize={() => authorizePlugin(captchaToken)} />
             ) : authorized ? (
               <PluginAuthSuccessSection onClose={() => window.close()} />
             ) : null}

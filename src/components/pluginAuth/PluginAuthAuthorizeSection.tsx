@@ -1,18 +1,26 @@
+import { Turnstile } from '@marsidev/react-turnstile'
+
 type Props = {
   avatarSrc: string
+  captchaToken: string
   email: string
   isLoading: boolean
   name: string
+  onCaptchaChange: (token: string) => void
   userCode: string
+  turnstileSiteKey: string
   onAuthorize: () => void
 }
 
 function PluginAuthAuthorizeSection({
   avatarSrc,
+  captchaToken,
   email,
   isLoading,
   name,
+  onCaptchaChange,
   userCode,
+  turnstileSiteKey,
   onAuthorize,
 }: Props) {
   return (
@@ -34,10 +42,21 @@ function PluginAuthAuthorizeSection({
         Click the button below to grant the VSCode plugin access to your statistics.
       </p>
 
+      {turnstileSiteKey ? (
+        <Turnstile
+          siteKey={turnstileSiteKey}
+          onSuccess={(token) => onCaptchaChange(token)}
+          onExpire={() => onCaptchaChange('')}
+          onError={() => onCaptchaChange('')}
+        />
+      ) : (
+        <p className="auth-error">Captcha is not configured. Please contact support.</p>
+      )}
+
       <button
         onClick={onAuthorize}
         className="btn btn-primary btn-block"
-        disabled={isLoading}
+        disabled={isLoading || !captchaToken || !turnstileSiteKey}
         type="button"
       >
         {!isLoading ? (

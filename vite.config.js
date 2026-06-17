@@ -3,9 +3,8 @@ import react from '@vitejs/plugin-react'
 import { createCssClassObfuscatorPlugin } from './build/css-class-obfuscator.ts'
 import { createCssVarObfuscatorPlugin } from './build/css-var-obfuscator.ts'
 import { createHash, randomBytes } from 'crypto'
-import { vitePrerenderPlugin } from 'vite-prerender-plugin'
 
-const ALLOWED_HOSTS = ['analogwakatime.com']
+const ALLOWED_HOSTS = ['analogwakatime.com', 'test.analogwakatime.com']
 
 const getBaseSeed = () => {
   const buildTime = new Date().toISOString().split('T')[0]
@@ -46,6 +45,7 @@ const createHashedFileName = (originalName, seed) => {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const apiUrl = env.VITE_API_URL || 'https://testingmyproject.space'
+  const turnstileSiteKey = '0x4AAAAAADmeV8-6f5BN6kY4'
   const obfuscationSeed = env.CSS_OBFUSCATION_SEED || getBaseSeed()
   const obfuscationEnabled = env.DISABLE_CSS_OBFUSCATION !== '1'
   
@@ -70,27 +70,10 @@ export default defineConfig(({ mode }) => {
             }),
           ]
         : []),
-      ...vitePrerenderPlugin({
-        additionalPrerenderRoutes: [
-          '/login',
-          '/register',
-          '/reset-password',
-          '/privacy-policy',
-          '/terms-of-service',
-          '/faq',
-          '/blog',
-        ],
-      }),
-      {
-        name: 'force-exit',
-        closeBundle() {
-            setTimeout(() => {
-                console.log('\n[Build] Force exiting process...');
-                process.exit(0);
-            }, 1000);
-        }
-      }
     ],
+    define: {
+      __TURNSTILE_SITE_KEY__: JSON.stringify(turnstileSiteKey),
+    },
     build: {
       sourcemap: false,
       outDir: 'dist',

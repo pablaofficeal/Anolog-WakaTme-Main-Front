@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../../lib/useAuth'
 import logo from '../../assets/icon/lllll/icon-flash.webp'
+import documentation from '../../assets/icon/lllll/menu/documentation.webp'
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: 'grid', match: 'dashboard' },
@@ -51,13 +52,14 @@ function NavIcon({ name }: { name: (typeof NAV_ITEMS)[number]['icon'] }) {
       </svg>
     )
   }
-
+    
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="2.5" />
-      <path d="M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M17.7 6.3l-1.4 1.4M7.7 16.3l-1.4 1.4" />
-    </svg>
-  )
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="2.5" />
+          <path d="M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M17.7 6.3l-1.4 1.4M7.7 16.3l-1.4 1.4" />
+        </svg>
+      )
+  
 }
 
 function DashboardSidebar({ isOpen = true, onToggle }: DashboardSidebarProps) {

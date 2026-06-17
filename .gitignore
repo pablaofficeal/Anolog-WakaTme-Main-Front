@@ -28,10 +28,11 @@ ertgh
 core/
 package-lock.json
 .VSCodeCounter/
-test.conf
 test.html
 .codex
 ggggdhdhdhdh.html
 gggggggdbmxnxmvb.html
 final-v5.html
 Result_7.csv
+
+*ssl/

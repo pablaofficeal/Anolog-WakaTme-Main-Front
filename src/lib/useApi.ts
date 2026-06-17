@@ -1,10 +1,12 @@
 /// <reference types="vite/client" />
 
 const DEFAULT_API_URL = 'https://testingmyproject.space'
+declare const __TURNSTILE_SITE_KEY__: string
 
 declare global {
   interface ImportMetaEnv {
     readonly VITE_API_URL?: string
+    readonly VITE_TURNSTILE_SITE_KEY?: string
   }
 }
 
@@ -32,6 +34,9 @@ const formatSameSite = (sameSite: CookieSameSite) =>
 
 export const getBackendUrl = () =>
   (import.meta.env.VITE_API_URL || DEFAULT_API_URL).replace(/\/+$/, '')
+
+export const getTurnstileSiteKey = () =>
+  (__TURNSTILE_SITE_KEY__ || '').trim()
 
 export const getErrorMessage = (
   error: unknown,

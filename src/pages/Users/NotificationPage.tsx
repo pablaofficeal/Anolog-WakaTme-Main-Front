@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react'
 import Menu from '../../components/Menu'
 import DashboardSidebar from '../../components/dashboard/DashboardSidebar'
 import Footer from '../../components/Footer'
-import ScreenLoader from '../../components/ScreenLoader'
 import NotificationDetail from '../../components/notifications/NotificationDetail'
 import { useAuth } from '../../lib/useAuth'
 import { getMyAllNotifications, type Notification } from '../../lib/getmynotifications'
@@ -61,7 +60,6 @@ function NotificationPage() {
   }, [isAuthenticated, notificationId])
 
   if (!isAuthenticated) return <Navigate to="/login" replace />
-  if (isLoading) return <ScreenLoader />
 
   if (error || !notification) {
     return (

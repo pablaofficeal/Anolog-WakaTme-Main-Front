@@ -45,7 +45,6 @@ const getWsBase = () => {
   const base = getBackendUrl().replace(/\/$/, '')
   if (base.startsWith('https://')) return base.replace('https://', 'wss://')
   if (base.startsWith('http://')) return base.replace('http://', 'ws://')
-  return base
 }
 
 const cleanupInternal = () => {

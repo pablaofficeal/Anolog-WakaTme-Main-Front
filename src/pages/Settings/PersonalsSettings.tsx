@@ -1,7 +1,6 @@
 import { Navigate } from 'react-router-dom'
 import Footer from '../../components/Footer'
 import Menu from '../../components/Menu'
-import ScreenLoader from '../../components/ScreenLoader'
 import CreateBio from '../../components/settings/CreateBio'
 import PersonalIdentityCard from '../../components/settings/PersonalIdentityCard'
 import PersonalLocationCard from '../../components/settings/PersonalLocationCard'
@@ -32,10 +31,6 @@ function PersonalsSettings() {
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />
-  }
-
-  if (isLoading) {
-    return <ScreenLoader />
   }
 
   return (

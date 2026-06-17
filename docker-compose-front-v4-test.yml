@@ -11,7 +11,7 @@ services:
       analog-waka-time-mikroservice:
         aliases:
           - frontend-v4-test
-
+          
 networks:
   analog-waka-time-mikroservice:
     external: true
