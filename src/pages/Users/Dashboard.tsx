@@ -21,8 +21,6 @@ import Footer from '../../components/Footer'
 import MyTopLanguages from '../../components/dashboard/MyTopLanguages'
 import TimeChartCard from '../../components/dashboard/TimeChartCard'
 import ProjectMainContainers from '../../components/projects/ProjectMainContainers'
-import TimeCode from '../../components/dashboard/TimeCode'
-
 function Dashboard() {
   const { isAuthenticated } = useAuth()
   const {
@@ -143,6 +141,7 @@ function Dashboard() {
               streakDays={streakDays}
               primaryStack={primaryStack}
               isLoading={summaryBusy || langLoading}
+              value={summaryStats.todayTime}
             />
 
 
