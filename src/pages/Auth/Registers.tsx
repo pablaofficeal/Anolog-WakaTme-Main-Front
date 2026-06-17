@@ -10,8 +10,10 @@ import Buttons from '../../components/forms/registers/Buttons'
 import OAuthDrawer from '../../components/forms/oauth/OAuthDrawer'
 import { getAuthErrorMessage } from '../../lib/getAuthErrorMessage'
 import { type OAuthProvider, useAuth } from '../../lib/useAuth'
+import { getTurnstileSiteKey } from '../../lib/useApi'
 import '../../lib/logo'
 import Footer from '../../components/Footer'
+import { Turnstile } from '@marsidev/react-turnstile'
 
 function Registers() {
     const navigate = useNavigate()
@@ -24,6 +26,8 @@ function Registers() {
     const [agreeToPrivacy, setAgreeToPrivacy] = useState(false)
     const [error, setError] = useState('')
     const [isLoading, setIsLoading] = useState(false)
+    const [captchaToken, setCaptchaToken] = useState('')
+    const turnstileSiteKey = getTurnstileSiteKey()
 
     useEffect(() => {
         if (isAuthenticated) {
@@ -58,10 +62,15 @@ function Registers() {
             return
         }
 
+        if (!captchaToken) {
+            setError('Please complete captcha verification')
+            return
+        }
+
         setIsLoading(true)
         setError('')
 
-        const result = await register(email.trim(), password, name.trim())
+        const result = await register(email.trim(), password, name.trim(), captchaToken)
 
         if (!result.success) {
             setError(result.error || 'Registration error')
@@ -116,8 +125,23 @@ function Registers() {
                         onChange={setAgreeToPrivacy}
                         disabled={isLoading}
                     />
+                    {turnstileSiteKey ? (
+                        <Turnstile
+                            siteKey={turnstileSiteKey}
+                            onSuccess={(token) => setCaptchaToken(token)}
+                            onExpire={() => setCaptchaToken('')}
+                            onError={() => setCaptchaToken('')}
+                        />
+                    ) : (
+                        <p className="form-message form-message-error">
+                            Captcha is not configured. Please contact support.
+                        </p>
+                    )}
                     {error ? <p className="form-message form-message-error">{error}</p> : null}
-                    <Buttons disabled={isLoading || !agreeToPrivacy} isLoading={isLoading} />
+                    <Buttons
+                        disabled={isLoading || !agreeToPrivacy || !captchaToken || !turnstileSiteKey}
+                        isLoading={isLoading}
+                    />
                     <p className="form-message">
                         Already registered? <Link to="/login">Login</Link>
                     </p>

@@ -45,6 +45,7 @@ const createHashedFileName = (originalName, seed) => {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const apiUrl = env.VITE_API_URL || 'https://testingmyproject.space'
+  const turnstileSiteKey = '0x4AAAAAADmeV8-6f5BN6kY4'
   const obfuscationSeed = env.CSS_OBFUSCATION_SEED || getBaseSeed()
   const obfuscationEnabled = env.DISABLE_CSS_OBFUSCATION !== '1'
   
@@ -70,6 +71,9 @@ export default defineConfig(({ mode }) => {
           ]
         : []),
     ],
+    define: {
+      __TURNSTILE_SITE_KEY__: JSON.stringify(turnstileSiteKey),
+    },
     build: {
       sourcemap: false,
       outDir: 'dist',

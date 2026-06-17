@@ -302,10 +302,11 @@ export const useAuth = () => {
   const login = async (
     email: string,
     password: string,
+    captchaToken: string,
   ): Promise<AuthResult<AuthResponse>> => {
     try {
       const data = await apiFetch<AuthResponse>('/api/auth/login', {
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ captcha_token: captchaToken, email, password }),
         method: 'POST',
       })
 
@@ -324,10 +325,11 @@ export const useAuth = () => {
     email: string,
     password: string,
     name: string,
+    captchaToken: string,
   ): Promise<AuthResult<AuthResponse>> => {
     try {
       const data = await apiFetch<AuthResponse>('/api/auth/register', {
-        body: JSON.stringify({ email, name, password }),
+        body: JSON.stringify({ captcha_token: captchaToken, email, name, password }),
         method: 'POST',
       })
 
