@@ -10,6 +10,8 @@ import { getAuthErrorMessage } from '../../lib/getAuthErrorMessage'
 import { type OAuthProvider, useAuth } from '../../lib/useAuth'
 import '../../lib/logo'
 import Footer from '../../components/Footer'
+import { Turnstile } from '@marsidev/react-turnstile';
+
 
 
 function Login() {
