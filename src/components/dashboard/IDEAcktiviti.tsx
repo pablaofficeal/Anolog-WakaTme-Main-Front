@@ -83,7 +83,7 @@ function IDEAcktiviti({ error, isLoading, stats, period, onChangePeriod }: Props
             }}
             sx={{
                 '& .MuiPieChart-seriesLabels': {
-                  color: '#ffffff !important',
+                  color: '#ffffffff !important',
                   fontSize: '11px !important',
                   fontWeight: 500,
                 },
@@ -91,7 +91,7 @@ function IDEAcktiviti({ error, isLoading, stats, period, onChangePeriod }: Props
                   background: 'rgba(20, 20, 22, 0.95) !important',
                   border: '1px solid rgba(255, 255, 255, 0.08) !important',
                   borderRadius: '8px !important',
-                  boxShadow: '0 4px 20px rgba(0, 0, 0, 0.5) !important'
+                  boxShadow: '0 4px 20px rgba(139, 139, 139, 0.5) !important'
                 },
                 '& .MuiChartsTooltip-paper': {
                   background: 'transparent !important',
