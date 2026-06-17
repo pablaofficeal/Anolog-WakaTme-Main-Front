@@ -4,7 +4,7 @@ import { createCssClassObfuscatorPlugin } from './build/css-class-obfuscator.ts'
 import { createCssVarObfuscatorPlugin } from './build/css-var-obfuscator.ts'
 import { createHash, randomBytes } from 'crypto'
 
-const ALLOWED_HOSTS = ['analogwakatime.com', 'test.analogwakatime.com']
+const ALLOWED_HOSTS = ['analogwakatime.com', 'test.analogwakatime.com', 'test.testanalogwakatime.test']
 
 const getBaseSeed = () => {
   const buildTime = new Date().toISOString().split('T')[0]
