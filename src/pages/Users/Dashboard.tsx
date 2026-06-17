@@ -142,6 +142,7 @@ function Dashboard() {
               primaryStack={primaryStack}
               isLoading={summaryBusy || langLoading}
               value={summaryStats.todayTime}
+              linesOfCode={summaryStats.totalLines}
             />
 
 

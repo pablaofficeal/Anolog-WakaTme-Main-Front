@@ -1,6 +1,5 @@
 import { formatTotalCodingTime } from '../../lib/dashboardUtils'
-import { useMemo } from 'react'
-import { formatStatsTime } from '../../lib/useDashboardStatsData'
+import { formatStatsNumber, formatStatsTime } from '../../lib/useDashboardStatsData'
 
 type Props = {
   totalTime: number
@@ -64,7 +63,7 @@ function DashboardSummaryCards({ totalTime, streakDays, primaryStack, isLoading,
     },
     {
       label: 'Lines Of Code',
-      value: isLoading ? '…' : (linesOfCode),
+      value: isLoading ? '…' : formatStatsNumber(linesOfCode),
       icon: 'time' as const,
     },
   ]
