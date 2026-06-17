@@ -11,20 +11,7 @@ services:
       analog-waka-time-mikroservice:
         aliases:
           - frontend-v4-test
-
-
-  nginx:
-    build:
-      context: ./nginx
-      dockerfile: Dockerfile
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./nginx/ssl:/etc/nginx/ssl:ro
-    networks:
-      - analog-waka-time-mikroservice
-
+          
 networks:
   analog-waka-time-mikroservice:
     external: true

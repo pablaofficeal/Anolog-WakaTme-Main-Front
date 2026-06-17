@@ -233,12 +233,14 @@
     flex-direction: column;
 }
 
-.dashboard-main__content.dashboard-page {
+.dashboard-main--content {
+    width: 100%;
+}
+
+.dashboard-page {
     width: 100%;
     max-width: none;
     margin: 0;
-    padding: 28px clamp(20px, 3vw, 40px) 40px;
-    box-sizing: border-box;
 }
 
 .dashboard-topbar {

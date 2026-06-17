@@ -130,13 +130,13 @@ function Dashboard() {
 
   return (
     <div className="dashboard-layout">
-      <Menu />
 
       <div className={`dashboard-app ${!isSidebarOpen ? 'sidebar-collapsed' : ''}`}>
         <DashboardSidebar isOpen={isSidebarOpen} onToggle={toggleSidebar} />
 
         <div className="dashboard-main">
-          <div className="dashboard-main__content dashboard-page">
+          <div className="dashboard-main--content">
+            <div className="dashboard-page">
             <DashboardHeader />
 
             <DashboardSummaryCards
@@ -194,10 +194,10 @@ function Dashboard() {
               <ProjectMainContainers />
             </section>
           </div>
-
+    </div>
+      <Footer />
         </div>
       </div>
-      <Footer />
     </div>
   )
 }

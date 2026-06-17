@@ -1,4 +1,3 @@
-import { useMemo } from 'react'
 import { getBackendUrl } from '../../lib/useApi'
 import { type AuthUser, useAuth } from '../../lib/useAuth'
 
@@ -27,11 +26,11 @@ const getAvatarUrl = (user: AuthUser | null) => {
   return `${getBackendUrl()}${rawAvatar.startsWith('/') ? rawAvatar : `/${rawAvatar}`}`
 }
 
-function DashboardHeader({ projectSearch, onProjectSearchChange }: Props) {
+function DashboardHeader() {
   const { user } = useAuth()
-  const userName = useMemo(() => getUserName(user), [user])
-  const avatarUrl = useMemo(() => getAvatarUrl(user), [user])
-  const userInitials = useMemo(() => getUserInitials(user), [user])
+  const userName = getUserName(user)
+  const avatarUrl = getAvatarUrl(user)
+  const userInitials = getUserInitials(user)
   return (
     <header className="dashboard-topbar">
       <div className="dashboard-topbar__actions">
