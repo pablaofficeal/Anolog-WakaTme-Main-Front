@@ -127,7 +127,7 @@ function Dashboard() {
 
   return (
     <div className="dashboard-layout">
-
+      <Menu />
       <div className={`dashboard-app ${!isSidebarOpen ? 'sidebar-collapsed' : ''}`}>
         <DashboardSidebar isOpen={isSidebarOpen} onToggle={toggleSidebar} />
 
