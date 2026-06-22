@@ -1,574 +1,229 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>502 Analog WakaTime</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>502 — Analog WakaTime</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
     <style>
-        * {
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
         }
 
         body {
-            background: linear-gradient(145deg, #0b0e14 0%, #141a24 100%);
+            font-family: system-ui, -apple-system, sans-serif;
             min-height: 100vh;
             display: flex;
+            align-items: center;
             justify-content: center;
-            align-items: center;
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            padding: 2rem;
+            background: #f5f5f3;
+            color: #1a1a1a;
         }
 
-        .dashboard {
-            max-width: 1000px;
+        .container {
+            max-width: 480px;
             width: 100%;
+            text-align: center;
         }
 
-        .error-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            padding: 0 0.2rem;
-        }
-
-        .badge-502 {
-            background: rgba(239, 68, 68, 0.15);
-            border: 1px solid rgba(239, 68, 68, 0.25);
-            padding: 0.3rem 1.4rem;
-            border-radius: 60px;
-            color: #f87171;
-            font-weight: 600;
-            font-size: 0.9rem;
-            letter-spacing: 0.3px;
+        .badge {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
+            background: #fef2f2;
+            color: #991f1f;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 5px 14px;
+            border-radius: 8px;
+            border: 0.5px solid #fca5a5;
+            margin-bottom: 2rem;
         }
 
-        .badge-502 i {
-            font-size: 0.8rem;
-            opacity: 0.8;
-        }
-
-        .status-pulse {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #94a3b8;
-            font-size: 0.85rem;
-            background: rgba(255, 255, 255, 0.03);
-            padding: 0.25rem 1.2rem 0.25rem 0.8rem;
-            border-radius: 40px;
-            border: 1px solid rgba(255, 255, 255, 0.04);
-        }
-
-        .pulse-dot {
-            width: 10px;
-            height: 10px;
-            background: #f97316;
+        .icon-wrap {
+            width: 64px;
+            height: 64px;
             border-radius: 50%;
-            box-shadow: 0 0 14px #f97316aa;
-            animation: pulse-anim 1.6s ease-in-out infinite;
-        }
-
-        @keyframes pulse-anim {
-            0% {
-                opacity: 0.3;
-                transform: scale(0.9);
-            }
-
-            50% {
-                opacity: 1;
-                transform: scale(1.2);
-            }
-
-            100% {
-                opacity: 0.3;
-                transform: scale(0.9);
-            }
-        }
-
-        .main-message {
-            margin-bottom: 2.5rem;
-            padding: 0 0.2rem;
-        }
-
-        .main-message h1 {
-            font-size: 2.6rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            color: #f1f5f9;
-            margin-bottom: 0.4rem;
-            line-height: 1.2;
-        }
-
-        .main-message h1 i {
-            color: #facc15;
-            margin-right: 12px;
-            font-size: 2.4rem;
-        }
-
-        .main-message p {
-            font-size: 1.2rem;
-            color: #cbd5e1;
-            line-height: 1.5;
-            font-weight: 400;
-            background: rgba(255, 255, 255, 0.02);
-            padding: 0.5rem 1.4rem;
-            border-radius: 40px;
-            display: inline-block;
-            backdrop-filter: blur(2px);
-            border: 1px solid rgba(255, 255, 255, 0.02);
-        }
-
-        .main-message p i {
-            color: #facc15;
-            margin-right: 8px;
-        }
-
-        .charts-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            margin: 2.2rem 0 2.5rem;
-        }
-
-        .chart-block {
-            background: rgba(10, 13, 22, 0.5);
-            backdrop-filter: blur(2px);
-            border-radius: 28px;
-            padding: 1.2rem 1rem 1rem;
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.6);
-            transition: transform 0.15s ease, border-color 0.15s ease;
-        }
-
-        .chart-block:hover {
-            transform: translateY(-2px);
-            border-color: rgba(255, 255, 255, 0.08);
-        }
-
-        .chart-label {
+            background: #fff;
+            border: 0.5px solid rgba(0, 0, 0, 0.08);
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            color: #94a3b8;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
-            padding: 0 0.2rem 0.6rem;
-        }
-
-        .chart-label span:last-child {
-            background: rgba(255, 255, 255, 0.04);
-            padding: 0.1rem 0.6rem;
-            border-radius: 20px;
-            color: #cbd5e1;
-        }
-
-        .bar-chart {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            height: 80px;
-            padding: 0 2px;
-        }
-
-        .bar {
-            width: 18%;
-            background: linear-gradient(180deg, #facc15, #f59e0b);
-            border-radius: 6px 6px 2px 2px;
-            height: calc(20% + 20% * var(--h, 0.5));
-            min-height: 6px;
-            box-shadow: 0 0 14px rgba(250, 204, 21, 0.2);
-        }
-
-        .bar.alt {
-            background: linear-gradient(180deg, #38bdf8, #0ea5e9);
-            box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
-        }
-
-        .bar.alt2 {
-            background: linear-gradient(180deg, #a78bfa, #7c3aed);
-            box-shadow: 0 0 14px rgba(167, 139, 250, 0.2);
-        }
-
-        .chart-block:nth-child(1) .bar {
-            --h: 0.75;
-        }
-
-        .chart-block:nth-child(1) .bar:nth-child(2) {
-            --h: 0.45;
-        }
-
-        .chart-block:nth-child(1) .bar:nth-child(3) {
-            --h: 0.9;
-        }
-
-        .chart-block:nth-child(1) .bar:nth-child(4) {
-            --h: 0.3;
-        }
-
-        .chart-block:nth-child(1) .bar:nth-child(5) {
-            --h: 0.65;
-        }
-
-        .donut-wrapper {
-            display: flex;
             justify-content: center;
-            align-items: center;
-            height: 80px;
-            gap: 1.2rem;
+            margin: 0 auto 1.5rem;
         }
 
-        .donut {
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            background: conic-gradient(#facc15 0% 42%,
-                    #38bdf8 42% 68%,
-                    #a78bfa 68% 84%,
-                    #f87171 84% 100%);
-            box-shadow: 0 0 20px rgba(250, 204, 21, 0.15);
-            position: relative;
+        .icon-wrap i {
+            font-size: 28px;
+            color: #888;
         }
 
-        .donut-hole {
-            position: absolute;
-            width: 44px;
-            height: 44px;
-            background: rgba(10, 13, 22, 0.8);
-            border-radius: 50%;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(255, 255, 255, 0.04);
-        }
-
-        .donut-legend {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-            font-size: 0.55rem;
-            color: #94a3b8;
-            letter-spacing: 0.2px;
-        }
-
-        .donut-legend span i {
-            margin-right: 4px;
-            font-size: 0.4rem;
-        }
-
-        .line-chart {
-            height: 80px;
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            padding: 0 2px;
-            position: relative;
-        }
-
-        .line-point {
-            width: 16%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .line-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #38bdf8;
-            box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
-            transition: all 0.2s;
-        }
-
-        .line-dot.alt {
-            background: #facc15;
-            box-shadow: 0 0 12px rgba(250, 204, 21, 0.4);
-        }
-
-        .line-dot.alt2 {
-            background: #a78bfa;
-            box-shadow: 0 0 12px rgba(167, 139, 250, 0.4);
-        }
-
-        .line-bar {
-            width: 100%;
-            height: calc(10% + 10% * var(--lh, 0.5));
-            min-height: 4px;
-            background: linear-gradient(180deg, #38bdf8, #0ea5e9);
-            border-radius: 4px 4px 0 0;
-            opacity: 0.5;
-            transition: height 0.2s;
-        }
-
-        .line-bar.alt {
-            background: linear-gradient(180deg, #facc15, #f59e0b);
-        }
-
-        .line-bar.alt2 {
-            background: linear-gradient(180deg, #a78bfa, #7c3aed);
-        }
-
-        .chart-block:nth-child(3) .line-bar {
-            --lh: 0.6;
-        }
-
-        .chart-block:nth-child(3) .line-bar:nth-child(2) {
-            --lh: 0.9;
-        }
-
-        .chart-block:nth-child(3) .line-bar:nth-child(3) {
-            --lh: 0.3;
-        }
-
-        .chart-block:nth-child(3) .line-bar:nth-child(4) {
-            --lh: 0.7;
-        }
-
-        .chart-block:nth-child(3) .line-bar:nth-child(5) {
-            --lh: 0.5;
-        }
-
-        .mini-stats {
-            display: flex;
-            justify-content: space-between;
-            padding: 0.6rem 0.2rem 0;
-            color: #64748b;
-            font-size: 0.6rem;
-            letter-spacing: 0.2px;
-        }
-
-        .mini-stats i {
-            color: #facc15;
-            font-size: 0.55rem;
-            margin-right: 3px;
-        }
-
-        .mini-stats .code-icon {
-            color: #38bdf8;
-        }
-
-        .engineer-note {
-            background: rgba(255, 255, 255, 0.02);
-            border-radius: 32px;
-            padding: 1.2rem 1.8rem;
-            display: flex;
-            align-items: center;
-            gap: 1.2rem;
-            flex-wrap: wrap;
-            border: 1px solid rgba(255, 255, 255, 0.02);
-            margin-top: 0.2rem;
-        }
-
-        .engineer-note i {
-            font-size: 1.8rem;
-            color: #facc15;
-            opacity: 0.7;
-        }
-
-        .engineer-note p {
-            color: #e2e8f0;
-            font-size: 0.95rem;
-            font-weight: 400;
-            letter-spacing: -0.2px;
-            flex: 1;
-        }
-
-        .engineer-note p strong {
-            color: #facc15;
+        h1 {
+            font-size: 22px;
             font-weight: 500;
+            margin-bottom: 10px;
+            line-height: 1.3;
         }
 
-        .engineer-note .badge-eng {
-            background: rgba(56, 189, 248, 0.12);
-            border: 1px solid rgba(56, 189, 248, 0.15);
-            color: #7dd3fc;
-            padding: 0.2rem 1.2rem;
-            border-radius: 40px;
-            font-size: 0.7rem;
-            font-weight: 500;
-            white-space: nowrap;
+        .desc {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.65;
+            margin-bottom: 1.5rem;
         }
 
-        .code-footer {
+        .notice {
+            background: #fff;
+            border: 0.5px solid rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
             display: flex;
-            justify-content: flex-end;
-            margin-top: 1.4rem;
-            opacity: 0.4;
-            font-size: 0.6rem;
-            color: #475569;
-            letter-spacing: 0.3px;
-            gap: 16px;
-            padding: 0 0.2rem;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+            margin-bottom: 1.5rem;
         }
 
-        .code-footer i {
-            color: #facc15;
-            font-size: 0.4rem;
-            margin-right: 4px;
+        .notice-icon {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 8px;
+            background: #fffbeb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        @media (max-width: 700px) {
-            .charts-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 1rem;
-            }
-
-            .main-message h1 {
-                font-size: 2rem;
-            }
-
-            .main-message p {
-                font-size: 1rem;
-            }
-
-            .engineer-note {
-                flex-direction: column;
-                align-items: flex-start;
-                padding: 1.2rem;
-            }
+        .notice-icon i {
+            font-size: 18px;
+            color: #92400e;
         }
 
-        @media (max-width: 480px) {
-            .charts-grid {
-                grid-template-columns: 1fr;
+        .notice-title {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .notice-text {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 14px;
+            padding: 9px 20px;
+            border-radius: 8px;
+            border: 0.5px solid rgba(0, 0, 0, 0.15);
+            background: #fff;
+            color: #1a1a1a;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #f5f5f3;
+        }
+
+        .footer {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 1.5rem;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: #111;
+                color: #f1f1f1;
             }
 
-            .badge-502 {
-                font-size: 0.75rem;
-                padding: 0.2rem 0.8rem;
+            .icon-wrap {
+                background: #1e1e1e;
+                border-color: rgba(255, 255, 255, 0.07);
             }
 
-            .status-pulse {
-                font-size: 0.7rem;
-                padding: 0.15rem 0.7rem;
+            .icon-wrap i {
+                color: #666;
+            }
+
+            .desc,
+            .notice-text {
+                color: #999;
+            }
+
+            .notice {
+                background: #1a1a1a;
+                border-color: rgba(255, 255, 255, 0.07);
+            }
+
+            .notice-icon {
+                background: #2a220a;
+            }
+
+            .notice-icon i {
+                color: #d97706;
+            }
+
+            .btn {
+                background: #1a1a1a;
+                border-color: rgba(255, 255, 255, 0.12);
+                color: #f1f1f1;
+            }
+
+            .btn:hover {
+                background: #222;
+            }
+
+            .badge {
+                background: #2a0a0a;
+                color: #f87171;
+                border-color: #7f1d1d;
             }
         }
     </style>
 </head>
 
 <body>
-    <div class="dashboard">
+    <div class="container">
 
-        <div class="error-header">
-            <div class="badge-502">
-                <i class="fas fa-exclamation-triangle"></i> 502 Bad Gateway
+        <div class="badge">
+            <i class="ti ti-alert-triangle"></i>
+            502 Bad Gateway
+        </div>
+
+        <div class="icon-wrap">
+            <i class="ti ti-server-off"></i>
+        </div>
+
+        <h1>Analog WakaTime недоступен</h1>
+        <p class="desc">Мы уже видим проблему — наш мониторинг поймал её автоматически. Инженеры сейчас занимаются
+            исправлением.</p>
+
+        <div class="notice">
+            <div class="notice-icon">
+                <i class="ti ti-tool"></i>
             </div>
-            <div class="status-pulse">
-                <span class="pulse-dot"></span>
-                <span>Analog WakaTime · degraded</span>
+            <div>
+                <p class="notice-title">Ведутся работы по устранению</p>
+                <p class="notice-text">Ничего делать не нужно — просто попробуйте зайти чуть позже.</p>
             </div>
         </div>
 
-        <div class="main-message">
-            <h1>
-                <i class="fas fa-clock"></i> Oops, Analog WakaTime <br style="display: none;">stumbled.
-            </h1>
-            <p>
-                <i class="fas fa-microchip"></i> Our engineers are already on it.
-            </p>
-        </div>
+        <button class="btn" onclick="location.reload()">
+            <i class="ti ti-refresh"></i>
+            Попробовать снова
+        </button>
 
-        <div class="charts-grid">
-            <div class="chart-block">
-                <div class="chart-label">
-                    <span><i class="far fa-circle" style="color: #facc15; margin-right: 4px;"></i> latency (bars)</span>
-                    <span>+12%</span>
-                </div>
-                <div class="bar-chart">
-                    <div class="bar"></div>
-                    <div class="bar alt"></div>
-                    <div class="bar"></div>
-                    <div class="bar alt2"></div>
-                    <div class="bar"></div>
-                </div>
-                <div class="mini-stats">
-                    <span><i class="fas fa-arrow-up" style="color: #f87171;"></i> 4.2ms</span>
-                    <span><i class="fas fa-code code-icon"></i> 87%</span>
-                </div>
-            </div>
+        <p class="footer">Analog WakaTime</p>
 
-            <div class="chart-block">
-                <div class="chart-label">
-                    <span><i class="far fa-circle" style="color: #a78bfa; margin-right: 4px;"></i> language mix</span>
-                    <span>—</span>
-                </div>
-                <div class="donut-wrapper">
-                    <div class="donut">
-                        <div class="donut-hole"></div>
-                    </div>
-                    <div class="donut-legend">
-                        <span><i class="fas fa-circle" style="color: #facc15;"></i> Python 42%</span>
-                        <span><i class="fas fa-circle" style="color: #38bdf8;"></i> JS 26%</span>
-                        <span><i class="fas fa-circle" style="color: #a78bfa;"></i> Go 16%</span>
-                        <span><i class="fas fa-circle" style="color: #f87171;"></i> Rust 16%</span>
-                    </div>
-                </div>
-                <div class="mini-stats">
-                    <span><i class="fas fa-code code-icon"></i> 4 langs</span>
-                    <span><i class="fas fa-clock"></i> 2.3k commits</span>
-                </div>
-            </div>
-
-            <!-- 3: линейный график (line) -->
-            <div class="chart-block">
-                <div class="chart-label">
-                    <span><i class="far fa-circle" style="color: #38bdf8; margin-right: 4px;"></i> throughput
-                        (line)</span>
-                    <span>+4%</span>
-                </div>
-                <div class="line-chart">
-                    <div class="line-point">
-                        <div class="line-bar"></div>
-                        <div class="line-dot"></div>
-                    </div>
-                    <div class="line-point">
-                        <div class="line-bar alt"></div>
-                        <div class="line-dot alt"></div>
-                    </div>
-                    <div class="line-point">
-                        <div class="line-bar alt2"></div>
-                        <div class="line-dot alt2"></div>
-                    </div>
-                    <div class="line-point">
-                        <div class="line-bar"></div>
-                        <div class="line-dot"></div>
-                    </div>
-                    <div class="line-point">
-                        <div class="line-bar alt"></div>
-                        <div class="line-dot alt"></div>
-                    </div>
-                </div>
-                <div class="mini-stats">
-                    <span><i class="fas fa-tachometer-alt"></i> 1.2k req/s</span>
-                    <span><i class="fas fa-code code-icon"></i> 23ms</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="engineer-note">
-            <i class="fas fa-screwdriver-wrench"></i>
-            <p>
-                <strong>Analog WakaTime</strong> · 502 · Our engineers are trying to fix the glitch.
-                <span style="color: #94a3b8; font-size: 0.85rem; display: inline-block; margin-left: 4px;">
-                    <i class="fas fa-sync-alt fa-fw"></i> retry in 15s
-                </span>
-            </p>
-            <span class="badge-eng">
-                <i class="fas fa-code"></i> live debug
-            </span>
-        </div>
     </div>
 </body>
 
