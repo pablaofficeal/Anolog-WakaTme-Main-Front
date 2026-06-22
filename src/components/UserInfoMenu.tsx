@@ -58,7 +58,7 @@ function UserInfoMenu() {
       <div className="user-info">
         {avatarUrl ? (
           <div className="user-avatar">
-            <img src={avatarUrl} alt="Avatar" loading="lazy" />
+            <img src={avatarUrl} alt="Avatar" />
           </div>
         ) : (
           <div className="user-avatar-placeholder">{userInitials}</div>
