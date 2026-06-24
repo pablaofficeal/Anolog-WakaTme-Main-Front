@@ -38,16 +38,14 @@ function NotificationPage() {
   useEffect(() => {
     const fetchNotification = async () => {
       if (!isAuthenticated || !notificationId) return
-
       setIsLoading(true)
       try {
         const notifications = await getMyAllNotifications()
         const found = notifications.find(n => n.id === Number(notificationId))
-        setNotification(found || null)
-        // Автоматически помечаем как прочитанное при открытии страницы
         if (found && !found.is_read) {
-          // Обновляем локально, как и раньше
           setNotification({ ...found, is_read: true })
+        } else {
+          setNotification(found || null)
         }
       } catch (err) {
         setError('Failed to load notification')
@@ -55,36 +53,10 @@ function NotificationPage() {
         setIsLoading(false)
       }
     }
-
     fetchNotification()
   }, [isAuthenticated, notificationId])
 
   if (!isAuthenticated) return <Navigate to="/login" replace />
-
-  if (error || !notification) {
-    return (
-      <div className="dashboard-layout">
-        <Menu />
-        <div className={`dashboard-app ${!isSidebarOpen ? 'sidebar-collapsed' : ''}`}>
-          <DashboardSidebar isOpen={isSidebarOpen} onToggle={toggleSidebar} />
-          <div className="dashboard-main">
-            <div className="dashboard-main__content dashboard-page">
-              <button
-                className="notification-back-btn"
-                onClick={() => navigate('/notifications')}
-              >
-                Back to notifications
-              </button>
-              <div className="error-message">
-                {error || 'Notification not found'}
-              </div>
-            </div>
-          </div>
-        </div>
-        <Footer />
-      </div>
-    )
-  }
 
   return (
     <div className="dashboard-layout">
@@ -93,19 +65,29 @@ function NotificationPage() {
         <DashboardSidebar isOpen={isSidebarOpen} onToggle={toggleSidebar} />
         <div className="dashboard-main">
           <div className="dashboard-main__content dashboard-page">
-            <button
-              className="notification-back-btn"
-              onClick={() => navigate('/notifications')}
-            >
-              Back to notifications
-            </button>
-            <div className="notification-page-full">
-              <NotificationDetail
-                notification={notification}
-                onBack={() => navigate('/notifications')}
-                onMarkAsRead={handleMarkAsRead}
-              />
+
+            <div className="nd-page">
+              <button className="nd-back" onClick={() => navigate('/notifications')}>
+                ← Back
+              </button>
+
+              {isLoading && (
+                <div className="nd-loading">Loading...</div>
+              )}
+
+              {!isLoading && (error || !notification) && (
+                <div className="nd-error">{error || 'Notification not found'}</div>
+              )}
+
+              {!isLoading && notification && (
+                <NotificationDetail
+                  notification={notification}
+                  onBack={() => navigate('/notifications')}
+                  onMarkAsRead={handleMarkAsRead}
+                />
+              )}
             </div>
+
           </div>
         </div>
       </div>
