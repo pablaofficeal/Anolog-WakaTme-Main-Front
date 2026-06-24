@@ -156,7 +156,7 @@ const BlogComments = ({ onCountChange, post }: BlogCommentsProps) => {
 
       {!loading && !error && comments.length === 0 ? (
         <div className="blog-comments-empty">
-          <p>No comments yet. Start the thread.</p>
+          <p className="blog-comment-identity">No comments yet. Start the thread.</p>
         </div>
       ) : null}
 
