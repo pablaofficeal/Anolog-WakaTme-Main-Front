@@ -59,6 +59,31 @@ function NotificationPage() {
 
   if (!isAuthenticated) return <Navigate to="/login" replace />
 
+  if (isLoading) {
+    return (
+      <div className="dashboard-layout">
+        <Menu />
+        <div className={`dashboard-app ${!isSidebarOpen ? 'sidebar-collapsed' : ''}`}>
+          <DashboardSidebar isOpen={isSidebarOpen} onToggle={toggleSidebar} />
+          <div className="dashboard-main">
+            <div className="dashboard-main__content dashboard-page">
+              <div className="notification-back-wrapper">
+                <button
+                  className="notification-back-btn"
+                  onClick={() => navigate('/notifications')}
+                >
+                  ← Back to notifications
+                </button>
+              </div>
+              <p>Loading notification...</p>
+            </div>
+          </div>
+        </div>
+        <Footer />
+      </div>
+    )
+  }
+
   if (error || !notification) {
     return (
       <div className="dashboard-layout">
@@ -67,12 +92,14 @@ function NotificationPage() {
           <DashboardSidebar isOpen={isSidebarOpen} onToggle={toggleSidebar} />
           <div className="dashboard-main">
             <div className="dashboard-main__content dashboard-page">
-              <button
-                className="notification-back-btn"
-                onClick={() => navigate('/notifications')}
-              >
-                ← Back to notifications
-              </button>
+              <div className="notification-back-wrapper">
+                <button
+                  className="notification-back-btn"
+                  onClick={() => navigate('/notifications')}
+                >
+                  ← Back to notifications
+                </button>
+              </div>
               <div className="error-message">
                 {error || 'Notification not found'}
               </div>
@@ -91,12 +118,14 @@ function NotificationPage() {
         <DashboardSidebar isOpen={isSidebarOpen} onToggle={toggleSidebar} />
         <div className="dashboard-main">
           <div className="dashboard-main__content dashboard-page">
-            <button
-              className="notification-back-btn"
-              onClick={() => navigate('/notifications')}
-            >
-              ← Back to notifications
-            </button>
+            <div className="notification-back-wrapper">
+              <button
+                className="notification-back-btn"
+                onClick={() => navigate('/notifications')}
+              >
+                ← Back to notifications
+              </button>
+            </div>
             <div className="notification-page-full">
               <NotificationDetail
                 notification={notification}
