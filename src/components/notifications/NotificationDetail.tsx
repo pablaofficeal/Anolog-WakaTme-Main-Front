@@ -8,29 +8,38 @@ type NotificationDetailProps = {
 }
 
 const NotificationDetail: FC<NotificationDetailProps> = ({ notification, onBack, onMarkAsRead }) => {
-  if (!notification) return null
+  if (!notification) {
+    return (
+      <div className="notification-detail-empty">
+        <p>Select a notification to view its content</p>
+      </div>
+    )
+  }
 
   const handleOpen = () => {
-    if (!notification.is_read) onMarkAsRead(notification.id)
+    if (!notification.is_read) {
+      onMarkAsRead(notification.id)
+    }
   }
 
   return (
-    <div className="nd-card" onMouseEnter={handleOpen}>
-      <div className="nd-card__header">
-        <h1 className="nd-card__title">{notification.title}</h1>
-        <div className="nd-card__meta">
-          <span className="nd-card__date">
-            {new Date(notification.created_at).toLocaleDateString('en-US', {
-              day: 'numeric',
-              month: 'long',
-              year: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit',
-            })}
-          </span>
+    <div className="notification-detail" onMouseEnter={handleOpen}>
+      <button className="notification-detail__back" onClick={onBack}>
+        ← Back to list
+      </button>
+      <div className="notification-detail__header">
+        <h2>{notification.title}</h2>
+        <div className="notification-detail__date">
+          {new Date(notification.created_at).toLocaleDateString('en-US', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+          })}
         </div>
       </div>
-      <div className="nd-card__body">
+      <div className="notification-detail__content">
         <p>{notification.message}</p>
       </div>
     </div>
