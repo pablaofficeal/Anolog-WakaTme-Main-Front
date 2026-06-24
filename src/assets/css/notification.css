@@ -182,10 +182,12 @@
 
 .notification-page-full {
   padding: 0;
+  text-align: left;
 }
 
 .notification-detail {
   width: 100%;
+  text-align: left;
 }
 
 .notification-detail__back {
@@ -199,6 +201,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  text-align: left;
 }
 
 .notification-detail__header h2 {
@@ -207,6 +210,7 @@
   font-size: 24px;
   line-height: 1.3;
   margin: 0;
+  text-align: left;
 }
 
 .notification-detail__header small {
