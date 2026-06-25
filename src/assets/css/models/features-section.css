@@ -53,8 +53,10 @@
 
 .features-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-    gap: 28px;
+    grid-template-columns: 1fr;
+    gap: 80px;
+    max-width: 1000px;
+    margin: 0 auto;
 }
 
 .feature-card {
@@ -65,6 +67,19 @@
     transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
+    width: 45%;
+    &:nth-child(odd) {
+        margin-right: auto;
+        transform: translateX(-20px);
+    }
+    &:nth-child(even) {
+        margin-left: auto;
+        transform: translateX(20px);
+    }
+    &.visible {
+        transform: translateX(0);
+        opacity: 1;
+    }
 }
 
 .feature-card::before {

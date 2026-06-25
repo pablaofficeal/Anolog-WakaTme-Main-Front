@@ -20,7 +20,6 @@ function App() {
   const progressLineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Анимация для заголовков секций
     const sectionHeaders = document.querySelectorAll('.section-header.animate-on-scroll');
     const headersObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -32,19 +31,15 @@ function App() {
     
     sectionHeaders.forEach(header => headersObserver.observe(header));
 
-    // Логика для прогресс-полосы
     const updateProgressLine = () => {
       if (!wrapperRef.current || !progressLineRef.current) return;
       
       const wrapperRect = wrapperRef.current.getBoundingClientRect();
       const windowHeight = window.innerHeight;
       
-      // Начало обертки относительно окна
       const wrapperTop = wrapperRect.top;
-      // Общая высота обертки
       const wrapperHeight = wrapperRect.height;
       
-      // Считаем сколько процентов прокрутили через обертку
       if (wrapperTop < windowHeight && wrapperRect.bottom > 0) {
         const scrolled = Math.max(0, windowHeight - wrapperTop);
         const percentage = Math.min(100, (scrolled / wrapperHeight) * 100);
@@ -53,7 +48,7 @@ function App() {
     };
 
     window.addEventListener('scroll', updateProgressLine);
-    updateProgressLine(); // Инициализация при загрузке
+    updateProgressLine();
 
     return () => window.removeEventListener('scroll', updateProgressLine);
   }, []);

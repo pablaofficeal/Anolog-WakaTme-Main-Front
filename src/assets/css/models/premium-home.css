@@ -537,7 +537,7 @@
 .usecase-card:hover {
     background: linear-gradient(135deg, rgba(77, 158, 247, 0.1) 0%, rgba(77, 158, 247, 0.04) 100%);
     border-color: rgba(77, 158, 247, 0.5);
-    transform: translateY(-4px);
+    transform: translateY(-4px) translateX(0) !important;
     box-shadow: 0 12px 32px var(--accent-shadow);
 }
 
