@@ -1,4 +1,8 @@
+import { useEffect, useRef } from 'react';
+
 function FeaturesSection() {
+    const sectionRef = useRef<HTMLElement>(null);
+    
     const features = [
         {
             id: 1,
@@ -32,16 +36,35 @@ function FeaturesSection() {
         }
     ]
 
+    useEffect(() => {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        const cards = sectionRef.current?.querySelectorAll('.feature-card');
+        cards?.forEach(card => observer.observe(card));
+
+        return () => observer.disconnect();
+    }, []);
+
     return (
-        <section className="features-section">
+        <section className="features-section" ref={sectionRef}>
             <div className="features-container">
-                <div className="section-header">
+                <div className="section-header animate-on-scroll">
                     <h2 className="section-title">Powerful Features for Developers</h2>
                     <p className="section-subtitle">Everything you need to understand and optimize your development workflow</p>
                 </div>
                 <div className="features-grid">
-                    {features.map((feature) => (
-                        <div key={feature.id} className="feature-card">
+                    {features.map((feature, index) => (
+                        <div 
+                            key={feature.id} 
+                            className="feature-card animate-on-scroll"
+                            style={{ '--animation-order': index } as React.CSSProperties}
+                        >
                             <div className="feature-icon">
                                 <span>{String(feature.id).padStart(2, '0')}</span>
                             </div>
