@@ -75,7 +75,6 @@ function FeaturesSection() {
                             className="feature-card animate-on-scroll"
                             style={{ '--animation-order': index } as React.CSSProperties}
                         >
-                            <div className="timeline-dot"></div>
                             <div className="timeline-connector"></div>
                             <div className="feature-icon">
                                 <span>{String(feature.id).padStart(2, '0')}</span>

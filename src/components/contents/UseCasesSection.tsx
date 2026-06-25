@@ -70,10 +70,6 @@ function UseCasesSection() {
     return (
         <section className="usecases-section" ref={sectionRef}>
             <div className="usecases-container">
-                <div className="section-header animate-on-scroll">
-                    <h2 className="section-title">Built for Every Development Scenario</h2>
-                    <p className="section-subtitle">From individual developers to large teams, Analog WakaTime adapts to your specific needs</p>
-                </div>
                 <div className="usecases-grid">
                     {useCases.map((useCase, index) => (
                         <div 
@@ -81,7 +77,6 @@ function UseCasesSection() {
                             className="usecase-card animate-on-scroll"
                             style={{ '--animation-order': index } as React.CSSProperties}
                         >
-                            <div className="timeline-dot"></div>
                             <div className="timeline-connector"></div>
                             <div className="usecase-header">
                                 <h3 className="usecase-title">{useCase.title}</h3>
