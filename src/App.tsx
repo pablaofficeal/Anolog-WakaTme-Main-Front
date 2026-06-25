@@ -22,7 +22,8 @@ function App() {
   useEffect(() => {
     // Анимация для заголовков секций
     const sectionHeaders = document.querySelectorAll('.section-header.animate-on-scroll');
-    const headersObserver = new IntersectionObserver((entri      entries.forEach(entry => {
+    const headersObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
         }

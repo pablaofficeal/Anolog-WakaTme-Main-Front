@@ -497,8 +497,10 @@
 
 .usecases-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 28px;
+    grid-template-columns: 1fr;
+    gap: 80px;
+    max-width: 1000px;
+    margin: 0 auto;
 }
 
 .usecase-card {
@@ -506,11 +508,18 @@
     border: 1px solid rgba(77, 158, 247, 0.2);
     border-radius: 16px;
     padding: 36px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     display: flex;
     flex-direction: column;
     gap: 16px;
+    width: 45%;
+    &:nth-child(odd) {
+        margin-left: auto;
+    }
+    &:nth-child(even) {
+        margin-right: auto;
+    }
 }
 
 .usecase-card::before {
