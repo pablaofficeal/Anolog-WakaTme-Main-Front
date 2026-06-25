@@ -62,6 +62,7 @@ function App() {
         <AnalyticsSection />
         <StatisticsSection />
         <div className="sticky-sections-wrapper" ref={wrapperRef}>
+          <div className="timeline-line-bg"></div>
           <div className="sticky-progress-line" ref={progressLineRef}></div>
           <FeaturesSection />
           <UseCasesSection />
