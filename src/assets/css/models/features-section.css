@@ -288,18 +288,12 @@
     }
 
     .timeline-line-bg, .sticky-progress-line {
-        left: 20px;
-        transform: none;
-        top: 180px; /* Adjusted for smaller header */
-    }
-
-    .sticky-progress-line {
-        max-height: calc(100% - 180px);
+        display: none !important;
     }
 
     .features-grid, .usecases-grid {
         gap: 30px;
-        padding-left: 40px;
+        padding-left: 0;
     }
 
     .feature-card, .usecase-card {

@@ -67,7 +67,6 @@ function UseCasesSection() {
                             className="usecase-card animate-on-scroll"
                             style={{ '--animation-order': index } as React.CSSProperties}
                         >
-                            <div className="timeline-dot"></div>
                             <div className="timeline-connector"></div>
                             <div className="usecase-header">
                                 <h3 className="usecase-title">{useCase.title}</h3>
