@@ -37,20 +37,11 @@ function FeaturesSection() {
     ]
 
     useEffect(() => {
-        const wrapper = document.querySelector('.sticky-sections-wrapper');
-        if (!wrapper) return;
-        const wrapperRect = wrapper.getBoundingClientRect();
-        
+        const sectionHeaders = sectionRef.current?.querySelectorAll('.section-header.animate-on-scroll');
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
-                    const cardRect = entry.target.getBoundingClientRect();
-                    const cardCenterY = cardRect.top - wrapperRect.top + cardRect.height/2;
-                    const dot = entry.target.querySelector('.timeline-dot');
-                    if (dot) {
-                        (dot as HTMLElement).style.top = `${cardCenterY}px`;
-                    }
                 }
             });
         }, { threshold: 0.1 });
