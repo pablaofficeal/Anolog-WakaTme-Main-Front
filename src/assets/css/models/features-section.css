@@ -68,14 +68,6 @@
     position: relative;
     overflow: hidden;
     width: 45%;
-    &:nth-child(odd) {
-        margin-right: auto;
-        transform: translateX(-20px);
-    }
-    &:nth-child(even) {
-        margin-left: auto;
-        transform: translateX(20px);
-    }
     &.visible {
         transform: translateX(0);
         opacity: 1;
@@ -206,17 +198,31 @@
     width: 40px;
 }
 
-.features-grid .feature-card:nth-child(odd),
-.usecases-grid .usecase-card:nth-child(odd) {
-    margin-left: auto;
+.features-grid .feature-card:nth-child(odd) {
+    margin-right: auto !important;
+    transform: translateX(-20px);
+    .timeline-connector {
+        right: -40px;
+    }
+}
+
+.features-grid .feature-card:nth-child(even) {
+    margin-left: auto !important;
+    transform: translateX(20px);
     .timeline-connector {
         left: -40px;
     }
 }
 
-.features-grid .feature-card:nth-child(even),
+.usecases-grid .usecase-card:nth-child(odd) {
+    margin-left: auto !important;
+    .timeline-connector {
+        left: -40px;
+    }
+}
+
 .usecases-grid .usecase-card:nth-child(even) {
-    margin-right: auto;
+    margin-right: auto !important;
     .timeline-connector {
         right: -40px;
     }
