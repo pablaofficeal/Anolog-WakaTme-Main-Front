@@ -42,16 +42,13 @@
     color: var(--fg-color);
     margin-bottom: 20px;
     font-family: var(--font-body);
-    text-align: left !important;
+    text-align: center !important;
 }
 
 .section-subtitle {
-    font-size: clamp(16px, 2vw, 18px);
     color: var(--fg-secondary);
-    max-width: 600px;
-    margin: 0;
-    line-height: 1.6;
     font-family: var(--font-mono);
+    text-align: center !important;
 }
 
 .features-grid {
@@ -135,7 +132,7 @@
 .timeline-line-bg {
     position: absolute;
     left: 50%;
-    top: 0;
+    top: 250px; /* Offset from top */
     bottom: 0;
     width: 1px;
     background: rgba(77, 158, 247, 0.15);
@@ -145,7 +142,7 @@
 .sticky-progress-line {
     position: absolute;
     left: 50%;
-    top: 0;
+    top: 250px; /* Offset from top */
     width: 1px;
     background: #00f2fe;
     transform: translateX(-50%);
@@ -154,6 +151,7 @@
         0 0 20px rgba(0, 242, 254, 0.8),
         0 0 30px rgba(0, 242, 254, 0.4);
     height: 0%;
+    max-height: calc(100% - 250px);
     transition: height 0.1s ease-out;
     z-index: 5;
 }
