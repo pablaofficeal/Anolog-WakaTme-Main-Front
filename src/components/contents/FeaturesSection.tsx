@@ -41,6 +41,11 @@ function FeaturesSection() {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
+                    const rect = entry.target.getBoundingClientRect();
+                    const dot = entry.target.querySelector('.timeline-dot');
+                    if (dot) {
+                        (dot as HTMLElement).style.top = `${rect.top + rect.height/2}px`;
+                    }
                 }
             });
         }, { threshold: 0.1 });
