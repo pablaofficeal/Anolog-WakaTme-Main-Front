@@ -43,20 +43,10 @@ function UseCasesSection() {
     ]
 
     useEffect(() => {
-        const wrapper = document.querySelector('.sticky-sections-wrapper');
-        if (!wrapper) return;
-        const wrapperRect = wrapper.getBoundingClientRect();
-        
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
-                    const cardRect = entry.target.getBoundingClientRect();
-                    const cardCenterY = cardRect.top - wrapperRect.top + cardRect.height/2;
-                    const dot = entry.target.querySelector('.timeline-dot');
-                    if (dot) {
-                        (dot as HTMLElement).style.top = `${cardCenterY}px`;
-                    }
                 }
             });
         }, { threshold: 0.1 });
@@ -77,6 +67,7 @@ function UseCasesSection() {
                             className="usecase-card animate-on-scroll"
                             style={{ '--animation-order': index } as React.CSSProperties}
                         >
+                            <div className="timeline-dot"></div>
                             <div className="timeline-connector"></div>
                             <div className="usecase-header">
                                 <h3 className="usecase-title">{useCase.title}</h3>
