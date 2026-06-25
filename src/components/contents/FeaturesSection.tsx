@@ -37,14 +37,19 @@ function FeaturesSection() {
     ]
 
     useEffect(() => {
+        const wrapper = document.querySelector('.sticky-sections-wrapper');
+        if (!wrapper) return;
+        const wrapperRect = wrapper.getBoundingClientRect();
+        
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
-                    const rect = entry.target.getBoundingClientRect();
+                    const cardRect = entry.target.getBoundingClientRect();
+                    const cardCenterY = cardRect.top - wrapperRect.top + cardRect.height/2;
                     const dot = entry.target.querySelector('.timeline-dot');
                     if (dot) {
-                        (dot as HTMLElement).style.top = `${rect.top + rect.height/2}px`;
+                        (dot as HTMLElement).style.top = `${cardCenterY}px`;
                     }
                 }
             });
