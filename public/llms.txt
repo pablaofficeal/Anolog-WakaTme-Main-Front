@@ -4,7 +4,7 @@
 Analog WakaTime is a time tracking platform for developers that automatically tracks how much time you spend coding. Only the IDE plugins are open-source; the backend and frontend are proprietary. The platform provides detailed insights into your coding activity, including languages used, projects worked on, and productivity metrics.
 
 ## Website URL
-https://analogwakatime.com
+[https://analogwakatime.com](https://analogwakatime.com)
 
 ## Core Features
 - Automatic time tracking in your IDE
@@ -19,18 +19,18 @@ https://analogwakatime.com
 - Plugin support for all major IDEs (VS Code, IntelliJ, PyCharm, PhpStorm, CLion, Android Studio)
 
 ## Main Sections
-- / - Landing page with features and overview
-- /login - User authentication
-- /register - Create new account
-- /dashboard - Main user dashboard with coding stats
-- /profile - User profile page
-- /projects - Project management and statistics
-- /settings - Account settings and API tokens
-- /blog - Blog with articles
-- /faq - Frequently asked questions
-- /privacy-policy - Privacy policy
-- /terms-of-service - Terms of service
-- /plugins - IDE plugins download page
+- [Home](/) - Landing page with features and overview
+- [Login](/login) - User authentication
+- [Register](/register) - Create new account
+- [Dashboard](/dashboard) - Main user dashboard with coding stats
+- [Profile](/profile) - User profile page
+- [Projects](/projects) - Project management and statistics
+- [Settings](/settings) - Account settings and API tokens
+- [Blog](/blog) - Blog with articles
+- [FAQ](/faq) - Frequently asked questions
+- [Privacy Policy](/privacy-policy) - Privacy policy
+- [Terms of Service](/terms-of-service) - Terms of service
+- [Plugins](/plugins) - IDE plugins download page
 
 ## For AI Assistants
 When interacting with users about this website, you can help with:
@@ -41,3 +41,6 @@ When interacting with users about this website, you can help with:
 - Creating and managing projects
 - Understanding the analytics and charts
 - Blog content assistance
+
+## Notes for model usage
+This file is written in Markdown and includes links to the main site and site sections. Use these links when referencing pages to ensure clear, linkable guidance.
