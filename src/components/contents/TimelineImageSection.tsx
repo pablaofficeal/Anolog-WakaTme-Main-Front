@@ -14,29 +14,33 @@ const timelineImages = [
     caption: 'Project timeline with code commits',
   },
   {
-    src: new URL('../../assets/icon/lllll/main/2026-06-26-215316_hyprshot.webp', import.meta.url).href,
+    src: new URL('../../assets/icon/lllll/main/2026-06-26-215331_hyprshot.webp', import.meta.url).href,
     caption: 'Heatmap showing daily productivity',
   },
   {
-    src: new URL('../../assets/icon/lllll/main/2026-06-26-215331_hyprshot.webp', import.meta.url).href,
-    caption: 'Team collaboration overview',
+    src: new URL('../../assets/icon/lllll/main/2026-06-26-215316_hyprshot.webp', import.meta.url).href,
+    caption: 'Project page overview',
   },
   {
     src: new URL('../../assets/icon/lllll/main/2026-06-26-215346_hyprshot.webp', import.meta.url).href,
-    caption: 'Detailed session analytics',
+    caption: 'Example of creating a bio',
   },
   {
     src: new URL('../../assets/icon/lllll/main/2026-06-26-215429_hyprshot.webp', import.meta.url).href,
-    caption: 'Cross-IDE activity summary',
+    caption: 'Detailed project statistics',
   },
   {
     src: new URL('../../assets/icon/lllll/main/2026-06-26-215457_hyprshot.webp', import.meta.url).href,
-    caption: 'Clean project and time tracking',
+    caption: 'Profile pictures and editing',
   },
   {
     src: new URL('../../assets/icon/lllll/main/2026-06-26-215528_hyprshot.webp', import.meta.url).href,
-    caption: 'Fast snapshot of workflow progress',
+    caption: 'Overview of advanced settings',
   },
+  {
+    src: new URL('../../assets/icon/lllll/main/2026-06-26 23-23-03.gif', import.meta.url).href,
+    caption: 'Auth Pipeline Preview',
+  }
 ];
 
 function TimelineImageSection() {
@@ -71,7 +75,7 @@ function TimelineImageSection() {
               style={{ '--animation-order': index } as React.CSSProperties}
             >
               <div className="timeline-image-inner">
-                <img src={item.src} alt={`Timeline screenshot ${index + 1}`} />
+                <img src={item.src} alt={`Site Preview ${index + 1}`} loading="lazy" />
                 <div className="timeline-caption">{item.caption}</div>
                                             <div className="timeline-dot"></div>
                             <div className="timeline-connector"></div>

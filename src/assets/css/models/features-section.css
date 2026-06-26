@@ -149,7 +149,7 @@
     position: relative;
     width: 47%;
     border-radius: 20px;
-    overflow: hidden;
+    overflow: visible;
     background: rgba(13, 17, 23, 0.55);
     border: 1px solid rgba(77, 158, 247, 0.12);
     transition: transform 0.5s ease, border-color 0.3s ease;
@@ -214,7 +214,7 @@
 
 .timeline-image-card.left .timeline-connector {
     right: -40px;
-    width: 40px;
+    width: calc(40px + 1vw);
     background: #00f2fe;
 }
 
@@ -225,7 +225,7 @@
 
 .timeline-image-card.right .timeline-connector {
     left: -40px;
-    width: 40px;
+    width: calc(40px + 1vw);
     background: #00f2fe;
 }
 
