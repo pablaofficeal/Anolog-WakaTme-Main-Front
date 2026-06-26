@@ -1,4 +1,13 @@
-export const seoPages: Record<string, { title: string; description?: string; type?: string; robots?: string }> = {
+export type SeoPage = {
+    title: string
+    description?: string
+    type?: string
+    robots?: string
+}
+
+export type SeoPages = Record<string, SeoPage>
+
+export const seoPages: SeoPages = {
     "/": {
         title: "Analog WakaTime — Developer Activity Tracker",
         description:
