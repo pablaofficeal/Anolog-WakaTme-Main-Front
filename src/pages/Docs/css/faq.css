@@ -1,236 +1,105 @@
-.faq-list {
+.faq-page {
     width: 100%;
     max-width: 900px;
-    margin: 48px auto;
+    margin: 40px auto 72px;
+    padding: 0 24px;
+}
+
+.faq-header {
+    margin-bottom: 32px;
+}
+
+.faq-header h1 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    line-height: 1.05;
+    color: var(--fg-color);
+}
+
+.faq-header p {
+    margin: 12px 0 0;
+    color: var(--fg-secondary);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.faq-list {
+    display: grid;
+    gap: 32px;
 }
 
 .faq-item {
-    position: relative;
-
-    padding: 28px 32px;
-
-    background: var(--form-bg);
-    border: 1px solid var(--form-border);
-    border-radius: 18px;
-
-    overflow: hidden;
-
-    transition:
-        transform .25s ease,
-        border-color .25s ease,
-        background .25s ease,
-        box-shadow .25s ease;
-
-    animation: fadeInFaq .45s ease forwards;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
 }
 
-.faq-item::before {
-    content: "";
-
-    position: absolute;
-    left: 0;
-    top: 0;
-
-    width: 4px;
-    height: 100%;
-
-    background: linear-gradient(
-        to bottom,
-        var(--accent-color),
-        var(--accent-secondary)
-    );
-
-    opacity: .65;
-
-    transition: opacity .25s ease;
+.faq-item:not(:last-child) {
+    border-bottom: 1px solid var(--form-border);
+    padding-bottom: 32px;
 }
-
-.faq-item:hover {
-
-    transform: translateY(-4px);
-
-    background: var(--accent-bg-hover);
-
-    border-color: var(--accent-border);
-
-    box-shadow:
-        0 18px 45px rgba(0,0,0,.28);
-
-}
-
-.faq-item:hover::before {
-    opacity: 1;
-}
-
-/* ===========================
-   Question
-=========================== */
 
 .faq-question {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 16px;
-
-    margin-bottom: 16px;
-
+    text-align: center;
     color: var(--fg-color);
-
     font-family: var(--font-heading);
-
-    font-size: 1.22rem;
-
+    font-size: 20px;
     font-weight: 700;
-
-    line-height: 1.45;
+    line-height: 1.35;
 }
-
-.faq-question::before {
-
-    content: "Q";
-
-    width: 34px;
-
-    height: 34px;
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
-    flex-shrink: 0;
-
-    border-radius: 10px;
-
-    font-family: var(--font-tag);
-
-    font-weight: 700;
-
-    color: white;
-
-    background: linear-gradient(
-        135deg,
-        var(--accent-color),
-        var(--accent-secondary)
-    );
-
-    box-shadow:
-        0 0 18px var(--accent-shadow);
-}
-
-/* ===========================
-   Answer
-=========================== */
 
 .faq-answer {
-
-    margin-left: 50px;
-
-    color: var(--fg-secondary);
-
+    margin: 12px 30px 0;
+    color: var(--login-text-input-color);
     font-family: var(--font-body);
-
     font-size: 1rem;
-
     line-height: 1.85;
-
-    max-width: 72ch;
+    max-width: 75ch;
 }
 
 .faq-answer strong {
-
     color: var(--fg-color);
-
     font-weight: 700;
 }
 
 .faq-answer a {
-
     color: var(--accent-color);
-
-    text-decoration: none;
-
-    transition: .2s;
+    text-decoration: underline;
+    transition: color .2s ease;
 }
 
 .faq-answer a:hover {
-
-    color: white;
+    color: var(--accent-color-hover, var(--accent-color));
 }
-
-/* ===========================
-   Animation
-=========================== */
-
-@keyframes fadeInFaq {
-
-    from {
-
-        opacity: 0;
-
-        transform: translateY(16px);
-
-    }
-
-    to {
-
-        opacity: 1;
-
-        transform: translateY(0);
-
-    }
-
-}
-
-/* ===========================
-   Mobile
-=========================== */
 
 @media (max-width: 768px) {
-
-    .faq-list {
-
-        margin-top: 36px;
-
-        gap: 18px;
-
+    .faq-page {
+        margin: 32px auto 48px;
+        padding: 0 18px;
     }
 
-    .faq-item {
+    .faq-header h1 {
+        font-size: clamp(1.8rem, 6vw, 2.2rem);
+    }
 
-        padding: 22px;
+    .faq-header p {
+        font-size: 0.98rem;
+    }
 
+    .faq-item:not(:last-child) {
+        padding-bottom: 24px;
     }
 
     .faq-question {
-
-        font-size: 1.05rem;
-
-        gap: 12px;
-
-    }
-
-    .faq-question::before {
-
-        width: 30px;
-
-        height: 30px;
-
-        font-size: .85rem;
-
+        font-size: 1.08rem;
+        margin-bottom: 10px;
     }
 
     .faq-answer {
-
-        margin-left: 42px;
-
-        font-size: .96rem;
-
-        line-height: 1.7;
-
+        font-size: 0.98rem;
+        line-height: 1.75;
     }
-
 }

@@ -8,18 +8,19 @@ const FAQ: React.FC = () => {
   return (
     <>
       <Menu />
-      <div className="faq-list">
-        {faq.map((item, index) => (
-          <div
-            key={item.id}
-            className="faq-item"
-            style={{ animationDelay: `${index * 0.1}s` }}
-          >
-            <p className="faq-question">{item.question}</p>
-            <p className="faq-answer">{item.answer}</p>
-          </div>
-        ))}
-      </div>
+      <main className="faq-page">
+        <header className="faq-header">
+          <h1>FAQ</h1>
+        </header>
+        <section className="faq-list">
+          {faq.map((item) => (
+            <article key={item.id} className="faq-item">
+              <h2 className="faq-question">{item.question}</h2>
+              <p className="faq-answer">{item.answer}</p>
+            </article>
+          ))}
+        </section>
+      </main>
       <Footer />
     </>
   )
