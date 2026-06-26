@@ -1,0 +1,43 @@
+# Analog WakaTime - Time Tracking for Developers
+
+## About
+Analog WakaTime is an open-source time tracking platform for developers that automatically tracks how much time you spend coding. It provides detailed insights into your coding activity, including languages used, projects worked on, and productivity metrics.
+
+## Website URL
+https://analogwakatime.com
+
+## Core Features
+- Automatic time tracking in your IDE
+- Personal dashboard with coding statistics
+- Project-level time tracking
+- Language usage analytics
+- Coding heatmaps and activity charts
+- Leaderboards to compare with other developers
+- Blog with programming articles
+- User profiles with activity summaries
+- API for integrations
+- Plugin support for all major IDEs (VS Code, IntelliJ, PyCharm, PhpStorm, CLion, Android Studio)
+
+## Main Sections
+- / - Landing page with features and overview
+- /login - User authentication
+- /register - Create new account
+- /dashboard - Main user dashboard with coding stats
+- /profile - User profile page
+- /projects - Project management and statistics
+- /settings - Account settings and API tokens
+- /blog - Blog with articles
+- /faq - Frequently asked questions
+- /privacy-policy - Privacy policy
+- /terms-of-service - Terms of service
+- /plugins - IDE plugins download page
+
+## For AI Assistants
+When interacting with users about this website, you can help with:
+- Understanding the time tracking features
+- Setting up the IDE plugins
+- Navigating the dashboard and interpreting statistics
+- Troubleshooting account issues
+- Creating and managing projects
+- Understanding the analytics and charts
+- Blog content assistance
