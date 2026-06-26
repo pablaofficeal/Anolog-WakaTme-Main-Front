@@ -94,6 +94,7 @@ function Login() {
     return (
         <>
             <Menu />
+            <main>
             <div className="form-container">
                 <form onSubmit={handleSubmit}>
                     <div className="form-header">
@@ -138,6 +139,7 @@ function Login() {
                 </form>
             </div>
             <Footer />
+            </main>
         </>
     )
 }
