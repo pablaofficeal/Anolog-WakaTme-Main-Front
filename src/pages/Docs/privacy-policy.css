@@ -1,0 +1,19 @@
+.privacy-policy-link {
+    color: var(--login-text-input-color);
+    margin-left: 4px;
+    text-decoration: underline;
+    font-weight: 700;
+    font-size: 17px;
+    margin-bottom: 10px;
+    margin-top: 10px;
+}
+.privacy-toc {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding-left: 10px;
+    padding-right: 70px;
+    margin-left: 20px;
+    margin-right: 20px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}

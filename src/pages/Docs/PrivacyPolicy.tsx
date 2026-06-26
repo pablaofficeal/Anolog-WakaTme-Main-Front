@@ -1,6 +1,8 @@
 import React from 'react'
 import Footer from '../../components/Footer'
 import Menu from '../../components/Menu'
+import './privacy-policy.css'
+
 
 const PrivacyPolicy: React.FC = () => {
   const lastUpdated = "May 21, 2026"
@@ -24,17 +26,17 @@ const PrivacyPolicy: React.FC = () => {
         <section className="privacy-section">
           <h2>Table of Contents</h2>
           <ol className="privacy-toc">
-            <li><a href="#data-collection">1. Information We Collect</a></li>
-            <li><a href="#cookies">2. Cookies and Similar Technologies</a></li>
-            <li><a href="#how-we-use">3. How We Use Your Information</a></li>
-            <li><a href="#sharing">4. Disclosure and Third-Party Sharing</a></li>
-            <li><a href="#storage">5. Data Storage and International Transfers</a></li>
-            <li><a href="#retention">6. Data Retention</a></li>
-            <li><a href="#your-rights">7. Your Rights under GDPR</a></li>
-            <li><a href="#security">8. Data Security</a></li>
-            <li><a href="#children">9. Children's Privacy</a></li>
-            <li><a href="#changes">10. Changes to This Privacy Policy</a></li>
-            <li><a href="#contact">11. Contact Us</a></li>
+            <li><a href="#data-collection" className='privacy-policy-link'>Information We Collect</a></li>
+            <li><a href="#cookies" className='privacy-policy-link'>Cookies and Similar Technologies</a></li>
+            <li><a href="#how-we-use" className='privacy-policy-link'>How We Use Your Information</a></li>
+            <li><a href="#sharing" className='privacy-policy-link'>Disclosure and Third-Party Sharing</a></li>
+            <li><a href="#storage" className='privacy-policy-link'>Data Storage and International Transfers</a></li>
+            <li><a href="#retention" className='privacy-policy-link'>Data Retention</a></li>
+            <li><a href="#your-rights" className='privacy-policy-link'>Your Rights under GDPR</a></li>
+            <li><a href="#security" className='privacy-policy-link'>Data Security</a></li>
+            <li><a href="#children" className='privacy-policy-link'>Children's Privacy</a></li>
+            <li><a href="#changes" className='privacy-policy-link'>Changes to This Privacy Policy</a></li>
+            <li><a href="#contact" className='privacy-policy-link'>Contact Us</a></li>
           </ol>
         </section>
 
