@@ -9,19 +9,16 @@
     margin-bottom: 32px;
 }
 
-.faq-header h1 {
-    margin: 0;
-    font-family: var(--font-heading);
-    font-size: clamp(2rem, 4vw, 2.6rem);
-    line-height: 1.05;
+.faq-title {
+    font-size: 35px;
+    text-align: center;
     color: var(--fg-color);
 }
 
 .faq-header p {
     margin: 12px 0 0;
     color: var(--fg-secondary);
-    font-family: var(--font-body);
-    font-size: 1rem;
+    font-size: 16px;
     line-height: 1.8;
 }
 
@@ -55,7 +52,7 @@
     margin: 12px 30px 0;
     color: var(--login-text-input-color);
     font-family: var(--font-body);
-    font-size: 1rem;
+    font-size: 16px;
     line-height: 1.85;
     max-width: 75ch;
 }
@@ -81,7 +78,7 @@
         padding: 0 18px;
     }
 
-    .faq-header h1 {
+    .faq-title {
         font-size: clamp(1.8rem, 6vw, 2.2rem);
     }
 

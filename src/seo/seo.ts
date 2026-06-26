@@ -1,0 +1,57 @@
+export const seoPages = {
+    "/": {
+        title: "Analog WakaTime — Developer Activity Tracker",
+        description:
+            "Track coding activity, analyze productivity, visualize projects and languages in real time.",
+        type: "website"
+    },
+
+    "/faq": {
+        title: "FAQ | Analog WakaTime",
+        description:
+            "Frequently asked questions about Analog WakaTime."
+    },
+
+    "/blog": {
+        title: "Developer Blog | Analog WakaTime",
+        description:
+            "Developer productivity articles and coding analytics."
+    },
+
+    "/privacy-policy": {
+        title: "Privacy Policy | Analog WakaTime",
+        description:
+            "Learn how Analog WakaTime stores and protects your data."
+    },
+
+    "/terms-of-service": {
+        title: "Terms of Service | Analog WakaTime",
+        description:
+            "Terms and conditions of using Analog WakaTime."
+    },
+
+    "/login": {
+        title: "Login",
+        robots: "noindex,nofollow"
+    },
+
+    "/register": {
+        title: "Register",
+        robots: "noindex,nofollow"
+    },
+
+    "/dashboard": {
+        title: "Dashboard",
+        robots: "noindex,nofollow"
+    },
+
+    "/settings": {
+        title: "Settings",
+        robots: "noindex,nofollow"
+    },
+
+    "/notifications": {
+        title: "Notifications",
+        robots: "noindex,nofollow"
+    }
+}

@@ -10,7 +10,7 @@ const FAQ: React.FC = () => {
       <Menu />
       <main className="faq-page">
         <header className="faq-header">
-          <h1>FAQ</h1>
+          <h1 className="faq-title">FAQ</h1>
         </header>
         <section className="faq-list">
           {faq.map((item) => (
