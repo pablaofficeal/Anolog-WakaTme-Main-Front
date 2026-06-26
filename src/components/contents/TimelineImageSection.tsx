@@ -1,15 +1,42 @@
 import { useEffect, useRef } from 'react';
 
-const imageSources = [
-  new URL('../../assets/icon/lllll/main/2026-06-26-214911_hyprshot.webp', import.meta.url).href,
-  new URL('../../assets/icon/lllll/main/2026-06-26-214929_hyprshot.webp', import.meta.url).href,
-  new URL('../../assets/icon/lllll/main/2026-06-26-215012_hyprshot.webp', import.meta.url).href,
-  new URL('../../assets/icon/lllll/main/2026-06-26-215316_hyprshot.webp', import.meta.url).href,
-  new URL('../../assets/icon/lllll/main/2026-06-26-215331_hyprshot.webp', import.meta.url).href,
-  new URL('../../assets/icon/lllll/main/2026-06-26-215346_hyprshot.webp', import.meta.url).href,
-  new URL('../../assets/icon/lllll/main/2026-06-26-215429_hyprshot.webp', import.meta.url).href,
-  new URL('../../assets/icon/lllll/main/2026-06-26-215457_hyprshot.webp', import.meta.url).href,
-  new URL('../../assets/icon/lllll/main/2026-06-26-215528_hyprshot.webp', import.meta.url).href,
+const timelineImages = [
+  {
+    src: new URL('../../assets/icon/lllll/main/2026-06-26-214911_hyprshot.webp', import.meta.url).href,
+    caption: 'Overview of the new dashboard flow',
+  },
+  {
+    src: new URL('../../assets/icon/lllll/main/2026-06-26-214929_hyprshot.webp', import.meta.url).href,
+    caption: 'Visual stats and activity chart',
+  },
+  {
+    src: new URL('../../assets/icon/lllll/main/2026-06-26-215012_hyprshot.webp', import.meta.url).href,
+    caption: 'Project timeline with code commits',
+  },
+  {
+    src: new URL('../../assets/icon/lllll/main/2026-06-26-215316_hyprshot.webp', import.meta.url).href,
+    caption: 'Heatmap showing daily productivity',
+  },
+  {
+    src: new URL('../../assets/icon/lllll/main/2026-06-26-215331_hyprshot.webp', import.meta.url).href,
+    caption: 'Team collaboration overview',
+  },
+  {
+    src: new URL('../../assets/icon/lllll/main/2026-06-26-215346_hyprshot.webp', import.meta.url).href,
+    caption: 'Detailed session analytics',
+  },
+  {
+    src: new URL('../../assets/icon/lllll/main/2026-06-26-215429_hyprshot.webp', import.meta.url).href,
+    caption: 'Cross-IDE activity summary',
+  },
+  {
+    src: new URL('../../assets/icon/lllll/main/2026-06-26-215457_hyprshot.webp', import.meta.url).href,
+    caption: 'Clean project and time tracking',
+  },
+  {
+    src: new URL('../../assets/icon/lllll/main/2026-06-26-215528_hyprshot.webp', import.meta.url).href,
+    caption: 'Fast snapshot of workflow progress',
+  },
 ];
 
 function TimelineImageSection() {
@@ -37,13 +64,16 @@ function TimelineImageSection() {
     <section className="timeline-image-section" ref={sectionRef}>
       <div className="timeline-image-container">
         <div className="timeline-image-grid">
-          {imageSources.map((src, index) => (
+          {timelineImages.map((item, index) => (
             <div
-              key={src}
+              key={item.src}
               className={`timeline-image-card animate-on-scroll ${index % 2 === 0 ? 'left' : 'right'}`}
               style={{ '--animation-order': index } as React.CSSProperties}
             >
-              <img src={src} alt={`Timeline screenshot ${index + 1}`} />
+              <div className="timeline-image-inner">
+                <img src={item.src} alt={`Timeline screenshot ${index + 1}`} />
+                <div className="timeline-caption">{item.caption}</div>
+              </div>
               <div className="timeline-dot"></div>
               <div className="timeline-connector"></div>
             </div>
