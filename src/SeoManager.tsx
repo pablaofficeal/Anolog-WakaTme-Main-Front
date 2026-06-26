@@ -13,24 +13,19 @@ function SeoManager() {
 
     return (
         <Helmet>
-
             <title>{page.title}</title>
-
             <meta
                 name="description"
                 content={page.description}
             />
-
             <meta
                 name="robots"
                 content={page.robots ?? "index,follow"}
             />
-
             <link
                 rel="canonical"
                 href={canonical}
             />
-
             <meta property="og:title" content={page.title} />
             <meta property="og:description" content={page.description} />
             <meta property="og:type" content={page.type ?? "website"} />

@@ -1,4 +1,4 @@
-export const seoPages = {
+export const seoPages: Record<string, { title: string; description?: string; type?: string; robots?: string }> = {
     "/": {
         title: "Analog WakaTime — Developer Activity Tracker",
         description:
