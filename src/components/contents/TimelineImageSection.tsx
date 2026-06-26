@@ -73,9 +73,9 @@ function TimelineImageSection() {
               <div className="timeline-image-inner">
                 <img src={item.src} alt={`Timeline screenshot ${index + 1}`} />
                 <div className="timeline-caption">{item.caption}</div>
+                                            <div className="timeline-dot"></div>
+                            <div className="timeline-connector"></div>
               </div>
-              <div className="timeline-dot"></div>
-              <div className="timeline-connector"></div>
             </div>
           ))}
         </div>
