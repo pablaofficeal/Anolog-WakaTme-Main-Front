@@ -7,7 +7,6 @@ import HeroSection from './components/contents/HeroSection'
 import FeaturesSection from './components/contents/FeaturesSection'
 import StatisticsSection from './components/contents/StatisticsSection'
 import UseCasesSection from './components/contents/UseCasesSection'
-import CtaSection from './components/contents/CtaSection'
 import SupportWidget from './components/support/SupportWidget'
 import PublicTimeApi from './components/contents/public/Time'
 // import SubHeroSection from './components/contents/SubHeroSection'
@@ -67,7 +66,6 @@ function App() {
           <FeaturesSection />
           <UseCasesSection />
         </div>
-        <CtaSection />
       </section>
       <SupportWidget />
       <Footer />
