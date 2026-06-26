@@ -15,7 +15,7 @@
 .auth-divider-text {
     font-size: 13px;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.35);
+    color: var(--login-text-input-color);
     letter-spacing: 0.06em;
     text-transform: lowercase;
     user-select: none;
