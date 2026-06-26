@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async"
 import { useLocation } from "react-router-dom"
 import { seoPages } from "./seo/seo"
 import { resolveSeoPage, getCanonicalUrl } from "./seo/seo-utils"
@@ -11,10 +10,6 @@ function SeoManager() {
     const canonical = getCanonicalUrl(pathname)
     const page = resolveSeoPage(pathname, seoPages)
 
-    return (
-        <Helmet>
-            <SeoTags page={page} canonical={canonical} imageUrl={DEFAULT_IMAGE} />
-        </Helmet>
-    )
+    return <SeoTags page={page} canonical={canonical} imageUrl={DEFAULT_IMAGE} />
 }
 export default SeoManager

@@ -1,3 +1,4 @@
+import { Helmet } from 'react-helmet-async'
 import type { SeoPage } from './seo'
 import { webApplicationSchema } from './schemas'
 
@@ -26,7 +27,7 @@ type SeoTagsProps = {
 
 export function SeoTags({ page, canonical, imageUrl }: SeoTagsProps) {
     return (
-        <>
+        <Helmet>
             <title>{page.title}</title>
             <meta name="description" content={page.description ?? ''} />
             <meta name="robots" content={page.robots ?? 'index,follow'} />
@@ -43,6 +44,6 @@ export function SeoTags({ page, canonical, imageUrl }: SeoTagsProps) {
             <script type="application/ld+json">
                 {buildSeoJsonLd(page, canonical)}
             </script>
-        </>
+        </Helmet>
     )
 }
