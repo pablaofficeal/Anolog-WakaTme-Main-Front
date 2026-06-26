@@ -1,7 +1,7 @@
 # Analog WakaTime - Time Tracking for Developers
 
 ## About
-Analog WakaTime is an open-source time tracking platform for developers that automatically tracks how much time you spend coding. It provides detailed insights into your coding activity, including languages used, projects worked on, and productivity metrics.
+Analog WakaTime is a time tracking platform for developers that automatically tracks how much time you spend coding. Only the IDE plugins are open-source; the backend and frontend are proprietary. The platform provides detailed insights into your coding activity, including languages used, projects worked on, and productivity metrics.
 
 ## Website URL
 https://analogwakatime.com
