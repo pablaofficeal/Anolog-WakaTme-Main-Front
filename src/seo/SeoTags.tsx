@@ -2,8 +2,12 @@ import { Helmet } from 'react-helmet-async'
 import type { SeoPage } from './seo'
 import { webApplicationSchema } from './schemas'
 
-export function buildSeoJsonLd(page: SeoPage, canonical: string) {
-    const pageSchema = {
+function getPageSchema(page: SeoPage, canonical: string) {
+    if (page.schema) {
+        return page.schema(canonical)
+    }
+
+    return {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
         url: canonical,
@@ -15,7 +19,10 @@ export function buildSeoJsonLd(page: SeoPage, canonical: string) {
             url: 'https://analogwakatime.com'
         }
     }
+}
 
+export function buildSeoJsonLd(page: SeoPage, canonical: string) {
+    const pageSchema = getPageSchema(page, canonical)
     return JSON.stringify([webApplicationSchema(), pageSchema], null, 2)
 }
 

@@ -1,11 +1,28 @@
+import { faq } from '../pages/Docs/data/faq'
+
 export type SeoPage = {
     title: string
     description?: string
     type?: string
     robots?: string
+    schema?: (canonical: string) => unknown
 }
 
 export type SeoPages = Record<string, SeoPage>
+
+const faqSchema = (canonical: string) => ({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    url: canonical,
+    mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer
+        }
+    }))
+})
 
 export const seoPages: SeoPages = {
     "/": {
@@ -18,7 +35,8 @@ export const seoPages: SeoPages = {
     "/faq": {
         title: "FAQ | Analog WakaTime",
         description:
-            "Frequently asked questions about Analog WakaTime."
+            "Frequently asked questions about Analog WakaTime.",
+        schema: faqSchema
     },
 
     "/blog": {
