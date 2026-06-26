@@ -141,6 +141,8 @@
 .timeline-image-grid {
     display: grid;
     gap: 48px;
+    max-width: 1000px;
+    margin: 0 auto;
 }
 
 .timeline-image-card {
@@ -206,23 +208,23 @@
 }
 
 .timeline-image-card.left .timeline-dot {
-    left: calc(100% + 1vw);
-    transform: translateY(-50%) translateX(-50%);
-}
-
-.timeline-image-card.left .timeline-connector {
-    left: 100%;
-    width: clamp(48px, 5vw, 96px);
-}
-
-.timeline-image-card.right .timeline-dot {
-    right: calc(100% + 1vw);
+    right: -40px;
     transform: translateY(-50%) translateX(50%);
 }
 
+.timeline-image-card.left .timeline-connector {
+    right: -40px;
+    width: 40px;
+}
+
+.timeline-image-card.right .timeline-dot {
+    left: -40px;
+    transform: translateY(-50%) translateX(-50%);
+}
+
 .timeline-image-card.right .timeline-connector {
-    right: 100%;
-    width: clamp(48px, 5vw, 96px);
+    left: -40px;
+    width: 40px;
 }
 
 .timeline-dot {
