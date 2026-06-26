@@ -1,6 +1,8 @@
 import Footer from '../../components/Footer'
 import Menu from '../../components/Menu'
 import { faq } from './data/faq'
+import './css/faq.css'
+
 
 const FAQ: React.FC = () => {
   return (
