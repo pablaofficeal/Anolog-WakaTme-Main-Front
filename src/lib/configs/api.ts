@@ -1,5 +1,5 @@
 export const API_CONFIG = {
-  BASE_URL: 'https://b684-78-82-232-52.ngrok-free.app/main/api/v1',
+  BASE_URL: 'https://api.testingmyproject.space/main/api/v1',
   AUTH_ENDPOINTS: {
     LOGIN: "/start/login",
     REGISTER: "/start/register",

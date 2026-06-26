@@ -4,7 +4,7 @@ import Menu from '../../components/Menu'
 import DashboardSidebar from '../../components/dashboard/DashboardSidebar'
 import Footer from '../../components/Footer'
 import NotificationDetail from '../../components/notifications/NotificationDetail'
-import { useAuth } from '../../lib/useAuth'
+import { useAuth } from '../../lib/api/auth'
 import { getMyAllNotifications, type Notification } from '../../lib/getmynotifications'
 import '../../assets/css/notification.css'
 

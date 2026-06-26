@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { AUTH_COOKIE_MAX_AGE, type AuthUser } from '../../lib/useAuth'
+import { AUTH_COOKIE_MAX_AGE, type AuthUser } from '../../lib/api/auth'
 import { apiFetch, getErrorMessage, setCookie } from '../../lib/useApi'
 import { consumePostAuthRedirect } from '../../lib/postAuthRedirect'
 
