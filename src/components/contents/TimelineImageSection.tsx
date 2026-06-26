@@ -1,15 +1,15 @@
 import { useEffect, useRef } from 'react';
 
 const imageSources = [
-  new URL('../../../main/2026-06-26-214911_hyprshot.webp', import.meta.url).href,
-  new URL('../../../main/2026-06-26-214929_hyprshot.webp', import.meta.url).href,
-  new URL('../../../main/2026-06-26-215012_hyprshot.webp', import.meta.url).href,
-  new URL('../../../main/2026-06-26-215316_hyprshot.webp', import.meta.url).href,
-  new URL('../../../main/2026-06-26-215331_hyprshot.webp', import.meta.url).href,
-  new URL('../../../main/2026-06-26-215346_hyprshot.webp', import.meta.url).href,
-  new URL('../../../main/2026-06-26-215429_hyprshot.webp', import.meta.url).href,
-  new URL('../../../main/2026-06-26-215457_hyprshot.webp', import.meta.url).href,
-  new URL('../../../main/2026-06-26-215528_hyprshot.webp', import.meta.url).href,
+  new URL('../../assets/icon/lllll/main/2026-06-26-214911_hyprshot.webp', import.meta.url).href,
+  new URL('../../assets/icon/lllll/main/2026-06-26-214929_hyprshot.webp', import.meta.url).href,
+  new URL('../../assets/icon/lllll/main/2026-06-26-215012_hyprshot.webp', import.meta.url).href,
+  new URL('../../assets/icon/lllll/main/2026-06-26-215316_hyprshot.webp', import.meta.url).href,
+  new URL('../../assets/icon/lllll/main/2026-06-26-215331_hyprshot.webp', import.meta.url).href,
+  new URL('../../assets/icon/lllll/main/2026-06-26-215346_hyprshot.webp', import.meta.url).href,
+  new URL('../../assets/icon/lllll/main/2026-06-26-215429_hyprshot.webp', import.meta.url).href,
+  new URL('../../assets/icon/lllll/main/2026-06-26-215457_hyprshot.webp', import.meta.url).href,
+  new URL('../../assets/icon/lllll/main/2026-06-26-215528_hyprshot.webp', import.meta.url).href,
 ];
 
 function TimelineImageSection() {
