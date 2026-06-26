@@ -27,7 +27,14 @@ type SeoTagsProps = {
 
 export function SeoTags({ page, canonical, imageUrl }: SeoTagsProps) {
     return (
-        <Helmet>
+        <Helmet
+            script={[
+                {
+                    type: 'application/ld+json',
+                    innerHTML: buildSeoJsonLd(page, canonical)
+                }
+            ]}
+        >
             <title>{page.title}</title>
             <meta name="description" content={page.description ?? ''} />
             <meta name="robots" content={page.robots ?? 'index,follow'} />
@@ -41,9 +48,6 @@ export function SeoTags({ page, canonical, imageUrl }: SeoTagsProps) {
             <meta name="twitter:title" content={page.title} />
             <meta name="twitter:description" content={page.description ?? ''} />
             <meta name="twitter:image" content={imageUrl} />
-            <script type="application/ld+json">
-                {buildSeoJsonLd(page, canonical)}
-            </script>
         </Helmet>
     )
 }
