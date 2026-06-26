@@ -6,7 +6,7 @@ import Footer from '../../components/Footer'
 import NotificationsPageContent from '../../components/notifications/NotificationsPageContent'
 import '../../assets/css/notification.css'
 import { beginDashboardEntryLoader, completeDashboardEntryLoader, DASHBOARD_ENTRY_LOADER_MS, getDashboardEntryLoaderState } from '../../lib/dashboardEntryLoader'
-import { useAuth } from '../../lib/api/auth'
+import { useAuth } from '../../lib/useAuth'
 
 
 function Notifications() {

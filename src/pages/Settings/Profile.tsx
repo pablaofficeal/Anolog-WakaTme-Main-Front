@@ -14,7 +14,7 @@ import {
   getDashboardEntryLoaderState,
 } from '../../lib/dashboardEntryLoader'
 import { useActivityData } from '../../lib/useActivityData'
-import { useAuth } from '../../lib/api/auth'
+import { useAuth } from '../../lib/useAuth'
 import { useProfileData } from '../../lib/useProfileData'
 
 const getProfileHandle = (name: string, email: string) => {
