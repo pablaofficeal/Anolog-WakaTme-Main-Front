@@ -59,7 +59,7 @@ function AgentAuth() {
           <div className="auth-card">
             <h1 className="auth-title">Authorize Agent</h1>
 
-            {/* Экран логина */}
+            {/* Login screen */}
             {!isAuthenticated && (
               <PluginAuthLoginSection
                 githubIconSrc={githubIcon}
@@ -70,95 +70,26 @@ function AgentAuth() {
               />
             )}
 
-            {/* Экран авторизации девайса */}
+            {/* Device authorize form (minimal) */}
             {isAuthenticated && !isAuthorized && authStatus === 'pending' && (
-              <div className="agent-auth-section">
-                <div className="authorization-status">
-                  <div className="user-info">
-                    {userInfo.avatar && (
-                      <img 
-                        src={userInfo.avatar} 
-                        alt="User avatar" 
-                        className="user-avatar"
-                      />
-                    )}
-                    <div className="user-details">
-                      <p className="user-name">{userInfo.name || 'User'}</p>
-                      <p className="user-email">{userInfo.email || 'No email'}</p>
-                    </div>
-                  </div>
-                </div>
-
-                {verificationUrl && userCode && (
-                  <div className="authorization-prompt">
-                    <p className="info-text">
-                      Your authorization code:
-                    </p>
-                    <div className="code-display">
-                      <code>{userCode}</code>
-                      <button
-                        className="copy-btn"
-                        onClick={() => {
-                          navigator.clipboard.writeText(userCode)
-                        }}
-                        title="Copy code"
-                      >
-                        📋
-                      </button>
-                    </div>
-                    <p className="info-text small">
-                      Share this code with your device to authorize
-                    </p>
-                  </div>
-                )}
-
-                <PluginAuthAuthorizeSection
-                  avatarSrc={userInfo.avatar || flashIcon}
-                  captchaToken={captchaToken}
-                  email={userInfo.email || ''}
-                  isLoading={isLoading}
-                  name={userInfo.name || 'User'}
-                  onCaptchaChange={setCaptchaToken}
-                  userCode={userCode}
-                  turnstileSiteKey={turnstileSiteKey}
-                  onAuthorize={handleAuthorize}
-                />
-              </div>
-            )}
-
-            {/* Экран успеха */}
-            {isAuthorized && authStatus === 'authorized' && (
-              <PluginAuthSuccessSection 
-                onClose={() => window.close()} 
+              <PluginAuthAuthorizeSection
+                avatarSrc={userInfo.avatar || flashIcon}
+                captchaToken={captchaToken}
+                email={userInfo.email || ''}
+                isLoading={isLoading}
+                name={userInfo.name || 'User'}
+                onCaptchaChange={setCaptchaToken}
+                userCode={userCode}
+                turnstileSiteKey={turnstileSiteKey}
+                onAuthorize={handleAuthorize}
               />
             )}
 
-            {/* Экран ошибки/истечения */}
-            {authStatus === 'expired' && (
-              <div className="agent-auth-error">
-                <p>Authorization request expired</p>
-                <button 
-                  onClick={() => window.location.reload()}
-                  className="retry-btn"
-                >
-                  Try Again
-                </button>
-              </div>
+            {/* Success screen */}
+            {isAuthorized && authStatus === 'authorized' && (
+              <PluginAuthSuccessSection onClose={() => window.close()} />
             )}
 
-            {authStatus === 'denied' && error && (
-              <div className="agent-auth-error">
-                <p>{error}</p>
-                <button 
-                  onClick={() => window.location.reload()}
-                  className="retry-btn"
-                >
-                  Try Again
-                </button>
-              </div>
-            )}
-
-            {/* Алерт ошибки */}
             <PluginAuthErrorAlert message={error} />
           </div>
         </div>
