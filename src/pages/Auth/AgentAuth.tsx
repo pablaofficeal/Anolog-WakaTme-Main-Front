@@ -7,15 +7,15 @@ import PluginAuthErrorAlert from '../../components/pluginAuth/PluginAuthErrorAle
 import PluginAuthLoginSection from '../../components/pluginAuth/PluginAuthLoginSection'
 import PluginAuthSuccessSection from '../../components/pluginAuth/PluginAuthSuccessSection'
 import { getTurnstileSiteKey } from '../../lib/useApi'
-import { usePluginAuth } from '../../lib/usePluginAuth'
+import { useAgentAuth } from '../../lib/useAgentAuth'
 import Footer from '../../components/Footer'
 import Menu from '../../components/Menu'
 
 function AgentAuth() {
   const [captchaToken, setCaptchaToken] = useState('')
   const turnstileSiteKey = getTurnstileSiteKey()
-  const { authorized, authorizePlugin, currentUrl, error, isAuthenticated, isLoading, startOAuth, userCode, userLabel } =
-    usePluginAuth()
+  const { authorized, authorizeAgent, currentUrl, error, isAuthenticated, isLoading, startOAuth, userCode, userLabel } =
+        useAgentAuth()
 
   const loginRedirectUrl = useMemo(
     () => `/login?redirect=${encodeURIComponent(currentUrl)}`,
@@ -48,7 +48,7 @@ function AgentAuth() {
                 onCaptchaChange={setCaptchaToken}
                 userCode={userCode}
                 turnstileSiteKey={turnstileSiteKey}
-                onAuthorize={() => authorizePlugin(captchaToken)} />
+                onAuthorize={() => authorizeAgent(captchaToken)} />
             ) : authorized ? (
               <PluginAuthSuccessSection onClose={() => window.close()} />
             ) : null}

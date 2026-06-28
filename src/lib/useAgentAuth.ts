@@ -15,7 +15,7 @@ const getUserLabel = (user: Record<string, unknown> | null) => {
   }
 }
 
-export const usePluginAuth = () => {
+export const useAgentAuth = () => {
   const location = useLocation()
   const { initOAuth, isAuthenticated, user } = useAuth()
   const [isLoading, setIsLoading] = useState(false)
@@ -68,7 +68,7 @@ export const usePluginAuth = () => {
     }
   }
 
-  const authorizePlugin = async (captchaToken: string) => {
+  const authorizeAgent = async (captchaToken: string) => {
     if (!userCode) {
       setError('Confirmation code is missing')
       return
@@ -98,7 +98,7 @@ export const usePluginAuth = () => {
 
   return {
     authorized,
-    authorizePlugin,
+    authorizeAgent,
     currentUrl,
     error,
     isAuthenticated,
