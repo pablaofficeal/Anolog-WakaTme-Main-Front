@@ -42,27 +42,27 @@ export const seoPages: SeoPages = {
     },
 
     "/login": {
-        title: "Login",
+        title: "Analog WakaTime Login",
         robots: "noindex,nofollow"
     },
 
     "/register": {
-        title: "Register",
+        title: "Analog WakaTime Register",
         robots: "noindex,nofollow"
     },
 
     "/dashboard": {
-        title: "Dashboard",
+        title: "Analog WakaTime Dashboard",
         robots: "noindex,nofollow"
     },
 
     "/settings": {
-        title: "Settings",
+        title: "Analog WakaTime Settings",
         robots: "noindex,nofollow"
     },
 
     "/notifications": {
-        title: "Notifications",
+        title: "Analog WakaTime Notifications",
         robots: "noindex,nofollow"
     }
 }

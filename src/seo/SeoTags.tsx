@@ -55,6 +55,8 @@ export function SeoTags({ page, canonical, imageUrl }: SeoTagsProps) {
             <meta name="twitter:title" content={page.title} />
             <meta name="twitter:description" content={page.description ?? ''} />
             <meta name="twitter:image" content={imageUrl} />
+            <meta name="twitter:site" content="@analogwakatime" />
+            <meta name="telegram:channel" content="https://t.me/analogwakatime" />
         </Helmet>
     )
 }
