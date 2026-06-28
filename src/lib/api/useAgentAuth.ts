@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { apiFetch, getBackendUrl, getErrorMessage } from '../useApi'
+import { getErrorMessage } from '../useApi'
 import { type OAuthProvider, useAuth } from '../useAuth'
 import { consumePostAuthRedirect, setPostAuthRedirect } from '../postAuthRedirect'
 import { API_CONFIG } from '../configs/api'
@@ -94,8 +94,7 @@ export const useAgentAuth = () => {
 
       const performPoll = async () => {
         try {
-          const baseUrl = getBackendUrl()
-          const pollUrl = `${baseUrl}${API_CONFIG.AUTH_ENDPOINTS.AGENT_AUTH_POLL}?device_code=${encodeURIComponent(deviceCodeValue)}`
+          const pollUrl = `${API_CONFIG.BASE_URL}${API_CONFIG.AUTH_ENDPOINTS.AGENT_AUTH_POLL}?device_code=${encodeURIComponent(deviceCodeValue)}`
           
           const response = await fetch(pollUrl, {
             method: 'GET',
@@ -149,8 +148,7 @@ export const useAgentAuth = () => {
     setIsAuthorized(false)
 
     try {
-      const baseUrl = getBackendUrl()
-      const initUrl = `${baseUrl}${API_CONFIG.AUTH_ENDPOINTS.AGENT_AUTH}`
+      const initUrl = `${API_CONFIG.BASE_URL}${API_CONFIG.AUTH_ENDPOINTS.AGENT_AUTH}`
       
       const response = await fetch(initUrl, {
         method: 'POST',
@@ -232,8 +230,7 @@ export const useAgentAuth = () => {
       setError('')
 
       try {
-        const baseUrl = getBackendUrl()
-        const authorizeUrl = `${baseUrl}${API_CONFIG.API_CALLBACKS.AGENT_AUTH_AUTHORIZE}`
+        const authorizeUrl = `${API_CONFIG.BASE_URL}${API_CONFIG.API_CALLBACKS.AGENT_AUTH_AUTHORIZE}`
         
         const response = await fetch(authorizeUrl, {
           method: 'POST',
