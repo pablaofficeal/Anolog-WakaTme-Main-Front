@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { consumePostAuthRedirect, setPostAuthRedirect } from './postAuthRedirect'
 import { apiFetch, getErrorMessage } from './useApi'
 import { type OAuthProvider, useAuth } from './useAuth'
 
