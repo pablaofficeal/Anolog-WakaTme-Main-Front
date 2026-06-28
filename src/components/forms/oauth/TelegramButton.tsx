@@ -1,5 +1,5 @@
 import BaseOAuthButton from './BaseOAuthButton'
-import telegramIcon from '../../../assets/icon/icon-telegram.png'
+import telegramIcon from '../../../assets/icon/oauth-login-icons/icon-telegram.webp'
 
 type TelegramButtonProps = {
     disabled?: boolean

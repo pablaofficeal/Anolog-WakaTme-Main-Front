@@ -1,5 +1,5 @@
 import BaseOAuthButton from './BaseOAuthButton'
-import githubIcon from '../../../assets/icon/icon-github.png'
+import githubIcon from '../../../assets/icon/oauth-login-icons/icon-github.webp'
 
 type GithubButtonProps = {
     disabled?: boolean

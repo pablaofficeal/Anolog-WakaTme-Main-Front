@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import githubIcon from '../../assets/icon/icon-github.png'
-import googleIcon from '../../assets/icon/icon-google.png'
+import githubIcon from '../../assets/icon/oauth-login-icons/icon-github.webp'
+import googleIcon from '../../assets/icon/oauth-login-icons/icon-google.webp'
 import flashIcon from '../../assets/icon/icon-flash.png'
 import PluginAuthAuthorizeSection from '../../components/pluginAuth/PluginAuthAuthorizeSection'
 import PluginAuthErrorAlert from '../../components/pluginAuth/PluginAuthErrorAlert'

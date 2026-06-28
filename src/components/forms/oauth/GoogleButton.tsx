@@ -1,5 +1,5 @@
 import BaseOAuthButton from './BaseOAuthButton'
-import googleIcon from '../../../assets/icon/icon-google.png'
+import googleIcon from '../../../assets/icon/oauth-login-icons/icon-google.webp'
 
 type GoogleButtonProps = {
     disabled?: boolean
