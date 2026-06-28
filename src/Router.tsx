@@ -21,6 +21,7 @@ const Projects = lazy(() => import('./pages/Users/Projects'))
 const ProjectsList = lazy(() => import('./pages/Users/ProjectsList'))
 const Notifications = lazy(() => import('./pages/Users/Notifications'))
 const NotificationPage = lazy(() => import('./pages/Users/NotificationPage'))
+const AgentAuth = lazy(() => import('./pages/Auth/AgentAuth'))
 
 
 
@@ -49,6 +50,7 @@ function Router() {
                 <Route path="/register" element={<Register />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/plugin-auth" element={<PluginAuth />} />
+                <Route path="/agent-auth" element={<AgentAuth />} />
                 <Route path="/notifications" element={<Notifications />} />
                 <Route path="/notifications/:notificationId" element={<NotificationPage />} />
                 <Route path="*" element={<Navigate replace to="/" />} />
