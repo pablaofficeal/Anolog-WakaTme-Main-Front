@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react'
 
 const timelineImages = [
   {
@@ -88,4 +88,4 @@ function TimelineImageSection() {
   );
 }
 
-export default TimelineImageSection;
+export default TimelineImageSection
