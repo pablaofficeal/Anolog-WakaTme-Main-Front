@@ -75,10 +75,10 @@ function TimelineImageSection() {
               style={{ '--animation-order': index } as React.CSSProperties}
             >
               <div className="timeline-image-inner">
-                <img src={item.src} alt={`Site Preview ${index + 1}`} loading="lazy" />
+                <img src={item.src} alt={`Site Preview ${index + 1}`} loading="lazy" style={{ width: '100%', height: 'auto' }} />
                 <div className="timeline-caption">{item.caption}</div>
-                                            <div className="timeline-dot"></div>
-                            <div className="timeline-connector"></div>
+                <div className="timeline-dot"></div>
+                <div className="timeline-connector"></div>
               </div>
             </div>
           ))}
