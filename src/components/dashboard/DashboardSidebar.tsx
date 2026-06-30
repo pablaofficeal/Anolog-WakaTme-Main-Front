@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { to: '/blog', label: 'Blogs', icon: 'chart', match: 'blog' },
   { to: '/profile', label: 'Profile', icon: 'user', match: 'profile' },
   { to: '/settings', label: 'Settings', icon: 'settings', match: 'settings' },
+  { to: '/team/dashboard', label: 'Team Dashboard', icon: 'team', match: 'team' },
 ] as const
 
 interface DashboardSidebarProps {
@@ -75,6 +76,7 @@ function DashboardSidebar({ isOpen = true, onToggle }: DashboardSidebarProps) {
     }
     if (match === 'blog') return location.pathname === '/blog'
     if (match === 'profile') return location.pathname === '/profile'
+    if (match === 'team') return location.pathname === '/team/dashboard'
     return location.pathname === '/settings' || location.pathname.startsWith('/settings/')
   }
 
