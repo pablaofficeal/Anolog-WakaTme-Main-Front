@@ -1,12 +1,10 @@
 .features-section {
     width: 100%;
     padding: 80px clamp(16px, 5vw, 80px);
-    background: linear-gradient(
-        180deg,
-        var(--features-bg-1) 0%,
-        var(--features-bg-2) 50%,
-        var(--features-bg-3) 100%
-    );
+    background: linear-gradient(180deg,
+            var(--features-bg-1) 0%,
+            var(--features-bg-2) 50%,
+            var(--features-bg-3) 100%);
     border-top: 1px solid rgba(77, 158, 247, 0.1);
     position: relative;
 }
@@ -70,6 +68,7 @@
     width: 47%;
     opacity: 0;
     transform: translateY(30px);
+
     &.visible {
         transform: translateY(0);
         opacity: 1;
@@ -255,6 +254,7 @@
 }
 
 @media (max-width: 768px) {
+
     .timeline-image-card,
     .feature-card,
     .usecase-card {
@@ -278,7 +278,8 @@
 .timeline-line-bg {
     position: absolute;
     left: 50%;
-    top: 250px; /* Offset from top */
+    top: 250px;
+    /* Offset from top */
     bottom: 0;
     width: 1px;
     background: rgba(77, 158, 247, 0.15);
@@ -288,11 +289,12 @@
 .sticky-progress-line {
     position: absolute;
     left: 50%;
-    top: 250px; /* Offset from top */
+    top: 250px;
+    /* Offset from top */
     width: 1px;
     background: #00f2fe;
     transform: translateX(-50%);
-    box-shadow: 
+    box-shadow:
         0 0 10px #00f2fe,
         0 0 20px rgba(0, 242, 254, 0.8),
         0 0 30px rgba(0, 242, 254, 0.4);
@@ -357,9 +359,17 @@
 }
 
 @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(0, 242, 254, 0.7); }
-    70% { box-shadow: 0 0 0 10px rgba(0, 242, 254, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(0, 242, 254, 0); }
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 242, 254, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 242, 254, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 242, 254, 0);
+    }
 }
 
 .timeline-connector {
@@ -375,10 +385,13 @@
 .features-grid .feature-card:nth-child(odd) {
     margin-right: auto !important;
     transform: translateX(-10px);
+
     .timeline-dot {
-        right: -40px; /* Centered exactly on the 50% line */
+        right: -40px;
+        /* Centered exactly on the 50% line */
         transform: translateY(-50%) translateX(50%);
     }
+
     .timeline-connector {
         right: -40px;
         width: 40px;
@@ -390,10 +403,13 @@
     margin-left: auto !important;
     transform: translateX(10px);
     margin-top: 60px;
+
     .timeline-dot {
-        left: -40px; /* Centered exactly on the 50% line */
+        left: -40px;
+        /* Centered exactly on the 50% line */
         transform: translateY(-50%) translateX(-50%);
     }
+
     .timeline-connector {
         left: -40px;
         width: 40px;
@@ -412,6 +428,7 @@
     width: 47%;
     opacity: 0;
     transform: translateY(30px);
+
     &.visible {
         transform: translateY(0);
         opacity: 1;
@@ -425,10 +442,12 @@
 .usecases-grid .usecase-card:nth-child(odd) {
     margin-left: auto !important;
     transform: translateX(10px);
+
     .timeline-dot {
         left: -40px;
         transform: translateY(-50%) translateX(-50%);
     }
+
     .timeline-connector {
         left: -40px;
         width: 40px;
@@ -439,10 +458,12 @@
     margin-right: auto !important;
     transform: translateX(-10px);
     margin-top: 60px;
+
     .timeline-dot {
         right: -40px;
         transform: translateY(-50%) translateX(50%);
     }
+
     .timeline-connector {
         right: -40px;
         width: 40px;
@@ -458,16 +479,19 @@
         margin-bottom: 60px;
     }
 
-    .timeline-line-bg, .sticky-progress-line {
+    .timeline-line-bg,
+    .sticky-progress-line {
         display: none !important;
     }
 
-    .features-grid, .usecases-grid {
+    .features-grid,
+    .usecases-grid {
         gap: 30px;
         padding-left: 0;
     }
 
-    .feature-card, .usecase-card {
+    .feature-card,
+    .usecase-card {
         width: 100% !important;
         margin: 0 !important;
         transform: none !important;
@@ -490,7 +514,8 @@
         display: none !important;
     }
 
-    .feature-title, .usecase-title {
+    .feature-title,
+    .usecase-title {
         font-size: 18px;
     }
 }
