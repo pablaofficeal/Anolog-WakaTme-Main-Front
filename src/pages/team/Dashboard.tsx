@@ -22,7 +22,9 @@ function TeamDashboard() {
 
     return (
         <>
-            <Menu style={{ width: '100%' }} />
+            <div style={{ display: "none" }}>
+                <Menu />
+            </div>
             <div className={`dashboard-app ${!isSidebarOpen ? 'sidebar-collapsed' : ''}`}>
                 <DashboardSidebar isOpen={isSidebarOpen} onToggle={toggleSidebar} />
 
