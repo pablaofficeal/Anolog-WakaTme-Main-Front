@@ -5,7 +5,6 @@ import { useState } from 'react'
 
 
 function TeamDashboard() {
-    const { user } = useAuth()
     const [isSidebarOpen, setIsSidebarOpen] = useState(() => {
         const saved = localStorage.getItem('sidebar-open')
         return saved !== null ? JSON.parse(saved) : true
@@ -31,9 +30,6 @@ function TeamDashboard() {
                 <div className="dashboard-main">
                     <div className="dashboard-main--content">
                         <div className="dashboard-page">
-                            <h1>Team Dashboard</h1>
-                            <h1>User: {user?.name}</h1>
-
                         </div>
                     </div>
                 </div>

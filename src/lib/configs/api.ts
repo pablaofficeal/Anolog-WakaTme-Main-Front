@@ -8,6 +8,11 @@ export const API_CONFIG = {
     AGENT_AUTH: "/start/device/auth/desktop/agent/init",
     AGENT_AUTH_POLL: "/start/device/auth/desktop/agent/poll",
   },
+  BILLING_ENDPOINTS: {
+    TEAM_BILLING: "/create/team/subscription",
+    INDIVIDUAL_BILLING: "/create/subscription",
+    LIST_SUBSCRIPTIONS: "/get/list/plans",
+  },
   API_CALLBACKS: {
     GOOGLE: "/start/google/callback",
     GITHUB: "/start/github/callback",
