@@ -1,6 +1,6 @@
 import { API_CONFIG } from '../configs/api'
 
-type ListSubscriptionsResponse = {
+ export type ListSubscriptionsResponse = {
     plans: {
         id: string
         product_id: string

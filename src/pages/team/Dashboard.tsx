@@ -35,7 +35,23 @@ function TeamDashboard() {
                 <div className="dashboard-main">
                     <div className="dashboard-main--content">
                         <div className="dashboard-page">
-                                
+                            <h1>Product List</h1>    
+                            <div className="product-list">
+                                {list?.plans.map((subscription) => (
+                                    <div className="product-card" key={subscription.id}>
+                                        <div className="product-card__header">
+                                            <h2 className="product-card__title">{subscription.name}</h2>
+                                            <p className="product-card__price">{subscription.amount}</p>
+                                        </div>
+                                        <div className="product-card__body">
+                                            <p className="product-card__description">{subscription.description}</p>
+                                        </div>
+                                        <div className="product-card__footer">
+                                            <button className="product-card__button">Buy</button>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
                     </div>
                 </div>
