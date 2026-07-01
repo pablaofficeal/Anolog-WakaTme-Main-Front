@@ -1,7 +1,7 @@
 import { useAuth } from '../../lib/useAuth'
 import Menu from '../../components/Menu'
 import DashboardSidebar from '../../components/dashboard/DashboardSidebar'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { getList, ListSubscriptionsResponse } from '../../lib/api/getlist'
 
 
@@ -22,7 +22,19 @@ function TeamDashboard() {
 
     const [list, setList] = useState<ListSubscriptionsResponse>()
 
-    
+    useEffect(() => {
+        let mounted = true
+        getList()
+            .then((data) => {
+                if (mounted) setList(data)
+            })
+            .catch((err) => {
+                console.error('getList error', err)
+            })
+        return () => {
+            mounted = false
+        }
+    }, [])
 
     return (
         <>
@@ -40,14 +52,11 @@ function TeamDashboard() {
                                 {list?.plans.map((subscription) => (
                                     <div className="product-card" key={subscription.id}>
                                         <div className="product-card__header">
-                                            <h2 className="product-card__title">{subscription.name}</h2>
-                                            <p className="product-card__price">{subscription.amount}</p>
+                                            <h1>{subscription.name}</h1>
+                                            <h1>{subscription.amount}</h1>
                                         </div>
                                         <div className="product-card__body">
-                                            <p className="product-card__description">{subscription.description}</p>
-                                        </div>
-                                        <div className="product-card__footer">
-                                            <button className="product-card__button">Buy</button>
+                                            <h1>{subscription.product_id}</h1>
                                         </div>
                                     </div>
                                 ))}
