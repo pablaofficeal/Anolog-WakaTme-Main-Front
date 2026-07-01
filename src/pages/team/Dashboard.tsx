@@ -2,7 +2,7 @@ import { useAuth } from '../../lib/useAuth'
 import Menu from '../../components/Menu'
 import DashboardSidebar from '../../components/dashboard/DashboardSidebar'
 import { useState, useEffect } from 'react'
-import { getList, ListSubscriptionsResponse } from '../../lib/api/getlist'
+import { getList, ListSubscriptionsResponse } from '../../lib/api/billing'
 
 
 
