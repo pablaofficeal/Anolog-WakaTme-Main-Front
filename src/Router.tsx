@@ -23,6 +23,7 @@ const Notifications = lazy(() => import('./pages/Users/Notifications'))
 const NotificationPage = lazy(() => import('./pages/Users/NotificationPage'))
 const AgentAuth = lazy(() => import('./pages/Auth/AgentAuth'))
 const TeamDashboard = lazy(() => import('./pages/team/Dashboard'))
+const Prise = lazy(() => import('./pages/Users/Prise'))
 
 
 
@@ -54,6 +55,8 @@ function Router() {
                 <Route path="/agent-auth" element={<AgentAuth />} />
                 <Route path="/notifications" element={<Notifications />} />
                 <Route path="/notifications/:notificationId" element={<NotificationPage />} />
+
+                <Route path="/prise" element={<Prise />} />
 
                 {/* Team Routes */}
                 {/* <Route path="/team/dashboard/:uuid" element={<TeamDashboard />} /> */}

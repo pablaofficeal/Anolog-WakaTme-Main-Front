@@ -1,7 +1,7 @@
 import { useAuth } from '../../lib/useAuth'
 import Menu from '../../components/Menu'
 import { useState, useEffect } from 'react'
-import { getList, ListSubscriptionsResponse, CreateSubscriptionResponse, createIndividualSubscription } from '../../lib/api/billing'
+import { getList, ListSubscriptionsResponse, SubscriptionPlan, CreateSubscriptionResponse, createIndividualSubscription } from '../../lib/api/billing'
 
 
 
@@ -25,7 +25,7 @@ function TeamDashboard() {
     const [createSubscription, setCreateSubscription] = useState<CreateSubscriptionResponse>()
     
 
-    const handleCreateSubscription = (subscription: ListSubscriptionsResponse) => {
+    const handleCreateSubscription = (subscription: SubscriptionPlan) => {
         createIndividualSubscription()
             .then((data) => {
                 console.log(data)
