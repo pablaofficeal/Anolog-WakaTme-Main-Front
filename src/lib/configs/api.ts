@@ -42,6 +42,12 @@ public_routes:
     timeout: ${microservices_hosts.auth.timeout}
     prefix: /api/v1/auth/start/auth/login
 
+  - path: /main/api/v1/get/list/plans
+    method: GET
+    target: ${microservices_hosts.billing}
+    timeout: ${microservices_hosts.billing.timeout}
+    prefix: /api/v1/main/billing/get/list/plans
+
   - path: /main/api/v1/start/register
     method: POST
     target: ${microservices_hosts.auth}
@@ -336,4 +342,4 @@ private_routes:
     target: ${microservices_hosts.auth}
     timeout: ${microservices_hosts.auth.timeout}
     prefix: /api/v1/auth/start/device/auth/desktop/agent/authorize
-    */
+*/

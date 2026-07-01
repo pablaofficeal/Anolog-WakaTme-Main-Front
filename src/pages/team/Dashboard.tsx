@@ -2,6 +2,8 @@ import { useAuth } from '../../lib/useAuth'
 import Menu from '../../components/Menu'
 import DashboardSidebar from '../../components/dashboard/DashboardSidebar'
 import { useState } from 'react'
+import { getList, ListSubscriptionsResponse } from '../../lib/api/getlist'
+
 
 
 function TeamDashboard() {
@@ -17,6 +19,9 @@ function TeamDashboard() {
             return newState
         })
     }
+
+    const [list, setList] = useState<ListSubscriptionsResponse>()
+
     
 
     return (
@@ -30,6 +35,7 @@ function TeamDashboard() {
                 <div className="dashboard-main">
                     <div className="dashboard-main--content">
                         <div className="dashboard-page">
+                                
                         </div>
                     </div>
                 </div>
