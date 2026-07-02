@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getCookie, readJsonCookie } from '../../lib/useApi'
-import type { BlogComment, BlogPostData } from '../../types'
+import type { BlogComment, BlogPostData } from '../../lib/types/types'
 import BlogCommentForm from './BlogCommentForm'
 import BlogCommentItem from './BlogCommentItem'
 import {

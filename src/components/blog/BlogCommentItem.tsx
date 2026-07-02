@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import { getBackendUrl } from '../../lib/useApi'
-import type { BlogComment } from '../../types'
+import type { BlogComment } from '../../lib/types/types'
 import BlogCommentForm from './BlogCommentForm'
 
 type BlogCommentItemProps = {

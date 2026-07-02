@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { getBackendUrl } from '../../lib/useApi'
 import BlogImages from './BlogImages'
-import type { BlogPostData } from '../../types'
+import type { BlogPostData } from '../../lib/types/types'
 import BlogLike from './BlogLike'
 import BlogDislikes from './BlogDislikes'
 import BlogWiver from './BlogWiver'

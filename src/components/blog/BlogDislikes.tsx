@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { getBackendUrl } from '../../lib/useApi'
-import type { BlogPostData } from '../../types'
+import type { BlogPostData } from '../../lib/types/types'
 import iconthumbdown from '../../assets/icon/icon-thumb-down.png'
 import { getPostApiId } from '../../lib/blogCommentsApi'
 
 function BlogDislikes({ post }: { post: BlogPostData }) {
     const [dislikes, setDislikes] = useState(post.dislikes)
-//    /v8/api/v1/api/start/dislike/  маршут для диз-лайков
+    //    /v8/api/v1/api/start/dislike/  маршут для диз-лайков
     const handleLike = async () => {
         try {
             const response = await fetch(`${getBackendUrl()}/v8/api/v1/api/start/dislike/${getPostApiId(post)}`, {

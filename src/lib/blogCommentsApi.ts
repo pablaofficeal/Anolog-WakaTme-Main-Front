@@ -1,5 +1,5 @@
 import { getBackendUrl, getCookie, readJsonCookie } from './useApi'
-import type { BlogComment, BlogPostData } from '../types'
+import type { BlogComment, BlogPostData } from './types/types'
 
 type CommentPayload = {
   authorAvatar?: string
