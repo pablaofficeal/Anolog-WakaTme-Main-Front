@@ -7,7 +7,6 @@ const humanizeAuthValue = (value: string) => {
     if (!normalized) {
         return ''
     }
-
     return normalized.charAt(0).toUpperCase() + normalized.slice(1)
 }
 
@@ -38,12 +37,9 @@ export const getAuthErrorMessage = (value: URLSearchParams | string | null) => {
             if (errorCode) {
                 return `${normalizedDescription} [${errorCode}]`
             }
-
             return normalizedDescription
         }
-
         return humanizeAuthValue(errorCode)
     }
-
     return humanizeAuthValue(value)
 }
