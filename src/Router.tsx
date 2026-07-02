@@ -59,8 +59,7 @@ function Router() {
                 <Route path="/prise" element={<Prise />} />
 
                 {/* Team Routes */}
-                {/* <Route path="/team/dashboard/:uuid" element={<TeamDashboard />} /> */}
-                <Route path="/team/dashboard" element={<TeamDashboard />} />
+                <Route path="/team/dashboard/:teamuuid" element={<TeamDashboard />} />
 
                 <Route path="*" element={<Navigate replace to="/" />} />
             </Routes>

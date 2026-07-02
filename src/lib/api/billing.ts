@@ -19,6 +19,18 @@ export type CreateSubscriptionResponse = {
     checkout_session_id: string
 }
 
+export type CreateTeamSubscriptionResponse = {
+    checkout_url: string
+    session_id: string
+}
+
+export type TeamSubscription = {
+    UUID: string
+    name: string
+    amount: number
+    currency: string
+    interval: string
+}
 
 /*
 
@@ -52,5 +64,22 @@ export const createIndividualSubscription = async (): Promise<CreateSubscription
         throw new Error(`HTTP ${response.status}`)
     }
     const data = (await response.json()) as CreateSubscriptionResponse
+    return data
+}
+
+export const createTeamSubscription = async (teamUUID: string): Promise<CreateTeamSubscriptionResponse> => {
+    const url = `${API_CONFIG.BASE_URL}${API_CONFIG.BILLING_ENDPOINTS.TEAM_BILLING}`
+    const response = await fetch(url, {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ teamUUID }),
+    })
+    if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`)
+    }
+    const data = (await response.json()) as CreateTeamSubscriptionResponse
     return data
 }
