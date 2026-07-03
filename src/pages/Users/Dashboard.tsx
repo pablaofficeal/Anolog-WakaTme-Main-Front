@@ -194,8 +194,8 @@ function Dashboard() {
             </section>
           </div>
     </div>
-      <Footer />
         </div>
+      <Footer />
       </div>
     </div>
   )

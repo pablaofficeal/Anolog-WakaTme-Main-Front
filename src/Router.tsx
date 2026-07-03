@@ -10,9 +10,6 @@ const AuthCallback = lazy(() => import('./pages/Auth/AuthCallback'))
 const OAuthProviderCallback = lazy(() => import('./pages/Auth/OAuthProviderCallback'))
 const Profile = lazy(() => import('./pages/Settings/Profile'))
 const PluginAuth = lazy(() => import('./pages/Auth/PluginAuth'))
-const PrivacyPolicy = lazy(() => import('./pages/Docs/PrivacyPolicy'))
-const TermsOfService = lazy(() => import('./pages/Docs/TermsOfService'))
-const Faq = lazy(() => import('./pages/Docs/Faq'))
 const Settings = lazy(() => import('./pages/Settings/Settings'))
 const PersonalsSettings = lazy(() => import('./pages/Settings/PersonalsSettings'))
 const Blog = lazy(() => import('./pages/Blog/Blog'))
@@ -31,6 +28,11 @@ const LoginV6 = lazy(() => import('./pages/Auth/v6/Login'))
 const RegisterV6 = lazy(() => import('./pages/Auth/v6/Registers'))
 
 
+{/* Docs */}
+const PrivacyPolicy = lazy(() => import('./pages/Docs/PrivacyPolicy'))
+const TermsOfService = lazy(() => import('./pages/Docs/TermsOfService'))
+const Faq = lazy(() => import('./pages/Docs/Faq'))
+const CookiePolicy = lazy(() => import('./pages/Docs/CookiesPolicy'))
 
 const isDashboardRoute = (pathname: string) =>
     pathname === '/dashboard' || pathname.startsWith('/dashboard/')
@@ -49,9 +51,6 @@ function Router() {
                 <Route path="/blog/:slug" element={<BlogPost />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/reset-password" element={<ResetPassword />} />
-                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-                <Route path="/faq" element={<Faq />} />
-                <Route path="/terms-of-service" element={<TermsOfService />} />
                 <Route path="/projectss" element={<ProjectsList />} />
                 <Route path="/projects/:ProjectName" element={<Projects />} />
                 <Route path="/register" element={<Register />} />
@@ -69,6 +68,12 @@ function Router() {
 
                 {/* Team Routes */}
                 <Route path="/team/dashboard/:teamuuid" element={<TeamDashboard />} />
+
+                {/* Docs Routes */}
+                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                <Route path="/faq" element={<Faq />} />
+                <Route path="/terms-of-service" element={<TermsOfService />} />
+                <Route path="/cookie-policy" element={<CookiePolicy />} />
 
                 <Route path="*" element={<Navigate replace to="/" />} />
             </Routes>

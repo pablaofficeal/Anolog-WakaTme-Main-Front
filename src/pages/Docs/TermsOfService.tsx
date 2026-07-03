@@ -1,6 +1,7 @@
 import React from 'react'
 import Footer from '../../components/Footer'
 import Menu from '../../components/Menu'
+import './css/termsofservice.css'
 
 const TermsOfService: React.FC = () => {
   return (
@@ -22,7 +23,7 @@ const TermsOfService: React.FC = () => {
             These Terms of Service ("Terms") govern access to and use of Analog WakaTime,
             including its website, applications, APIs, and related services (collectively, the "Service").
           </p>
-          <p style={{ marginTop: '10px' }}>
+          <p>
             By creating an account, accessing, or using the Service, you acknowledge that you have read,
             understood, and agree to be bound by these Terms. If you do not agree to these Terms,
             you must discontinue use of the Service immediately.
@@ -36,7 +37,7 @@ const TermsOfService: React.FC = () => {
             The Service is intended for individuals who are at least sixteen (16) years of age.
           </p>
 
-          <p style={{ marginTop: '10px' }}>
+          <p>
             By creating an account or using the Service, you represent and warrant that:
           </p>
 
@@ -50,7 +51,7 @@ const TermsOfService: React.FC = () => {
             </li>
           </ul>
 
-          <p style={{ marginTop: '10px' }}>
+          <p>
             If Analog WakaTime becomes aware of, receives information regarding, or reasonably suspects
             a violation of this section, we reserve the right to suspend, restrict, deactivate,
             or permanently terminate the account in accordance with our Privacy Policy.
@@ -63,11 +64,11 @@ const TermsOfService: React.FC = () => {
             including but not limited to GitHub, Google, Telegram, and any additional authentication
             methods introduced in the future.
           </p>
-          <p style={{ marginTop: '10px' }}>
+          <p>
             You are solely responsible for maintaining the security of your account and any credentials
             associated with it.
           </p>
-          <p style={{ marginTop: '10px' }}>
+          <p>
             We reserve the right to refuse registration, restrict access, suspend functionality,
             or terminate accounts where reasonably necessary to protect the Service, its users,
             or its infrastructure.
@@ -88,7 +89,7 @@ const TermsOfService: React.FC = () => {
             <li>To bypass security measures or technical restrictions.</li>
             <li>To use automated systems in a manner that negatively impacts the Service.</li>
           </ul>
-          <p style={{ marginTop: '10px' }}>
+          <p>
             Violation of this section may result in immediate suspension or termination of access without notice.
           </p>
         </section>
@@ -99,12 +100,12 @@ const TermsOfService: React.FC = () => {
             The Service processes coding activity statistics and account-related information solely
             for the purpose of providing its functionality.
           </p>
-          <p style={{ marginTop: '10px' }}>
+          <p>
             Unless explicitly stated otherwise, coding statistics and account-related information
             are private and accessible only to the account holder and authorized administrators
             responsible for operating the Service.
           </p>
-          <p style={{ marginTop: '10px' }}>
+          <p>
             You retain ownership of your data. By using the Service, you grant us a limited right
             to process, store, and display such data solely as necessary to provide the Service.
           </p>
@@ -115,12 +116,12 @@ const TermsOfService: React.FC = () => {
           <p>
             Users may request deletion of their accounts through the Service.
           </p>
-          <p style={{ marginTop: '10px' }}>
+          <p>
             Upon submission of a deletion request, the account may be placed in a pending deletion state.
             Personal data associated with the account will be permanently deleted within thirty (30) days,
             except where retention is required by applicable law.
           </p>
-          <p style={{ marginTop: '10px' }}>
+          <p>
             During the pending deletion period, access to the account may be restricted or disabled.
           </p>
         </section>
@@ -130,11 +131,11 @@ const TermsOfService: React.FC = () => {
           <p>
             The Service is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis.
           </p>
-          <p style={{ marginTop: '10px' }}>
+          <p>
             We do not guarantee that the Service will be uninterrupted, error-free, secure,
             or continuously available.
           </p>
-          <p style={{ marginTop: '10px' }}>
+          <p>
             We reserve the right to modify, suspend, discontinue, replace, or remove any part
             of the Service at any time without liability.
           </p>
@@ -148,7 +149,7 @@ const TermsOfService: React.FC = () => {
             including warranties of merchantability, fitness for a particular purpose,
             non-infringement, accuracy, reliability, and availability.
           </p>
-          <p style={{ marginTop: '10px' }}>
+          <p>
             Use of the Service is entirely at your own risk.
           </p>
         </section>
@@ -169,7 +170,7 @@ const TermsOfService: React.FC = () => {
             <li>Service interruptions.</li>
             <li>Unauthorized access to user accounts or information.</li>
           </ul>
-          <p style={{ marginTop: '10px' }}>
+          <p>
             These limitations apply regardless of the legal theory under which liability is asserted.
           </p>
         </section>
@@ -179,11 +180,11 @@ const TermsOfService: React.FC = () => {
           <p>
             The Service is currently provided free of charge.
           </p>
-          <p style={{ marginTop: '10px' }}>
+          <p>
             We reserve the right to introduce paid features, subscriptions, premium functionality,
             or other monetization mechanisms in the future.
           </p>
-          <p style={{ marginTop: '10px' }}>
+          <p>
             Any such offerings may be governed by additional terms and pricing information presented
             at the time they become available.
           </p>
@@ -194,10 +195,10 @@ const TermsOfService: React.FC = () => {
           <p>
             We may modify, update, replace, or amend these Terms at any time.
           </p>
-          <p style={{ marginTop: '10px' }}>
+          <p>
             Updated versions will be published through the Service and become effective on the date specified.
           </p>
-          <p style={{ marginTop: '10px' }}>
+          <p>
             Continued use of the Service after changes become effective constitutes acceptance
             of the updated Terms.
           </p>
@@ -213,7 +214,7 @@ const TermsOfService: React.FC = () => {
             investigate abuse, or maintain the security and integrity of the platform.
           </p>
 
-          <p style={{ marginTop: '10px' }}>
+          <p>
             Accounts suspected of violating age restrictions, security requirements,
             or acceptable use provisions may be temporarily restricted while the matter
             is reviewed in accordance with our Privacy Policy and internal procedures.
@@ -226,7 +227,7 @@ const TermsOfService: React.FC = () => {
             Analog WakaTime is an independent project and is not affiliated with, endorsed by,
             sponsored by, or otherwise associated with WakaTime or its operators.
           </p>
-          <p style={{ marginTop: '10px' }}>
+          <p>
             Any references to third-party products, services, trademarks, or trade names remain
             the property of their respective owners.
           </p>
@@ -237,7 +238,7 @@ const TermsOfService: React.FC = () => {
           <p>
             These Terms shall be governed by and construed in accordance with the laws of Sweden.
           </p>
-          <p style={{ marginTop: '10px' }}>
+          <p>
             Any dispute arising out of or relating to these Terms or the use of the Service shall
             be subject to the exclusive jurisdiction of the competent courts of Sweden.
           </p>
@@ -246,14 +247,9 @@ const TermsOfService: React.FC = () => {
         <section className="privacy-section">
           <h2>14. Contact Information</h2>
           <p>
-            Questions regarding these Terms may be submitted to:
+            Questions regarding these Terms may be submitted to: <a href="mailto:support@analogwakatime.com" className="privacy-email">support@analogwakatime.com</a>
           </p>
-          <p style={{ marginTop: '10px' }}>
-            <a href="mailto:support@analogwakatime.com" className="privacy-email">
-              support@analogwakatime.com
-            </a>
-          </p>
-          <p style={{ marginTop: '10px' }}>
+          <p>
             Legal inquiries may be initiated through the Service support channels and will be handled
             through the appropriate administrative process.
           </p>
