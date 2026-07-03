@@ -28,14 +28,12 @@
 }
 
 .faq-item {
-    padding: 0;
     border: none;
     border-radius: 0;
     background: transparent;
 }
 
 .faq-item:not(:last-child) {
-    border-bottom: 1px solid var(--form-border);
     padding-bottom: 32px;
 }
 
