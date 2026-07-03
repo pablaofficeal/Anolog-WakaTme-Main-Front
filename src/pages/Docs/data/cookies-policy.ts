@@ -19,8 +19,8 @@ export const cookiesPolicy = [
         answer: `
             <p>These cookies are essential for the website to function properly and cannot be turned off in our systems. They are usually only set in response to actions made by you which amount to a request for services, such as logging in or filling in forms.</p>
             <ul class="cookies-list">
-                <li><strong>auth_token</strong> — Authentication token that maintains your logged-in session, stored for 7 days</li>
-                <li><strong>user</strong> — JSON object with basic profile data to display your account information, stored for 7 days</li>
+                <li>Authentication token that maintains your logged-in session, stored for 7 days</li>
+                <li>JSON object with basic profile data to display your account information, stored for 7 days</li>
             </ul>
             <p>If you disable these cookies, some parts of the site will not work properly, including login to your account and access to dashboard features.</p>
         `
@@ -31,9 +31,9 @@ export const cookiesPolicy = [
         answer: `
             <p>We use three first-party cookies to power our internal telemetry system, all of which are stored only on our domain and never shared with third parties:</p>
             <ul class="cookies-list">
-                <li><strong>Hyjtiejfbgh_id</strong> — Unique anonymous user identifier, stored for 2 years to track returning visitors</li>
-                <li><strong>Hyjtiejfbgh_session_id</strong> — Current browsing session identifier, automatically deleted when you close your browser</li>
-                <li><strong>Hyjtiejfbgh_device_id</strong> — Unique device identifier, stored for 5 years to understand device-specific usage patterns</li>
+                <li>Unique anonymous user identifier, stored for 2 years to track returning visitors</li>
+                <li>Current browsing session identifier, automatically deleted when you close your browser</li>
+                <li>Unique device identifier, stored for 5 years to understand device-specific usage patterns</li>
             </ul>
         `
     },
