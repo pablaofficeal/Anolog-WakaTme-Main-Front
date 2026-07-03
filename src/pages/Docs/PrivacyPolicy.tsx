@@ -39,7 +39,7 @@ const PrivacyPolicy: React.FC = () => {
         {privacyPolicy.map((item) => (
           <section key={item.id} id={`section-${item.id}`} className="privacy-section">
             <h2>{item.question}</h2>
-            <p>{item.answer}</p>
+            <div dangerouslySetInnerHTML={{ __html: item.answer }} />
           </section>
         ))}
       </div>
