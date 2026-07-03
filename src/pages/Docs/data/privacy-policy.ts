@@ -121,7 +121,7 @@ export const privacyPolicy = [
                 <li><strong>Right to Withdraw Consent</strong> at any time (where processing is based on consent)</li>
                 <li><strong>Right to lodge a complaint</strong> with the Swedish Authority for Privacy Protection (IMY) or your national supervisory authority</li>
             </ul>
-            <p>To exercise any of these rights, please contact us at <a href="mailto:support@analogwakatime.com">support@analogwakatime.com</a>. We will respond within one month (extendable in complex cases in accordance with GDPR).</p>
+            <p>To exercise any of these rights, please contact us at <a href="mailto:support@analogwakatime.com" class="privacy-email">support@analogwakatime.com</a>. We will respond within one month (extendable in complex cases in accordance with GDPR).</p>
         `
     },
     {
@@ -152,7 +152,7 @@ export const privacyPolicy = [
                 <li>The user will no longer be able to access the service</li>
             </ul>
 
-            <p>If an account is deactivated due to suspected age violation and the user is in fact 16 years or older, the user may contact our support team at <a href="mailto:support@analogwakatime.com">support@analogwakatime.com</a>. Upon successful age verification, we will reactivate the account.</p>
+            <p>If an account is deactivated due to suspected age violation and the user is in fact 16 years or older, the user may contact our support team at <a href="mailto:support@analogwakatime.com" class="privacy-email">support@analogwakatime.com</a>. Upon successful age verification, we will reactivate the account.</p>
 
             <p>If it is confirmed that the user is under the age of 16, we will permanently and irreversibly delete the account and all associated personal data and activity records, except where retention is required by applicable law.</p>
 
@@ -178,7 +178,7 @@ export const privacyPolicy = [
         question: "11. Contact Us",
         answer: `
             <p>For any questions, requests regarding your data, or to exercise your GDPR rights, please contact our Data Protection contact:</p>
-            <p><strong>Email:</strong> <a href="mailto:support@analogwakatime.com">support@analogwakatime.com</a></p>
+            <p><strong>Email:</strong> <a href="mailto:support@analogwakatime.com" class="privacy-email">support@analogwakatime.com</a></p>
         `
     },
 ]
