@@ -1,0 +1,50 @@
+.cookies-policy-link {
+    color: var(--login-text-input-color);
+    margin-left: 4px;
+    text-decoration: underline;
+    font-weight: 700;
+    font-size: 17px;
+    margin-bottom: 10px;
+    margin-top: 10px;
+}
+.cookies-toc {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding-left: 10px;
+    padding-right: 70px;
+    margin-left: 20px;
+    margin-right: 20px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+.cookies-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+.cookies-header {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-align: center;
+}
+.cookies-date {
+    text-align: center;
+    color: #666;
+    margin-bottom: 40px;
+}
+.cookies-section {
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+.cookies-section h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+.cookies-list {
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+.cookies-list li {
+    margin-bottom: 8px;
+}
