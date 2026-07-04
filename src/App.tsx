@@ -14,7 +14,8 @@ import PublicTimeApi from './components/contents/public/Time'
 // import ActivitySection from './components/contents/ActivitySection'
 import AnalyticsSection from './components/contents/AnalyticsSection'
 import './assets/css/pizda.css'
-import './assets/css/models/premium-home.css'
+import './assets/models/css/premium-home.css'
+import './assets/models/css/features-section.css'
 
 function App() {
   const wrapperRef = useRef<HTMLDivElement>(null);
