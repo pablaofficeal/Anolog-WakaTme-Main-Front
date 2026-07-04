@@ -7,6 +7,7 @@ import '../../lib/logo'
 import { usePasswordReset } from '../../lib/usePasswordReset'
 import '../../assets/css/reset-password-pages.css'
 import './css/forms.css'
+import './css/auth.css'
 
 
 function ResetPassword() {

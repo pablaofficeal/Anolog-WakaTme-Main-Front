@@ -11,6 +11,7 @@ import { useAgentAuth } from '../../lib/api/useAgentAuth'
 import Footer from '../../components/Footer'
 import Menu from '../../components/Menu'
 import './css/forms.css'
+import './css/auth.css'
 
 function AgentAuth() {
   const [captchaToken, setCaptchaToken] = useState('')

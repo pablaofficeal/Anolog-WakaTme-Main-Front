@@ -15,6 +15,7 @@ import '../../lib/logo'
 import Footer from '../../components/Footer'
 import { Turnstile } from '@marsidev/react-turnstile'
 import './css/forms.css'
+import './css/auth.css'
 
 function Registers() {
     const navigate = useNavigate()
