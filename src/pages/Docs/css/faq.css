@@ -1,3 +1,10 @@
+:root {
+    --main-text-title-color: #fff;
+    --main-text-color: #fff;
+    --main-text-subtitle-color: #fff;
+    --main-text-link-color: #fff;
+}
+
 .faq-page {
     width: 100%;
     max-width: 900px;
@@ -12,12 +19,12 @@
 .faq-title {
     font-size: 35px;
     text-align: center;
-    color: var(--fg-color);
+    color: var(--main-text-title-color);
 }
 
 .faq-header p {
     margin: 12px 0 0;
-    color: var(--fg-secondary);
+    color: var(--main-text-subtitle-color);
     font-size: 16px;
     line-height: 1.8;
 }
@@ -39,7 +46,7 @@
 
 .faq-question {
     text-align: center;
-    color: var(--fg-color);
+    color: var(--main-text-color);
     font-family: var(--font-heading);
     font-size: 20px;
     font-weight: 700;
@@ -56,12 +63,12 @@
 }
 
 .faq-answer strong {
-    color: var(--fg-color);
+    color: var(--main-text-color);
     font-weight: 700;
 }
 
 .faq-answer a {
-    color: var(--accent-color);
+    color: var(--main-text-link-color);
     text-decoration: underline;
     transition: color .2s ease;
 }

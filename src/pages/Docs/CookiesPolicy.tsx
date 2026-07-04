@@ -1,6 +1,7 @@
 import Footer from '../../components/Footer'
 import Menu from '../../components/Menu'
 import './css/cookies-policy.css'
+
 import { cookiesPolicy } from './data/cookies-policy'
 
 const CookiesPolicy: React.FC = () => {
