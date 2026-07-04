@@ -100,6 +100,7 @@ function Registers() {
 
     return (
         <>
+            <main>
             <Menu />
             <div className="form-container">
                 <form onSubmit={handleSubmit}>
@@ -150,6 +151,7 @@ function Registers() {
                 </form>
             </div>
             <Footer />
+            </main>
         </>
     )
 }

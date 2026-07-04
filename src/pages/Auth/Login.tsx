@@ -95,8 +95,8 @@ function Login() {
 
     return (
         <>
-            <Menu />
             <main>
+            <Menu />
             <div className="form-container">
                 <form onSubmit={handleSubmit}>
                     <div className="form-header">
