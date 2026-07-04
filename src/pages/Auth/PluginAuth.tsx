@@ -10,6 +10,7 @@ import { getTurnstileSiteKey } from '../../lib/useApi'
 import { usePluginAuth } from '../../lib/usePluginAuth'
 import Footer from '../../components/Footer'
 import Menu from '../../components/Menu'
+import './css/forms.css'
 
 function PluginAuth() {
   const [captchaToken, setCaptchaToken] = useState('')

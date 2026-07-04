@@ -14,6 +14,7 @@ import { getTurnstileSiteKey } from '../../lib/useApi'
 import '../../lib/logo'
 import Footer from '../../components/Footer'
 import { Turnstile } from '@marsidev/react-turnstile'
+import './css/forms.css'
 
 function Registers() {
     const navigate = useNavigate()

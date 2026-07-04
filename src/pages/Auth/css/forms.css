@@ -1,3 +1,16 @@
+:root {
+    --form-bg: #1e1e1e;
+    --form-border: #2c2c2c;
+    --form-input-bg: #2c2c2c;
+    --form-placeholder: #8a8a8a;
+    --accent-color: #44bb00;
+    --accent-secondary: #3aa300;
+    --accent-border-focus: #44bb00;
+    --accent-shadow: rgba(68, 187, 0, 0.4);
+    --login-text-input-color: #fff;
+    --fg-color: #fff;
+}
+
 .form-container {
     display: flex;
     justify-content: center;

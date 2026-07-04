@@ -4,7 +4,6 @@
 @import './models/dashboard-shell.css';
 @import './models/text.css';
 @import './models/checs.css';
-@import './models/forms.css';
 @import './models/menu.css';
 @import './models/auth.css';
 @import './models/screenloadertext.css';
@@ -12,7 +11,6 @@
 @import './models/xyu.css';
 @import './models/plugin-auth.css';
 @import './models/profile-page.css';
-@import './models/privacy-policy.css';
 @import './models/setings.css';
 @import './models/support-widget.css';
 @import './models/blog.css';

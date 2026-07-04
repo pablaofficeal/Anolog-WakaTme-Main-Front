@@ -5,6 +5,7 @@ import {
   handleTelegramOAuthCallback,
   type OAuthProvider,
 } from '../../lib/useAuth'
+import './css/forms.css'
 
 const providerLabels: Record<OAuthProvider, string> = {
   github: 'GitHub',

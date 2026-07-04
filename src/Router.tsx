@@ -24,8 +24,8 @@ const Prise = lazy(() => import('./pages/Users/Prise'))
 
 
 {/* v6 */}
-const LoginV6 = lazy(() => import('./pages/Auth/v6/Login'))
-const RegisterV6 = lazy(() => import('./pages/Auth/v6/Registers'))
+// const LoginV6 = lazy(() => import('./pages/Auth/v6/Login'))
+// const RegisterV6 = lazy(() => import('./pages/Auth/v6/Registers'))
 
 
 {/* Docs */}
@@ -61,8 +61,8 @@ function Router() {
                 <Route path="/notifications/:notificationId" element={<NotificationPage />} />
 
                 {/* v6 */}
-                <Route path="/v6/login" element={<LoginV6 />} />
-                <Route path="/v6/register" element={<RegisterV6 />} />
+                {/* <Route path="/v6/login" element={<LoginV6 />} />
+                <Route path="/v6/register" element={<RegisterV6 />} /> */}
 
                 <Route path="/prise" element={<Prise />} />
 
