@@ -30,7 +30,7 @@ function StatisticsSection() {
                 <DownloadBTN />
             </div>
         </section>
-    );
+    )
 }
 
-export default StatisticsSection;
+export default StatisticsSection

@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { apiFetch } from '../../lib/useApi';
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { apiFetch } from '../../lib/useApi'
 
 type HitmapElement = {
     date: string
@@ -46,22 +46,20 @@ function ActivitySection() {
     }, [])
 
     useEffect(() => {
-        void fetchPublicHitmaps();
-    }, [fetchPublicHitmaps]);
+        void fetchPublicHitmaps()
+    }, [fetchPublicHitmaps])
 
     const { start: startDate, end: endDate } = useMemo(() => getDateRange(), [])
 
-    // Находим максимальное значение, чтобы правильно распределить цвета по уровням
     const maxCount = useMemo(() => {
-        if (hitmapData.length === 0) return 0;
-        return Math.max(...hitmapData.map(item => item.value), 0);
-    }, [hitmapData]);
+        if (hitmapData.length === 0) return 0
+        return Math.max(...hitmapData.map(item => item.value), 0)
+    }, [hitmapData])
 
     const hitmapMap = useMemo(() => {
         const map = new Map<string, number>()
         hitmapData.forEach((item) => {
             if (!item || !item.date) return
-            // Так как в типе HitmapElement date — это string, берем ее напрямую
             const date = item.date.slice(0, 10)
             if (!date) return
             map.set(date, Number(item.value) || 0)
@@ -103,16 +101,14 @@ function ActivitySection() {
         return grid
     }, [startDate, endDate, hitmapMap])
 
-    // Функция для определения индекса цвета (от 0 до 4)
     const getColorLevel = (value: number, max: number): number => {
-        if (value <= 0 || max <= 0) return 0;
-        // Распределяем значения по 4 уровням яркости (1, 2, 3, 4)
-        const percentage = value / max;
-        if (percentage <= 0.25) return 1;
-        if (percentage <= 0.5) return 2;
-        if (percentage <= 0.75) return 3;
-        return 4;
-    };
+        if (value <= 0 || max <= 0) return 0
+        const percentage = value / max
+        if (percentage <= 0.25) return 1
+        if (percentage <= 0.5) return 2
+        if (percentage <= 0.75) return 3
+        return 4
+    }
 
     return (
         <section className="activity-section">
@@ -177,7 +173,7 @@ function ActivitySection() {
                 )}
             </div>
         </section>
-    );
+    )
 }
 
-export default ActivitySection;
+export default ActivitySection

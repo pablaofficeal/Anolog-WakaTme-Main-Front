@@ -7,7 +7,7 @@ function TopLanguages() {
                 {/* Render top languages here */}
             </div>
         </div>
-    );
+    )
 }
 
-export default TopLanguages;
+export default TopLanguages

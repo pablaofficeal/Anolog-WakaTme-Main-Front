@@ -1,6 +1,6 @@
-import { BarChart } from '@mui/x-charts/BarChart';
-import PeriodTabs from './PeriodTabs';
-import { useLanguageStatsData } from '../../lib/useLanguageStatsData';
+import { BarChart } from '@mui/x-charts/BarChart'
+import PeriodTabs from './PeriodTabs'
+import { useLanguageStatsData } from '../../lib/useLanguageStatsData'
 
 function MyTopLanguages() {
   const {
@@ -9,12 +9,12 @@ function MyTopLanguages() {
     stats,
     period,
     changePeriod,
-  } = useLanguageStatsData(true);
+  } = useLanguageStatsData(true)
 
-  const items = stats?.items?.slice(0, 12) ?? [];
+  const items = stats?.items?.slice(0, 12) ?? []
 
-  const labels = items.map((item: any) => item.label);
-  const values = items.map((item: any) => item.value);
+  const labels = items.map((item: any) => item.label)
+  const values = items.map((item: any) => item.value)
 
   return (
     <section className="dashboard-card dashboard-echarts-card">
@@ -85,7 +85,7 @@ function MyTopLanguages() {
         )}
       </div>
     </section>
-  );
+  )
 }
 
-export default MyTopLanguages;
+export default MyTopLanguages

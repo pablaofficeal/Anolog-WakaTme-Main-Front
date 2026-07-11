@@ -1,11 +1,17 @@
 import { formatTotalCodingTime } from '../../lib/dashboardUtils'
+import { formatStatsNumber, formatStatsTime } from '../../lib/useDashboardStatsData'
 
 type Props = {
   totalTime: number
   streakDays: number
   primaryStack: string
   isLoading: boolean
+  value: number
+  linesOfCode: number
 }
+
+
+
 
 function SummaryIcon({ type }: { type: 'time' | 'streak' | 'stack' }) {
   if (type === 'time') {
@@ -32,7 +38,8 @@ function SummaryIcon({ type }: { type: 'time' | 'streak' | 'stack' }) {
   )
 }
 
-function DashboardSummaryCards({ totalTime, streakDays, primaryStack, isLoading }: Props) {
+function DashboardSummaryCards({ totalTime, streakDays, primaryStack, isLoading, value, linesOfCode }: Props) {
+  
   const cards = [
     {
       label: 'Total Coding Time',
@@ -48,6 +55,16 @@ function DashboardSummaryCards({ totalTime, streakDays, primaryStack, isLoading 
       label: 'Primary Tech Stack',
       value: isLoading ? '…' : primaryStack,
       icon: 'stack' as const,
+    },
+    {
+      label: 'Time Today',
+      value: isLoading ? '…' : formatStatsTime(value),
+      icon: 'time' as const,
+    },
+    {
+      label: 'Lines Of Code',
+      value: isLoading ? '…' : formatStatsNumber(linesOfCode),
+      icon: 'time' as const,
     },
   ]
 

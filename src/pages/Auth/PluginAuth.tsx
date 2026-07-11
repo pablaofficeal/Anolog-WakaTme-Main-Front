@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import githubIcon from '../../assets/icon/icon-github.png'
-import googleIcon from '../../assets/icon/icon-google.png'
+import githubIcon from '../../assets/icon/oauth-login-icons/icon-github.webp'
+import googleIcon from '../../assets/icon/oauth-login-icons/icon-google.webp'
 import flashIcon from '../../assets/icon/icon-flash.png'
 import PluginAuthAuthorizeSection from '../../components/pluginAuth/PluginAuthAuthorizeSection'
 import PluginAuthErrorAlert from '../../components/pluginAuth/PluginAuthErrorAlert'
@@ -10,6 +10,8 @@ import { getTurnstileSiteKey } from '../../lib/useApi'
 import { usePluginAuth } from '../../lib/usePluginAuth'
 import Footer from '../../components/Footer'
 import Menu from '../../components/Menu'
+import './css/forms.css'
+import './css/auth.css'
 
 function PluginAuth() {
   const [captchaToken, setCaptchaToken] = useState('')

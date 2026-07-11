@@ -1,0 +1,88 @@
+:root {
+    --main-text-title-color: #fff;
+    --main-text-color: #fff;
+    --main-text-subtitle-color: #fff;
+    --main-text-link-color: #fff;
+}
+
+
+.cookies-policy-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    font-family: var(--font-family, 'Inter', sans-serif);
+    color: var(--main-text-color);
+    line-height: 1.7;
+}
+
+.cookies-policy-header {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cookies-policy-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--main-text-title-color);
+    margin: 0;
+}
+
+.cookies-policy-list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.cookies-policy-item {
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cookies-policy-question {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--accent-color);
+}
+
+.cookies-policy-answer {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--main-text-color);
+}
+
+.cookies-list {
+    padding-left: 25px;
+    margin-top: 12px;
+    margin-bottom: 15px;
+    list-style-type: disc;
+}
+
+.cookies-list li {
+    margin-bottom: 10px;
+}
+
+.cookies-policy-link {
+    color: var(--emain-color-text);
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.cookies-policy-link:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .cookies-policy-title {
+        font-size: 2rem;
+    }
+    .cookies-policy-page {
+        padding: 30px 15px;
+    }
+    .cookies-policy-question {
+        font-size: 1.3rem;
+    }
+}

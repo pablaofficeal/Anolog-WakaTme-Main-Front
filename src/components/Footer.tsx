@@ -9,6 +9,7 @@ import LinkTermsOfService from './contents/footers/LinkTermsOfService'
 import LinkFaq from './contents/footers/LinkFaq'
 import BlogLinks from './contents/footers/BlogLinks'
 import Discord from './contents/footers/Discord'
+import CookiesPolicy from './contents/footers/CookiesPolicy'
 
 
 function Footer() {
@@ -29,6 +30,7 @@ function Footer() {
             <LinkTermsOfService />
             <LinkFaq />
             <BlogLinks />
+            <CookiesPolicy />
           </nav>
         </div>
         <div className="site-footer__bottom">

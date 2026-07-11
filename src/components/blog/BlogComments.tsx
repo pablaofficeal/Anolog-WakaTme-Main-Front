@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getCookie, readJsonCookie } from '../../lib/useApi'
-import type { BlogComment, BlogPostData } from '../../types'
+import type { BlogComment, BlogPostData } from '../../lib/types/types'
 import BlogCommentForm from './BlogCommentForm'
 import BlogCommentItem from './BlogCommentItem'
 import {
@@ -156,7 +156,7 @@ const BlogComments = ({ onCountChange, post }: BlogCommentsProps) => {
 
       {!loading && !error && comments.length === 0 ? (
         <div className="blog-comments-empty">
-          <p>No comments yet. Start the thread.</p>
+          <p className="blog-comment-identity">No comments yet. Start the thread.</p>
         </div>
       ) : null}
 

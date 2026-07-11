@@ -25,7 +25,7 @@ function Button() {
       </svg>
       <span className="button__text">Download Plug My IDE</span>
     </a>
-  );
+  )
 }
 
-export default Button;
+export default Button

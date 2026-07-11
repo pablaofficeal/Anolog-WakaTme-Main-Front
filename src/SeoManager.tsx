@@ -1,16 +1,15 @@
-import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import { useLocation } from "react-router-dom"
+import { seoPages } from "./seo/seo"
+import { resolveSeoPage, getCanonicalUrl } from "./seo/seo-utils"
+import { SeoTags } from "./seo/SeoTags"
+
+const DEFAULT_IMAGE = "https://analogwakatime.com/icon-flash.png"
 
 function SeoManager() {
-  const location = useLocation()
-  const canonicalUrl = `https://analogwakatime.com${location.pathname}`
+    const { pathname } = useLocation()
+    const canonical = getCanonicalUrl(pathname)
+    const page = resolveSeoPage(pathname, seoPages)
 
-  return (
-    <Helmet>
-      <link rel="canonical" href={canonicalUrl} />
-    </Helmet>
-  );
+    return <SeoTags page={page} canonical={canonical} imageUrl={DEFAULT_IMAGE} />
 }
-
 export default SeoManager

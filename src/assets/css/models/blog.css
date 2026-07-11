@@ -1175,6 +1175,13 @@
     border-radius: 0;
 }
 
+.blog-comment-identity {
+    color: var(--login-text-input-color);
+    font-size: 14px;
+    font-family: var(--font-body);
+}
+
+
 @media (max-width: 768px) {
     .blog-post-article-shell {
         margin-bottom: 26px;

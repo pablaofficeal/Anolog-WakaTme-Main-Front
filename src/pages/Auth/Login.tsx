@@ -12,6 +12,8 @@ import { getTurnstileSiteKey } from '../../lib/useApi'
 import '../../lib/logo'
 import Footer from '../../components/Footer'
 import { Turnstile } from '@marsidev/react-turnstile'
+import './css/forms.css'
+import './css/auth.css'
 
 function Login() {
     const navigate = useNavigate()
@@ -93,6 +95,7 @@ function Login() {
 
     return (
         <>
+            <main>
             <Menu />
             <div className="form-container">
                 <form onSubmit={handleSubmit}>
@@ -138,6 +141,7 @@ function Login() {
                 </form>
             </div>
             <Footer />
+            </main>
         </>
     )
 }

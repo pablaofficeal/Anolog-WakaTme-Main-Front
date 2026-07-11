@@ -3,6 +3,6 @@ function MainText() {
         <div>
             <h1>Analog-CodeMonitor</h1>
         </div>
-    );
+    )
 }
 export default MainText

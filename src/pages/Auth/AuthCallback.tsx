@@ -3,6 +3,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { AUTH_COOKIE_MAX_AGE, type AuthUser } from '../../lib/useAuth'
 import { apiFetch, getErrorMessage, setCookie } from '../../lib/useApi'
 import { consumePostAuthRedirect } from '../../lib/postAuthRedirect'
+import './css/forms.css'
+import './css/auth.css'
 
 const getIsSecure = () =>
   typeof window !== 'undefined' && window.location.protocol === 'https:'

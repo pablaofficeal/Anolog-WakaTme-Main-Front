@@ -6,6 +6,8 @@ import RequestPasswordResetForm from '../../components/forms/reset-password/Requ
 import '../../lib/logo'
 import { usePasswordReset } from '../../lib/usePasswordReset'
 import '../../assets/css/reset-password-pages.css'
+import './css/forms.css'
+import './css/auth.css'
 
 
 function ResetPassword() {
@@ -30,7 +32,8 @@ function ResetPassword() {
   return (
     <>
       <Menu />
-      <div>
+      <div className="reset-password-page">
+      <div className='reset-password-title'>
         <h1>{isConfirmMode ? 'Set a New Password' : 'Reset Password'}</h1>
       </div>
       <div className="reset-password-page-content">
@@ -58,6 +61,7 @@ function ResetPassword() {
         )}
       </div>
       <Footer />
+      </div>
     </>
   )
 }

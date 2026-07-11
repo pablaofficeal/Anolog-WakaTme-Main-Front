@@ -1,9 +1,14 @@
+:root {
+    --main-text-color: #fff;
+    --emain-color-text: #44bb00;
+}
+
 .privacy-container {
     max-width: 900px;
     margin: 0 auto;
     padding: 60px 20px;
     font-family: var(--font-family, 'Inter', sans-serif);
-    color: var(--text-color, #e0e0e0);
+    color: var(--main-text-color);
     line-height: 1.7;
 }
 
@@ -12,7 +17,7 @@
     font-weight: 800;
     margin-bottom: 10px;
     letter-spacing: -0.02em;
-    color: var(--title-color, #ffffff);
+    color: var(--title-color,);
 }
 
 .privacy-date {
@@ -20,7 +25,6 @@
     opacity: 0.6;
     margin-bottom: 40px;
     padding-bottom: 15px;
-    border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
 }
 
 .privacy-section {
@@ -31,7 +35,7 @@
     font-size: 1.6rem;
     font-weight: 700;
     margin-bottom: 20px;
-    color: var(--accent-color, #007bff);
+    color: var(--accent-color);
 }
 
 .privacy-subtitle {
@@ -39,7 +43,7 @@
     margin-top: 20px;
     display: block;
     font-size: 1.1rem;
-    color: var(--text-color-bright, #fff);
+    color: var(--text-color-bright);
 }
 
 .privacy-list {
@@ -53,16 +57,16 @@
 }
 
 .privacy-highlight {
-    background-color: var(--card-bg, rgba(255, 255, 255, 0.05));
+    background-color: var(--card-bg);
     padding: 20px;
     border-radius: 12px;
-    border-left: 4px solid var(--accent-color, #007bff);
+    border-left: 4px solid var(--accent-color);
     margin: 24px 0;
 }
 
 .privacy-email {
     font-weight: bold;
-    color: var(--accent-color, #007bff);
+    color: var(--emain-color-text);
     text-decoration: none;
     transition: opacity 0.2s;
 }
@@ -74,7 +78,7 @@
 .privacy-footer {
     margin-top: 60px;
     padding-top: 30px;
-    border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+    border-top: 1px solid var(--border-color);
     font-size: 0.9rem;
     opacity: 0.5;
 }

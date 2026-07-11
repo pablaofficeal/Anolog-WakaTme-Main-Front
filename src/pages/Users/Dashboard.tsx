@@ -21,7 +21,6 @@ import Footer from '../../components/Footer'
 import MyTopLanguages from '../../components/dashboard/MyTopLanguages'
 import TimeChartCard from '../../components/dashboard/TimeChartCard'
 import ProjectMainContainers from '../../components/projects/ProjectMainContainers'
-
 function Dashboard() {
   const { isAuthenticated } = useAuth()
   const {
@@ -123,13 +122,12 @@ function Dashboard() {
   }, [isAuthenticated, showEntryLoader])
 
   if (!isAuthenticated) return <Navigate to="/login" replace />
-  if (showEntryLoader) return <ScreenLoader />
 
   const summaryBusy = summaryLoading && !summaryError
 
   return (
     <div className="dashboard-layout">
-
+      <Menu />
       <div className={`dashboard-app ${!isSidebarOpen ? 'sidebar-collapsed' : ''}`}>
         <DashboardSidebar isOpen={isSidebarOpen} onToggle={toggleSidebar} />
 
@@ -143,6 +141,8 @@ function Dashboard() {
               streakDays={streakDays}
               primaryStack={primaryStack}
               isLoading={summaryBusy || langLoading}
+              value={summaryStats.todayTime}
+              linesOfCode={summaryStats.totalLines}
             />
 
 
@@ -194,8 +194,8 @@ function Dashboard() {
             </section>
           </div>
     </div>
-      <Footer />
         </div>
+      <Footer />
       </div>
     </div>
   )

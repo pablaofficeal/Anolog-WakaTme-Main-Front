@@ -1,5 +1,5 @@
 import { getBackendUrl } from "../../lib/useApi"
-import type { BlogPostData } from "../../types"
+import type { BlogPostData } from "../../lib/types/types"
 
 function BlogImages({ post }: { post: BlogPostData }) {
   if (!post.images_url) {
@@ -8,7 +8,7 @@ function BlogImages({ post }: { post: BlogPostData }) {
 
   return (
     <div className="blog-hero-image">
-       <img className='img-blogss'
+      <img className='img-blogss'
         src={post.images_url.startsWith('http') ? post.images_url : `${getBackendUrl()}/v8/api/v1/api/uploads/${post.images_url}`}
         alt={post.title}
         onError={(e) => {

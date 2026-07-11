@@ -1,4 +1,8 @@
+import { useEffect, useRef } from 'react'
+
 function UseCasesSection() {
+    const sectionRef = useRef<HTMLElement>(null);
+    
     const useCases = [
         {
             id: 1,
@@ -36,18 +40,35 @@ function UseCasesSection() {
             description: "Track student coding activity, provide learning analytics, and evaluate programming skill development progress.",
             benefits: ["Learning analytics", "Progress tracking", "Skill assessment"]
         }
-    ];
+    ]
+
+    useEffect(() => {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        const cards = sectionRef.current?.querySelectorAll('.usecase-card');
+        cards?.forEach(card => observer.observe(card));
+
+        return () => observer.disconnect();
+    }, []);
 
     return (
-        <section className="usecases-section">
+        <section className="usecases-section" ref={sectionRef}>
             <div className="usecases-container">
-                <div className="section-header">
-                    <h2 className="section-title">Built for Every Development Scenario</h2>
-                    <p className="section-subtitle">From individual developers to large teams, Analog WakaTime adapts to your specific needs</p>
-                </div>
                 <div className="usecases-grid">
-                    {useCases.map((useCase) => (
-                        <div key={useCase.id} className="usecase-card">
+                    {useCases.map((useCase, index) => (
+                        <div 
+                            key={useCase.id} 
+                            className="usecase-card animate-on-scroll"
+                            style={{ '--animation-order': index } as React.CSSProperties}
+                        >
+                            <div className="timeline-dot"></div>
+                            <div className="timeline-connector"></div>
                             <div className="usecase-header">
                                 <h3 className="usecase-title">{useCase.title}</h3>
                             </div>
@@ -62,7 +83,7 @@ function UseCasesSection() {
                 </div>
             </div>
         </section>
-    );
+    )
 }
 
-export default UseCasesSection;
+export default UseCasesSection
