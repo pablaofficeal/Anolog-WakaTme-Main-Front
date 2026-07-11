@@ -7,4 +7,3 @@ export function getCanonicalUrl(pathname: string) {
 export function resolveSeoPage(pathname: string, pages: SeoPages): SeoPage {
     return pages[pathname] ?? pages['/']
 }
- 
