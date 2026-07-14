@@ -16,7 +16,17 @@ function getPageSchema(page: SeoPage, canonical: string) {
         publisher: {
             '@type': 'Organization',
             name: 'Analog WakaTime',
-            url: 'https://analogwakatime.com'
+            url: 'https://analogwakatime.com',
+            logo: 'https://analogwakatime.com/icon-flash.png',
+            sameAs: [
+                'https://t.me/analogwakatime',
+                'https://gitea.com/Analog-Code-Monitor',
+                'https://analogwakatime.com/blog',
+                'https://analogwakatime.com/faq',
+                'https://analogwakatime.com/privacy-policy',
+                'https://analogwakatime.com/terms-of-service',
+                'https://analogwakatime.com/cookie-policy'
+            ]
         }
     }
 }
@@ -51,6 +61,8 @@ export function SeoTags({ page, canonical, imageUrl }: SeoTagsProps) {
             <meta property="og:type" content={page.type ?? 'website'} />
             <meta property="og:url" content={canonical} />
             <meta property="og:image" content={imageUrl} />
+            <meta property="og:image:width" content="1200" />
+            <meta property="og:image:height" content="630" />
             <meta name="twitter:card" content="summary_large_image" />
             <meta name="twitter:title" content={page.title} />
             <meta name="twitter:description" content={page.description ?? ''} />

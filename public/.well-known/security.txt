@@ -1,5 +1,7 @@
 Contact: suport@analogwakatime.com
 Expires: 2027-05-16T12:00:00.000Z
 Policy: https://analogwakatime.com/privacy-policy
+Terms: https://analogwakatime.com/terms-of-service
+Cookie-Policy: https://analogwakatime.com/cookie-policy
 Preferred-Languages: ru, en
 Canonical: https://analogwakatime.com/.well-known/security.txt
