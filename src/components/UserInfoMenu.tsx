@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { getBackendUrl } from '../lib/useApi'
 import { type AuthUser, useAuth } from '../lib/useAuth'
+import ProfileAvatarCard from './profile/ProfileAvatarCard'
 
 const getUserName = (user: AuthUser | null) => {
   if (!user) {
@@ -58,7 +59,7 @@ function UserInfoMenu() {
       <div className="user-info">
         {avatarUrl ? (
           <div className="user-avatar">
-            <img src={avatarUrl} alt="Avatar" />
+            <ProfileAvatarCard avatarUrl={avatarUrl} initials={userInitials} />
           </div>
         ) : (
           <div className="user-avatar-placeholder">{userInitials}</div>

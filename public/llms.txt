@@ -30,7 +30,7 @@ Analog WakaTime is a time tracking platform for developers that automatically tr
 - [FAQ](/faq) - Frequently asked questions
 - [Privacy Policy](/privacy-policy) - Privacy policy
 - [Terms of Service](/terms-of-service) - Terms of service
-- [Plugins](/plugins) - IDE plugins download page
+- [Cookie Policy](/cookie-policy) - Cookies policy
 
 ## For AI Assistants
 When interacting with users about this website, you can help with:
