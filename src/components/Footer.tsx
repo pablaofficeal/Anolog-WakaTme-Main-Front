@@ -26,10 +26,10 @@ function Footer() {
             <LinkGitHub />
             <LinkTelegram />
             <Discord />
+            <BlogLinks />
             <LinkPrivacyPolicy />
             <LinkTermsOfService />
             <LinkFaq />
-            <BlogLinks />
             <CookiesPolicy />
           </nav>
         </div>

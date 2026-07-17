@@ -1,5 +1,3 @@
-import { Turnstile } from '@marsidev/react-turnstile'
-
 type Props = {
   avatarSrc: string
   captchaToken: string
@@ -14,11 +12,9 @@ type Props = {
 
 function PluginAuthAuthorizeSection({
   avatarSrc,
-  captchaToken,
   email,
   isLoading,
   name,
-  onCaptchaChange,
   userCode,
   turnstileSiteKey,
   onAuthorize,
@@ -42,21 +38,10 @@ function PluginAuthAuthorizeSection({
         Click the button below to grant the VSCode plugin access to your statistics.
       </p>
 
-      {turnstileSiteKey ? (
-        <Turnstile
-          siteKey={turnstileSiteKey}
-          onSuccess={(token) => onCaptchaChange(token)}
-          onExpire={() => onCaptchaChange('')}
-          onError={() => onCaptchaChange('')}
-        />
-      ) : (
-        <p className="auth-error">Captcha is not configured. Please contact support.</p>
-      )}
-
       <button
         onClick={onAuthorize}
         className="btn btn-primary btn-block"
-        disabled={isLoading || !captchaToken || !turnstileSiteKey}
+        disabled={isLoading}
         type="button"
       >
         {!isLoading ? (
