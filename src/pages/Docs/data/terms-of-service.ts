@@ -105,5 +105,147 @@ export const termsOfService = [
           </p>
           `
   },
+  {
+    id: 6,
+    question: "6. Availability of the Service",
+    answer: `
+      <p>
+            The Service is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis.
+          </p>
+          <p>
+            We do not guarantee that the Service will be uninterrupted, error-free, secure,
+            or continuously available.
+          </p>
+          <p>
+            We reserve the right to modify, suspend, discontinue, replace, or remove any part
+            of the Service at any time without liability.
+          </p>
+      `
+  },
+  {
+    id: 7,
+    question: "7. Disclaimer of Warranties",
+    answer: `
+     <p>
+            To the maximum extent permitted by applicable law, all warranties, representations,
+            and conditions, whether express, implied, statutory, or otherwise, are expressly disclaimed,
+            including warranties of merchantability, fitness for a particular purpose,
+            non-infringement, accuracy, reliability, and availability.
+          </p>
+          <p>
+            Use of the Service is entirely at your own risk.
+          </p>
+      `
+  },
+  {
+    id: 8,
+    question: "8. Limitation of Liability",
+    answer: `
+     <p>
+            To the maximum extent permitted by applicable law, Analog WakaTime and its operator
+            shall not be liable for any direct, indirect, incidental, consequential, special,
+            exemplary, or punitive damages arising out of or relating to:
+          </p>
+          <ul className="privacy-list">
+            <li>Use of or inability to use the Service.</li>
+            <li>Loss of data.</li>
+            <li>Loss of coding statistics.</li>
+            <li>Loss of productivity.</li>
+            <li>Loss of revenue, profits, business opportunities, or goodwill.</li>
+            <li>Service interruptions.</li>
+            <li>Unauthorized access to user accounts or information.</li>
+          </ul>
+          <p>
+            These limitations apply regardless of the legal theory under which liability is asserted.
+          </p>
+      `
+  },
+  {
+    id: 9,
+    question: "9. Future Paid Features",
+    answer: `
+      <p>
+        The Service is currently provided free of charge.
+      </p>
+      <p>
+        We reserve the right to introduce paid features, subscriptions, premium functionality,
+        or other monetization mechanisms in the future.
+      </p>
+      <p>
+        Any such offerings may be governed by additional terms and pricing information presented
+        at the time they become available.
+      </p>
+      `
+  },
+  {
+    id: 10,
+    question: "10. Changes to the Service and These Terms",
+    answer: `
+      <p>
+        We may modify, update, replace, or amend these Terms at any time.
+      </p>
+      <p>
+        Updated versions will be published through the Service and become effective on the date specified.
+      </p>
+      <p>
+        Continued use of the Service after changes become effective constitutes acceptance
+        of the updated Terms.
+      </p>
+      `
+  },
+  {
+    id: 11,
+    question: "11. Suspension and Termination",
+    answer: `
+      <p>
+        Analog WakaTime reserves the right to suspend, restrict, deactivate, or terminate
+        access to the Service at any time, with or without prior notice, where reasonably necessary
+        to protect the Service, its users, comply with applicable law, enforce these Terms,
+        investigate abuse, or maintain the security and integrity of the platform.
+      </p>
+      <p>
+        Accounts suspected of violating age restrictions, security requirements,
+        or acceptable use provisions may be temporarily restricted while the matter
+        is reviewed in accordance with our Privacy Policy and internal procedures.
+      </p>
+      `
+  },
+  {
+    id: 12,
+    question: "12. Independent Project",
+    answer: `
+      <p>
+        Analog WakaTime is an independent project operated by its developer.
+      </p>
+      <p>
+        It is not directly affiliated with, endorsed by, sponsored by, or officially
+        associated with WakaTime, Inc. or any of its affiliates.
+      </p>
+      <p>
+        References to WakaTime are made solely for the purpose of describing the functionality
+        and scope of the Service.
+      </p>
+      `
+  },
+  {
+    id: 13,
+    question: "13. Governing Law",
+    answer: `
+      <p>
+        These Terms shall be governed by and construed in accordance with the laws of the jurisdiction
+        where the developer is based, without regard to its conflict of law principles.
+      </p>
+      `
+  },
+  {
+    id: 14,
+    question: "14. Contact",
+    answer: `
+      <p>
+        For questions about these Terms, please contact us through the Service or via the
+        contact channels provided in our Privacy Policy.
+      </p>
+      `
+  },
 
 ]

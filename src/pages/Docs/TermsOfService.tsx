@@ -56,51 +56,17 @@ const TermsOfService: React.FC = () => {
 
         <section className="privacy-section">
           <h2>6. Availability of the Service</h2>
-          <p>
-            The Service is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis.
-          </p>
-          <p>
-            We do not guarantee that the Service will be uninterrupted, error-free, secure,
-            or continuously available.
-          </p>
-          <p>
-            We reserve the right to modify, suspend, discontinue, replace, or remove any part
-            of the Service at any time without liability.
-          </p>
+        
         </section>
 
         <section className="privacy-section">
           <h2>7. Disclaimer of Warranties</h2>
-          <p>
-            To the maximum extent permitted by applicable law, all warranties, representations,
-            and conditions, whether express, implied, statutory, or otherwise, are expressly disclaimed,
-            including warranties of merchantability, fitness for a particular purpose,
-            non-infringement, accuracy, reliability, and availability.
-          </p>
-          <p>
-            Use of the Service is entirely at your own risk.
-          </p>
+         
         </section>
 
         <section className="privacy-section">
           <h2>8. Limitation of Liability</h2>
-          <p>
-            To the maximum extent permitted by applicable law, Analog WakaTime and its operator
-            shall not be liable for any direct, indirect, incidental, consequential, special,
-            exemplary, or punitive damages arising out of or relating to:
-          </p>
-          <ul className="privacy-list">
-            <li>Use of or inability to use the Service.</li>
-            <li>Loss of data.</li>
-            <li>Loss of coding statistics.</li>
-            <li>Loss of productivity.</li>
-            <li>Loss of revenue, profits, business opportunities, or goodwill.</li>
-            <li>Service interruptions.</li>
-            <li>Unauthorized access to user accounts or information.</li>
-          </ul>
-          <p>
-            These limitations apply regardless of the legal theory under which liability is asserted.
-          </p>
+         
         </section>
 
         <section className="privacy-section">
