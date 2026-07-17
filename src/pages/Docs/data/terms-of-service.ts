@@ -164,50 +164,51 @@ export const termsOfService = [
     id: 9,
     question: "9. Future Paid Features",
     answer: `
-      <p>
-        The Service is currently provided free of charge.
-      </p>
-      <p>
-        We reserve the right to introduce paid features, subscriptions, premium functionality,
-        or other monetization mechanisms in the future.
-      </p>
-      <p>
-        Any such offerings may be governed by additional terms and pricing information presented
-        at the time they become available.
-      </p>
+     <p>
+            The Service is currently provided free of charge.
+          </p>
+          <p>
+            We reserve the right to introduce paid features, subscriptions, premium functionality,
+            or other monetization mechanisms in the future.
+          </p>
+          <p>
+            Any such offerings may be governed by additional terms and pricing information presented
+            at the time they become available.
+          </p>
       `
   },
   {
     id: 10,
     question: "10. Changes to the Service and These Terms",
     answer: `
-      <p>
-        We may modify, update, replace, or amend these Terms at any time.
-      </p>
-      <p>
-        Updated versions will be published through the Service and become effective on the date specified.
-      </p>
-      <p>
-        Continued use of the Service after changes become effective constitutes acceptance
-        of the updated Terms.
-      </p>
+    <p>
+            We may modify, update, replace, or amend these Terms at any time.
+          </p>
+          <p>
+            Updated versions will be published through the Service and become effective on the date specified.
+          </p>
+          <p>
+            Continued use of the Service after changes become effective constitutes acceptance
+            of the updated Terms.
+          </p>
       `
   },
   {
     id: 11,
     question: "11. Suspension and Termination",
     answer: `
-      <p>
-        Analog WakaTime reserves the right to suspend, restrict, deactivate, or terminate
-        access to the Service at any time, with or without prior notice, where reasonably necessary
-        to protect the Service, its users, comply with applicable law, enforce these Terms,
-        investigate abuse, or maintain the security and integrity of the platform.
-      </p>
-      <p>
-        Accounts suspected of violating age restrictions, security requirements,
-        or acceptable use provisions may be temporarily restricted while the matter
-        is reviewed in accordance with our Privacy Policy and internal procedures.
-      </p>
+     <p>
+            Analog WakaTime reserves the right to suspend, restrict, deactivate, or terminate
+            access to the Service at any time, with or without prior notice, where reasonably necessary
+            to protect the Service, its users, comply with applicable law, enforce these Terms,
+            investigate abuse, or maintain the security and integrity of the platform.
+          </p>
+
+          <p>
+            Accounts suspected of violating age restrictions, security requirements,
+            or acceptable use provisions may be temporarily restricted while the matter
+            is reviewed in accordance with our Privacy Policy and internal procedures.
+          </p>
       `
   },
   {
@@ -215,16 +216,13 @@ export const termsOfService = [
     question: "12. Independent Project",
     answer: `
       <p>
-        Analog WakaTime is an independent project operated by its developer.
-      </p>
-      <p>
-        It is not directly affiliated with, endorsed by, sponsored by, or officially
-        associated with WakaTime, Inc. or any of its affiliates.
-      </p>
-      <p>
-        References to WakaTime are made solely for the purpose of describing the functionality
-        and scope of the Service.
-      </p>
+            Analog WakaTime is an independent project and is not affiliated with, endorsed by,
+            sponsored by, or otherwise associated with WakaTime or its operators.
+          </p>
+          <p>
+            Any references to third-party products, services, trademarks, or trade names remain
+            the property of their respective owners.
+          </p>
       `
   },
   {
@@ -234,17 +232,26 @@ export const termsOfService = [
       <p>
         These Terms shall be governed by and construed in accordance with the laws of the jurisdiction
         where the developer is based, without regard to its conflict of law principles.
-      </p>
-      `
+      </p>  <p>
+            These Terms shall be governed by and construed in accordance with the laws of Sweden.
+          </p>
+          <p>
+            Any dispute arising out of or relating to these Terms or the use of the Service shall
+            be subject to the exclusive jurisdiction of the competent courts of Sweden.
+          </p>
+          `
   },
   {
     id: 14,
-    question: "14. Contact",
+    question: "14. Contact Information",
     answer: `
       <p>
-        For questions about these Terms, please contact us through the Service or via the
-        contact channels provided in our Privacy Policy.
-      </p>
+            Questions regarding these Terms may be submitted to: <a href="mailto:support@analogwakatime.com" className="privacy-email">support@analogwakatime.com</a>
+          </p>
+          <p>
+            Legal inquiries may be initiated through the Service support channels and will be handled
+            through the appropriate administrative process.
+          </p>
       `
   },
 
