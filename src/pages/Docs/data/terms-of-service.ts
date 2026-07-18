@@ -4,27 +4,36 @@ export const termsOfService = [
     question: "1. Eligibility",
     answer: `
         <p>
-            The Service is intended for individuals who are at least sixteen (16) years of age.
+            The project is not intended for children under 16.
+            My team and I intend to ignore data from children.
+            If we learn that a child under 16 is using the platform, we will incur the following penalties.
           </p>
 
           <p>
-            By creating an account or using the Service, you represent and warrant that:
+          Sanctions:
           </p>
 
           <ul className="privacy-list">
-            <li>You are at least sixteen (16) years old; or</li>
+            <li>IP blocking at the Analog WakaTime Core level</li>
             <li>
-              You have obtained any consent required by applicable law from a parent or legal guardian.
+            Instant account deactivation
             </li>
             <li>
-              You have the legal capacity to enter into a binding agreement and comply with these Terms.
+            Complete destruction of profile data, irreversible destruction
             </li>
           </ul>
 
           <p>
-            If Analog WakaTime becomes aware of, receives information regarding, or reasonably suspects
-            a violation of this section, we reserve the right to suspend, restrict, deactivate,
-            or permanently terminate the account in accordance with our Privacy Policy.
+          If you are an adult and you become aware that your child is using our platform, we strongly urge you to contact support in order to give your child permission to use our platform.
+          </p>
+          <p>
+            If you are a child and register another account, the same steps will be taken to deactivate your account.
+          </p>
+          <p>
+          We will monitor multiple accounts.
+          However, my team and I cannot guarantee that we will be able to respond to multiple accounts very quickly.
+          We guarantee complete safety for children.
+          As we intentionally do not want to collect data from children under 16.
           </p>
           `
   },

@@ -21,15 +21,7 @@ const TermsOfService: React.FC = () => {
         </section>
 
         <section className="privacy-section">
-          <p>
-            These Terms of Service ("Terms") govern access to and use of Analog WakaTime,
-            including its website, applications, APIs, and related services (collectively, the "Service").
-          </p>
-          <p>
-            By creating an account, accessing, or using the Service, you acknowledge that you have read,
-            understood, and agree to be bound by these Terms. If you do not agree to these Terms,
-            you must discontinue use of the Service immediately.
-          </p>
+          <p>By registering for Analog WakaTime, you agree to this privacy policy, which you can find at this link. <a href="/privacy-policy" className='privacy-policy-link'>Privacy Policy</a></p>
         </section>
         {termsOfService.map((item) => (
           <section key={item.id} className="privacy-section">
