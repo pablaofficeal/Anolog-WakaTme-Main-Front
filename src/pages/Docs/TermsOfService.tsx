@@ -2,6 +2,7 @@ import React from 'react'
 import Footer from '../../components/Footer'
 import Menu from '../../components/Menu'
 import './css/termsofservice.css'
+import './css/privacy-policy.css'
 import { termsOfService } from './data/terms-of-service'
 
 const TermsOfService: React.FC = () => {

@@ -1,41 +1,31 @@
 export const termsOfService = [
-  {
+ {
     id: 1,
-    question: "1. Eligibility",
+    question: "1. Eligibility and Age Restrictions",
     answer: `
         <p>
-            The project is not intended for children under 16.
-            My team and I intend to ignore data from children.
-            If we learn that a child under 16 is using the platform, we will incur the following penalties.
-          </p>
-
-          <p>
-          Sanctions:
-          </p>
-
-          <ul className="privacy-list">
-            <li>IP blocking at the Analog WakaTime Core level</li>
-            <li>
-            Instant account deactivation
-            </li>
-            <li>
-            Complete destruction of profile data, irreversible destruction
-            </li>
-          </ul>
-
-          <p>
-          If you are an adult and you become aware that your child is using our platform, we strongly urge you to contact support in order to give your child permission to use our platform.
-          </p>
-          <p>
-            If you are a child and register another account, the same steps will be taken to deactivate your account.
-          </p>
-          <p>
-          We will monitor multiple accounts.
-          However, my team and I cannot guarantee that we will be able to respond to multiple accounts very quickly.
-          We guarantee complete safety for children.
-          As we intentionally do not want to collect data from children under 16.
-          </p>
-          `
+            The Service is strictly not intended for, and may not be used by, individuals under the age of 16. 
+            We do not knowingly collect or process personal data from children under this age.
+        </p>
+        <p>
+            Users are strictly prohibited from creating multiple accounts to bypass age restrictions or any other technical limitations of the Platform. 
+            We employ automated and manual monitoring systems to detect unauthorized access and duplicate accounts.
+        </p>
+        <p>
+            If we discover, or have reasonable grounds to suspect, that a user is under the age of 16, or is utilizing multiple accounts to violate these Terms, the following enforcement actions and sanctions will be applied immediately and without prior notice:
+        </p>
+        <ul className="privacy-list">
+          <li><strong>IP-Address Blocking:</strong> Network-level restriction at the Analog WakaTime Core level to prevent further registration or access.</li>
+          <li><strong>Instant Account Deactivation:</strong> Immediate suspension and termination of all associated profiles and active sessions.</li>
+          <li><strong>Irreversible Data Destruction:</strong> Complete, permanent, and irreversible destruction of all user data, coding statistics, profile information, and associated metadata from our servers and databases.</li>
+        </ul>
+        <p>
+            If you are a parent or legal guardian and become aware that your child is using the Service without your consent, please contact support immediately to initiate the appropriate administrative process.
+        </p>
+        <p>
+            While we take proactive measures to monitor the Service, we cannot guarantee instantaneous detection of all non-compliant or multiple accounts. To the maximum extent permitted by applicable law, the Service disclaims all liability resulting from unauthorized use by minors or individuals who provide falsified registration details.
+        </p>
+        `
   },
   {
     id: 2,
