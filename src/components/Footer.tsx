@@ -10,6 +10,7 @@ import LinkFaq from './contents/footers/LinkFaq'
 import BlogLinks from './contents/footers/BlogLinks'
 import Discord from './contents/footers/Discord'
 import CookiesPolicy from './contents/footers/CookiesPolicy'
+import DataPolicy from './contents/footers/DataPolicy'
 
 
 function Footer() {
@@ -31,6 +32,7 @@ function Footer() {
             <LinkTermsOfService />
             <LinkFaq />
             <CookiesPolicy />
+            <DataPolicy />
           </nav>
         </div>
         <div className="site-footer__bottom">

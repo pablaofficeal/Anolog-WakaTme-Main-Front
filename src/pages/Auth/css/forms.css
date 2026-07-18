@@ -105,18 +105,21 @@
     gap: 8px;
     width: 100%;
 }
+
 .form-item-email {
     display: flex;
     flex-direction: column;
     gap: 8px;
     width: 100%;
 }
+
 .form-item-password {
     display: flex;
     flex-direction: column;
     gap: 8px;
     width: 100%;
 }
+
 .form-item-confirm-password {
     display: flex;
     flex-direction: column;
@@ -130,18 +133,21 @@
     font-size: 13px;
     letter-spacing: 0.4px;
 }
+
 .form-item-email label {
     color: var(--login-text-input-color);
     font-family: var(--main-font);
     font-size: 13px;
     letter-spacing: 0.4px;
 }
+
 .form-item-password label {
     color: var(--login-text-input-color);
     font-family: var(--main-font);
     font-size: 13px;
     letter-spacing: 0.4px;
 }
+
 .form-item-confirm-password label {
     color: var(--login-text-input-color);
     font-family: var(--main-font);
@@ -160,6 +166,7 @@
     outline: none;
     transition: all 0.2s ease;
 }
+
 .form-item-email input {
     background: var(--form-input-bg);
     border: 1px solid var(--form-border);
@@ -171,6 +178,7 @@
     outline: none;
     transition: all 0.2s ease;
 }
+
 .form-item-password input {
     background: var(--form-input-bg);
     border: 1px solid var(--form-border);
@@ -182,6 +190,7 @@
     outline: none;
     transition: all 0.2s ease;
 }
+
 .form-item-confirm-password input {
     background: var(--form-input-bg);
     border: 1px solid var(--form-border);
@@ -214,8 +223,9 @@
 .form-item-password input::placeholder {
     color: var(--login-text-placeholder) !important;
 }
-.form-item-confirm-password input::placeholder{
-    color: var(--login-text-placeholder)!important;
+
+.form-item-confirm-password input::placeholder {
+    color: var(--login-text-placeholder) !important;
 }
 
 .form-container form button[type="submit"] {

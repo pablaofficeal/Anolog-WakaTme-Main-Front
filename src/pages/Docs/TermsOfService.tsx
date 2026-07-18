@@ -7,6 +7,7 @@ import { termsOfService } from './data/terms-of-service'
 const TermsOfService: React.FC = () => {
   return (
     <>
+    <main className='main-content'>
       <Menu />
       <div className="privacy-container">
         <h1 className="privacy-header">Terms of Service</h1>
@@ -38,6 +39,7 @@ const TermsOfService: React.FC = () => {
         ))}
       </div>
       <Footer />
+      </main>
     </>
   )
 }
