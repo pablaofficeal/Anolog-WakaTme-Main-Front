@@ -17,7 +17,6 @@ function PersonalsSettings() {
     error,
     hasProfileRecord,
     isDeletingProfile,
-    isLoading,
     profile,
     saveIdentity,
     saveLocation,

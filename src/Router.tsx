@@ -34,6 +34,7 @@ const TermsOfService = lazy(() => import('./pages/Docs/TermsOfService'))
 const Faq = lazy(() => import('./pages/Docs/Faq'))
 const CookiePolicy = lazy(() => import('./pages/Docs/CookiesPolicy'))
 const DataPolicy = lazy(() => import('./pages/Docs/DataPolicy'))
+const ExportDataPolicy = lazy(() => import('./pages/Docs/ExportDataPolicy'))
 
 const isDashboardRoute = (pathname: string) =>
     pathname === '/dashboard' || pathname.startsWith('/dashboard/')
@@ -76,6 +77,7 @@ function Router() {
                 <Route path="/terms-of-service" element={<TermsOfService />} />
                 <Route path="/cookie-policy" element={<CookiePolicy />} />
                 <Route path="/data-policy" element={<DataPolicy />} />
+                <Route path="/export-data-policy" element={<ExportDataPolicy />} />
 
                 <Route path="*" element={<Navigate replace to="/" />} />
             </Routes>

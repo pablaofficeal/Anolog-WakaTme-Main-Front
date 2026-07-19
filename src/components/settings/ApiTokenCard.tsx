@@ -40,7 +40,7 @@ function ApiTokenCard() {
       </div>
 
       <p className="settings-card-note">
-        After page reload the token is hidden again. Generate a new one if you need to copy it later.
+        Generate a new one if you need to copy it later.
       </p>
 
       {error ? <p className="settings-export-error settings-card-error">{error}</p> : null}

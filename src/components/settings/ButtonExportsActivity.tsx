@@ -32,7 +32,7 @@ function ButtonExportsActivity() {
       const blobUrl = URL.createObjectURL(blob)
       const link = document.createElement('a')
       link.href = blobUrl
-      link.download = 'my-activity-data-export.json'
+      link.download = 'activity-data.json'
       document.body.appendChild(link)
       link.click()
       link.remove()

@@ -85,7 +85,7 @@ function CreateBio({
         <SettingsTextField
           label="Location"
           hint="A readable location line that can be shown in your profile."
-          placeholder="Remote / Stockholm / Europe"
+          placeholder="Remote / Buenos Aires / Argentina"
           value={location}
           onChange={onLocationChange}
         />
