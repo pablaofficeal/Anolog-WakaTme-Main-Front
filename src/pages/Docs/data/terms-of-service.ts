@@ -1,5 +1,5 @@
 export const termsOfService = [
- {
+  {
     id: 1,
     question: "1. Eligibility and Age Restrictions",
     answer: `
