@@ -203,9 +203,24 @@
     transition: all 0.2s ease;
 }
 
-.form-item-name input:focus,
-.form-item-email input:focus,
-.form-item-password input:focus,
+.form-item-name input:focus {
+    border-color: var(--accent-border-focus);
+    box-shadow: 0 0 0 3px var(--accent-shadow);
+    background: var(--accent-bg-hover);
+}
+
+.form-item-email input:focus {
+    border-color: var(--accent-border-focus);
+    box-shadow: 0 0 0 3px var(--accent-shadow);
+    background: var(--accent-bg-hover);
+}
+
+.form-item-password input:focus {
+    border-color: var(--accent-border-focus);
+    box-shadow: 0 0 0 3px var(--accent-shadow);
+    background: var(--accent-bg-hover);
+}
+
 .form-item-confirm-password input:focus {
     border-color: var(--accent-border-focus);
     box-shadow: 0 0 0 3px var(--accent-shadow);
@@ -332,4 +347,21 @@ button {
     cursor: pointer;
     transition: all 0.2s ease;
     letter-spacing: 0.3px;
+}
+
+.reset-page {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+}
+
+.reset-password-page {
+    display: block;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh;
 }

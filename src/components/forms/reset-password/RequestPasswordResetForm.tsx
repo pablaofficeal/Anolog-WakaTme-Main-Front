@@ -28,10 +28,7 @@ function RequestPasswordResetForm({
         void onSubmit()
       }}
     >
-      <PasswordResetIntro
-        title="Reset your password"
-        description="Enter the email linked to your account and we will send a reset link if the account exists."
-      />
+      <PasswordResetIntro />
       <EmailField
         value={email}
         onChange={onEmailChange}

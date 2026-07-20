@@ -55,7 +55,7 @@ export const exportDataPolicy = [
         </ul>
 
         <p class="export-data-policy-text">
-        More detailed information about data export can be found in the documentation here: <a href="https://docs.analogwakatime.com/download-plug-my-ide/">Export Data Policy Full Documentation</a>
+        More detailed information about data export can be found in the documentation here: <a href="https://docs.analogwakatime.com/docs/start">Export Data Policy Full Documentation</a>
         </p>
         `
     },

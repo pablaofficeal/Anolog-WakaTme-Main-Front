@@ -96,51 +96,51 @@ function Login() {
     return (
         <>
             <main>
-            <Menu />
-            <div className="form-container">
-                <form onSubmit={handleSubmit}>
-                    <div className="form-header">
-                        <h1>Login in to Analog WakaTime</h1>
-                    </div>
-                    <OAuthDrawer disabled={isLoading} onSelect={handleOAuth} />
-                    <div className="auth-divider">
-                        <span className="auth-divider-line" />
-                        <span className="auth-divider-text">or</span>
-                        <span className="auth-divider-line" />
-                    </div>
-                    <Email value={email} onChange={setEmail} disabled={isLoading} />
-                    <Password value={password} onChange={setPassword} disabled={isLoading} />
-                    <Checkbox
-                        checked={agreeToPrivacy}
-                        onChange={setAgreeToPrivacy}
-                        disabled={isLoading}
-                    />
-                    {turnstileSiteKey ? (
-                        <Turnstile
-                            siteKey={turnstileSiteKey}
-                            onSuccess={(token) => setCaptchaToken(token)}
-                            onExpire={() => setCaptchaToken('')}
-                            onError={() => setCaptchaToken('')}
+                <Menu />
+                <div className="form-container">
+                    <form onSubmit={handleSubmit}>
+                        <div className="form-header">
+                            <h1>Login in to Analog WakaTime</h1>
+                        </div>
+                        <OAuthDrawer disabled={isLoading} onSelect={handleOAuth} />
+                        <div className="auth-divider">
+                            <span className="auth-divider-line" />
+                            <span className="auth-divider-text">or</span>
+                            <span className="auth-divider-line" />
+                        </div>
+                        <Email value={email} onChange={setEmail} disabled={isLoading} />
+                        <Password value={password} onChange={setPassword} disabled={isLoading} />
+                        <Checkbox
+                            checked={agreeToPrivacy}
+                            onChange={setAgreeToPrivacy}
+                            disabled={isLoading}
                         />
-                    ) : (
-                        <p className="form-message form-message-error">
-                            Captcha is not configured. Please contact support.
+                        {turnstileSiteKey ? (
+                            <Turnstile
+                                siteKey={turnstileSiteKey}
+                                onSuccess={(token) => setCaptchaToken(token)}
+                                onExpire={() => setCaptchaToken('')}
+                                onError={() => setCaptchaToken('')}
+                            />
+                        ) : (
+                            <p className="form-message form-message-error">
+                                Captcha is not configured. Please contact support.
+                            </p>
+                        )}
+                        {error ? <p className="form-message form-message-error">{error}</p> : null}
+                        <Buttons
+                            disabled={isLoading || !agreeToPrivacy || !captchaToken || !turnstileSiteKey}
+                            isLoading={isLoading}
+                        />
+                        <p className="form-message form-message-inline">
+                            Forgot your password? <Link to="/reset-password">Reset it</Link>
                         </p>
-                    )}
-                    {error ? <p className="form-message form-message-error">{error}</p> : null}
-                    <Buttons
-                        disabled={isLoading || !agreeToPrivacy || !captchaToken || !turnstileSiteKey}
-                        isLoading={isLoading}
-                    />
-                    <p className="form-message form-message-inline">
-                        Forgot your password? <Link to="/reset-password">Reset it</Link>
-                    </p>
-                    <p className="form-message">
-                        No account yet? <Link to="/register">Create one</Link>
-                    </p>
-                </form>
-            </div>
-            <Footer />
+                        <p className="form-message">
+                            No account yet? <Link to="/register">Create one</Link>
+                        </p>
+                    </form>
+                </div>
+                <Footer />
             </main>
         </>
     )

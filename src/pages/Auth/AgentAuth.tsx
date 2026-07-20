@@ -38,7 +38,6 @@ function AgentAuth() {
     [currentUrl],
   )
 
-  // Инициализация девайса авторизации при первой загрузке
   useEffect(() => {
     if (!isAuthenticated) return
     if (authStatus !== 'pending' || deviceCode) return
@@ -61,7 +60,6 @@ function AgentAuth() {
           <div className="auth-card">
             <h1 className="auth-title">Authorize Agent</h1>
 
-            {/* Login screen */}
             {!isAuthenticated && (
               <PluginAuthLoginSection
                 githubIconSrc={githubIcon}
@@ -72,7 +70,6 @@ function AgentAuth() {
               />
             )}
 
-            {/* Device authorize form (minimal) */}
             {isAuthenticated && !isAuthorized && authStatus === 'pending' && (
               <PluginAuthAuthorizeSection
                 avatarSrc={userInfo.avatar || flashIcon}
@@ -87,7 +84,6 @@ function AgentAuth() {
               />
             )}
 
-            {/* Success screen */}
             {isAuthorized && authStatus === 'authorized' && (
               <PluginAuthSuccessSection onClose={() => window.close()} />
             )}

@@ -8,6 +8,9 @@ import { usePasswordReset } from '../../lib/usePasswordReset'
 import '../../assets/css/reset-password-pages.css'
 import './css/forms.css'
 import './css/auth.css'
+import { Turnstile } from '@marsidev/react-turnstile'
+import { getTurnstileSiteKey } from '../../lib/useApi'
+import { useState } from 'react'
 
 
 function ResetPassword() {
@@ -28,40 +31,58 @@ function ResetPassword() {
     statusMessage,
     statusType,
   } = usePasswordReset(token)
+  const [captchaToken, setCaptchaToken] = useState('')
+  const turnstileSiteKey = getTurnstileSiteKey()
 
   return (
     <>
-      <Menu />
-      <div className="reset-password-page">
-      <div className='reset-password-title'>
-        <h1>{isConfirmMode ? 'Set a New Password' : 'Reset Password'}</h1>
-      </div>
-      <div className="reset-password-page-content">
-        {isConfirmMode ? (
-          <ConfirmPasswordResetForm
-            confirmPassword={confirmPassword}
-            isCompleted={isCompleted}
-            isSubmitting={isSubmitting}
-            newPassword={newPassword}
-            onConfirmPasswordChange={setConfirmPassword}
-            onNewPasswordChange={setNewPassword}
-            onSubmit={confirmReset}
-            statusMessage={statusMessage}
-            statusType={statusType}
-          />
-        ) : (
-          <RequestPasswordResetForm
-            email={email}
-            isSubmitting={isSubmitting}
-            onEmailChange={setEmail}
-            onSubmit={requestReset}
-            statusMessage={statusMessage}
-            statusType={statusType}
-          />
-        )}
-      </div>
-      <Footer />
-      </div>
+      <main className='reset-page'>
+        <Menu />
+        <div className="reset-password-page">
+          <div className='reset-password-title'>
+            <h1>{isConfirmMode ? 'Set a New Password' : 'Reset Password'}</h1>
+          </div>
+          <div className="reset-password-page-content">
+            {isConfirmMode ? (
+              <ConfirmPasswordResetForm
+                
+                confirmPassword={confirmPassword}
+                isCompleted={isCompleted}
+                isSubmitting={isSubmitting}
+                newPassword={newPassword}
+                onConfirmPasswordChange={setConfirmPassword}
+                onNewPasswordChange={setNewPassword}
+                onSubmit={confirmReset}
+                statusMessage={statusMessage}
+                statusType={statusType}
+              />
+
+              {turnstileSiteKey ? (
+                <Turnstile
+                  siteKey={turnstileSiteKey}
+                  onSuccess={(token) => setCaptchaToken(token)}
+                  onExpire={() => setCaptchaToken('')}
+                  onError={() => setCaptchaToken('')}
+                />
+              ) : (
+                <p className="form-message form-message-error">
+                  Captcha is not configured. Please contact support.
+                </p>
+                
+            ) : (
+              <RequestPasswordResetForm
+                email={email}
+                isSubmitting={isSubmitting}
+                onEmailChange={setEmail}
+                onSubmit={requestReset}
+                statusMessage={statusMessage}
+                statusType={statusType}
+              />
+            )}
+          </div>
+        </div>
+        <Footer />
+      </main>
     </>
   )
 }
