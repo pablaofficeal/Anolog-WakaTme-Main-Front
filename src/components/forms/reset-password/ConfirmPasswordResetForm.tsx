@@ -5,6 +5,8 @@ import PasswordResetIntro from './PasswordResetIntro'
 import PasswordResetStatusMessage from './PasswordResetStatusMessage'
 import PasswordResetSubmitButton from './PasswordResetSubmitButton'
 
+import { type ReactNode } from 'react'
+
 type Props = {
   confirmPassword: string
   isCompleted: boolean
@@ -15,6 +17,7 @@ type Props = {
   onSubmit: () => void
   statusMessage: string
   statusType: '' | 'error' | 'success'
+  children?: ReactNode
 }
 
 function ConfirmPasswordResetForm({
@@ -27,6 +30,7 @@ function ConfirmPasswordResetForm({
   onSubmit,
   statusMessage,
   statusType,
+  children,
 }: Props) {
   return (
     <form
@@ -57,6 +61,7 @@ function ConfirmPasswordResetForm({
           />
         </>
       )}
+      {children}
       <PasswordResetStatusMessage message={statusMessage} type={statusType} />
       {isCompleted ? null : (
         <PasswordResetSubmitButton

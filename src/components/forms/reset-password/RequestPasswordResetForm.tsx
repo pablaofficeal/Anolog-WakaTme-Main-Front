@@ -4,6 +4,8 @@ import PasswordResetIntro from './PasswordResetIntro'
 import PasswordResetStatusMessage from './PasswordResetStatusMessage'
 import PasswordResetSubmitButton from './PasswordResetSubmitButton'
 
+import { type ReactNode } from 'react'
+
 type Props = {
   email: string
   isSubmitting: boolean
@@ -11,6 +13,7 @@ type Props = {
   onSubmit: () => void
   statusMessage: string
   statusType: '' | 'error' | 'success'
+  children?: ReactNode
 }
 
 function RequestPasswordResetForm({
@@ -20,6 +23,7 @@ function RequestPasswordResetForm({
   onSubmit,
   statusMessage,
   statusType,
+  children,
 }: Props) {
   return (
     <form
@@ -34,6 +38,7 @@ function RequestPasswordResetForm({
         onChange={onEmailChange}
         disabled={isSubmitting}
       />
+      {children}
       <PasswordResetStatusMessage message={statusMessage} type={statusType} />
       <PasswordResetSubmitButton
         disabled={isSubmitting}

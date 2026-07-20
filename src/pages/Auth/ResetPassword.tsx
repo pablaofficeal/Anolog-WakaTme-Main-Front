@@ -34,6 +34,19 @@ function ResetPassword() {
   const [captchaToken, setCaptchaToken] = useState('')
   const turnstileSiteKey = getTurnstileSiteKey()
 
+  const captchaElement = turnstileSiteKey ? (
+    <Turnstile
+      siteKey={turnstileSiteKey}
+      onSuccess={(token) => setCaptchaToken(token)}
+      onExpire={() => setCaptchaToken('')}
+      onError={() => setCaptchaToken('')}
+    />
+  ) : (
+    <p className="form-message form-message-error">
+      Captcha is not configured. Please contact support.
+    </p>
+  )
+
   return (
     <>
       <main className='reset-page'>
@@ -45,7 +58,6 @@ function ResetPassword() {
           <div className="reset-password-page-content">
             {isConfirmMode ? (
               <ConfirmPasswordResetForm
-                
                 confirmPassword={confirmPassword}
                 isCompleted={isCompleted}
                 isSubmitting={isSubmitting}
@@ -55,20 +67,9 @@ function ResetPassword() {
                 onSubmit={confirmReset}
                 statusMessage={statusMessage}
                 statusType={statusType}
-              />
-
-              {turnstileSiteKey ? (
-                <Turnstile
-                  siteKey={turnstileSiteKey}
-                  onSuccess={(token) => setCaptchaToken(token)}
-                  onExpire={() => setCaptchaToken('')}
-                  onError={() => setCaptchaToken('')}
-                />
-              ) : (
-                <p className="form-message form-message-error">
-                  Captcha is not configured. Please contact support.
-                </p>
-                
+              >
+                {captchaElement}
+              </ConfirmPasswordResetForm>
             ) : (
               <RequestPasswordResetForm
                 email={email}
@@ -77,7 +78,9 @@ function ResetPassword() {
                 onSubmit={requestReset}
                 statusMessage={statusMessage}
                 statusType={statusType}
-              />
+              >
+                {captchaElement}
+              </RequestPasswordResetForm>
             )}
           </div>
         </div>
