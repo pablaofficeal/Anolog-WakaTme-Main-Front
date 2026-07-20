@@ -51,9 +51,6 @@ function ResetPassword() {
       <main className='reset-page'>
         <Menu />
         <div className="reset-password-page">
-          <div className='reset-password-title'>
-            <h1>{isConfirmMode ? 'Set a New Password' : 'Reset Password'}</h1>
-          </div>
           <div className="reset-password-page-content">
             {isConfirmMode ? (
               <ConfirmPasswordResetForm

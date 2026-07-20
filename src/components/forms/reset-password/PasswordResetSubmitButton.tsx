@@ -13,7 +13,7 @@ function PasswordResetSubmitButton({
 }: Props) {
   return (
     <div className="buttons-registers">
-      <button type="submit" disabled={disabled}>
+      <button type="submit" disabled={disabled} className='reset-password-button'>
         {isLoading ? loadingLabel : idleLabel}
       </button>
     </div>
