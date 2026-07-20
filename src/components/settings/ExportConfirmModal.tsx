@@ -20,12 +20,14 @@ function ExportConfirmModal({ isOpen, title, description, onConfirm, onCancel, i
       <div className="modal-box" onClick={(e) => e.stopPropagation()}>
         <h3 className="modal-title">{title}</h3>
         <p className="modal-desc">{description}</p>
-        <div className="modal-actions">
+        <div className="modal-checkbox-container">
           <Checkbox
             checked={checked}
             disabled={disabled}
             onChange={onChange}
           />
+        </div>
+        <div className="modal-actions">
           <button
             className="modal-btn modal-btn-cancel"
             onClick={onCancel}

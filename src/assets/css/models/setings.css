@@ -455,7 +455,26 @@
   justify-content: center;
 }
 
+.modal-checkbox-container {
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.modal-checkbox-container .checkbox-btn {
+  display: flex;
+  align-items: flex-start;
+  text-align: left;
+  margin-bottom: 0;
+  width: 100%;
+  padding-left: 35px;
+}
+
+.modal-checkbox-container .checkmark {
+  top: -2px;
+}
+
 .modal-btn {
+  flex: 1;
   padding: 10px 24px;
   border-radius: 10px;
   font-size: 14px;
