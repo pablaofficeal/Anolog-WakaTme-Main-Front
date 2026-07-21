@@ -1,12 +1,9 @@
 type Props = {
   avatarSrc: string
-  captchaToken: string
   email: string
   isLoading: boolean
   name: string
-  onCaptchaChange: (token: string) => void
   userCode: string
-  turnstileSiteKey: string
   onAuthorize: () => void
 }
 
@@ -16,7 +13,6 @@ function PluginAuthAuthorizeSection({
   isLoading,
   name,
   userCode,
-  turnstileSiteKey,
   onAuthorize,
 }: Props) {
   return (

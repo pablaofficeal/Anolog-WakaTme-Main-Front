@@ -14,8 +14,7 @@ import './css/forms.css'
 import './css/auth.css'
 
 function PluginAuth() {
-  const [captchaToken, setCaptchaToken] = useState('')
-  const turnstileSiteKey = getTurnstileSiteKey()
+  const [captchaToken] = useState('')
   const { authorized, authorizePlugin, currentUrl, error, isAuthenticated, isLoading, startOAuth, userCode, userLabel } =
     usePluginAuth()
 
@@ -43,13 +42,10 @@ function PluginAuth() {
             ) : !authorized && !error ? (
               <PluginAuthAuthorizeSection
                 avatarSrc={userLabel.avatar || flashIcon}
-                captchaToken={captchaToken}
                 email={userLabel.email}
                 isLoading={isLoading}
                 name={userLabel.name}
-                onCaptchaChange={setCaptchaToken}
                 userCode={userCode}
-                turnstileSiteKey={turnstileSiteKey}
                 onAuthorize={() => authorizePlugin(captchaToken)} />
             ) : authorized ? (
               <PluginAuthSuccessSection onClose={() => window.close()} />

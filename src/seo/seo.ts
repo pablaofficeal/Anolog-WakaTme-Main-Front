@@ -47,14 +47,24 @@ export const seoPages: SeoPages = {
             "Cookie policy of Analog WakaTime."
     },
 
+    "/data-policy": {
+        title: "Data Policy | Analog WakaTime",
+        description: "Data policy of Analog WakaTime."
+    },
+
+    "/export-data-policy": {
+        title: "Export Data Policy | Analog WakaTime",
+        description: "Export data policy of Analog WakaTime."
+    },
+
     "/login": {
         title: "Analog WakaTime Login",
-        robots: "noindex,nofollow"
+        description: "Login to Analog WakaTime to track your coding activity.",
     },
 
     "/register": {
         title: "Analog WakaTime Register",
-        robots: "noindex,nofollow"
+        description: "Register to Analog WakaTime to track your coding activity.",
     },
 
     "/dashboard": {
