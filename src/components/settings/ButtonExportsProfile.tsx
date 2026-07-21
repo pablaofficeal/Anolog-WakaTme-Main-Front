@@ -6,6 +6,12 @@ function ButtonExportsProfile() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
   const [showModal, setShowModal] = useState(false)
+  const [checked, setChecked] = useState(false)
+
+  const handleClose = () => {
+    setShowModal(false)
+    setChecked(false)
+  }
 
   const doExport = async () => {
     setIsLoading(true)
@@ -37,7 +43,7 @@ function ButtonExportsProfile() {
       link.click()
       link.remove()
       URL.revokeObjectURL(blobUrl)
-      setShowModal(false)
+      handleClose()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Export failed')
     } finally {
@@ -60,8 +66,11 @@ function ButtonExportsProfile() {
         title="Export Profile Data?"
         description="Are you sure you want to export your profile data? A JSON file will be downloaded to your device."
         onConfirm={doExport}
-        onCancel={() => setShowModal(false)}
+        onCancel={handleClose}
         isLoading={isLoading}
+        checked={checked}
+        onChange={setChecked}
+        disabled={isLoading}
       />
     </>
   )

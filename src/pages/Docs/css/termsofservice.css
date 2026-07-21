@@ -1,6 +1,7 @@
 :root {
     --main-text-color: #fff;
     --emain-color-text: #44bb00;
+
 }
 
 .privacy-container {
@@ -21,10 +22,10 @@
 }
 
 .privacy-date {
-    font-size: 0.95rem;
-    opacity: 0.6;
+    font-size: 16px;
     margin-bottom: 40px;
     padding-bottom: 15px;
+    color: var(--main-text-color);
 }
 
 .privacy-section {

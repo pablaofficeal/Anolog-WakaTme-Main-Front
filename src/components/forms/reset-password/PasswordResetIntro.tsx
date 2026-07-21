@@ -1,14 +1,13 @@
 type Props = {
-  description: string
-  title: string
+  isConfirmMode: boolean
 }
 
-function PasswordResetIntro({ description, title }: Props) {
+function PasswordResetIntro({ isConfirmMode }: Props) {
   return (
     <div className="form-copy">
-      <p className="form-kicker">Account recovery</p>
-      <h2 className="form-title">{title}</h2>
-      <p className="form-subtitle">{description}</p>
+      <div className='reset-password-title'>
+        <h1>{isConfirmMode ? 'Set a New Password' : 'Reset Password'}</h1>
+      </div>
     </div>
   )
 }

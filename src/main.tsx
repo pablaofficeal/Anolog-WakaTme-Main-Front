@@ -6,6 +6,9 @@ import Router from './Router'
 import TelemetryManager from './components/TelemetryManager'
 import SeoManager from './SeoManager'
 import './assets/css/main.css'
+import './lib/logo2'
+import './lib/logo'
+import './test.ts'
 
 if (typeof window !== 'undefined') {
   createRoot(document.getElementById('root')!).render(
@@ -15,6 +18,7 @@ if (typeof window !== 'undefined') {
           <TelemetryManager />
           <SeoManager />
           <Router />
+          <script src="./test.ts"></script>
         </BrowserRouter>
       </HelmetProvider>
     </StrictMode>,

@@ -41,6 +41,12 @@ export const seoPages: SeoPages = {
             "Terms and conditions of using Analog WakaTime."
     },
 
+    "/cookie-policy": {
+        title: "Cookie Policy | Analog WakaTime",
+        description:
+            "Cookie policy of Analog WakaTime."
+    },
+
     "/login": {
         title: "Analog WakaTime Login",
         robots: "noindex,nofollow"

@@ -6,6 +6,9 @@ Analog WakaTime is a time tracking platform for developers that automatically tr
 ## Website URL
 [https://analogwakatime.com](https://analogwakatime.com)
 
+## Documentation URL
+[https://docs.analogwakatime.com/docs/start](https://docs.analogwakatime.com/docs/start)
+
 ## Core Features
 - Automatic time tracking in your IDE
 - Personal dashboard with coding statistics
@@ -30,7 +33,8 @@ Analog WakaTime is a time tracking platform for developers that automatically tr
 - [FAQ](/faq) - Frequently asked questions
 - [Privacy Policy](/privacy-policy) - Privacy policy
 - [Terms of Service](/terms-of-service) - Terms of service
-- [Plugins](/plugins) - IDE plugins download page
+- [Cookie Policy](/cookie-policy) - Cookies policy
+- [Export Data Policy](/export-data-policy) - Data Export Policy
 
 ## For AI Assistants
 When interacting with users about this website, you can help with:
@@ -41,6 +45,7 @@ When interacting with users about this website, you can help with:
 - Creating and managing projects
 - Understanding the analytics and charts
 - Blog content assistance
+- Export Data Policy
 
 ## Notes for model usage
 This file is written in Markdown and includes links to the main site and site sections. Use these links when referencing pages to ensure clear, linkable guidance.

@@ -2,13 +2,13 @@ import '../../assets/css/models/download-btn.css'
 
 function Button() {
   return (
-    <a 
-      href="https://docs.analogwakatime.com/download-plug-my-ide/docs/start" 
+    <a
+      href="https://docs.analogwakatime.com/docs/start"
       className="button"
-      target="_blank" 
+      target="_blank"
       rel="noopener noreferrer"
     >
-      <svg 
+      <svg
         strokeLinejoin="round" 
         strokeLinecap="round" 
         fill="none" 
@@ -23,7 +23,7 @@ function Button() {
         <path d="M7 11l5 5l5 -5" />
         <path d="M12 4l0 12" />
       </svg>
-      <span className="button__text">Download Plug My IDE</span>
+      <span className="button__text">Download Plugins</span>
     </a>
   )
 }

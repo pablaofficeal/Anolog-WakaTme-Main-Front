@@ -1,7 +1,5 @@
 import { useEffect, useRef } from 'react';
 import Menu from './components/Menu'
-import './lib/logo2'
-import './lib/logo'
 import Footer from './components/Footer'
 import HeroSection from './components/contents/HeroSection'
 import FeaturesSection from './components/contents/FeaturesSection'
