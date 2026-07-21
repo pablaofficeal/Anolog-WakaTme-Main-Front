@@ -68,14 +68,9 @@ export const usePluginAuth = () => {
     }
   }
 
-  const authorizePlugin = async (captchaToken: string) => {
+  const authorizePlugin = async () => {
     if (!userCode) {
       setError('Confirmation code is missing')
-      return
-    }
-
-    if (!captchaToken) {
-      setError('Please complete captcha verification')
       return
     }
 
@@ -85,7 +80,7 @@ export const usePluginAuth = () => {
     try {
       await apiFetch('/api/auth/device/authorize', {
         method: 'POST',
-        body: JSON.stringify({ captcha_token: captchaToken, user_code: userCode }),
+        body: JSON.stringify({ user_code: userCode }),
       })
 
       setAuthorized(true)
