@@ -21,35 +21,42 @@
     <loc>https://analogwakatime.com/faq</loc>
     <lastmod>2026-05-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://analogwakatime.com/privacy-policy</loc>
     <lastmod>2026-05-01</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://analogwakatime.com/terms-of-service</loc>
     <lastmod>2026-05-01</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://analogwakatime.com/cookie-policy</loc>
     <lastmod>2026-07-14</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://analogwakatime.com/export-data-policy</loc>
     <lastmod>2026-07-21</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://analogwakatime.com/data-policy</loc>
+    <lastmod>2026-07-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>1.0</priority>
   </url>
 
 </urlset>
