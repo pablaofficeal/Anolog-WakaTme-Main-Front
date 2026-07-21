@@ -4,5 +4,6 @@ Policy: https://analogwakatime.com/privacy-policy
 Terms: https://analogwakatime.com/terms-of-service
 Cookie-Policy: https://analogwakatime.com/cookie-policy
 Data-Export-Policy: https://analogwakatime.com/export-data-policy
+Data-Policy: https://analogwakatime.com/data-policy
 Preferred-Languages: ru, en
 Canonical: https://analogwakatime.com/.well-known/security.txt 
