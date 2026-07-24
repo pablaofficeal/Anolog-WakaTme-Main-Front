@@ -28,6 +28,30 @@
     height: 120px;
 }
 
+.ide-marquee {
+    width: 100%;
+    overflow: hidden;
+}
+
+.ide-marquee__track {
+    display: flex;
+    width: max-content;
+    animation: ide-marquee-scroll 45s linear infinite;
+    will-change: transform;
+}
+
+.ide-marquee__sequence {
+    display: flex;
+    flex: none;
+    gap: 20px;
+    padding-right: 20px;
+}
+
+@keyframes ide-marquee-scroll {
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
 
 @media screen and (max-width: 768px) {
     .Ide-Images {
@@ -35,6 +59,10 @@
         flex-wrap: wrap;
         justify-content: center;
         align-items: center;
+    }
+    .ide-marquee__sequence {
+        gap: 10px;
+        padding-right: 10px;
     }
     .ide-images {
         width: 60px;
