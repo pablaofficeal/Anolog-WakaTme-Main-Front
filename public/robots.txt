@@ -1,27 +1,18 @@
 User-agent: *
 Allow: /
-
 User-agent: GPTBot
 Disallow: /
-
 User-agent: ClaudeBot
 Disallow: /
-
 User-agent: Google-Extended
 Disallow: /
-
 User-agent: CCBot
 Disallow: /
-
 User-agent: anthropic-ai
 Disallow: /
-
 User-agent: Bytespider
 Disallow: /
-
-# Разрешаем Google Adsense
 User-agent: Mediapartners-Google
 Allow: /
-
-# Sitemap
 Sitemap: https://analogwakatime.com/sitemap.xml
+Sitemap: https://docs.analogwakatime.com/sitemap.xml
